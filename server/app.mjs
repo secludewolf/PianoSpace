@@ -66,7 +66,13 @@ const validateBytes = (bytes, format) => {
   if (!bytes.length) throw fail(400, '文件为空');
   if (format === 'midi' && bytes.subarray(0, 4).toString() !== 'MThd') throw fail(400, '不是 MIDI 文件');
   if (format === 'mxl' && bytes.subarray(0, 2).toString() !== 'PK') throw fail(400, '不是 MXL 文件');
-  if (format === 'musicxml' && !bytes.toString('utf8').includes('<score-partwise')) throw fail(400, '不是 MusicXML 文件');
+  if (format === 'musicxml') {
+    const xml = bytes.toString('utf8');
+    if (!xml.includes('<score-partwise')) throw fail(400, '不是 MusicXML 文件');
+    if (![...xml.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)].some(([, note]) => /<pitch\b/.test(note))) {
+      throw fail(400, '乐谱没有音符');
+    }
+  }
   if (format === 'chordpro' && !bytes.toString('utf8').trim()) throw fail(400, '和弦谱为空');
 };
 const folderId = value => {

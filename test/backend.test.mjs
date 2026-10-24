@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -13,7 +13,7 @@ const request = (route, options) => fetch(base + route, options);
 const json = (route, method, value) => request(route, {
   method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value),
 });
-const xml = Buffer.from('<?xml version="1.0"?><score-partwise version="4.0"><work><work-title>Test</work-title></work></score-partwise>');
+const xml = readFileSync(new URL('./fixtures/simple.musicxml', import.meta.url));
 
 test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async t => {
   t.after(() => app.close());
@@ -35,15 +35,22 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
 
   response = await request(`/api/songs/${item.id}`);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), xml);
+  for (const filename of ['simple.mxl', 'simple.mid']) {
+    response = await request(`/api/songs?filename=${filename}&title=${filename}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+      body: readFileSync(new URL(`./fixtures/${filename}`, import.meta.url)),
+    });
+    assert.equal(response.status, 201);
+  }
   response = await json(`/api/songs/${item.id}`, 'PATCH', { title: '新曲名' });
   assert.equal(response.status, 200);
   response = await json('/api/songs/move', 'POST', { ids: [item.id], folderId: null });
   assert.equal(response.status, 200);
   response = await request('/api/songs');
   const library = await response.json();
-  assert.equal(library.songs[0].title, '新曲名');
-  assert.equal(library.songs[0].folderId, null);
-  assert.equal(library.usage.bytes, xml.length);
+  assert.equal(library.songs.find(song => song.id === item.id).title, '新曲名');
+  assert.equal(library.songs.find(song => song.id === item.id).folderId, null);
+  assert.equal(library.usage.songs, 3);
 
   response = await json(`/api/folders/${folder.id}`, 'PATCH', { name: '新文件夹' });
   assert.equal(response.status, 200);
@@ -54,13 +61,22 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('invalid'),
   });
   assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=empty.musicxml&title=empty', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: Buffer.from('<score-partwise><part><measure><note><rest/></note></measure></part></score-partwise>'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=large.musicxml&title=large', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.alloc(2 * 1024 * 1024 + 1),
+  });
+  assert.equal(response.status, 413);
   response = await request('/api/songs');
-  assert.equal((await response.json()).songs.length, 1);
+  assert.equal((await response.json()).songs.length, 3);
 
   response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);
   response = await request(`/api/songs/${item.id}`);
   assert.equal(response.status, 404);
   response = await request('/api/songs');
-  assert.equal((await response.json()).usage.bytes, 0);
+  assert.equal((await response.json()).usage.songs, 2);
 });
