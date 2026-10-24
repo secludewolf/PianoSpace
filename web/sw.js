@@ -1,9 +1,9 @@
 // 钢琴练习 service worker
 // - /api/ 一律直接走网络，绝不缓存
 // - 采样：cache-first（单独缓存，跨版本保留）
-// - /assets/（带哈希的构建产物）：cache-first
-// - 页面与其它壳文件：network-first，离线时用缓存
-const BUILD = 'pianospace-2aadf1d297c3';
+// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新
+// - 页面壳：cache-first，避免旧页面混入新模块；其它文件：network-first
+const BUILD = 'pianospace-15b8dda558f1';
 const SHELL = `piano-shell-${BUILD}`;
 const SAMPLES = 'piano-samples-v1';
 const ASSETS = ['/assets/index-CP54DnDJ.js', '/assets/index-GEgUKeLJ.css', '/assets/page-Do55fU4S.js', '/assets/stats-page-DPUXxWQ1.js', '/assets/table-CqKatb6L.js']; // 构建时写入带哈希的 JS/CSS
@@ -11,15 +11,14 @@ const PRECACHE = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-180.
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()),
+    caches.open(SHELL).then((c) => c.addAll(PRECACHE)),
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== SAMPLES).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim()),
+      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== SAMPLES).map((k) => caches.delete(k)))),
   );
 });
 
@@ -54,6 +53,8 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/samples/')) {
     event.respondWith(cacheFirst(req, SAMPLES));
   } else if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(cacheFirst(req, SHELL));
+  } else if (url.pathname === '/' || url.pathname === '/index.html') {
     event.respondWith(cacheFirst(req, SHELL));
   } else {
     event.respondWith(networkFirst(req));

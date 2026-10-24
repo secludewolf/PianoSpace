@@ -30,6 +30,11 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(response.status, 200);
   assert.deepEqual((await response.json()).songs, []);
 
+  response = await request('/assets/index-CP54DnDJ.js');
+  assert.equal(response.headers.get('cache-control'), 'no-cache');
+  const worker = readFileSync(new URL('../web/sw.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(worker, /self\.skipWaiting\(\)|self\.clients\.claim\(\)/);
+
   response = await json('/api/folders', 'POST', { name: '练习' });
   assert.equal(response.status, 201);
   const folder = await response.json();

@@ -17,4 +17,16 @@ for (const file of ['web/index.html', 'web/manifest.webmanifest', 'web/sw.js',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js']) {
   await readFile(file);
 }
+const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
+  'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
+  'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
+const shellHash = createHash('sha256');
+for (const file of shellFiles) shellHash.update(await readFile(file));
+const worker = await readFile('web/sw.js', 'utf8');
+const version = worker.match(/const BUILD = 'pianospace-([a-f0-9]{12})';/);
+if (!version) throw new Error('本地 service worker 缺少构建版本');
+shellHash.update(worker.replace(version[0], ''));
+if (version[1] !== shellHash.digest('hex').slice(0, 12))
+  throw new Error('本地缓存版本与页面资源内容不一致');
 console.log(`${records.length} 项参考资源校验通过；本地适配产物齐全。`);

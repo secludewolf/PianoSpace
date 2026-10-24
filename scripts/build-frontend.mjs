@@ -28,6 +28,8 @@ replace('`未登录时谱子保存在本机浏览器中；登录后保存到账�
   '`上传后的谱子保存在本机服务器，局域网中的设备共用同一曲库。`');
 replace('`图片或 PDF 版乐谱的转换方法见「上传」旁的「?」。`',
   '`图片或 PDF 版乐谱需先在站外转换为 MusicXML。`');
+replace('`在曲库页点击「上传」，选择 MusicXML（.musicxml .xml .mxl）或 MIDI（.mid .midi）文件。`',
+  '`在曲库页点击「上传」，选择 MusicXML（.musicxml .xml .mxl）、MIDI（.mid .midi）或 ChordPro 和弦谱（.cho .chopro .chordpro .crd）文件。`');
 replace('w=()=>{g.textContent=``,n?(g.href=`#/account`,g.innerHTML=J.user,X(`span`,``,g,n.nickname||n.email.split(`@`)[0])):(g.href=`#/login`,X(`span`,``,g,`登录`))}',
   'w=()=>{g.remove()}');
 replace('if(n.source===`cloud`){let e=Y(`button`,`icon-btn row-btn ${t.shareToken?`sharing`:``}`,o,J.share);e.setAttribute(`aria-label`,`分享`),e.addEventListener(`click`,e=>{e.preventDefault(),dp(t,()=>void j())})}', '');
@@ -53,8 +55,27 @@ const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 
 manifest.name = '琴间 PianoSpace';
 manifest.short_name = 'PianoSpace';
 await writeFile('web/manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
-const version = createHash('sha256').update(source).update(player).digest('hex').slice(0, 12);
-const worker = (await readFile('web/upstream/sw.js', 'utf8'))
-  .replace(/const BUILD = '[^']+';/, `const BUILD = 'pianospace-${version}';`);
+let worker = await readFile('web/upstream/sw.js', 'utf8');
+for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
+  if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
+  worker = worker.replace(step, '');
+}
+const oldNavigation = "  } else {\n    event.respondWith(networkFirst(req));";
+if (!worker.includes(oldNavigation)) throw new Error('service worker 页面缓存适配点不存在');
+worker = worker.replace(oldNavigation,
+  "  } else if (url.pathname === '/' || url.pathname === '/index.html') {\n    event.respondWith(cacheFirst(req, SHELL));\n  } else {\n    event.respondWith(networkFirst(req));");
+worker = worker.replace('// - 页面与其它壳文件：network-first，离线时用缓存',
+  '// - 页面壳：cache-first，避免旧页面混入新模块；其它文件：network-first');
+worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-first',
+  '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
+const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
+  'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
+  'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
+const shellHash = createHash('sha256');
+for (const file of shellFiles) shellHash.update(await readFile(file));
+shellHash.update(worker.replace(/const BUILD = '[^']+';/, ''));
+const version = shellHash.digest('hex').slice(0, 12);
+worker = worker.replace(/const BUILD = '[^']+';/, `const BUILD = 'pianospace-${version}';`);
 await writeFile('web/sw.js', worker);
 console.log(`已生成 ${output}，基于 ${upstream}`);

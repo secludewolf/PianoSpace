@@ -295,7 +295,7 @@ function staticFile(res, pathname) {
   try { bytes = readFileSync(file); }
   catch { throw fail(404, '文件不存在'); }
   res.writeHead(200, { 'Content-Type': `${mime[path.extname(file)] || 'application/octet-stream'}${['.html','.js','.css','.json','.xml','.musicxml','.webmanifest'].includes(path.extname(file)) ? '; charset=utf-8' : ''}`,
-    'Cache-Control': pathname === '/' || pathname === '/index.html' || pathname === '/sw.js' ? 'no-cache' : 'public, max-age=86400' });
+    'Cache-Control': pathname === '/' || pathname === '/index.html' || pathname === '/sw.js' || pathname.startsWith('/assets/') ? 'no-cache' : 'public, max-age=86400' });
   res.end(bytes);
 }
 
