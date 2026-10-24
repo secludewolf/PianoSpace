@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { XMLValidator } from 'fast-xml-parser';
 
 const MAX_FILE = 2 * 1024 * 1024;
 const LIMIT_SONGS = 10000;
@@ -68,7 +69,7 @@ const validateBytes = (bytes, format) => {
   if (format === 'mxl' && bytes.subarray(0, 2).toString() !== 'PK') throw fail(400, '不是 MXL 文件');
   if (format === 'musicxml') {
     const xml = bytes.toString('utf8');
-    if (!xml.includes('<score-partwise')) throw fail(400, '不是 MusicXML 文件');
+    if (!xml.includes('<score-partwise') || XMLValidator.validate(xml) !== true) throw fail(400, '不是有效的 MusicXML 文件');
     if (![...xml.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)].some(([, note]) => /<pitch\b/.test(note))) {
       throw fail(400, '乐谱没有音符');
     }

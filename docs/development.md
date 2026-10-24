@@ -17,7 +17,7 @@
 | `npm.cmd run reference:snapshot` | 公开入口与直接 JS/CSS 快照，SHA-256 清单 | 不是全站镜像，不调用 API、不执行下载代码 |
 | `npm.cmd run docs:check` | 检查必要文档与本地 Markdown 链接 | 不验证内容真实性或产品功能 |
 
-全部脚本使用 Node 内置模块，无需 `npm install`，没有为准备阶段引入依赖。后续应用依赖须锁定版本，并在选型时查官方文档。
+准备脚本使用 Node 内置模块；应用的 MusicXML 语法校验使用锁定版本的 `fast-xml-parser`，首次运行前执行 `npm.cmd ci`。
 
 ## 能力使用约定
 

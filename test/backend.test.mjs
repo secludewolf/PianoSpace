@@ -15,6 +15,7 @@ const json = (route, method, value) => request(route, {
   method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value),
 });
 const xml = readFileSync(new URL('./fixtures/simple.musicxml', import.meta.url));
+const brokenXml = Buffer.from('<score-partwise><part><measure><note><pitch><step>C</step></pitch></note>');
 
 test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async t => {
   t.after(() => app.close());
@@ -39,6 +40,13 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   response = await request(`/api/songs/${item.id}/file`, {
     method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' },
     body: Buffer.from('<score-partwise><note><rest/></note></score-partwise>'),
+  });
+  assert.equal(response.status, 400);
+  response = await request(`/api/songs/${item.id}`);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), xml);
+  response = await request(`/api/songs/${item.id}/file`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' },
+    body: brokenXml,
   });
   assert.equal(response.status, 400);
   response = await request(`/api/songs/${item.id}`);
@@ -72,6 +80,11 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   response = await request('/api/songs?filename=empty.musicxml&title=empty', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
     body: Buffer.from('<score-partwise><part><measure><note><rest/></note></measure></part></score-partwise>'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=broken.musicxml&title=broken', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: brokenXml,
   });
   assert.equal(response.status, 400);
   response = await request('/api/songs?filename=large.musicxml&title=large', {

@@ -4,7 +4,7 @@
 
 ## 环境
 
-- Windows 本机，Node.js 24.x；无第三方 npm 依赖，不需要 Docker。
+- Windows 本机，Node.js 24.x；运行 `npm.cmd ci` 安装锁定的依赖，不需要 Docker。
 - 默认监听 `127.0.0.1:4173`；局域网将 `PIANO_HOST` 设置为当前以太网/Wi-Fi IPv4，例如 `192.168.1.2`，而非使用 `0.0.0.0` 同时开放其他网卡。`PIANO_PORT` 可改端口。
 - 仅在受信任局域网使用，无账号隔离，能访问服务的设备可修改共享曲库。不设置公网映射，不自动修改防火墙。
 - 页面和 API 同源；任何原站 URL 不应成为核心运行依赖。
@@ -14,6 +14,7 @@
 在 PowerShell 的项目根目录：
 
 ```powershell
+npm.cmd ci
 npm.cmd start
 ```
 
@@ -42,7 +43,7 @@ npm.cmd start
 
 ## 更新与回退
 
-停止服务并备份数据，再更新代码；执行 `npm.cmd run assets:check`、`npm.cmd run frontend:build`、`npm.cmd test`，启动后确认曲库和播放器。Service Worker 的缓存版本由前端构建脚本根据适配代码更新。若回退代码，使用备份恢复到独立目录并验证曲谱；当前数据模型尚无迁移机制，不对未来 schema 版本承诺直接回退。已用备份恢复数据配合较早的 `c4faaad` 服务读取曲库和打开曲谱，验证当前同结构版本的回退路径。
+停止服务并备份数据，再更新代码；执行 `npm.cmd ci`、`npm.cmd run assets:check`、`npm.cmd run frontend:build`、`npm.cmd test`，启动后确认曲库和播放器。Service Worker 的缓存版本由前端构建脚本根据适配代码更新。若回退代码，使用备份恢复到独立目录并验证曲谱；当前数据模型尚无迁移机制，不对未来 schema 版本承诺直接回退。已用备份恢复数据配合较早的 `c4faaad` 服务读取曲库和打开曲谱，验证当前同结构版本的回退路径。
 
 ## PWA 与离线边界
 

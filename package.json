@@ -14,5 +14,8 @@
     "start": "node server/app.mjs",
     "backup": "node scripts/backup.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.11.2"
   }
 }
