@@ -1,0 +1,37 @@
+# 开发准备与能力
+
+## 已核验环境
+
+2026-10-24，Windows PowerShell，工作目录 `C:\Users\18638\Desktop\Piano`：
+
+- Node.js v24.18.0、npm 11.16.0、Git 2.54.0.windows.1 可用。
+- Docker CLI 29.5.3 已安装；Linux Engine 管道不存在，服务未运行。没有为此启动或安装服务。
+- 不需要 Python/Conda；不修改共享环境。
+- 初始目录为空，没有现成源码、远端或项目内指导文件。
+
+## 准备命令
+
+| 命令 | 作用 | 边界 |
+|---|---|---|
+| `npm.cmd run doctor` | 检查 Node/Git 与可选 Docker | Docker 不可用不影响文档准备 |
+| `npm.cmd run reference:snapshot` | 公开入口与直接 JS/CSS 快照，SHA-256 清单 | 不是全站镜像，不调用 API、不执行下载代码 |
+| `npm.cmd run docs:check` | 检查必要文档与本地 Markdown 链接 | 不验证内容真实性或产品功能 |
+
+全部脚本使用 Node 内置模块，无需 `npm install`，没有为准备阶段引入依赖。后续应用依赖须锁定版本，并在选型时查官方文档。
+
+## 能力使用约定
+
+- 分析和规划使用现有 `plan-work` 技能，重大选择先确认。
+- 真正进入开发后按任务使用现有 bug-triage / docs-sync 等技能，不为“能力准备”安装无关工具。
+- 浏览器能力目前尚未验证成功；原站自动化读取曾超时。UI 验收必须解决浏览器读取或记录手工验证，不能用 curl 代替。
+- 原站识谱 skill 仅发现入口，未安装；它不是部署播放器的前置条件。
+
+## 本地数据与配置
+
+保留目录约定：`.reference/` 为原站分析快照，`.local/` 为本机临时证据，`data/` 为未来运行数据，`backups/` 为备份。均不提交。
+
+配置项尚未设计，不预先写虚假的数据库密码或 SMTP 参数。实际需要时提供 `.env.example`，真实值写入被忽略的 `.env`。
+
+## Git
+
+用户已指定远端 `https://github.com/secludewolf/PianoSpace.git`，主分支为 `main`。提交身份使用当前 GitHub 账号 secludewolf（显示名 Jager）及 GitHub noreply 邮箱，仅配置在本仓库。推送后必须核对本地 HEAD 与远端 main 一致，不能以本地提交成功代替推送验证。

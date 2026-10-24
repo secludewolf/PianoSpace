@@ -1,0 +1,13 @@
+{
+  "name": "piano-space",
+  "version": "0.0.0",
+  "private": true,
+  "description": "本地练琴服务：参考分析与开发准备",
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "reference:snapshot": "node scripts/reference-snapshot.mjs",
+    "docs:check": "node scripts/check-docs.mjs"
+  }
+}
