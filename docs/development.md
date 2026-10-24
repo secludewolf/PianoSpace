@@ -30,7 +30,7 @@
 
 保留目录约定：`.reference/` 为原站分析快照，`.local/` 为本机临时证据，`data/` 为未来运行数据，`backups/` 为备份。均不提交。
 
-配置项尚未设计，不预先写虚假的数据库密码或 SMTP 参数。实际需要时提供 `.env.example`，真实值写入被忽略的 `.env`。
+运行时使用 `PIANO_HOST`、`PIANO_PORT`、`PIANO_DATA_DIR` 环境变量；默认分别为 `127.0.0.1`、`4173`、`data`。当前无账号或 SMTP 配置，不需要 `.env`。
 
 ## Git
 

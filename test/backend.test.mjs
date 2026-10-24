@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+
+process.env.PIANO_DATA_DIR = mkdtempSync(path.join(tmpdir(), 'pianospace-test-'));
+const { createApp } = await import('../server/app.mjs');
+const app = createApp();
+await new Promise(resolve => app.listen(0, '127.0.0.1', resolve));
+const base = `http://127.0.0.1:${app.address().port}`;
+const request = (route, options) => fetch(base + route, options);
+const json = (route, method, value) => request(route, {
+  method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value),
+});
+const xml = Buffer.from('<?xml version="1.0"?><score-partwise version="4.0"><work><work-title>Test</work-title></work></score-partwise>');
+
+test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async t => {
+  t.after(() => app.close());
+  let response = await request('/api/songs');
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).songs, []);
+
+  response = await json('/api/folders', 'POST', { name: '练习' });
+  assert.equal(response.status, 201);
+  const folder = await response.json();
+  assert.ok(folder.id);
+
+  response = await request(`/api/songs?filename=test.musicxml&title=小测试&folder=${folder.id}&from=file`, {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
+  });
+  assert.equal(response.status, 201);
+  const item = await response.json();
+  assert.equal(item.folderId, folder.id);
+
+  response = await request(`/api/songs/${item.id}`);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), xml);
+  response = await json(`/api/songs/${item.id}`, 'PATCH', { title: '新曲名' });
+  assert.equal(response.status, 200);
+  response = await json('/api/songs/move', 'POST', { ids: [item.id], folderId: null });
+  assert.equal(response.status, 200);
+  response = await request('/api/songs');
+  const library = await response.json();
+  assert.equal(library.songs[0].title, '新曲名');
+  assert.equal(library.songs[0].folderId, null);
+  assert.equal(library.usage.bytes, xml.length);
+
+  response = await json(`/api/folders/${folder.id}`, 'PATCH', { name: '新文件夹' });
+  assert.equal(response.status, 200);
+  response = await request(`/api/folders/${folder.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+
+  response = await request('/api/songs?filename=bad.mid&title=bad', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('invalid'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs');
+  assert.equal((await response.json()).songs.length, 1);
+
+  response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+  response = await request(`/api/songs/${item.id}`);
+  assert.equal(response.status, 404);
+  response = await request('/api/songs');
+  assert.equal((await response.json()).usage.bytes, 0);
+});

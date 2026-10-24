@@ -4,9 +4,28 @@
 
 以 [此瞬练琴](https://piano.cishoon.top/#/) 为参考，先实现可在本地部署的功能复刻，再进行独立调整与迭代。
 
-当前阶段：项目初始化与开发准备。**尚无可运行的本地应用，不应将参考资源快照当作部署成品。**
+当前阶段：v0.1.0 本地复刻已可运行。复用参考站前端构建产物，使用本地 Node.js＋SQLite 服务保存共享曲库。
 
-首版范围已确认：Windows 本机＋局域网，个人共享曲库和完整播放器；暂不做账号与分享。初始化准备已完成，产品实现尚未开始。
+首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
+
+## 启动
+
+需要 Node.js 24.x。在项目目录执行：
+
+```powershell
+npm.cmd start
+```
+
+本机打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)；在运行命令的终端按 `Ctrl+C` 停止。首次启动会在被 Git 忽略的 `data/` 创建 SQLite 数据库和曲谱目录。**无需 `npm install`**。
+
+局域网使用时，将 `PIANO_HOST` 指向当前电脑的局域网 IPv4 地址，例如：
+
+```powershell
+$env:PIANO_HOST='192.168.1.2'
+npm.cmd start
+```
+
+然后在同一局域网设备访问 `http://192.168.1.2:4173/`。示例地址是测试时的本机地址，可能变化；查当前地址请运行 `Get-NetIPAddress -AddressFamily IPv4`。若其他设备无法连接，检查 Windows 防火墙入站规则。无账号模式下，能访问服务的设备都能修改曲库；只在受信任局域网使用，不做公网端口映射。完整操作见 [部署文档](docs/versions/v0.1.0/deployment.md)。
 
 ## 快速检查
 
@@ -18,7 +37,9 @@ npm.cmd run reference:snapshot
 npm.cmd run docs:check
 ```
 
-准备工具使用 Node.js 内置模块，无需安装依赖。快照命令读取公开静态资源并保存到被 Git 忽略的 `.reference/`；不调用业务 API，不执行下载的代码。当前没有 `start` 或部署命令。
+准备工具使用 Node.js 内置模块，无需安装依赖。快照命令读取公开静态资源并保存到被 Git 忽略的 `.reference/`；不调用业务 API，不执行下载的代码。
+
+项目验证：`npm.cmd test`、`npm.cmd run assets:check`、`npm.cmd run frontend:build`。从参考站重新抓取资源的 `scripts/sync-reference.mjs` 仅在明确需要升级基线时运行，随后重建前端、复核差异和许可。
 
 ## 文档入口
 
@@ -32,6 +53,7 @@ npm.cmd run docs:check
 - [部署与维护准备](docs/versions/v0.1.0/deployment.md)
 - [已观察的 API 契约](docs/versions/v0.1.0/api-contract.md)
 - [测试与验收](docs/versions/v0.1.0/acceptance.md)
+- [本轮验收记录](docs/versions/v0.1.0/verification.md)
 - [任务清单](docs/versions/v0.1.0/task-list.md)
 - [开发准备与能力](docs/development.md)
 - [阶段记录](docs/stage-summary.md)

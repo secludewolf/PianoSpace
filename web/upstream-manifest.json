@@ -1,0 +1,246 @@
+{
+  "origin": "https://piano.cishoon.top",
+  "capturedAt": "2026-10-24T08:34:42.850Z",
+  "records": [
+    {
+      "path": "/",
+      "bytes": 1016,
+      "sha256": "f51428984b0c4a2d8960830445fcbca7f13d437d25a46da423e59ff4afd246e1"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "bytes": 515,
+      "sha256": "60683caa385b00acc5fb1fd2757b76054d47e1c588d5be6a03536d9eede77441"
+    },
+    {
+      "path": "/sw.js",
+      "bytes": 2240,
+      "sha256": "4b7235daa818257d59a46d4c7b622c6a602eeade190b7048d2793f1ef71b65c8"
+    },
+    {
+      "path": "/assets/index-CP54DnDJ.js",
+      "bytes": 334190,
+      "sha256": "a1fdbc58df93007f0437dd8373d23bdfb7ba55d361a1239a725d0bf6cbaab0d0"
+    },
+    {
+      "path": "/assets/index-GEgUKeLJ.css",
+      "bytes": 30394,
+      "sha256": "e2ed1367c0c046100cd0c612eb74dbecedaafe1441939106dc92691f15f4bd3a"
+    },
+    {
+      "path": "/assets/page-Do55fU4S.js",
+      "bytes": 91661,
+      "sha256": "47cd16f462a2157f203cfd77467e842c8c8feea4186bddaa5c58fb3e6e1cd965"
+    },
+    {
+      "path": "/assets/stats-page-DPUXxWQ1.js",
+      "bytes": 2376,
+      "sha256": "fb71b6713cce0630eef7601aa0c7fb2e14d3483e966b505bb7c03a3a23f1a895"
+    },
+    {
+      "path": "/assets/table-CqKatb6L.js",
+      "bytes": 1410013,
+      "sha256": "69099e8182c22638909834d6b17644a9eadb793ab1f30c7ba538998391e88e87"
+    },
+    {
+      "path": "/builtin/hanon-01.musicxml",
+      "bytes": 132598,
+      "sha256": "4bd7485a752cb348f77f7d6c936678ddb86988106d8a2f2a6f405011afc41b7b"
+    },
+    {
+      "path": "/icons/icon-180.png",
+      "bytes": 2930,
+      "sha256": "77a8b4cbd80040986388d033f8b6e358d18500d5985cee53427e6ec39336561a"
+    },
+    {
+      "path": "/icons/icon-192.png",
+      "bytes": 3374,
+      "sha256": "d82bae0e7c7bd85cd61aa3fbeea17318c1506aae787752cfcf71973cd1283656"
+    },
+    {
+      "path": "/icons/icon-512.png",
+      "bytes": 7548,
+      "sha256": "21592f580c3fadef6fb30e877af44f2d20baf925253164476fab32cdd768a061"
+    },
+    {
+      "path": "/help/upload.jpg",
+      "bytes": 66273,
+      "sha256": "9303387f0f64aba4b15110b858f7e32ba287b60eb5ba073f7de0825d920f4987"
+    },
+    {
+      "path": "/help/play.jpg",
+      "bytes": 240781,
+      "sha256": "37a05f35e4ccde056cc47b197324f66c20cffbe31ac7a55ad384e6c500fe6828"
+    },
+    {
+      "path": "/help/speed.jpg",
+      "bytes": 13661,
+      "sha256": "465cc9257723bec51a8e760271e45d350f125e46247902f1b6c5d438d8ac28ec"
+    },
+    {
+      "path": "/help/loop.jpg",
+      "bytes": 240953,
+      "sha256": "1eedf1d09d8fa84fc201af0e79ae6a473d53ba8dc9f0ccfec5311e88a0bb4c37"
+    },
+    {
+      "path": "/help/hands.jpg",
+      "bytes": 98943,
+      "sha256": "6098eac9b53582e22195e462341f4e9364b9368315ef9e164a901dc925d7e080"
+    },
+    {
+      "path": "/help/explain.jpg",
+      "bytes": 235152,
+      "sha256": "48c4a4896debfebc038148cd341d87d5ac80f8e428124c7fd0fa5c82f9a27923"
+    },
+    {
+      "path": "/samples/salamander/A0.mp3",
+      "bytes": 113969,
+      "sha256": "f62d50bd977679e1316063866ece754604b8c214d73b7e3033372c75d9064c03"
+    },
+    {
+      "path": "/samples/salamander/C8.mp3",
+      "bytes": 18914,
+      "sha256": "b4b5f321751b544ee7f0d6d3e3f1ef52873dd4a6aee91ba41e6c8e61e17a084c"
+    },
+    {
+      "path": "/samples/salamander/C1.mp3",
+      "bytes": 110199,
+      "sha256": "caba05f0be4d9f6030adcc033208b49ac54e47d58edc57b743085b095b4ea395"
+    },
+    {
+      "path": "/samples/salamander/Ds1.mp3",
+      "bytes": 120625,
+      "sha256": "1c02b816b85d2fa938815fdf04d7d327ff20068f1aadc3c97052144c735afa0c"
+    },
+    {
+      "path": "/samples/salamander/Fs1.mp3",
+      "bytes": 115010,
+      "sha256": "5cbb51d2a0a55a9ef3656671ca72e336856813949055bb6c189cf990655335cf"
+    },
+    {
+      "path": "/samples/salamander/A1.mp3",
+      "bytes": 115061,
+      "sha256": "17fa1e363f9fad67c3357be54a6defc4fca5a5c2aada21de84b30254f9cb2f5b"
+    },
+    {
+      "path": "/samples/salamander/C2.mp3",
+      "bytes": 110357,
+      "sha256": "7029a9e84f748433bc33d067ee13d37d0b866768f09ae6c7dac8e2e98e1e53ca"
+    },
+    {
+      "path": "/samples/salamander/Ds2.mp3",
+      "bytes": 110796,
+      "sha256": "a106cdec93aa4e767e36809fc9cdaa6b92453fb9f18d5fc28ac4eb0f9f239ecd"
+    },
+    {
+      "path": "/samples/salamander/Fs2.mp3",
+      "bytes": 102320,
+      "sha256": "dd34c708274eeba35da1fd99fc31ef904e390ff02f6864aefe8a13261f8a8327"
+    },
+    {
+      "path": "/samples/salamander/A2.mp3",
+      "bytes": 81678,
+      "sha256": "20601d890f44a3c22499c7b61f52e571795df1fe5a01fac553dded7b6379e1d4"
+    },
+    {
+      "path": "/samples/salamander/C3.mp3",
+      "bytes": 78036,
+      "sha256": "bb70dd921d81b3dda561c19b5c029292ae5a6fba1947e364bf274218ce19a9d1"
+    },
+    {
+      "path": "/samples/salamander/Ds3.mp3",
+      "bytes": 78717,
+      "sha256": "4fe73ea3f2c59a1dbfb35cff1d9d8a9e38cb12ef39a91a13083729544cdafed5"
+    },
+    {
+      "path": "/samples/salamander/Fs3.mp3",
+      "bytes": 77933,
+      "sha256": "960fefd90f56608b7edf958dadfeca893cff5744ab9034d61e419401fe45ce9c"
+    },
+    {
+      "path": "/samples/salamander/A3.mp3",
+      "bytes": 74526,
+      "sha256": "8e108fe228e34e32f6b4e61efff732eec53058a9e6f05a8d8e719598b132c4f9"
+    },
+    {
+      "path": "/samples/salamander/C4.mp3",
+      "bytes": 78718,
+      "sha256": "689eaa4c2fd7f29a2cc0e386eec462156d523a87d701269e5e2458e66056f4f6"
+    },
+    {
+      "path": "/samples/salamander/Ds4.mp3",
+      "bytes": 73519,
+      "sha256": "663e8bb3e2d0fa23a30526dcd7ab0e42609c193c07025647ef46badcf81ec211"
+    },
+    {
+      "path": "/samples/salamander/Fs4.mp3",
+      "bytes": 68219,
+      "sha256": "613652f5c96e35736ce6a46bc4ddb6ba1076d1fb16a35a4c22c14e67efdde57c"
+    },
+    {
+      "path": "/samples/salamander/A4.mp3",
+      "bytes": 61148,
+      "sha256": "a62df24a2c84cea8d18c1fa8aca7c18c877ba2b76a00a591256fa74d3ce54ac3"
+    },
+    {
+      "path": "/samples/salamander/C5.mp3",
+      "bytes": 68920,
+      "sha256": "2f5b0f7422063010fb379e684bfdf2daa3911dcd2251413d79fa2a53029fdc30"
+    },
+    {
+      "path": "/samples/salamander/Ds5.mp3",
+      "bytes": 58179,
+      "sha256": "bf71096e653ab7ceca3914b9fd44d8c27fe83c162564c5db34bd06b94eb14b8c"
+    },
+    {
+      "path": "/samples/salamander/Fs5.mp3",
+      "bytes": 51597,
+      "sha256": "ed2fdf543274ea72ddd4eb634a16356531a5f4040b2a60d34fb12a5c72cbf22f"
+    },
+    {
+      "path": "/samples/salamander/A5.mp3",
+      "bytes": 45747,
+      "sha256": "9e5cee1fe9cf68b7193623d46a27c8956e572c1ff234ca0e11599b556050dec6"
+    },
+    {
+      "path": "/samples/salamander/C6.mp3",
+      "bytes": 28065,
+      "sha256": "0d3232edd13ba69fd5caf4a295060ae0fd533b8a1433ae0a038644d70715c907"
+    },
+    {
+      "path": "/samples/salamander/Ds6.mp3",
+      "bytes": 31395,
+      "sha256": "eb643014d9f926f1a5f9f51fc4a1ed8c07c6da36ce164d5b221d7b878a53f142"
+    },
+    {
+      "path": "/samples/salamander/Fs6.mp3",
+      "bytes": 26478,
+      "sha256": "c584d2b4e96a37b12c920ed3212d149abedf25342389bfdc557b2fac847ab11c"
+    },
+    {
+      "path": "/samples/salamander/A6.mp3",
+      "bytes": 30013,
+      "sha256": "b6064a657592c63c03561d2ce1092607c14e1d8091445d50065d0ec819ff6fbc"
+    },
+    {
+      "path": "/samples/salamander/C7.mp3",
+      "bytes": 18963,
+      "sha256": "694b512fac99ba7f7290c045d9c18e94724a7ebcc319b937baabc62125814283"
+    },
+    {
+      "path": "/samples/salamander/Ds7.mp3",
+      "bytes": 22136,
+      "sha256": "d51f4c51bed719f51e75ad22d5b9ac4b4d1a4749d02ef31ea03696de46fa5e77"
+    },
+    {
+      "path": "/samples/salamander/Fs7.mp3",
+      "bytes": 22709,
+      "sha256": "e9ce71e0f7dc39c1d0033d656cf57e3aa8b303127147f194cc92b04e2b648a9f"
+    },
+    {
+      "path": "/samples/salamander/A7.mp3",
+      "bytes": 18730,
+      "sha256": "751c0a0acd00bad6e52749063dac56a0def9870242b053c68ab45cbe8d083fc1"
+    }
+  ]
+}

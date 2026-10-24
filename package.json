@@ -8,6 +8,11 @@
   "scripts": {
     "doctor": "node scripts/doctor.mjs",
     "reference:snapshot": "node scripts/reference-snapshot.mjs",
-    "docs:check": "node scripts/check-docs.mjs"
+    "docs:check": "node scripts/check-docs.mjs",
+    "frontend:build": "node scripts/build-frontend.mjs",
+    "assets:check": "node scripts/verify-assets.mjs",
+    "start": "node server/app.mjs",
+    "backup": "node scripts/backup.mjs",
+    "test": "node --test"
   }
 }

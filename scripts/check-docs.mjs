@@ -5,7 +5,7 @@ const required = [
   'README.md', 'AGENTS.md', 'docs/reference-analysis.md', 'docs/third-party.md',
   'docs/development.md', 'docs/stage-summary.md',
   ...['requirements', 'technical-design', 'api-contract', 'acceptance', 'task-list',
-    'implementation-plan', 'data-model', 'deployment']
+    'implementation-plan', 'data-model', 'deployment', 'verification']
     .map(name => `docs/versions/v0.1.0/${name}.md`),
 ];
 const errors = [];

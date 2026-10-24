@@ -1,0 +1,60 @@
+// Adapt the pinned public build for a shared local library. Assert every patch
+// so a changed upstream build cannot silently produce the wrong behavior.
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const upstream = 'web/upstream/index-CP54DnDJ.js';
+const output = 'web/assets/index-CP54DnDJ.js';
+let source = await readFile(upstream, 'utf8');
+function replace(oldText, newText) {
+  const first = source.indexOf(oldText);
+  if (first < 0 || source.indexOf(oldText, first + oldText.length) >= 0)
+    throw new Error(`前端适配点不存在或不唯一：${oldText.slice(0, 70)}`);
+  source = source.slice(0, first) + newText + source.slice(first + oldText.length);
+}
+replace('function Su(e,t=``,n=!1){Q(`POST`,`events`,{name:e,detail:t},n).catch(()=>{})}',
+  'function Su(){}');
+replace('function pp(){let e=Wl(`上传说明`);', 'function pp(){let e=Wl(`上传说明`);');
+const helpStart = source.indexOf('function pp(){');
+const helpEnd = source.indexOf('var mp=2097152', helpStart);
+if (helpStart < 0 || helpEnd < 0) throw new Error('上传帮助适配点不存在');
+source = source.slice(0, helpStart) +
+  'function pp(){let e=Wl(`上传说明`);Y(`p`,``,e.body,`支持 MusicXML、MXL、MIDI 和 ChordPro；单文件最大 2MB。上传后曲谱保存在本机服务器，局域网设备可共用。图片或 PDF 需先在站外转换为 MusicXML。`)}' +
+  source.slice(helpEnd);
+replace('return X(`button`,`text-btn`,Y(`div`,`help-foot`,i),`联系我们`).addEventListener(`click`,Cu),()=>n.remove()',
+  'return()=>n.remove()');
+replace(',{title:`分享`,img:`share`,text:[`登录后，点击谱子右侧的分享按钮生成链接。对方无需登录即可打开练习。`,`在同一位置点击「关闭分享」，链接立即失效。`]}', '');
+replace('`未登录时谱子保存在本机浏览器中；登录后保存到账号，可在其他设备上使用。`',
+  '`上传后的谱子保存在本机服务器，局域网中的设备共用同一曲库。`');
+replace('`图片或 PDF 版乐谱的转换方法见「上传」旁的「?」。`',
+  '`图片或 PDF 版乐谱需先在站外转换为 MusicXML。`');
+replace('w=()=>{g.textContent=``,n?(g.href=`#/account`,g.innerHTML=J.user,X(`span`,``,g,n.nickname||n.email.split(`@`)[0])):(g.href=`#/login`,X(`span`,``,g,`登录`))}',
+  'w=()=>{g.remove()}');
+replace('if(n.source===`cloud`){let e=Y(`button`,`icon-btn row-btn ${t.shareToken?`sharing`:``}`,o,J.share);e.setAttribute(`aria-label`,`分享`),e.addEventListener(`click`,e=>{e.preventDefault(),dp(t,()=>void j())})}', '');
+replace('v.hidden=!0,n){if(a.songs.length&&!c){', 'v.hidden=!0,!0){if(!1&&a.songs.length&&!c){');
+replace('re(`我的曲库`', 're(`共享曲库`');
+replace('`已保存到账号：${t}`', '`已保存到共享曲库：${t}`');
+replace('j=async()=>{n=await iu();try{a=await up.list(),o=!0}catch{a={songs:[],folders:[]},o=!1}if(n)try{r=await Kf.list(),i=``}catch(e){r=null,ou(e)?n=null:i=Ul(e,`无法连接服务器`)}else r=null;c?.store.source===`cloud`&&!r&&(c=null),ae()}',
+  'j=async()=>{n=null;try{a=await up.list(),o=!0}catch{a={songs:[],folders:[]},o=!1}try{r=await Kf.list(),i=``}catch(e){r=null,i=Ul(e,`无法连接服务器`)}c?.store.source===`cloud`&&!r&&(c=null),ae()}');
+replace('let t=n&&r?Kf:up;for(let n of e)', 'let t=Kf;for(let n of e)');
+replace('D=()=>{let e=n&&r?Kf:up;', 'D=()=>{let e=Kf;');
+replace('else if(t===`#/login`||t===`#/register`||t===`#/forgot`)Ep=xu(Tp,t.slice(2));else if(t===`#/account`)Ep=gu(Tp);',
+  'else if(t===`#/login`||t===`#/register`||t===`#/forgot`||t===`#/account`)location.hash=`#/`;');
+replace('else if(t===`#/stats`){let{mountStats:t}=await wp(async()=>{let{mountStats:e}=await import(`./stats-page-DPUXxWQ1.js`);return{mountStats:e}},[]);if(e!==Dp)return;Ep=t(Tp)}',
+  'else if(t===`#/stats`)location.hash=`#/`;');
+source = source.replaceAll('此瞬练琴', '琴间 PianoSpace');
+await writeFile(output, source);
+const player = (await readFile('web/upstream/page-Do55fU4S.js', 'utf8'))
+  .replaceAll('此瞬练琴', '琴间 PianoSpace');
+await writeFile('web/assets/page-Do55fU4S.js', player);
+const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace');
+await writeFile('web/index.html', html);
+const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 'utf8'));
+manifest.name = '琴间 PianoSpace';
+manifest.short_name = 'PianoSpace';
+await writeFile('web/manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
+const version = createHash('sha256').update(source).update(player).digest('hex').slice(0, 12);
+const worker = (await readFile('web/upstream/sw.js', 'utf8'))
+  .replace(/const BUILD = '[^']+';/, `const BUILD = 'pianospace-${version}';`);
+await writeFile('web/sw.js', worker);
+console.log(`已生成 ${output}，基于 ${upstream}`);
