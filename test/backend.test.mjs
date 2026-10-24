@@ -20,6 +20,9 @@ const xml = readFileSync(new URL('./fixtures/simple.musicxml', import.meta.url))
 const midi = readFileSync(new URL('./fixtures/simple.mid', import.meta.url));
 const brokenXml = Buffer.from('<score-partwise><part><measure><note><pitch><step>C</step></pitch></note>');
 const container = Buffer.from('<container><rootfiles><rootfile full-path="score.musicxml"/></rootfiles></container>');
+const note = '<note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration></note>';
+const wrappedXml = Buffer.from(`<wrapper><score-partwise><part><measure>${note}</measure></part></score-partwise></wrapper>`);
+const misplacedXml = Buffer.from(`<score-partwise>${note}</score-partwise>`);
 
 test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async t => {
   t.after(() => app.close());
@@ -118,6 +121,13 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     body: brokenXml,
   });
   assert.equal(response.status, 400);
+  for (const [filename, bytes] of [['wrapped.musicxml', wrappedXml], ['misplaced.musicxml', misplacedXml],
+    ['wrapped.mxl', zipSync({ 'META-INF/container.xml': container, 'score.musicxml': wrappedXml })]]) {
+    response = await request(`/api/songs?filename=${filename}&title=${filename}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: bytes,
+    });
+    assert.equal(response.status, 400);
+  }
   response = await request('/api/songs?filename=large.musicxml&title=large', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.alloc(2 * 1024 * 1024 + 1),
   });

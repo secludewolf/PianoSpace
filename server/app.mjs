@@ -66,8 +66,12 @@ const formatOf = filename => {
   throw fail(400, '不支持的文件格式');
 };
 const validateMusicXml = xml => {
-  if (!xml.includes('<score-partwise') || XMLValidator.validate(xml) !== true) throw fail(400, '不是有效的 MusicXML 文件');
-  if (![...xml.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)].some(([, note]) => /<pitch\b/.test(note))) {
+  if (XMLValidator.validate(xml) !== true) throw fail(400, '不是有效的 MusicXML 文件');
+  const score = new XMLParser({ removeNSPrefix: true }).parse(xml)['score-partwise'];
+  if (!score || typeof score !== 'object') throw fail(400, '不是有效的 MusicXML 文件');
+  const list = value => value === undefined ? [] : Array.isArray(value) ? value : [value];
+  if (!list(score.part).some(part => list(part.measure).some(measure =>
+    list(measure.note).some(note => note.pitch && typeof note.pitch === 'object')))) {
     throw fail(400, '乐谱没有音符');
   }
 };
