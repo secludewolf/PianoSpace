@@ -173,6 +173,38 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(await folderUploaded, 400);
   assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
 
+  response = await request('/api/songs?filename=parallel.musicxml&title=parallel', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
+  });
+  assert.equal(response.status, 201);
+  const parallel = await response.json();
+  const laterXml = Buffer.from(xml.toString('utf8').replaceAll('双手测试曲', '并发替换曲'));
+  const beginPut = async bytes => {
+    const started = new Promise(resolve => app.prependOnceListener('request', resolve));
+    const upload = http.request(`${base}/api/songs/${parallel.id}/file`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': bytes.length },
+    });
+    const result = new Promise((resolve, reject) => {
+      upload.on('response', response => { response.resume(); response.on('end', () => resolve(response.statusCode)); });
+      upload.on('error', reject);
+    });
+    upload.write(bytes.subarray(0, 20));
+    await started;
+    return { upload, result };
+  };
+  const firstPut = await beginPut(xml);
+  const secondPut = await beginPut(laterXml);
+  firstPut.upload.end(xml.subarray(20));
+  assert.equal(await firstPut.result, 200);
+  secondPut.upload.end(laterXml.subarray(20));
+  assert.equal(await secondPut.result, 200);
+  response = await request(`/api/songs/${parallel.id}`);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), laterXml);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 4);
+  response = await request(`/api/songs/${parallel.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
+
   response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);
   response = await request(`/api/songs/${item.id}`);
