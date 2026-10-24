@@ -3,7 +3,8 @@ import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { XMLValidator } from 'fast-xml-parser';
+import { XMLParser, XMLValidator } from 'fast-xml-parser';
+import { unzipSync } from 'fflate';
 
 const MAX_FILE = 2 * 1024 * 1024;
 const LIMIT_SONGS = 10000;
@@ -63,17 +64,33 @@ const formatOf = filename => {
   if (ext === '.cho' || ext === '.chordpro') return 'chordpro';
   throw fail(400, '不支持的文件格式');
 };
+const validateMusicXml = xml => {
+  if (!xml.includes('<score-partwise') || XMLValidator.validate(xml) !== true) throw fail(400, '不是有效的 MusicXML 文件');
+  if (![...xml.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)].some(([, note]) => /<pitch\b/.test(note))) {
+    throw fail(400, '乐谱没有音符');
+  }
+};
 const validateBytes = (bytes, format) => {
   if (!bytes.length) throw fail(400, '文件为空');
   if (format === 'midi' && bytes.subarray(0, 4).toString() !== 'MThd') throw fail(400, '不是 MIDI 文件');
-  if (format === 'mxl' && bytes.subarray(0, 2).toString() !== 'PK') throw fail(400, '不是 MXL 文件');
-  if (format === 'musicxml') {
-    const xml = bytes.toString('utf8');
-    if (!xml.includes('<score-partwise') || XMLValidator.validate(xml) !== true) throw fail(400, '不是有效的 MusicXML 文件');
-    if (![...xml.matchAll(/<note\b[^>]*>([\s\S]*?)<\/note>/g)].some(([, note]) => /<pitch\b/.test(note))) {
-      throw fail(400, '乐谱没有音符');
-    }
+  if (format === 'mxl') {
+    let files, total = 0;
+    try {
+      files = unzipSync(bytes, { filter(file) {
+        if (file.name !== 'META-INF/container.xml' && !/\.(?:xml|musicxml)$/i.test(file.name)) return false;
+        total += file.originalSize;
+        if (total > 8 * 1024 * 1024) throw fail(413, 'MXL 解压后超过 8MB');
+        return true;
+      } });
+      const container = Buffer.from(files['META-INF/container.xml'] || []).toString('utf8');
+      if (XMLValidator.validate(container) !== true) throw new Error('MXL 缺少容器');
+      const rootfile = new XMLParser({ ignoreAttributes: false }).parse(container)?.container?.rootfiles?.rootfile;
+      const rootPath = (Array.isArray(rootfile) ? rootfile[0] : rootfile)?.['@_full-path'];
+      if (typeof rootPath !== 'string' || !files[rootPath]) throw new Error('MXL 缺少乐谱');
+      validateMusicXml(Buffer.from(files[rootPath]).toString('utf8'));
+    } catch (error) { if (error.status) throw error; throw fail(400, '不是有效的 MXL 文件'); }
   }
+  if (format === 'musicxml') validateMusicXml(bytes.toString('utf8'));
   if (format === 'chordpro' && !bytes.toString('utf8').trim()) throw fail(400, '和弦谱为空');
 };
 const folderId = value => {

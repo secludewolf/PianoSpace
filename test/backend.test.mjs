@@ -4,6 +4,7 @@ import http from 'node:http';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { zipSync } from 'fflate';
 
 process.env.PIANO_DATA_DIR = mkdtempSync(path.join(tmpdir(), 'pianospace-test-'));
 const { createApp } = await import('../server/app.mjs');
@@ -16,6 +17,7 @@ const json = (route, method, value) => request(route, {
 });
 const xml = readFileSync(new URL('./fixtures/simple.musicxml', import.meta.url));
 const brokenXml = Buffer.from('<score-partwise><part><measure><note><pitch><step>C</step></pitch></note>');
+const container = Buffer.from('<container><rootfiles><rootfile full-path="score.musicxml"/></rootfiles></container>');
 
 test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async t => {
   t.after(() => app.close());
@@ -77,6 +79,20 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('invalid'),
   });
   assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=bad.mxl&title=bad', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('PKnot a zip'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=broken.mxl&title=broken', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: zipSync({ 'META-INF/container.xml': container, 'score.musicxml': brokenXml }),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=bomb.mxl&title=bomb', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: zipSync({ 'META-INF/container.xml': container, 'score.musicxml': Buffer.alloc(9 * 1024 * 1024) }),
+  });
+  assert.equal(response.status, 413);
   response = await request('/api/songs?filename=empty.musicxml&title=empty', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
     body: Buffer.from('<score-partwise><part><measure><note><rest/></note></measure></part></score-partwise>'),
