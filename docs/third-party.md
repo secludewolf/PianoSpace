@@ -1,12 +1,13 @@
 # 第三方代码与素材台账
 
-状态日期：2026-10-24。用户授权分析和复用网页前端；以下记录各资源自身许可的核验状态。
+状态日期：2026-10-25。用户授权分析和复用网页前端；以下记录各资源自身许可的核验状态。
 
 | 项目 | 来源/证据 | 当前许可状态 | 后续处理 |
 |---|---|---|---|
 | 原站应用代码、文案、样式 | https://piano.cishoon.top/ 公开构建产物 | 未找到明确许可证据 | 核查源码仓库或作者授权；不擅自添加 MIT 声明 |
 | fast-xml-parser 5.11.2 | [官方仓库](https://github.com/NaturalIntelligence/fast-xml-parser)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE` | 用于服务端 MusicXML 语法校验，部署时通过 `npm.cmd ci` 安装 |
 | fflate 0.8.3 | [官方仓库](https://github.com/101arrowz/fflate)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE` | 用于服务端 MXL 解包及检查，部署时通过 `npm.cmd ci` 安装 |
+| midi-file 1.2.4 | [官方仓库](https://github.com/carter-thaxton/midi-file)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE.md` | 用于服务端 MIDI 事件解析，部署时通过 `npm.cmd ci` 安装 |
 | Tone.js | 主 JS 中出现 Tone.js | 具体打包版本和许可待核实 | 对照实际版本的官方 LICENSE 并保留声明 |
 | OpenSheetMusicDisplay / VexFlow | 播放器与共享模块符号 | 具体版本及随包声明待核实 | 记录版本、官方来源及 NOTICE/LICENSE |
 | Salamander 音色 | `/samples/salamander/` | 文件来源、版本、署名要求待核实 | 核验后补全资源与声明 |

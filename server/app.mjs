@@ -5,6 +5,7 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { unzipSync } from 'fflate';
+import midiFile from 'midi-file';
 
 const MAX_FILE = 2 * 1024 * 1024;
 const LIMIT_SONGS = 10000;
@@ -70,9 +71,27 @@ const validateMusicXml = xml => {
     throw fail(400, '乐谱没有音符');
   }
 };
+const validateMidi = bytes => {
+  if (bytes.length < 14 || bytes.subarray(0, 4).toString() !== 'MThd') throw fail(400, '不是 MIDI 文件');
+  const headerSize = bytes.readUInt32BE(4), tracks = bytes.readUInt16BE(10);
+  if (headerSize < 6 || 8 + headerSize > bytes.length || !tracks || bytes.readUInt16BE(12) === 0 || bytes.readUInt16BE(8) > 2) {
+    throw fail(400, '不是有效的 MIDI 文件');
+  }
+  let offset = 8 + headerSize;
+  for (let i = 0; i < tracks; i++) {
+    if (offset + 8 > bytes.length || bytes.subarray(offset, offset + 4).toString() !== 'MTrk') throw fail(400, '不是有效的 MIDI 文件');
+    offset += 8 + bytes.readUInt32BE(offset + 4);
+    if (offset > bytes.length) throw fail(400, '不是有效的 MIDI 文件');
+  }
+  let parsed;
+  try { parsed = midiFile.parseMidi(bytes); }
+  catch { throw fail(400, '不是有效的 MIDI 文件'); }
+  if (parsed.tracks.length !== tracks) throw fail(400, '不是有效的 MIDI 文件');
+  if (!parsed.tracks.some(track => track.some(event => event.type === 'noteOn' && event.velocity > 0))) throw fail(400, '乐谱没有音符');
+};
 const validateBytes = (bytes, format) => {
   if (!bytes.length) throw fail(400, '文件为空');
-  if (format === 'midi' && bytes.subarray(0, 4).toString() !== 'MThd') throw fail(400, '不是 MIDI 文件');
+  if (format === 'midi') validateMidi(bytes);
   if (format === 'mxl') {
     let files, total = 0;
     try {

@@ -5,6 +5,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { zipSync } from 'fflate';
+import midiFile from 'midi-file';
 
 process.env.PIANO_DATA_DIR = mkdtempSync(path.join(tmpdir(), 'pianospace-test-'));
 const { createApp } = await import('../server/app.mjs');
@@ -16,6 +17,7 @@ const json = (route, method, value) => request(route, {
   method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value),
 });
 const xml = readFileSync(new URL('./fixtures/simple.musicxml', import.meta.url));
+const midi = readFileSync(new URL('./fixtures/simple.mid', import.meta.url));
 const brokenXml = Buffer.from('<score-partwise><part><measure><note><pitch><step>C</step></pitch></note>');
 const container = Buffer.from('<container><rootfiles><rootfile full-path="score.musicxml"/></rootfiles></container>');
 
@@ -77,6 +79,19 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
 
   response = await request('/api/songs?filename=bad.mid&title=bad', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('invalid'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=truncated.mid&title=truncated', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('MThd'),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=short-track.mid&title=short-track', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: midi.subarray(0, midi.length - 1),
+  });
+  assert.equal(response.status, 400);
+  response = await request('/api/songs?filename=no-notes.mid&title=no-notes', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: Buffer.from(midiFile.writeMidi({ header: { format: 0, numTracks: 1, ticksPerBeat: 480 }, tracks: [[{ deltaTime: 0, meta: true, type: 'endOfTrack' }]] })),
   });
   assert.equal(response.status, 400);
   response = await request('/api/songs?filename=bad.mxl&title=bad', {
