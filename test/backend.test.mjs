@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -33,6 +34,13 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   const item = await response.json();
   assert.equal(item.folderId, folder.id);
 
+  response = await request(`/api/songs/${item.id}`);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), xml);
+  response = await request(`/api/songs/${item.id}/file`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' },
+    body: Buffer.from('<score-partwise><note><rest/></note></score-partwise>'),
+  });
+  assert.equal(response.status, 400);
   response = await request(`/api/songs/${item.id}`);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), xml);
   for (const filename of ['simple.mxl', 'simple.mid']) {
@@ -70,12 +78,22 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.alloc(2 * 1024 * 1024 + 1),
   });
   assert.equal(response.status, 413);
+  await new Promise(resolve => {
+    const upload = http.request(`${base}/api/songs?filename=partial.musicxml&title=partial`, {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': xml.length },
+    });
+    upload.on('error', () => {});
+    upload.on('close', resolve);
+    upload.write(xml.subarray(0, 20), () => upload.destroy());
+  });
   response = await request('/api/songs');
   assert.equal((await response.json()).songs.length, 3);
 
   response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);
   response = await request(`/api/songs/${item.id}`);
+  assert.equal(response.status, 404);
+  response = await json(`/api/songs/${item.id}`, 'PATCH', { title: '过期编辑' });
   assert.equal(response.status, 404);
   response = await request('/api/songs');
   assert.equal((await response.json()).usage.songs, 2);

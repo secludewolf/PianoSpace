@@ -221,6 +221,7 @@ export function createApp() {
       else if (req.method === 'GET' || req.method === 'HEAD') staticFile(res, url.pathname);
       else throw fail(405, '方法不允许');
     } catch (error) {
+      if (req.aborted && error.code === 'ECONNRESET') return;
       if (!res.headersSent) json(res, error.status || 500, { error: error.status ? error.message : '服务器错误' });
       else res.destroy();
       if (!error.status) console.error(error);
