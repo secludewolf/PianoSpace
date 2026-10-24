@@ -65,6 +65,38 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     });
     assert.equal(response.status, 201);
   }
+  const chordPro = Buffer.from('{title: 小星星}\n[C]一闪一闪[Am]亮晶晶');
+  for (const filename of ['song.cho', 'song.chopro', 'song.chordpro', 'song.crd']) {
+    response = await request(`/api/songs?filename=${filename}&title=${filename}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: chordPro,
+    });
+    assert.equal(response.status, 201);
+    const created = await response.json();
+    response = await request(`/api/songs/${created.id}`);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), chordPro);
+    response = await request(`/api/songs/${created.id}/file`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from('[Q#m13]无效'),
+    });
+    assert.equal(response.status, 400);
+    response = await request(`/api/songs/${created.id}`);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), chordPro);
+    response = await request(`/api/songs/${created.id}`, { method: 'DELETE' });
+    assert.equal(response.status, 200);
+  }
+  response = await request('/api/songs?filename=advanced.cho&title=advanced', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' },
+    body: Buffer.from('{key: Am}\n{time: 6/8}\n{tempo: 120}\n[C6/9]开始[G/B:1]经过[FΔ7]结束'),
+  });
+  assert.equal(response.status, 201);
+  response = await request(`/api/songs/${(await response.json()).id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+  for (const value of ['没有和弦', '[N.C.]休止', '[Q#m13]无效', '[Cfoo]无效',
+    '{key: H}\n[C]无效', '{time: 3/5}\n[C]无效', '{tempo: 999}\n[C]无效']) {
+    response = await request('/api/songs?filename=invalid.cho&title=invalid', {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: Buffer.from(value),
+    });
+    assert.equal(response.status, 400);
+  }
   response = await json(`/api/songs/${item.id}`, 'PATCH', { title: '新曲名' });
   assert.equal(response.status, 200);
   response = await json('/api/songs/move', 'POST', { ids: [item.id], folderId: null });

@@ -62,7 +62,7 @@ const formatOf = filename => {
   if (ext === '.xml' || ext === '.musicxml') return 'musicxml';
   if (ext === '.mxl') return 'mxl';
   if (ext === '.mid' || ext === '.midi') return 'midi';
-  if (ext === '.cho' || ext === '.chordpro') return 'chordpro';
+  if (['.cho', '.chopro', '.chordpro', '.crd'].includes(ext)) return 'chordpro';
   throw fail(400, '不支持的文件格式');
 };
 const validateMusicXml = xml => {
@@ -93,6 +93,51 @@ const validateMidi = bytes => {
   if (parsed.tracks.length !== tracks) throw fail(400, '不是有效的 MIDI 文件');
   if (!parsed.tracks.some(track => track.some(event => event.type === 'noteOn' && event.velocity > 0))) throw fail(400, '乐谱没有音符');
 };
+// Match the qualities supported by the pinned player's ChordPro parser (Kd).
+const chordQualities = new Set('|M|maj|m|min|-|5|6|m6|min6|69|6/9|m69|7|maj7|M7|ma7|j7|m7|min7|-7|mmaj7|mM7|minmaj7|dim|o|dim7|o7|m7b5|m7-5|ø|ø7|aug|+|#5|+5|aug7|+7|7#5|7+5|sus2|2|sus4|sus|4|7sus4|7sus|7sus2|9sus4|9sus|add9|add2|madd9|madd2|add4|add11|9|maj9|M9|m9|7b9|7#9|7b5|11|m11|13|maj13|m13|maj7#11|maj7b5'.split('|'));
+const majorKeys = new Set('C G D A E B F# C# F Bb Eb Ab Db Gb Cb'.split(' '));
+const minorKeys = new Set('A E B F# C# G# D# A# D G C F Bb Eb Ab'.split(' '));
+const validChord = chord => {
+  const root = chord.match(/^([A-G][#♯b♭]?)(.*)$/);
+  if (!root) return false;
+  let quality = root[2];
+  const slash = quality.lastIndexOf('/');
+  if (slash >= 0 && /^[A-G][#♯b♭]{0,2}$/.test(quality.slice(slash + 1))) quality = quality.slice(0, slash);
+  return chordQualities.has(quality) || chordQualities.has(quality.replace(/♯/g, '#').replace(/♭/g, 'b')
+    .replace(/^Δ7?/, 'maj7').replace(/^°/, 'dim').replace(/[()]/g, ''));
+};
+const validateChordPro = value => {
+  let found = false, beatType = 4;
+  for (const [index, raw] of value.replace(/\r\n?/g, '\n').split('\n').entries()) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const directive = line.match(/^\{\s*([A-Za-z_]+)\s*(?:[:\s]\s*(.*?))?\s*\}$/);
+    if (directive) {
+      const argument = (directive[2] || '').trim();
+      if (directive[1].toLowerCase() === 'key') {
+        const key = argument.replace(/♯/g, '#').replace(/♭/g, 'b').match(/^([A-G][#b]?)(m|min|minor)?$/);
+        if (!key || !(key[2] ? minorKeys : majorKeys).has(key[1])) throw fail(400, `第 ${index + 1} 行：无法识别的调`);
+      } else if (directive[1].toLowerCase() === 'time') {
+        const time = argument.match(/^(\d+)\s*\/\s*(\d+)$/);
+        if (!time || Number(time[1]) < 1 || Number(time[1]) > 16 || ![2, 4, 8, 16].includes(Number(time[2]))) throw fail(400, `第 ${index + 1} 行：无法识别的拍号`);
+        beatType = Number(time[2]);
+      } else if (directive[1].toLowerCase() === 'tempo' && !(Number(argument) >= 20 && Number(argument) <= 300)) {
+        throw fail(400, `第 ${index + 1} 行：速度应为 20–300 之间的数字`);
+      }
+      continue;
+    }
+    for (const match of line.matchAll(/\[([^\]]*)\]/g)) {
+      const value = match[1].trim().match(/^(.*?)(?::\s*(\d+(?:\.\d+)?))?$/);
+      const chord = value[1].trim(), beats = value[2] === undefined ? null : Number(value[2]);
+      if (!/^(N\.?C\.?)$/i.test(chord)) {
+        if (!validChord(chord)) throw fail(400, `第 ${index + 1} 行：无法识别的和弦`);
+        found = true;
+      }
+      if (beats !== null && (!(beats > 0) || Math.round(beats * 16 / beatType) < 1)) throw fail(400, `第 ${index + 1} 行：和弦拍数无效`);
+    }
+  }
+  if (!found) throw fail(400, '没有找到和弦');
+};
 const validateBytes = (bytes, format) => {
   if (!bytes.length) throw fail(400, '文件为空');
   if (format === 'midi') validateMidi(bytes);
@@ -114,7 +159,7 @@ const validateBytes = (bytes, format) => {
     } catch (error) { if (error.status) throw error; throw fail(400, '不是有效的 MXL 文件'); }
   }
   if (format === 'musicxml') validateMusicXml(bytes.toString('utf8'));
-  if (format === 'chordpro' && !bytes.toString('utf8').trim()) throw fail(400, '和弦谱为空');
+  if (format === 'chordpro') validateChordPro(bytes.toString('utf8'));
 };
 const folderId = value => {
   if (value === null || value === undefined || value === '') return null;
