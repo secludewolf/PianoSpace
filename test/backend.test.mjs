@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { zipSync } from 'fflate';
@@ -132,6 +132,46 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   });
   response = await request('/api/songs');
   assert.equal((await response.json()).songs.length, 3);
+
+  response = await request('/api/songs?filename=race.musicxml&title=race', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
+  });
+  assert.equal(response.status, 201);
+  const race = await response.json();
+  const started = new Promise(resolve => app.prependOnceListener('request', resolve));
+  const upload = http.request(`${base}/api/songs/${race.id}/file`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': xml.length },
+  });
+  const uploaded = new Promise((resolve, reject) => {
+    upload.on('response', result => { result.resume(); result.on('end', () => resolve(result.statusCode)); });
+    upload.on('error', reject);
+  });
+  upload.write(xml.subarray(0, 20));
+  await started;
+  response = await request(`/api/songs/${race.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+  upload.end(xml.subarray(20));
+  assert.equal(await uploaded, 404);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
+
+  response = await json('/api/folders', 'POST', { name: '并发文件夹' });
+  assert.equal(response.status, 201);
+  const transientFolder = await response.json();
+  const folderUploadStarted = new Promise(resolve => app.prependOnceListener('request', resolve));
+  const folderUpload = http.request(`${base}/api/songs?filename=late.musicxml&title=late&folder=${transientFolder.id}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': xml.length },
+  });
+  const folderUploaded = new Promise((resolve, reject) => {
+    folderUpload.on('response', result => { result.resume(); result.on('end', () => resolve(result.statusCode)); });
+    folderUpload.on('error', reject);
+  });
+  folderUpload.write(xml.subarray(0, 20));
+  await folderUploadStarted;
+  response = await request(`/api/folders/${transientFolder.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+  folderUpload.end(xml.subarray(20));
+  assert.equal(await folderUploaded, 400);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
 
   response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);

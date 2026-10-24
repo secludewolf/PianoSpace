@@ -146,10 +146,10 @@ async function api(req, res, url) {
       const filename = name(url.searchParams.get('filename'), '文件名', 255);
       const title = name(url.searchParams.get('title'), '曲名', 200);
       const format = formatOf(filename);
-      const folder = folderId(url.searchParams.get('folder'));
       if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415, '需要二进制曲谱');
       const bytes = await content(req, MAX_FILE);
       validateBytes(bytes, format);
+      const folder = folderId(url.searchParams.get('folder'));
       const usage = statements.usage.get();
       if (usage.songs >= LIMIT_SONGS || usage.bytes + bytes.length > LIMIT_BYTES) throw fail(413, '曲库容量已满');
       const id = randomUUID(), key = randomUUID(), addedAt = Date.now();
@@ -192,9 +192,9 @@ async function api(req, res, url) {
     }
   }
   if (route[0] === 'songs' && route.length === 3 && route[2] === 'file' && method === 'PUT') {
-    const row = song(route[1]);
     if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415, '需要二进制曲谱');
     const bytes = await content(req, MAX_FILE);
+    const row = song(route[1]);
     validateBytes(bytes, row.format);
     const usage = statements.usage.get();
     if (usage.bytes - row.size + bytes.length > LIMIT_BYTES) throw fail(413, '曲库容量已满');
