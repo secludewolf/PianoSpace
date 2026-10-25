@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-10-25T07:07:53Z",
+  "tool": "in-app browser CDP Network events and local API readback",
+  "origin": "http://127.0.0.1:4176",
+  "dataDirectory": ".local/network-flow-2026-10-25",
+  "scenarios": [
+    { "name": "网页新建文件夹", "requests": 2, "responses": [201, 200], "paths": ["POST /api/folders", "GET /api/songs"] },
+    { "name": "网页上传 simple.musicxml", "requests": 2, "responses": [201, 200], "paths": ["POST /api/songs?filename=simple.musicxml&title=...&from=file", "GET /api/songs"] },
+    { "name": "网页重命名曲目", "requests": 2, "responses": [200, 200], "paths": ["PATCH /api/songs/{id}", "GET /api/songs"] },
+    { "name": "网页移到文件夹", "requests": 2, "responses": [200, 200], "paths": ["POST /api/songs/move", "GET /api/songs"] },
+    { "name": "打开移动后的播放器", "requests": 35, "responses200": 35, "paths": ["3 个 /assets/ 模块", "30 个 /samples/salamander/ 音色", "GET /api/songs/{id}", "GET /api/songs"] },
+    { "name": "刷新播放器", "requests": 40, "responses200": 39, "paths": ["/", "5 个 /assets/ 静态文件", "同源 blob: 脚本", "/icons/icon-192.png", "30 个 /samples/salamander/ 音色", "GET /api/songs/{id}", "GET /api/songs"] }
+  ],
+  "totalRequests": 83,
+  "http200Responses": 80,
+  "http201Responses": 2,
+  "sameOriginBlobRequests": 1,
+  "externalRequests": 0,
+  "loadingFailures": 0,
+  "consoleWarningsOrErrors": 0,
+  "readback": {
+    "songTitle": "网络验收曲",
+    "folderName": "网络验收",
+    "fileBytes": 2653,
+    "fileSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+    "matchesFixture": true,
+    "playerOpenedAfterRefresh": true
+  }
+}
