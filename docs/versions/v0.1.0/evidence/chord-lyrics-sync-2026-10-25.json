@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-10-25T07:21:41Z",
+  "origin": "http://127.0.0.1:4176",
+  "testLibrary": ".local/browser-upload",
+  "fixture": ".local/browser-upload/song.cho",
+  "fixtureSha256": "bcb7938c142724a58b619fdfa35ce4282e322a77b12de0ab010d8fee667ee266",
+  "song": "[C]一闪一闪[Am]亮晶晶",
+  "method": "临时记录 AudioBufferSourceNode.start 的计划启动时间，每 20 毫秒读取进度和歌词高亮；测试后恢复原方法、速度和预备拍",
+  "settings": { "countIn": false, "metronome": false },
+  "runs": [
+    {
+      "speed": 1,
+      "displayedBpm": 80,
+      "scheduledPianoSources": 26,
+      "scheduledBeatGroupsMs": [0, 757, 1506, 2256, 3004, 3756, 4506, 5257],
+      "sourcesPerBeat": [4, 3, 3, 3, 4, 3, 3, 3],
+      "amAudioBoundaryMs": 3004,
+      "amLyricHighlightMs": 3028,
+      "lyricMinusScheduledMs": 24,
+      "lyricProgressPercent": 50.1667,
+      "lyricsClearedMs": 6027
+    },
+    {
+      "speed": 1.25,
+      "displayedBpm": 100,
+      "scheduledPianoSources": 26,
+      "scheduledBeatGroupsMs": [0, 594, 1194, 1795, 2394, 2994, 3595, 4195],
+      "sourcesPerBeat": [4, 3, 3, 3, 4, 3, 3, 3],
+      "amAudioBoundaryMs": 2394,
+      "amLyricHighlightMs": 2422,
+      "lyricMinusScheduledMs": 28,
+      "lyricProgressPercent": 50.2083,
+      "lyricsClearedMs": 4822
+    }
+  ],
+  "result": "C 段四拍后，伴奏计划切换到 Am 段，歌词同步高亮“亮晶晶”；进度在该边界约为 50%，结束后高亮清除。浏览器无警告或错误。",
+  "limits": "首段 C 在播放前已经高亮，因此只计算 Am 边界；记录的是浏览器音频计划时间，未测扬声器实际输出和人耳听感。测试谱只有一行歌词和两个和弦，未覆盖跨行滚动与复杂和弦。20 毫秒采样限制切换时间精度。"
+}

@@ -1,0 +1,21 @@
+{
+  "capturedAt": "2026-10-25T07:24:56Z",
+  "origin": "http://127.0.0.1:4176",
+  "testLibrary": ".local/chord-lines-flow-2026-10-25",
+  "fixture": "test/fixtures/chord-lines.cho",
+  "fixtureSha256": "9dd062877eb93c5386869c09d5fbd5b6bd83b45cb37b7743e7d42ecd0f4e18e0",
+  "fixtureSource": "2026-10-25 自制四行 ChordPro 测试谱，无外部素材",
+  "method": "关闭预备拍和节拍器，播放 120 BPM 四行和弦谱；临时记录 Web Audio 音源计划启动时间，每 20 毫秒读取当前行、下一行、和弦高亮与进度；结束后撤销临时记录并恢复预备拍",
+  "scheduledPianoSources": 52,
+  "scheduledBeatGroups": 16,
+  "sourcesPerBeat": [4, 3, 3, 3, 4, 3, 3, 3, 4, 3, 3, 3, 4, 3, 3, 3],
+  "lineChanges": [
+    { "audioMs": 2004, "visualMs": 2044, "lagMs": 40, "current": "第二行", "upcoming": "第三行", "chord": "G", "progressPercent": 25.3583 },
+    { "audioMs": 4004, "visualMs": 4042, "lagMs": 38, "current": "第三行", "upcoming": "第四行", "chord": "Am", "progressPercent": 50.2583 },
+    { "audioMs": 6004, "visualMs": 6044, "lagMs": 40, "current": "第四行", "upcoming": "", "chord": "F", "progressPercent": 75.3583 }
+  ],
+  "initial": { "current": "第一行", "upcoming": "第二行", "chord": "C" },
+  "end": { "visualMs": 8024, "progressPercent": 100, "highlight": "" },
+  "consoleWarningsOrErrors": 0,
+  "limits": "当前行、下一行及和弦高亮的时间取自浏览器画面状态；音频时间是浏览器计划启动时间，不代表扬声器实际发声。20 毫秒采样限制精度；这份测试谱未覆盖同一行多和弦、不同拍号或复杂和弦听感。"
+}
