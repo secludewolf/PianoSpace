@@ -46,8 +46,15 @@ replace('else if(t===`#/stats`){let{mountStats:t}=await wp(async()=>{let{mountSt
   'else if(t===`#/stats`)location.hash=`#/`;');
 source = source.replaceAll('此瞬练琴', '琴间 PianoSpace');
 await writeFile(output, source);
-const player = (await readFile('web/upstream/page-Do55fU4S.js', 'utf8'))
+let player = (await readFile('web/upstream/page-Do55fU4S.js', 'utf8'))
   .replaceAll('此瞬练琴', '琴间 PianoSpace');
+const playerImport = 'from"./table-CqKatb6L.js";var ye=';
+const playerTimeline = 'A=me(k),!A.events.length';
+if (player.split(playerImport).length !== 2 || player.split(playerTimeline).length !== 2)
+  throw new Error('跨谱表播放适配点不存在或不唯一');
+player = player.replace(playerImport,
+  'from"./table-CqKatb6L.js";import{scoreForPlayback}from"./score-hands.js";var ye=');
+player = player.replace(playerTimeline, 'A=me(scoreForPlayback(k)),!A.events.length');
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace');
 await writeFile('web/index.html', html);
@@ -56,6 +63,10 @@ manifest.name = '琴间 PianoSpace';
 manifest.short_name = 'PianoSpace';
 await writeFile('web/manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
 let worker = await readFile('web/upstream/sw.js', 'utf8');
+const oldAssets = "'/assets/table-CqKatb6L.js'];";
+if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
+worker = worker.replace(oldAssets,
+  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -70,7 +81,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/score-hands.js', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));
