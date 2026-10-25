@@ -1,0 +1,26 @@
+{
+  "capturedAt": "2026-10-25T17:56:56Z",
+  "origin": "http://127.0.0.1:4176",
+  "fixture": "test/fixtures/pickup-cross-staff.musicxml",
+  "fixtureSource": "本项目自制测试谱，无外部素材",
+  "fixtureSha256": "8d1692d280e985005ce86aa421cac5f20229e7e419fa536b038ba326e684b2bd",
+  "method": "隔离曲库网页上传并预热播放器；关闭预备拍和节拍器，以 1.0× 分别在双手发声、左手静音、右手静音状态完整播放，临时记录 AudioBufferSourceNode.start 的浏览器内计划启动时间。每次从曲首开始，测量后恢复原音频方法、双手发声与预备拍设置并关闭测试页和服务。",
+  "expected": {
+    "tempoBpm": 120,
+    "rightHand": ["B4@0ms", "C5@500ms", "E5@1000ms", "G4@1500ms（写在下方谱表）", "A4@2000ms"],
+    "leftHand": ["G2@0ms", "C3@500ms"],
+    "bothSourceStarts": 7,
+    "leftMutedSourceStarts": 5,
+    "rightMutedSourceStarts": 2
+  },
+  "observed": {
+    "both": { "sourceStarts": 7, "onsetsMs": [0, 1, 486, 486, 987, 1486, 1987] },
+    "leftMuted": { "sourceStarts": 5, "onsetsMs": [0, 504, 1006, 1504, 2010] },
+    "rightMuted": { "sourceStarts": 2, "onsetsMs": [0, 496] },
+    "crossStaffOnsetPresentWithLeftMuted": true,
+    "crossStaffOnsetAbsentWithRightMuted": true,
+    "browserWarningsOrErrors": 0
+  },
+  "result": "跨谱表 G4 位于约 1.5 秒，只在右手发声时有对应音源计划启动；双手/单手三种模式的音源次数和其余时间点符合自制谱。",
+  "limits": "音源启动数和时间不能独立确认扬声器实际出声、音高、音色或听感；仅覆盖这份自制跨谱表谱的一种 voice/staff 写法。"
+}
