@@ -1,0 +1,34 @@
+{
+  "capturedAt": "2026-10-25T17:52:48Z",
+  "origin": "http://127.0.0.1:4176",
+  "fixture": "test/fixtures/rhythm-repeats.musicxml",
+  "fixtureSource": "本项目自制测试谱，无外部素材",
+  "fixtureSha256": "242781cafd9559a6b704744ff13f15301efc9d1a5eca07cfc6d176ec981a4c7f",
+  "method": "隔离曲库网页上传后，关闭预备拍与节拍器，以 1.0× 播放；临时记录 AudioBufferSourceNode.start 的浏览器内计划时间，音频上下文预热后再从头完整演奏两遍。按计划时间排序，相差不超过 65 毫秒的同一和弦音归为一组，与自制 MusicXML 的时值手工推导对照。测试后恢复原音频方法、预备拍设置并关闭测试页和服务。",
+  "settingsDuringCapture": { "speed": 1, "countIn": false, "metronome": false },
+  "expected": {
+    "tempoBpmByMeasure": [90, 90, 90, 120],
+    "timeSignatureByMeasure": ["4/4", "4/4", "4/4", "6/8"],
+    "secondsPerPass": 9.5,
+    "noteSourceStartsPerPass": 22,
+    "eventGroupsPerPass": 15,
+    "groupOnsetsMs": [0, 1333, 2333, 2667, 2889, 3111, 3333, 4667, 5333, 6000, 6667, 8000, 8750, 9000, 9250],
+    "groupSourceCounts": [4, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 1, 1]
+  },
+  "observedWarmRun": {
+    "totalSourceStarts": 44,
+    "firstPassSourceStarts": 22,
+    "secondPassSourceStarts": 22,
+    "firstPassGroupOnsetsMs": [0, 1361, 2359, 2695, 2917, 3141, 3361, 4695, 5361, 6033, 6695, 8026, 8784, 9033, 9283],
+    "secondPassGroupOnsetsMs": [9524, 10862, 11863, 12194, 12416, 12638, 12861, 14194, 14863, 15532, 16194, 17524, 18283, 18532, 18782],
+    "maxAbsoluteDifferenceFromExpectedMs": 34,
+    "firstPassTripletIntervalsMs": [222, 224],
+    "firstPassSixEightIntervalsMs": [758, 249, 250],
+    "repeatSecondBeatIntervalMs": 1338,
+    "tiedBoundaryGroupSourceCount": 1,
+    "stoppedAtEnd": true,
+    "browserWarningsOrErrors": 0
+  },
+  "coldRunObservation": "首次触发播放时，谱面对应的 44 次音源启动之外，最初另有 5 次同时启动；预热后完整重播没有这些额外启动。本记录未判定它们的具体用途，节奏结论以预热后重播为准。",
+  "limits": "仅比较浏览器内计划时间和谱面时值；不能证明扬声器实际发声时刻、听感、设备延迟或任意 MusicXML 写法。65 毫秒分组容纳和弦音微小错开，不代表可听同步阈值。"
+}
