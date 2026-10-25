@@ -1,0 +1,22 @@
+{
+  "capturedAt": "2026-10-25T07:02:02Z",
+  "tool": "in-app browser CDP Network events",
+  "origin": "http://127.0.0.1:4173",
+  "scenarios": [
+    { "name": "首页刷新", "requests": 6, "http200": 5, "paths": ["/", "/assets/index-CP54DnDJ.js", "/assets/index-GEgUKeLJ.css", "/icons/icon-192.png", "/api/songs"], "other": "一个同源 blob: 脚本请求，没有对应 HTTP 响应事件" },
+    { "name": "使用帮助", "requests": 6, "http200": 6, "paths": ["/help/upload.jpg", "/help/play.jpg", "/help/speed.jpg", "/help/loop.jpg", "/help/hands.jpg", "/help/explain.jpg"] },
+    { "name": "符号表", "requests": 2, "http200": 2, "paths": ["/api/songs", "/assets/table-CqKatb6L.js"] },
+    { "name": "反复记号解释卡片", "requests": 30, "http200": 30, "paths": ["/samples/salamander/{A0,C1,Ds1,Fs1,A1,C2,Ds2,Fs2,A2,C3,Ds3,Fs3,A3,C4,Ds4,Fs4,A4,C5,Ds5,Fs5,A5,C6,Ds6,Fs6,A6,C7,Ds7,Fs7,A7,C8}.mp3"] },
+    { "name": "返回曲库和上传说明", "requests": 1, "http200": 1, "paths": ["/api/songs"] },
+    { "name": "新建文件夹弹窗、和弦谱编辑、格式说明", "requests": 0, "http200": 0 },
+    { "name": "自带哈农播放器", "requests": 2, "http200": 2, "paths": ["/assets/page-Do55fU4S.js", "/builtin/hanon-01.musicxml"] },
+    { "name": "播放器设置、开始播放、暂停", "requests": 0, "http200": 0 },
+    { "name": "账号路由重定向", "requests": 1, "http200": 1, "paths": ["/api/songs"] },
+    { "name": "login/register/forgot/stats 路由重定向", "requests": 4, "http200": 4, "paths": ["/api/songs"] }
+  ],
+  "totalRequests": 52,
+  "http200Responses": 51,
+  "externalRequests": 0,
+  "loadingFailures": 0,
+  "consoleWarningsOrErrorsAfterPlayback": 0
+}
