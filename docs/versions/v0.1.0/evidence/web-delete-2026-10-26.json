@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-10-25T17:47:02Z",
+  "origin": "http://127.0.0.1:4176",
+  "dataDirectory": ".local/web-replace-delete-2026-10-26",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "songId": "7d2514f8-1578-4934-8bfc-f8b1a35f437e",
+  "steps": [
+    "在独立空曲库通过网页文件选择器上传自制 MusicXML，页面显示“已上传：双手测试曲”",
+    "曲目菜单点击删除，确认框明确显示“删除「双手测试曲」？”及“删除后无法恢复”；取得用户对该测试曲的明确授权后确认",
+    "页面显示共享曲库 0 首，刷新及重启服务后的页面仍显示 0 首"
+  ],
+  "before": { "songs": 1, "bytes": 2653, "scoreFiles": 1, "songReadStatus": 200 },
+  "after": { "songs": 0, "bytes": 0, "scoreFiles": 0, "oldSongReadStatus": 404 },
+  "afterRestart": { "songs": 0, "bytes": 0 },
+  "otherLibrariesAfter": { "localhost4173Songs": 0, "lan4175Songs": 1 },
+  "screenshot": "web-delete-2026-10-26.jpg",
+  "screenshotSha256": "71c0c29b0035e29f839000a96ed3cb70dfcc36b4d48a0e7a674baace44793801",
+  "limits": "仅验证刚创建的隔离测试曲；真实手机写入和同时删除冲突没有通过此步骤验证。当前曲目网页菜单提供重命名、移到文件夹和删除，没有普通文件替换入口；本轮未执行网页文件替换。"
+}
