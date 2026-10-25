@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-10-25T17:41:36Z",
+  "origin": "http://127.0.0.1:4176",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "method": "隔离曲库播放自制双手短谱，临时记录 AudioBufferSourceNode.start 的计划时间，每约 20 毫秒统计琴键 canvas 指定音区的橙/绿像素；轮廓约 154–462 像素，当前高亮约 1010–1024 像素。采样后恢复原音频方法、1.0× 偏好并关闭测试服务。",
+  "keyOrder": ["C3", "D3", "F4", "G4", "A4", "B4"],
+  "runs": [
+    {
+      "speed": 1,
+      "scheduledAudioOnsetsMs": { "F4_C3": 0, "G4": 663, "A4_D3": 1335, "B4": 1997 },
+      "previewOnsetsMs": { "G4": 15, "A4": 694, "B4": 1353, "D3": 15 },
+      "activeOnsetsMs": { "F4_C3": 15, "G4": 694, "A4_D3": 1353, "B4": 2015 },
+      "previewLeadBeforeScheduledMs": { "G4": 648, "A4": 641, "B4": 644, "D3": 1320 },
+      "sampledFramesDuringPlayback": 140
+    },
+    {
+      "speed": 1.25,
+      "scheduledAudioOnsetsMs": { "F4_C3": 0, "G4": 528, "A4_D3": 1062, "B4": 1601 },
+      "previewOnsetsMs": { "G4": 8, "A4": 548, "B4": 1087, "D3": 8 },
+      "activeOnsetsMs": { "F4_C3": 8, "G4": 548, "A4_D3": 1087, "B4": 1626 },
+      "previewLeadBeforeScheduledMs": { "G4": 520, "A4": 514, "B4": 514, "D3": 1054 },
+      "sampledFramesDuringPlayback": 110
+    }
+  ],
+  "result": "两种速度下，右手 G4/A4/B4 与左手 D3 均先显示下一音轮廓，再在对应音源计划启动附近切换为当前高亮；下一音提前量随倍速缩短。",
+  "limits": "这只测浏览器内音源计划和 canvas 像素，未测扬声器实际出声、音频设备延迟、听感或复杂双手谱；约 20 毫秒采样和像素阈值使切换时间只适合近似比较。样例除 F4 的 1 指外没有更多指法数字，因此不证明复杂指法提示的时序。"
+}
