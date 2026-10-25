@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<score-partwise version="4.0">
+  <work><work-title>节奏与反复测试</work-title></work>
+  <movement-title>节奏与反复测试</movement-title>
+  <identification><creator type="composer">PianoSpace test</creator></identification>
+  <part-list><score-part id="P1"><part-name>Piano</part-name><score-instrument id="I1"><instrument-name>Piano</instrument-name></score-instrument><midi-instrument id="I1"><midi-channel>1</midi-channel><midi-program>1</midi-program></midi-instrument></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>10080</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes>
+      <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>90</per-minute></metronome></direction-type><staff>1</staff><sound tempo="90"/></direction>
+      <barline location="left"><repeat direction="forward"/></barline>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>10080</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+      <note><chord/><pitch><step>E</step><octave>5</octave></pitch><duration>10080</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+      <note><chord/><pitch><step>G</step><octave>5</octave></pitch><duration>10080</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+      <note><rest/><duration>10080</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><duration>15120</duration><voice>1</voice><type>quarter</type><dot/><staff>1</staff></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><duration>5040</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+      <backup><duration>40320</duration></backup>
+      <note><pitch><step>C</step><octave>3</octave></pitch><duration>20160</duration><voice>2</voice><type>half</type><staff>2</staff></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><duration>20160</duration><voice>2</voice><type>half</type><staff>2</staff></note>
+    </measure>
+    <measure number="2">
+      <note><pitch><step>F</step><octave>5</octave></pitch><duration>3360</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes><normal-type>eighth</normal-type></time-modification><staff>1</staff><notations><tuplet number="1" type="start"/></notations></note>
+      <note><pitch><step>G</step><octave>5</octave></pitch><duration>3360</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes><normal-type>eighth</normal-type></time-modification><staff>1</staff></note>
+      <note><pitch><step>A</step><octave>5</octave></pitch><duration>3360</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes><normal-type>eighth</normal-type></time-modification><staff>1</staff><notations><tuplet number="1" type="stop"/></notations></note>
+      <note><pitch><step>B</step><octave>5</octave></pitch><duration>20160</duration><voice>1</voice><type>half</type><staff>1</staff></note>
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>10080</duration><tie type="start"/><voice>1</voice><type>quarter</type><staff>1</staff><notations><tied type="start"/></notations></note>
+      <backup><duration>40320</duration></backup>
+      <note><pitch><step>C</step><octave>3</octave></pitch><duration>40320</duration><voice>2</voice><type>whole</type><staff>2</staff></note>
+    </measure>
+    <measure number="3">
+      <note><pitch><step>C</step><octave>5</octave></pitch><duration>10080</duration><tie type="stop"/><voice>1</voice><type>quarter</type><staff>1</staff><notations><tied type="stop"/></notations></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><duration>10080</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><duration>20160</duration><voice>1</voice><type>half</type><staff>1</staff></note>
+      <backup><duration>40320</duration></backup>
+      <note><pitch><step>C</step><octave>3</octave></pitch><duration>20160</duration><voice>2</voice><type>half</type><staff>2</staff></note>
+      <note><pitch><step>G</step><octave>3</octave></pitch><duration>20160</duration><voice>2</voice><type>half</type><staff>2</staff></note>
+    </measure>
+    <measure number="4">
+      <attributes><time><beats>6</beats><beat-type>8</beat-type></time></attributes>
+      <direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>120</per-minute></metronome></direction-type><staff>1</staff><sound tempo="120"/></direction>
+      <note><pitch><step>G</step><octave>5</octave></pitch><duration>15120</duration><voice>1</voice><type>quarter</type><dot/><staff>1</staff></note>
+      <note><pitch><step>F</step><octave>5</octave></pitch><duration>5040</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+      <note><pitch><step>E</step><octave>5</octave></pitch><duration>5040</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+      <note><pitch><step>D</step><octave>5</octave></pitch><duration>5040</duration><voice>1</voice><type>eighth</type><staff>1</staff></note>
+      <backup><duration>30240</duration></backup>
+      <note><pitch><step>C</step><octave>3</octave></pitch><duration>30240</duration><voice>2</voice><type>half</type><dot/><staff>2</staff></note>
+      <barline location="right"><repeat direction="backward" times="2"/></barline>
+    </measure>
+  </part>
+</score-partwise>
