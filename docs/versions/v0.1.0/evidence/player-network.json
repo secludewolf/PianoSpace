@@ -1,0 +1,145 @@
+{
+  "capturedAt": "2026-10-25T01:30:00.798Z",
+  "page": "http://127.0.0.1:4173/#/play/builtin/hanon-01",
+  "requests": 33,
+  "responses": 33,
+  "failed": 0,
+  "samples": 30,
+  "external": [],
+  "non200": [],
+  "playbackRequests": 0,
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4173/assets/page-Do55fU4S.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/assets/table-CqKatb6L.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A0.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds1.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs1.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A1.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C2.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C1.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds2.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs2.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A2.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C3.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds3.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs3.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A3.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C4.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds4.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs4.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A4.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C5.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds5.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs5.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A5.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C6.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds6.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs6.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A6.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C7.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Ds7.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/Fs7.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/A7.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/samples/salamander/C8.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:4173/builtin/hanon-01.musicxml",
+      "status": 200
+    }
+  ]
+}
