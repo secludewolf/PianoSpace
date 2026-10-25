@@ -3,7 +3,7 @@
 // - 采样：cache-first（单独缓存，跨版本保留）
 // - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新
 // - 页面壳：cache-first，避免旧页面混入新模块；其它文件：network-first
-const BUILD = 'pianospace-5e2067aba4c6';
+const BUILD = 'pianospace-37ad359876a4';
 const SHELL = `piano-shell-${BUILD}`;
 const SAMPLES = 'piano-samples-v1';
 const ASSETS = ['/assets/index-CP54DnDJ.js', '/assets/index-GEgUKeLJ.css', '/assets/page-Do55fU4S.js', '/assets/stats-page-DPUXxWQ1.js', '/assets/table-CqKatb6L.js', '/assets/score-hands.js']; // 构建时写入带哈希的 JS/CSS

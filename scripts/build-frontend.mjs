@@ -50,11 +50,15 @@ let player = (await readFile('web/upstream/page-Do55fU4S.js', 'utf8'))
   .replaceAll('此瞬练琴', '琴间 PianoSpace');
 const playerImport = 'from"./table-CqKatb6L.js";var ye=';
 const playerTimeline = 'A=me(k),!A.events.length';
-if (player.split(playerImport).length !== 2 || player.split(playerTimeline).length !== 2)
+const playerDim = 'st=()=>L.setDimmedStaves(ot.flatMap((e,t)=>j.show[e]?[]:[t])),ct=';
+if (player.split(playerImport).length !== 2 || player.split(playerTimeline).length !== 2 ||
+  player.split(playerDim).length !== 2)
   throw new Error('跨谱表播放适配点不存在或不唯一');
 player = player.replace(playerImport,
-  'from"./table-CqKatb6L.js";import{scoreForPlayback}from"./score-hands.js";var ye=');
+  'from"./table-CqKatb6L.js";import{scoreForPlayback,reconcileCrossStaffDim}from"./score-hands.js";var ye=');
 player = player.replace(playerTimeline, 'A=me(scoreForPlayback(k)),!A.events.length');
+player = player.replace(playerDim,
+  'st=()=>{L.setDimmedStaves(ot.flatMap((e,t)=>j.show[e]?[]:[t]));reconcileCrossStaffDim(L,k,A.visuals,j.show)},ct=');
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace');
 await writeFile('web/index.html', html);
