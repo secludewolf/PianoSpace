@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-10-25T07:16:39Z",
+  "origin": "http://127.0.0.1:4176",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "method": "在隔离浏览器页临时记录 AudioBufferSourceNode.start 的计划启动时间，每 20 毫秒读取进度、谱面光标和键盘 canvas 像素；测试后恢复原方法和播放器偏好",
+  "settings": { "countIn": false, "metronome": false },
+  "expectedNotes": { "right": ["F4", "G4", "A4", "B4"], "left": ["C3", "C3", "D3", "D3"] },
+  "runs": [
+    {
+      "speed": 1,
+      "displayedBpm": 90,
+      "scheduledAudioOnsetsMs": [0, 678, 1347, 2009],
+      "visualKeyOnsetsMs": [11, 691, 1370, 2032],
+      "visualMinusScheduledMs": [11, 13, 23, 23],
+      "progressAtVisualOnsetsPercent": [0, 25.175, 50.675, 75.375],
+      "audioSourceStarts": 6
+    },
+    {
+      "speed": 1.25,
+      "displayedBpm": 113,
+      "scheduledAudioOnsetsMs": [0, 534, 1076, 1614],
+      "visualKeyOnsetsMs": [16, 556, 1096, 1635],
+      "visualMinusScheduledMs": [16, 22, 20, 21],
+      "progressAtVisualOnsetsPercent": [0.09375, 25.3438, 50.2188, 75.4688],
+      "audioSourceStarts": 6
+    }
+  ],
+  "result": "两种速度下，键盘活动区依次对应谱面右手 F4/G4/A4/B4，左手在半小节由 C3 切到 D3；谱面光标和进度随之移动，曲末自动停止。",
+  "limits": "时间差只比较浏览器内音频计划启动与画面状态，不测扬声器实际发声、听感、设备音频延迟或录屏；20 毫秒采样给切换时间带来约一个采样周期的误差。"
+}
