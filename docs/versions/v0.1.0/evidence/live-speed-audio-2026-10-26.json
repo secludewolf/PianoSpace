@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-26",
+  "environment": "Windows, Microsoft Edge, isolated 127.0.0.1:4181 service and .local test library",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSource": "本项目自制双手测试谱，无外部素材",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "method": "先预热音色，再从头以 1.0× 播放；关闭预备拍和节拍器，在播放中点击 1.25×。临时记录 AudioBufferSourceNode.start 的计划启动时间，结束后恢复原方法、1.0× 和预备拍。",
+  "score": {
+    "tempoBpm": 90,
+    "rightHandQuarterNotes": 4,
+    "leftHandHalfNotes": 2,
+    "expectedSourceStarts": 6,
+    "expectedOnsetGroupSizes": [2, 1, 2, 1],
+    "steadyQuarterIntervalAtOnePointTwoFiveMs": 533.333
+  },
+  "observed": {
+    "sourceStarts": 6,
+    "onsetGroupSizes": [2, 1, 2, 1],
+    "scheduledStartAudioContextSeconds": [100.932, 100.932, 101.5632, 102.09653333333334, 102.09653333333334, 102.62986666666669],
+    "onsetIntervalsMs": [631.2, 533.333, 533.333],
+    "speedControlAfterClick": "1.25×, ♩=113",
+    "stoppedAtEnd": true,
+    "restoredAudioMethodAndPreferences": true
+  },
+  "limits": "The first transition interval contains both speeds; the exact click time was not recorded in the AudioContext clock. This check covers scheduled browser audio for one short score, not speaker output, precise visual synchronization, or all speed changes."
+}
