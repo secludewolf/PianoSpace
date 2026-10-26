@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-26",
+  "environment": "Windows, Microsoft Edge, isolated 127.0.0.1:4182 service and .local test library",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "steps": [
+    "Upload the self-made MusicXML fixture to the isolated library through the local API.",
+    "Open its /#/play/cloud/<id> route online and confirm the score and Play control appear.",
+    "Reload once so the service worker controls the page; confirm navigator.serviceWorker.controller is present.",
+    "Stop the isolated service and reload the same player route."
+  ],
+  "observed": {
+    "onlineUploadStatus": 201,
+    "onlineScoreVisible": true,
+    "serviceWorkerControlledBeforeStop": true,
+    "offlineHeading": "无法打开乐谱",
+    "offlineMessage": "无法连接服务器",
+    "returnToLibraryLinkVisible": true,
+    "loadingSpinnerPersisted": false
+  },
+  "limits": "This checks one previously opened server song after the server stops. It does not cover every network failure type or offline edits."
+}
