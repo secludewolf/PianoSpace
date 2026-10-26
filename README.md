@@ -47,6 +47,7 @@ npm.cmd run docs:check
 - [协作与变更规则](AGENTS.md)
 - [参考站分析与证据边界](docs/reference-analysis.md)
 - [第三方代码与素材台账](docs/third-party.md)
+- [资源来源与使用声明](docs/resource-use.md)
 - [首版需求](docs/versions/v0.1.0/requirements.md)
 - [技术设计与待定决策](docs/versions/v0.1.0/technical-design.md)
 - [实施计划](docs/versions/v0.1.0/implementation-plan.md)
@@ -59,4 +60,4 @@ npm.cmd run docs:check
 - [开发准备与能力](docs/development.md)
 - [阶段记录](docs/stage-summary.md)
 
-用户已允许分析与复用参考网页前端。项目不据此声称拥有原站代码和素材的再分发许可，详见第三方台账。
+用户已允许分析与复用参考网页前端。项目不据此声称拥有原站代码和素材的再分发许可，详见[资源来源与使用声明](docs/resource-use.md)。
