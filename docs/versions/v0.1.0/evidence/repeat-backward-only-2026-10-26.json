@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-10-26T13:31:52Z",
+  "environment": "Windows / Edge / http://127.0.0.1:4183",
+  "sourceFixture": "test/fixtures/rhythm-repeats.musicxml",
+  "sourceSha256": "242781cafd9559a6b704744ff13f15301efc9d1a5eca07cfc6d176ec981a4c7f",
+  "derivedFixture": ".local/repeat-backward-only-2026-10-26.musicxml",
+  "derivedSha256": "24c5be66eab6786c629a4dc3975b1da0ac5b9552bcfe5418d3afd09a82169c57",
+  "derivation": "仅移除源谱第 1 小节的 <barline location=\"left\"><repeat direction=\"forward\"/></barline>，保留末尾 times=\"2\" 的 backward 反复号",
+  "songId": "059f1a4b-db63-42fc-894d-af31e3584960",
+  "parserMarkers": [0, 0, 0, 2],
+  "timelineMeasures": [0, 1, 2, 3, 0, 1, 2, 3],
+  "browserResult": "关闭预备拍后从头播放；约 11 秒后按钮仍为暂停，约 23 秒后按钮恢复播放。按 90 BPM 与总计 30 拍推导，第一遍约 10 秒、两遍约 20 秒，包含浏览器操作与音频预热的观察误差。",
+  "limits": "这证明此自制标准 backward-only MusicXML 解析和可见播放流程支持从曲首反复一次；用户描述的原始曲谱仍未提供，无法确认其编码或复现原异常，亦未对本样例做人耳听音。"
+}

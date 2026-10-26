@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-10-26T13:31:52Z",
+  "environment": "Windows / Edge / http://127.0.0.1:4184",
+  "dataDirectory": ".local/per-song-preferences-2026-10-26",
+  "fixture": "test/fixtures/simple.musicxml",
+  "fixtureSha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+  "songs": {
+    "first": "967fd11a-062a-4def-acc4-79caf0955dff",
+    "second": "818a4fc0-2dae-495e-b42c-394b7891f0a4"
+  },
+  "steps": [
+    "在独立曲库上传两份同一自制 MusicXML，分别以 Preference A 和 Preference B 打开播放器",
+    "第一首从五线谱切换到简谱，并在谱面大小点击一次加号；刷新后仍显示简谱及放大谱面",
+    "切换到第二首，仍显示五线谱和自动谱面大小；进入全屏看谱后可退出",
+    "回访第一首，仍显示简谱；浏览器本地存储中第一首的 notation 为 jianpu、zoom 为 1.25，第二首没有偏好记录"
+  ],
+  "screenshots": {
+    "first": {
+      "path": "per-song-preference-a-2026-10-26.png",
+      "sha256": "95137994120eb970f9fde63fe2712d1cb5cf26794d83d06845bf5010414df7fb"
+    },
+    "second": {
+      "path": "per-song-preference-b-2026-10-26.png",
+      "sha256": "eeb0cc4e8af762e9693748651b9a2e9f0e6210ac2da664c127db1656c23a842f"
+    }
+  },
+  "limits": "仅验证 Edge 同一浏览器中的两首独立服务器曲谱；尚未测实体触控、更多逐曲选项或不同浏览器之间的偏好行为。偏好按产品约定保存在浏览器，不要求跨设备同步。"
+}
