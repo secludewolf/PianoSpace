@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-26",
+  "environment": "Windows, Node.js v24.18.0, Microsoft Edge, isolated 127.0.0.1:4180 service and .local test library",
+  "steps": [
+    "Open /#/play/builtin/hanon-01 while service is running; first load requests 30 /samples/ resources.",
+    "Reload to activate the service worker; CacheStorage shows piano-shell-pianospace-37ad359876a4 and piano-samples-v1, with 30 sample entries.",
+    "Stop the isolated service and reload the same player URL.",
+    "Player displays the Hanon score and Play control; click Play, then Pause; return to the library."
+  ],
+  "observed": {
+    "serviceWorkerControlledBeforeStop": true,
+    "cachedSampleCount": 30,
+    "offlineSampleResourceExamples": [
+      { "name": "A0.mp3", "responseStatus": 200, "transferSize": 0 },
+      { "name": "C1.mp3", "responseStatus": 200, "transferSize": 0 },
+      { "name": "Ds1.mp3", "responseStatus": 200, "transferSize": 0 }
+    ],
+    "offlineScoreVisible": true,
+    "offlinePlayControl": "播放 -> 暂停 -> 播放",
+    "offlineLibraryMessage": "无法连接服务器"
+  },
+  "limits": "This browser check confirms cached resources and visible playback control behavior. It does not measure speaker output or test every offline navigation and update combination."
+}
