@@ -4,7 +4,7 @@
 
 以 [此瞬练琴](https://piano.cishoon.top/#/) 为参考，先实现可在本地部署的功能复刻，再进行独立调整与迭代。
 
-当前阶段：v0.1.0 本地复刻已可运行。复用参考站前端构建产物，使用本地 Node.js＋SQLite 服务保存共享曲库。
+当前版本：v0.1.0 本地复刻。复用参考站前端构建产物，使用本地 Node.js＋SQLite 服务保存共享曲库；适用范围与逐项结果见[交付审计](docs/versions/v0.1.0/release-audit.md)。
 
 首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
 
@@ -56,6 +56,7 @@ npm.cmd run docs:check
 - [已观察的 API 契约](docs/versions/v0.1.0/api-contract.md)
 - [测试与验收](docs/versions/v0.1.0/acceptance.md)
 - [本轮验收记录](docs/versions/v0.1.0/verification.md)
+- [v0.1.0 交付审计](docs/versions/v0.1.0/release-audit.md)
 - [任务清单](docs/versions/v0.1.0/task-list.md)
 - [开发准备与能力](docs/development.md)
 - [阶段记录](docs/stage-summary.md)
