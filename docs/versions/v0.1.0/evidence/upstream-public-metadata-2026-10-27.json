@@ -64,6 +64,13 @@
     "scope": "公开首页及快照直接列出的 4 个 JS 文件；只检查可见文字/链接与许可关键词",
     "result": "未在上述页面与 JS 中发现原站应用的源码仓库或再分发许可；依赖库内部链接不计入",
     "baseline": "web/upstream-manifest.json 的 2026-10-24 构建；本次入口 JS/CSS 文件名已变化",
-    "limits": "关键词与公开页面检查不能证明授权不存在，也不证明功能发生变化"
+    "limits": "关键词与公开页面检查不能证明授权不存在，也不证明功能发生变化",
+    "buildComparison": {
+      "method": "与 .reference/2026-10-24T08-05-58.246Z/ 的同类 JS 逐字符比较，并比较中文界面文案集合",
+      "playerAndScore": "page 与 table 模块仅引用的构建文件名不同，其余字符一致",
+      "newVisibleText": "index 与 stats-page 模块新增支持一下及微信、支付宝收款相关文案",
+      "scopeDecision": "个人曲库与播放器范围不加入原站收款入口",
+      "limits": "尚未完整比较首页和统计模块的所有逻辑及 CSS；界面文案差异不能证明两个构建完全功能等价"
+    }
   }
 }
