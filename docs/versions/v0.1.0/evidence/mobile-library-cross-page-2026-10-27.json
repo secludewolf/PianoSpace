@@ -1,0 +1,32 @@
+{
+  "capturedAt": "2026-10-27T13:53:01Z",
+  "environment": "Windows, in-app browser, isolated http://127.0.0.1:4191 and .local/mobile-library-2026-10-27",
+  "method": "同一浏览器的两个独立页面顺序操作；先对第一页面应用 390x844 视口，再恢复桌面视口打开第二页面，最后关闭第二页面并将第一页面恢复为 390x844 后刷新。未使用实体手机。",
+  "steps": [
+    "390px 页面新建文件夹 手机视口验收，页面显示 0 首",
+    "第二个桌面页面打开相同曲库，立即看到 手机视口验收",
+    "桌面页面将该文件夹重命名为 桌面端已改名",
+    "390px 页面刷新后显示 桌面端已改名，documentElement.scrollWidth 与 innerWidth 均为 390"
+  ],
+  "apiReadback": {
+    "folderId": "b45f19e2-9a0a-4209-9a70-5fdeb8bc7582",
+    "folderName": "桌面端已改名",
+    "songs": 0,
+    "folders": 1
+  },
+  "screenshots": [
+    {
+      "file": "mobile-library-folder-2026-10-27.jpg",
+      "sha256": "6C6BD95C2CC44689981307D69352A16AB270B0C84EF9DD9AF96300F19B0559BB"
+    },
+    {
+      "file": "desktop-library-rename-2026-10-27.jpg",
+      "sha256": "65C293C529E7FB8897E3485A1D60B5028057F87ABBBF0688D82906BE29D859C2"
+    },
+    {
+      "file": "mobile-library-refresh-2026-10-27.jpg",
+      "sha256": "D1017BFC19214451BBED36B768356038B20C3FF8CD8E7726BAC8D9FF6968C58D"
+    }
+  ],
+  "limits": "证明两个网页和 390px 布局对同一本地服务写入与刷新读取一致；未证明真实触控、实体手机写入或不同浏览器同时发生冲突时的体验。"
+}
