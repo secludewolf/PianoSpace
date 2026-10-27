@@ -1,0 +1,69 @@
+{
+  "capturedAt": "2026-10-27T13:58:16.693Z",
+  "origin": "https://piano.cishoon.top",
+  "scope": "入口、manifest、service worker 及其直接列出的 JS/CSS；不含完整音色、字体、图标、乐谱和 API",
+  "entries": [
+    {
+      "path": "/",
+      "url": "https://piano.cishoon.top/",
+      "bytes": 1016,
+      "sha256": "8808184c8da815dbba0de437ff2e866b584a84f5bd96b4e5f0dc5d628da70008",
+      "contentType": "text/html"
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "url": "https://piano.cishoon.top/manifest.webmanifest",
+      "bytes": 515,
+      "sha256": "60683caa385b00acc5fb1fd2757b76054d47e1c588d5be6a03536d9eede77441",
+      "contentType": "application/manifest+json"
+    },
+    {
+      "path": "/sw.js",
+      "url": "https://piano.cishoon.top/sw.js",
+      "bytes": 2240,
+      "sha256": "813888cd164006005ee90031081a91901e07919340ddd727cc17b8bf09ef5d35",
+      "contentType": "application/javascript"
+    },
+    {
+      "path": "/assets/index-C8IY9kPv.js",
+      "url": "https://piano.cishoon.top/assets/index-C8IY9kPv.js",
+      "bytes": 334741,
+      "sha256": "f9e7889c0684e37f065193c40c23b98d3c0bce26e7f9f94a07a2bf997d5c576c",
+      "contentType": "application/javascript"
+    },
+    {
+      "path": "/assets/index-CK78vzsV.css",
+      "url": "https://piano.cishoon.top/assets/index-CK78vzsV.css",
+      "bytes": 30700,
+      "sha256": "185e2fa2b781557a4a735a3c58e5d19ea3edf8bc2b953d1880ef6f08584104f1",
+      "contentType": "text/css"
+    },
+    {
+      "path": "/assets/page-DOnkkVgL.js",
+      "url": "https://piano.cishoon.top/assets/page-DOnkkVgL.js",
+      "bytes": 91661,
+      "sha256": "149aad8f4fa61bd84527879e5ef4b1d6b3a74ae521a4941136dfe08770327e70",
+      "contentType": "application/javascript"
+    },
+    {
+      "path": "/assets/stats-page-CRwaUh_y.js",
+      "url": "https://piano.cishoon.top/assets/stats-page-CRwaUh_y.js",
+      "bytes": 2560,
+      "sha256": "4d65ffafaeaac870e2b7751c5d4b596e9d3d298646eb9ab65d1a26850c3acabf",
+      "contentType": "application/javascript"
+    },
+    {
+      "path": "/assets/table-Be0M-D6h.js",
+      "url": "https://piano.cishoon.top/assets/table-Be0M-D6h.js",
+      "bytes": 1410013,
+      "sha256": "bb968b57eba1057536ff1a65b6524a15e77e8c432b25b3cb0c13112ef3c0faf2",
+      "contentType": "application/javascript"
+    }
+  ],
+  "review": {
+    "scope": "公开首页及快照直接列出的 4 个 JS 文件；只检查可见文字/链接与许可关键词",
+    "result": "未在上述页面与 JS 中发现原站应用的源码仓库或再分发许可；依赖库内部链接不计入",
+    "baseline": "web/upstream-manifest.json 的 2026-10-24 构建；本次入口 JS/CSS 文件名已变化",
+    "limits": "关键词与公开页面检查不能证明授权不存在，也不证明功能发生变化"
+  }
+}
