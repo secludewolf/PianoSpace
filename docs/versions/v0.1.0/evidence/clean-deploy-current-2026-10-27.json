@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-10-27T22:23:38+08:00",
+  "sourceCommit": "6e07efeea2546d1d81273ab05d6cb1b7a2dc6d11",
+  "environment": "Windows 本机、Node.js 24.18.0、新建隔离目录 .local/release-audit-6e07efe",
+  "archive": {
+    "path": ".local/release-audit-6e07efe.zip",
+    "bytes": 6289421,
+    "sha256": "dd2045f262dba3fe9971e18109999824073658b834e50a17d4af028919ec1c7a"
+  },
+  "commands": {
+    "npm ci": "通过，安装 10 个包",
+    "npm run frontend:build": "通过",
+    "npm run assets:check": "通过，48 项",
+    "npm test": "通过，4 项",
+    "npm run docs:check": "通过，17 份 Markdown",
+    "npm run doctor": "通过，Node.js 和 Git 可用；Docker 为可选能力"
+  },
+  "service": {
+    "port": 4194,
+    "dataDir": ".local/audit-data",
+    "responses": [
+      { "path": "/", "status": 200, "bytes": 1026 },
+      { "path": "/api/songs", "status": 200, "bytes": 99 },
+      { "path": "/builtin/hanon-01.musicxml", "status": 200, "bytes": 132598 }
+    ],
+    "upload": {
+      "source": "test/fixtures/simple.musicxml（归档解压后的测试样本）",
+      "status": 201,
+      "songId": "c1402349-5c58-480f-b47c-5aa612d861fa",
+      "readbackPath": "/api/songs/c1402349-5c58-480f-b47c-5aa612d861fa",
+      "readbackStatus": 200,
+      "readbackBytes": 2677,
+      "readbackSha256": "8c96b1245565a034f5233f161d6813cd8bab1e3b266e017ba566567e013d0bd6",
+      "matchesArchiveFixture": true,
+      "songsAfterUpload": 1
+    },
+    "stopped": true
+  },
+  "browser": {
+    "title": "Release audit · 琴间 PianoSpace",
+    "scoreSvgVisible": true,
+    "playControlChangedToPause": true,
+    "screenshot": "clean-deploy-player-2026-10-27.jpg",
+    "screenshotSha256": "e9163459f50e495eea9bccca0ddeeded4764e48b1161fed2bc2e8748db717510"
+  },
+  "limits": "这是同一台 Windows 电脑上的全新目录与隔离曲库，不代表另一台全新机器；本轮未听辨扬声器输出，也未重新演练备份恢复和回退。"
+}
