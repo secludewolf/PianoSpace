@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-10-27T22:11:27+08:00",
+  "environment": "Windows 本机，Node.js 24.18.0，ChatGPT in-app browser，独立 4192 端口及隔离测试曲库",
+  "sample": {
+    "path": "test/fixtures/rhythm-repeats.musicxml",
+    "sha256": "242781cafd9559a6b704744ff13f15301efc9d1a5eca07cfc6d176ec981a4c7f",
+    "songId": "a229a1b1-3109-4622-9f82-b81d888511a6",
+    "uploadStatus": 201
+  },
+  "checks": [
+    {
+      "symbol": "附点",
+      "scorePosition": "第 1 小节，第 3 拍，右手 D5",
+      "observed": "解释卡显示附点四分音符占 1.5 拍；附点卡说明原时值增加一半，与 MusicXML 的 quarter、dot、duration=15120（divisions=10080）一致。",
+      "screenshot": "symbol-dot-2026-10-27.jpg",
+      "screenshotSha256": "dccd23ca07c9836c7adc024ac093d504ab5fc52ff6fb3c2eda5090996ac61e99"
+    },
+    {
+      "symbol": "三连音",
+      "scorePosition": "第 2 小节开头，右手八分音符组三连音",
+      "observed": "解释卡显示三个八分音符合占一拍、各占三分之一拍；对比卡两段播放按钮能切换，前一段随切换恢复为播放状态，后一段可停止。",
+      "screenshot": "symbol-triplet-2026-10-27.jpg",
+      "screenshotSha256": "74e63521d00ff56a06265f8c1a47de671ae99d152539288195fe370cc17a42af"
+    },
+    {
+      "symbol": "反复记号",
+      "scorePosition": "第 4 小节末尾",
+      "observed": "解释卡识别末尾反复号，并说明回到起始反复号再演奏一遍、第二遍到末尾后停止；与本谱的 forward/backward 标记一致。",
+      "screenshot": "symbol-repeat-2026-10-27.jpg",
+      "screenshotSha256": "2a5dad7dabb8ec94a2b8a85b579ec5ca0ea02ef8376ad7da583617e1fff6036b"
+    }
+  ],
+  "limits": "本次仅核对三类解释文本、位置与对比播放控件状态；未人工听辨这三张解释卡的对比音频，也未检查所有谱面符号。测试浏览器页及服务已关闭。"
+}
