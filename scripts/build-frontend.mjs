@@ -59,6 +59,15 @@ player = player.replace(playerImport,
 player = player.replace(playerTimeline, 'A=me(scoreForPlayback(k)),!A.events.length');
 player = player.replace(playerDim,
   'st=()=>{L.setDimmedStaves(ot.flatMap((e,t)=>j.show[e]?[]:[t]));reconcileCrossStaffDim(L,k,A.visuals,j.show)},ct=');
+function patchPlayer(before, after) {
+  if (player.split(before).length !== 2) throw new Error(`瀑布流适配点不存在或不唯一：${before}`);
+  player = player.replace(before, after);
+}
+patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`}');
+patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`}');
+// Named boundaries allow browser verification against the actual parser,
+// transport and renderers without creating a parallel playback engine.
+player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace');
 await writeFile('web/index.html', html);
@@ -70,7 +79,7 @@ let worker = await readFile('web/upstream/sw.js', 'utf8');
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
-  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js'];");
+  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js', '/assets/waterfall-player.js'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -85,7 +94,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/score-hands.js', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));
