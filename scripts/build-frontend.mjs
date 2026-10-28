@@ -65,11 +65,17 @@ function patchPlayer(before, after) {
 }
 patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`}');
 patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`}');
+patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
+patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
+patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);waterfallView?.update();let f=e;');
+patchPlayer('if(E)return Le;be.remove(),q();',
+  'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H()}});D.push(()=>waterfallView.destroy())}be.remove(),q();');
 // Named boundaries allow browser verification against the actual parser,
 // transport and renderers without creating a parallel playback engine.
 player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';
 await writeFile('web/assets/page-Do55fU4S.js', player);
-const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace');
+const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace')
+  .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"></head>');
 await writeFile('web/index.html', html);
 const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 'utf8'));
 manifest.name = '琴间 PianoSpace';
@@ -79,7 +85,7 @@ let worker = await readFile('web/upstream/sw.js', 'utf8');
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
-  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js', '/assets/waterfall-player.js'];");
+  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -94,7 +100,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));

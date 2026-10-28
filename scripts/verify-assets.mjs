@@ -20,7 +20,7 @@ for (const file of ['web/index.html', 'web/manifest.webmanifest', 'web/sw.js',
 }
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));

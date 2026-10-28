@@ -1,0 +1,112 @@
+import { j as audioNow } from './index-CP54DnDJ.js';
+import { readPlayerFrame, readScoreSystem } from './waterfall-player.js';
+import { projectWindow, keyboardRange } from './waterfall-model.js';
+
+const colors = { L: '#2dd4a8', R: '#f5a623' };
+const modes = [['sheet', '谱面'], ['combined', '三段同屏'], ['waterfall', '瀑布流']];
+
+export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timeline, songKey,
+  transport, keyboard, getRenderer, getShown, restoreRange, onLayout }) {
+  const key = `pianospace.waterfall.view.v1:${songKey}`;
+  let mode = 'sheet';
+  try { const saved = localStorage.getItem(key); if (modes.some(([id]) => id === saved)) mode = saved; } catch {}
+  const switcher = document.createElement('div');
+  switcher.className = 'waterfall-switch'; switcher.setAttribute('aria-label', '观看布局');
+  const buttons = modes.map(([id, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = label;
+    button.addEventListener('click', () => setLayout(id));
+    switcher.append(button); return button;
+  });
+  toolbar.append(switcher);
+  const region = document.createElement('section'); region.className = 'waterfall-region';
+  region.setAttribute('aria-label', '音符瀑布流，预览 4 个四分拍');
+  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
+  const status = document.createElement('div'); status.className = 'waterfall-status';
+  status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
+  region.append(canvas, status); root.insertBefore(region, keyboardWrap);
+  const hint = document.createElement('button'); hint.className = 'waterfall-landscape';
+  hint.textContent = '横屏观看更清晰 · 关闭'; hint.type = 'button';
+  hint.addEventListener('click', () => hint.remove()); region.append(hint);
+  const ctx = canvas.getContext('2d');
+  const fixedRange = keyboardRange(timeline);
+  let w = 0, h = 0, systemSignature = '', lastStatus = '';
+  const observer = new ResizeObserver(() => { w = 0; systemSignature = ''; });
+  observer.observe(region);
+
+  function setLayout(next) {
+    mode = next; root.dataset.waterfall = mode;
+    buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(modes[index][0] === mode)));
+    region.hidden = mode === 'sheet';
+    if (mode !== 'combined') scoreWrap.style.minHeight = '';
+    if (mode === 'sheet') restoreRange(); else keyboard.setRange(...fixedRange);
+    try { localStorage.setItem(key, mode); } catch {}
+    systemSignature = ''; w = 0; onLayout();
+  }
+
+  function update() {
+    if (mode === 'sheet') return;
+    if (keyboard.lo !== fixedRange[0] || keyboard.hi !== fixedRange[1]) keyboard.setRange(...fixedRange);
+    const renderer = getRenderer();
+    const frame = readPlayerFrame(transport, audioNow(), getShown());
+    const instance = timeline.instances.findLast(item => item.start <= frame.position);
+    const system = instance && readScoreSystem(renderer, instance.measure);
+    if (mode === 'combined' && system) {
+      scoreWrap.style.minHeight = `${Math.max(140, system.bottom - system.top + 64)}px`;
+      const signature = `${system.index}:${system.top}:${system.bottom}:${scoreWrap.clientHeight}`;
+      if (signature !== systemSignature || renderer.scroller.scrollTop !== Math.max(0, system.top - 32)) {
+        renderer.scroller.scrollTop = Math.max(0, system.top - 32);
+        systemSignature = signature;
+      }
+    }
+    const rect = region.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    if (!rect.width || !rect.height) return;
+    if (w !== rect.width || h !== rect.height || canvas.width !== Math.round(rect.width * dpr)) {
+      w = rect.width; h = rect.height;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      keyboard.resize();
+    }
+    const projection = projectWindow(timeline, frame);
+    ctx.fillStyle = '#24292d'; ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 1;
+    for (const geometry of keyboard.geom.values()) {
+      ctx.strokeStyle = geometry.black ? '#ffffff08' : '#ffffff18';
+      ctx.beginPath(); ctx.moveTo(geometry.x, 0); ctx.lineTo(geometry.x, h); ctx.stroke();
+    }
+    const y = distance => h - distance * h / 4;
+    for (const tick of projection.grid) {
+      ctx.strokeStyle = tick.accent ? '#ffffff38' : '#ffffff12';
+      ctx.beginPath(); ctx.moveTo(0, y(tick.distance)); ctx.lineTo(w, y(tick.distance)); ctx.stroke();
+    }
+    const down = new Map();
+    for (const note of projection.notes) {
+      const geometry = keyboard.geom.get(note.midi); if (!geometry) continue;
+      const otherHand = projection.notes.some(other => other.hand !== note.hand && other.midi === note.midi &&
+        Math.min(other.endDistance, note.endDistance) > Math.max(other.startDistance, note.startDistance));
+      const width = geometry.w / (otherHand ? 2 : 1);
+      const x = geometry.x + (otherHand && note.hand === 'R' ? width : 0);
+      const top = Math.max(0, y(note.endDistance)), bottom = Math.min(h, y(note.startDistance));
+      if (bottom <= top) continue;
+      ctx.fillStyle = colors[note.hand];
+      ctx.beginPath(); ctx.roundRect(x + 1, top, Math.max(1, width - 2), bottom - top, 3); ctx.fill();
+      if (note.startDistance <= 0 && note.endDistance > 0 && !['countIn', 'loopGap', 'ended'].includes(frame.phase)) {
+        const hands = down.get(note.midi) ?? {}; hands[note.hand] = ''; down.set(note.midi, hands);
+      }
+    }
+    for (const boundary of projection.boundaries) {
+      ctx.fillStyle = '#dce5e9'; ctx.font = '12px sans-serif';
+      ctx.fillText(boundary.kind === 'loop' ? '↩ 循环' : '↩ 反复', 12, Math.max(16, y(boundary.distance) - 4));
+    }
+    ctx.fillStyle = '#dce5e9'; ctx.font = '12px sans-serif'; ctx.fillText('发声线', 10, h - 7);
+    ctx.fillStyle = '#dce5e9'; ctx.fillRect(0, h - 2, w, 2);
+    keyboard.update({ down, next: new Map() });
+    const text = frame.phase === 'ended' ? '播放结束' : frame.phase === 'countIn' ? `预备拍 ${frame.countdown}` :
+      frame.phase === 'loopGap' ? `循环空拍 ${frame.countdown}` : '预览 4 个四分拍';
+    if (lastStatus !== text) { status.textContent = text; lastStatus = text; }
+  }
+  setLayout(mode);
+  return { update, get mode() { return mode; }, destroy() {
+    observer.disconnect(); region.remove(); switcher.remove(); delete root.dataset.waterfall;
+  } };
+}

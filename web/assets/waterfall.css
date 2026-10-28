@@ -1,0 +1,19 @@
+.waterfall-switch{display:flex;gap:2px;background:#ecebe7;border-radius:9px;padding:3px;flex:none}
+.waterfall-switch button{font:inherit;font-size:13px;padding:8px 12px;border:0;border-radius:7px;background:transparent;cursor:pointer;color:#333}
+.waterfall-switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002}
+.waterfall-region{position:relative;min-height:180px;flex:1;background:#24292d;overflow:hidden}
+.waterfall-region[hidden]{display:none}
+.waterfall-region canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.waterfall-status{position:absolute;top:10px;left:12px;color:#e5ebee;background:#24292ddd;padding:4px 8px;border-radius:4px;font-size:12px;pointer-events:none}
+.player[data-waterfall=combined],.player[data-waterfall=waterfall]{overflow:auto;min-height:500px}
+.player[data-waterfall=combined]>.controls,.player[data-waterfall=waterfall]>.controls{order:-2}
+.player[data-waterfall=combined]>.topbar,.player[data-waterfall=waterfall]>.topbar{order:-4}
+.player[data-waterfall=combined]>.progress-wrap,.player[data-waterfall=waterfall]>.progress-wrap{order:-3}
+.player[data-waterfall=combined]>.score-wrap{flex:0 0 30%;min-height:140px}
+.player[data-waterfall=combined] .score-scroller{scroll-behavior:auto;overflow:hidden}
+.player[data-waterfall=waterfall]>.score-wrap{position:absolute;left:0;right:0;height:0;min-height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.player[data-waterfall=combined]>.kb-wrap,.player[data-waterfall=waterfall]>.kb-wrap{display:block!important;flex:0 0 20%;min-height:100px;max-height:180px}
+.player[data-waterfall=combined] .explain-btn{display:initial}
+.player[data-waterfall=waterfall] .explain-btn{display:none}
+.waterfall-landscape{display:none}
+@media(max-width:767px){.player[data-waterfall]>.topbar{height:auto;min-height:56px;flex-wrap:wrap}.waterfall-switch{margin-left:auto}.waterfall-switch button{min-height:44px;padding:7px}.player[data-waterfall=combined]>.controls,.player[data-waterfall=waterfall]>.controls{flex-wrap:wrap}.player[data-waterfall=combined] .speeds,.player[data-waterfall=waterfall] .speeds{display:none}.waterfall-landscape{display:block;position:absolute;right:8px;top:8px;background:#39434a;color:white;border:0;border-radius:5px;padding:10px;cursor:pointer}}
