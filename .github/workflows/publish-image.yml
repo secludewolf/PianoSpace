@@ -1,0 +1,46 @@
+name: Publish Docker image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v0.1.0
+      - name: Verify release version
+        run: |
+          test "$(node -p "require('./package.json').version")" = "0.1.0"
+          test "$(git tag --points-at HEAD)" = "v0.1.0"
+      - name: Build image
+        run: docker build -t leelurker/pianospace:0.1.0 .
+      - name: Verify container
+        run: |
+          set -e
+          docker run -d --name pianospace-check -p 127.0.0.1:4173:4173 leelurker/pianospace:0.1.0
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/api/songs > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/
+          curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/api/songs
+          curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/builtin/hanon-01.musicxml
+      - name: Verify public Docker Hub repository
+        run: |
+          curl --fail --silent --show-error https://hub.docker.com/v2/repositories/leelurker/pianospace/ | jq -e '.is_private == false'
+      - name: Log in to Docker Hub
+        env:
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          test -n "$DOCKERHUB_TOKEN"
+          printf '%s' "$DOCKERHUB_TOKEN" | docker login -u leelurker --password-stdin
+      - name: Publish 0.1.0
+        run: docker push leelurker/pianospace:0.1.0
+      - name: Verify public pull
+        run: |
+          docker logout
+          docker manifest inspect leelurker/pianospace:0.1.0 > /dev/null

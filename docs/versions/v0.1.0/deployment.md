@@ -20,6 +20,21 @@ npm.cmd start
 
 按 `Ctrl+C` 停止。启动会在 `data/piano.sqlite` 和 `data/scores/` 保存曲库。端口占用时临时设置 `$env:PIANO_PORT='4176'` 再启动。
 
+### Docker 镜像 0.1.0
+
+镜像目标 `leelurker/pianospace:0.1.0` 使用 Node.js 24 Linux 基础镜像，包含当前提交的 `server/`、`web/`、运行依赖及资源来源/许可声明。镜像不包含 `data/`、用户曲谱、备份和原站原始快照。镜像按用户选择公开发布；原站应用和部分素材的再分发许可仍待核实，见[资源声明](../../resource-use.md)。
+
+从 Docker Hub 拉取并启动：
+
+```powershell
+docker pull leelurker/pianospace:0.1.0
+docker compose -f compose.release.yaml up -d
+```
+
+`http://127.0.0.1:4173/` 为本机入口。容器默认监听 `0.0.0.0:4173`，端口映射允许同网设备通过主机 IP 访问；没有账号鉴权，须由主机防火墙限定受信任局域网。`pianospace-data` 是 Docker 管理的持久卷，与原生 `data/` 分开。容器重启仍使用原卷；停止运行 `docker compose -f compose.release.yaml down`，再次启动运行 `docker compose -f compose.release.yaml up -d`。更新镜像前先备份卷中的数据库与曲谱；当前不提供原生曲库到 Docker 卷的自动迁移。
+
+仓库维护者在 GitHub Actions 中配置 `DOCKERHUB_TOKEN` 仓库密钥，再手动运行 `Publish Docker image` 工作流。工作流检出 Git 标签 `v0.1.0`，核对 `package.json` 为 `0.1.0`、构建镜像、启动并检查页面/API/内置曲谱，再推送 `0.1.0` 标签。镜像发布后须检查工作流结果和公开拉取结果，并验证曲谱持久化。
+
 局域网访问示例：
 
 ```powershell

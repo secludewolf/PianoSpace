@@ -8,6 +8,17 @@
 
 首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
 
+## Docker 镜像
+
+v0.1.0 镜像目标为 Docker Hub：`leelurker/pianospace:0.1.0`。发布后运行：
+
+```powershell
+docker pull leelurker/pianospace:0.1.0
+docker compose -f compose.release.yaml up -d
+```
+
+本机访问 `http://127.0.0.1:4173/`。容器监听所有容器网卡，端口映射同时在主机网卡开放；仅在受信任局域网使用，并由 Windows 防火墙限制访问。曲库保存在 Docker 卷 `pianospace-data`，不会随容器重建丢失；它与原生启动的 `data/` 是两份独立曲库。停止服务运行 `docker compose -f compose.release.yaml down`。镜像内容和发布、更新方式见[部署文档](docs/versions/v0.1.0/deployment.md)。
+
 ## 启动
 
 需要 Node.js 24.x。在项目目录执行：
