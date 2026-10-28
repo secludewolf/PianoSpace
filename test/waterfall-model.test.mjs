@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { projectWindow, keyboardRange } from '../web/assets/waterfall-model.js';
+
+const timeline = { minMidi: 60, maxMidi: 62, total: 8,
+  tempo: [{ beat: 0, bpm: 120 }], ticks: [{ beat: 0, accent: true }],
+  instances: [{ start: 0, length: 4, measure: 0, beats: 4, beatType: 4 },
+    { start: 4, length: 4, measure: 0, beats: 4, beatType: 4 }],
+  events: [{ midi: 60, hand: 'R', start: 0, end: 2 },
+    { midi: 48, hand: 'L', start: 0, end: 1 },
+    { midi: 62, hand: 'R', start: 2, end: 3 }] };
+const frame = { phase: 'paused', position: 0, currentSpeed: 1,
+  waitingSeconds: 0, showHands: { L: true, R: true }, loop: null };
+
+test('chords arrive together, sustained notes cross the line and rest remains empty', () => {
+  const result = projectWindow(timeline, { ...frame, position: .5 });
+  assert.equal(result.notes[0].startDistance, -.5);
+  assert.equal(result.notes[1].startDistance, -.5);
+  assert.equal(result.notes[0].endDistance, 1.5);
+  assert.equal(result.notes[2].endDistance, 2.5);
+  assert.deepEqual(result.boundaries, [{ kind: 'repeat', distance: 3.5 }]);
+});
+
+test('short loops repeat within four beats and clip sustained notes at B', () => {
+  const result = projectWindow(timeline, { ...frame, loop: { a: 0, b: 1 } });
+  assert.equal(result.spans.length, 4);
+  assert.equal(result.notes.length, 8);
+  assert.equal(result.notes[0].endDistance, 1);
+  assert.equal(new Set(result.notes.map(note => note.id)).size, 8);
+});
+
+test('loop does not retrigger notes that began before A', () => {
+  const result = projectWindow(timeline, { ...frame, position: 1, loop: { a: 1, b: 2 } });
+  assert.equal(result.notes.length, 1);
+});
+
+test('waiting uses the entry tempo and speed; hidden hands do not change range', () => {
+  const result = projectWindow(timeline, { ...frame, waitingSeconds: 1,
+    currentSpeed: .5, showHands: { L: false, R: true } });
+  assert.equal(result.spans[0].windowEnd, 1);
+  assert.equal(result.notes[0].startDistance, 1);
+  assert.ok(result.notes.every(note => note.hand === 'R'));
+  const [lo, hi] = keyboardRange(timeline);
+  assert.ok(hi - lo >= 12 && lo < 60 && hi > 62);
+  assert.equal(projectWindow(timeline, { ...frame, phase: 'ended' }).notes.length, 0);
+});

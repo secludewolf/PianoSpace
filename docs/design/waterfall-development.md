@@ -4,6 +4,8 @@
 
 产品依据：[功能与 UI 设计](waterfall-view.md)。配套文档：[技术与接口](waterfall-technical.md)、[验收矩阵](waterfall-acceptance.md)。这些文档共同构成开发输入，不能以文档检查通过替代功能验收。
 
+实现过程与限制见[开发验证记录](waterfall-verification.md)。当前已有只读边界及预览模型代码；W1 动态边界未完全验证，W2 尚未达到工作包完成条件，界面待接入。
+
 ## 开发决策
 
 - 沿用现有 JavaScript、Canvas 2D、谱面渲染与播放器；不增加框架、依赖或后端接口，不重写音乐解析。
