@@ -1,12 +1,12 @@
 # 阶段记录
 
-## 2026-10-28：Docker 镜像 0.1.0 发布准备
+## 2026-10-28：Docker 镜像 0.1.0 发布
 
 目标：按用户指定的 Docker Hub `secludewolf/pianospace:0.1.0` 发布可在 Windows Docker Desktop 和局域网运行的容器镜像。
 
-已准备：Node.js 24 容器构建、独立持久卷的 Compose 配置、从 `v0.1.0` Git 标签构建并在推送前检查页面/API/内置曲谱的手动发布工作流。镜像仅复制运行依赖、服务端、网页资源与来源/许可声明，不复制用户曲谱和备份。
+已交付：Node.js 24 容器镜像、独立持久卷的 Compose 配置、从 `v0.1.0` Git 标签构建并在推送前检查页面/API/内置曲谱的手动发布工作流。镜像仅复制运行依赖、服务端、网页资源与来源/许可声明，不复制用户曲谱和备份。
 
-验证：`npm.cmd test` 4 项、`assets:check` 48 项、`docs:check` 18 份、`doctor` 与 `docker compose config` 通过。本机从 Docker Hub 拉取 `node:24-bookworm-slim` 时匿名令牌端点连接超时；GitHub Actions [运行 40694533274](https://github.com/secludewolf/PianoSpace/actions/runs/40694533274) 已成功构建镜像并启动容器，页面、曲库 API 和内置曲谱检查通过。此前目标 `leelurker/pianospace` 不存在；用户现已在 Docker Hub 建立公开的 `secludewolf/pianospace`，项目发布地址和登录账号已同步改为 `secludewolf`。下一步配置 `DOCKERHUB_TOKEN` 仓库密钥、重跑工作流并核对推送、公开拉取及数据持久化。原站部分资源的再分发许可仍未核实，公开镜像是用户本轮明确选择的发布方式。
+验证：`npm.cmd test` 4 项、`assets:check` 48 项、`docs:check` 18 份、`doctor` 与 `docker compose config` 通过。[发布工作流 40696129707](https://github.com/secludewolf/PianoSpace/actions/runs/40696129707) 从 `v0.1.0` 构建镜像，容器首页、曲库 API 与内置曲谱请求通过，推送和无凭据公开拉取检查通过。Docker Hub 标签 API 报告 `0.1.0` 为 active，摘要为 `sha256:6758e5e4a0d397049bb90cb7f8398265226022a52f497a793cc6a6b388909353`。本机 Docker Hub 匿名令牌端点曾超时，未在本机拉取镜像验证；独立卷的曲库写入持久化尚未实测。原站部分资源的再分发许可仍未核实，公开镜像是用户本轮明确选择的发布方式。后续可在目标 Windows Docker Desktop 上验证数据卷重启读取，并继续核查资源授权。
 
 ## 2026-10-28：v0.1.0 本地复刻交付
 

@@ -22,7 +22,7 @@ npm.cmd start
 
 ### Docker 镜像 0.1.0
 
-镜像目标 `secludewolf/pianospace:0.1.0` 使用 Node.js 24 Linux 基础镜像，包含当前提交的 `server/`、`web/`、运行依赖及资源来源/许可声明。镜像不包含 `data/`、用户曲谱、备份和原站原始快照。镜像按用户选择公开发布；原站应用和部分素材的再分发许可仍待核实，见[资源声明](../../resource-use.md)。
+镜像 `secludewolf/pianospace:0.1.0` 使用 Node.js 24 Linux 基础镜像，包含 `v0.1.0` 标签的 `server/`、`web/`、运行依赖及资源来源/许可声明。镜像不包含 `data/`、用户曲谱、备份和原站原始快照。镜像已公开发布；原站应用和部分素材的再分发许可仍待核实，见[资源声明](../../resource-use.md)。
 
 从 Docker Hub 拉取并启动：
 

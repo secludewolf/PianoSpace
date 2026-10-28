@@ -10,7 +10,7 @@
 
 ## Docker 镜像
 
-v0.1.0 镜像目标为 Docker Hub：`secludewolf/pianospace:0.1.0`。发布后运行：
+v0.1.0 镜像已发布至 [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)：`secludewolf/pianospace:0.1.0`。运行：
 
 ```powershell
 docker pull secludewolf/pianospace:0.1.0
