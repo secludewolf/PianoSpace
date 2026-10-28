@@ -56,6 +56,7 @@ npm.cmd run docs:check
 ## 文档入口
 
 - [瀑布流功能与 UI 设计（尚未开发）](docs/design/waterfall-view.md)
+- [瀑布流开发计划、技术与验收准备](docs/design/waterfall-development.md)
 - [协作与变更规则](AGENTS.md)
 - [参考站分析与证据边界](docs/reference-analysis.md)
 - [第三方代码与素材台账](docs/third-party.md)
