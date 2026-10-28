@@ -6,7 +6,7 @@
 
 已准备：Node.js 24 容器构建、独立持久卷的 Compose 配置、从 `v0.1.0` Git 标签构建并在推送前检查页面/API/内置曲谱的手动发布工作流。镜像仅复制运行依赖、服务端、网页资源与来源/许可声明，不复制用户曲谱和备份。
 
-验证：`npm.cmd test` 4 项、`assets:check` 48 项、`docs:check` 18 份、`doctor` 与 `docker compose config` 通过。本机 Docker 引擎已启动，但从 Docker Hub 拉取 `node:24-bookworm-slim` 时匿名令牌端点连接超时，尚未完成本机构建与容器运行检查。下一步在 GitHub Actions 完成构建与运行验证，取得 Docker Hub 公开仓库和发布密钥后推送，再做公开拉取及数据持久化验收。原站部分资源的再分发许可仍未核实，公开镜像是用户本轮明确选择的发布方式。
+验证：`npm.cmd test` 4 项、`assets:check` 48 项、`docs:check` 18 份、`doctor` 与 `docker compose config` 通过。本机从 Docker Hub 拉取 `node:24-bookworm-slim` 时匿名令牌端点连接超时；GitHub Actions [运行 40694533274](https://github.com/secludewolf/PianoSpace/actions/runs/40694533274) 已成功构建镜像并启动容器，页面、曲库 API 和内置曲谱检查通过。发布停在公开仓库检查：`leelurker/pianospace` 返回 404，`DOCKERHUB_TOKEN` 仓库密钥也尚未配置。下一步创建公开仓库并配置密钥，重跑工作流后核对推送、公开拉取及数据持久化。原站部分资源的再分发许可仍未核实，公开镜像是用户本轮明确选择的发布方式。
 
 ## 2026-10-28：v0.1.0 本地复刻交付
 
