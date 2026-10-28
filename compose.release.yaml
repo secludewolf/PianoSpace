@@ -1,6 +1,6 @@
 services:
   app:
-    image: leelurker/pianospace:0.1.0
+    image: secludewolf/pianospace:0.1.0
     ports:
       - "4173:4173"
     volumes:

@@ -10,10 +10,10 @@
 
 ## Docker 镜像
 
-v0.1.0 镜像目标为 Docker Hub：`leelurker/pianospace:0.1.0`。发布后运行：
+v0.1.0 镜像目标为 Docker Hub：`secludewolf/pianospace:0.1.0`。发布后运行：
 
 ```powershell
-docker pull leelurker/pianospace:0.1.0
+docker pull secludewolf/pianospace:0.1.0
 docker compose -f compose.release.yaml up -d
 ```
 
