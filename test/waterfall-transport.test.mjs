@@ -47,7 +47,9 @@ test('real transport count-in, loop gap and acceleration retain the display phas
   player.setSpeed(.75);
   assert.equal(readPlayerFrame(player, 5.1, { L: true, R: true }).phase, 'loopGap');
   player.pause();
-  assert.equal(readPlayerFrame(player, 5.1, { L: true, R: true }).phase, 'paused');
+  const paused = readPlayerFrame(player, 5.1, { L: true, R: true });
+  assert.equal(paused.phase, 'paused');
+  assert.equal(readPlayerFrame(player, 50, { L: true, R: true }).waitingSeconds, paused.waitingSeconds);
   player.dispose();
 });
 
@@ -58,8 +60,13 @@ test('real transport seek preserves playback and replaces obsolete segments', as
   assert.equal(player.state, 'playing');
   assert.equal(player.segs.length, 1);
   assert.equal(player.segs[0].anchorBeat, 4);
+  player.setSpeed(1.25);
+  assert.equal(readPlayerFrame(player, .3, { L: true, R: true }).entryBeat, 4);
   player.pause();
   assert.equal(player.state, 'stopped');
   assert.ok(player.position >= 4);
+  assert.equal(readPlayerFrame(player, 9, { L: true, R: true }).entryBeat, 4);
+  player.seek(2);
+  assert.equal(readPlayerFrame(player, 9, { L: true, R: true }).entryBeat, undefined);
   player.dispose();
 });

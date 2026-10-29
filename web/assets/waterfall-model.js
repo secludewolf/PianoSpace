@@ -57,7 +57,7 @@ export function previewSpans(timeline, frame, horizon = 4) {
     if (end > source + EPS) {
       spans.push({ kind: 'music', sourceStart: source, sourceEnd: end,
         windowStart: distance, windowEnd: distance + end - source,
-        boundary, fresh, speed });
+        boundary, fresh, speed, entryBeat: fresh ? source : frame.entryBeat });
       distance += end - source;
     }
     if (!loop || distance >= horizon - EPS) break;
@@ -83,6 +83,7 @@ export function projectWindow(timeline, frame, horizon = 4) {
     for (const [index, event] of timeline.events.entries()) {
       if (event.start >= span.sourceEnd) break;
       if (event.end <= span.sourceStart || !frame.showHands[event.hand]) continue;
+      if (span.entryBeat !== undefined && event.start < span.entryBeat - EPS) continue;
       if (span.fresh && event.start < span.sourceStart - EPS) continue;
       const onsetOffset = (event.arpIndex || 0) * .03 / Math.sqrt(span.speed)
         * tempoAt(timeline, event.start) * span.speed / 60;

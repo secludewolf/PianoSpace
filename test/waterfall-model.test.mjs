@@ -41,6 +41,13 @@ test('loop does not retrigger notes that began before A', () => {
   assert.equal(result.notes.length, 1);
 });
 
+test('entry floor persists after a loop gap or seek, including a speed segment', () => {
+  const result = projectWindow(timeline, { ...frame, phase: 'playing', position: 1.5,
+    entryBeat: 1, currentSpeed: 1.25 });
+  assert.ok(result.notes.every(note => note.midi !== 60));
+  assert.ok(result.notes.some(note => note.midi === 62));
+});
+
 test('waiting at loop A does not preview pre-A sustained notes as retriggered', () => {
   const result = projectWindow(timeline, { ...frame, phase: 'loopGap', position: 1,
     waitingSeconds: .25, loop: { a: 1, b: 2 }, loopGap: true });

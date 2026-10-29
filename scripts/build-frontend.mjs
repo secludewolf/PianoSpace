@@ -63,8 +63,11 @@ function patchPlayer(before, after) {
   if (player.split(before).length !== 2) throw new Error(`瀑布流适配点不存在或不唯一：${before}`);
   player = player.replace(before, after);
 }
-patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`}');
-patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`}');
+patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`,entryBeat:e}');
+patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`,entryBeat:this.loop.a}');
+patchPlayer('anchorBeat:n,speed:e,waiting:!1}', 'anchorBeat:n,speed:e,waiting:!1,entryBeat:this.segAt(t).entryBeat}');
+patchPlayer('this.pos=this.beatAt(y()).beat,this.stopTimer()', 'this.pausedDisplayTime=y(),this.pausedDisplaySegment={...this.segAt(this.pausedDisplayTime)},this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer()');
+patchPlayer('else this.pos=e}', 'else this.pausedDisplaySegment=null,this.pos=e}');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
