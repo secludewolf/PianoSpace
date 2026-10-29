@@ -1,6 +1,8 @@
 # PianoSpace v0.2.0
 
-日期：2026-10-30。状态：用户已验收通过并允许发布，正在发布验证。版本基于功能提交 `1abcb23`，本次发布准备不改音乐调度与数据库结构。
+日期：2026-10-30。状态：已发布。用户已验收通过并允许发布；功能提交 `1abcb23`，应用标签 `v0.2.0` 对应提交 `34473b5`，本次发布不改音乐调度与数据库结构。
+
+[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.2.0) · [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace/tags) · [发布验证工作流](https://github.com/secludewolf/PianoSpace/actions/runs/40914820858) · [结构化证据](publish-evidence.json)
 
 ## 新增与修复
 
@@ -31,7 +33,9 @@ docker compose -f compose.release.yaml up -d
 
 ## 验证与边界
 
-本机发布前运行 19 项测试、前端构建、48 项资源校验及文档检查。发布工作流额外核对版本与标签、重建产物一致性、镜像启动、页面/API/内置谱/瀑布流资源、样例上传及容器重启后文件一致性，并在登出 Docker Hub 后匿名拉取再启动验证。实际运行链接与镜像摘要在发布完成后追加。
+本机发布前运行 19 项测试、前端构建、48 项资源校验及文档检查。成功工作流 `40914820858` 额外核对版本与标签、重建产物一致性、镜像启动、页面/API/内置谱/瀑布流资源、样例上传及容器重启后文件一致性，并在登出 Docker Hub 后匿名拉取再启动验证，全部通过。本机 Docker 服务未启动，容器验证在 GitHub Actions 的 Linux runner 执行，没有升级本机运行数据。
+
+`0.2.0` 镜像摘要：`sha256:8fc7c31db4951d130065a5aff91ce53b7ff3f546a1e16abdf657110d7fc75cca`。Docker Hub 公开标签接口再次确认存在，平台 linux/amd64。`0.1.0` 摘要仍为 `sha256:6758e5e4a0d397049bb90cb7f8398265226022a52f497a793cc6a6b388909353`，与发布前一致。
 
 首次工作流 [40914479022](https://github.com/secludewolf/PianoSpace/actions/runs/40914479022) 在容器上传检查因测试请求漏传 title 返回 400，镜像尚未推送；已补齐工作流请求后重跑，不改应用代码或移动 v0.2.0 标签。
 

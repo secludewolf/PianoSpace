@@ -1,0 +1,155 @@
+{
+  "date": "2026-10-30",
+  "applicationCommit": "34473b51ce93ceaf330d145a3261b4122fc815b3",
+  "release": {
+    "isDraft": false,
+    "isPrerelease": false,
+    "publishedAt": "2026-10-29T16:47:40Z",
+    "tagName": "v0.2.0",
+    "url": "https://github.com/secludewolf/PianoSpace/releases/tag/v0.2.0"
+  },
+  "workflow": {
+    "conclusion": "success",
+    "headSha": "9098f8edbff64047df4ac676b82180a63151c13b",
+    "jobs": [
+      {
+        "completedAt": "2026-10-29T16:46:56Z",
+        "conclusion": "success",
+        "databaseId": 123592128689,
+        "name": "publish",
+        "startedAt": "2026-10-29T16:46:19Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-10-29T16:46:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-10-29T16:46:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:22Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-10-29T16:46:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:22Z",
+            "conclusion": "success",
+            "name": "Verify release version",
+            "number": 3,
+            "startedAt": "2026-10-29T16:46:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:23Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 4,
+            "startedAt": "2026-10-29T16:46:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:26Z",
+            "conclusion": "success",
+            "name": "Verify application",
+            "number": 5,
+            "startedAt": "2026-10-29T16:46:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:34Z",
+            "conclusion": "success",
+            "name": "Build image",
+            "number": 6,
+            "startedAt": "2026-10-29T16:46:26Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:47Z",
+            "conclusion": "success",
+            "name": "Verify container",
+            "number": 7,
+            "startedAt": "2026-10-29T16:46:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:47Z",
+            "conclusion": "success",
+            "name": "Verify public Docker Hub repository",
+            "number": 8,
+            "startedAt": "2026-10-29T16:46:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:47Z",
+            "conclusion": "success",
+            "name": "Log in to Docker Hub",
+            "number": 9,
+            "startedAt": "2026-10-29T16:46:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:52Z",
+            "conclusion": "success",
+            "name": "Publish 0.2.0",
+            "number": 10,
+            "startedAt": "2026-10-29T16:46:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:54Z",
+            "conclusion": "success",
+            "name": "Verify public pull",
+            "number": 11,
+            "startedAt": "2026-10-29T16:46:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:54Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 21,
+            "startedAt": "2026-10-29T16:46:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:55Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 22,
+            "startedAt": "2026-10-29T16:46:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-10-29T16:46:55Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-10-29T16:46:55Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/secludewolf/PianoSpace/actions/runs/40914820858/job/123592128689"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/secludewolf/PianoSpace/actions/runs/40914820858"
+  },
+  "image": {
+    "name": "secludewolf/pianospace:0.2.0",
+    "digest": "sha256:8fc7c31db4951d130065a5aff91ce53b7ff3f546a1e16abdf657110d7fc75cca",
+    "platforms": [
+      "linux/amd64"
+    ],
+    "lastUpdated": "2026-10-29T16:46:51.653281Z"
+  },
+  "previousImage": {
+    "name": "secludewolf/pianospace:0.1.0",
+    "digest": "sha256:6758e5e4a0d397049bb90cb7f8398265226022a52f497a793cc6a6b388909353",
+    "unchanged": true
+  }
+}
