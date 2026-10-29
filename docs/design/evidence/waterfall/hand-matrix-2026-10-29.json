@@ -1,0 +1,113 @@
+[
+  {
+    "step": "both shown",
+    "position": 4.286,
+    "sound": {
+      "R": true,
+      "L": true
+    },
+    "down": [
+      [
+        48,
+        {
+          "L": ""
+        }
+      ],
+      [
+        77,
+        {
+          "R": ""
+        }
+      ]
+    ],
+    "range": [
+      45,
+      86
+    ]
+  },
+  {
+    "step": "right muted, hints retained",
+    "position": 4.286,
+    "sound": {
+      "R": false,
+      "L": true
+    },
+    "down": [
+      [
+        48,
+        {
+          "L": ""
+        }
+      ],
+      [
+        77,
+        {
+          "R": ""
+        }
+      ]
+    ],
+    "range": [
+      45,
+      86
+    ]
+  },
+  {
+    "step": "right hidden",
+    "position": 4.286,
+    "sound": {
+      "R": false,
+      "L": true
+    },
+    "down": [
+      [
+        48,
+        {
+          "L": ""
+        }
+      ]
+    ],
+    "range": [
+      45,
+      86
+    ]
+  },
+  {
+    "step": "both hidden",
+    "position": 4.286,
+    "sound": {
+      "R": false,
+      "L": true
+    },
+    "down": [],
+    "range": [
+      45,
+      86
+    ]
+  },
+  {
+    "step": "restored",
+    "position": 4.286,
+    "sound": {
+      "R": true,
+      "L": true
+    },
+    "down": [
+      [
+        48,
+        {
+          "L": ""
+        }
+      ],
+      [
+        77,
+        {
+          "R": ""
+        }
+      ]
+    ],
+    "range": [
+      45,
+      86
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "label": "desktop-final",
+    "viewport": [
+      1440,
+      900,
+      1
+    ],
+    "scrollWidth": 1440,
+    "rendererWidth": 1440,
+    "scoreWidth": 1440,
+    "buttons": [
+      [
+        "谱面",
+        50,
+        44
+      ],
+      [
+        "三段同屏",
+        76,
+        44
+      ],
+      [
+        "瀑布流",
+        63,
+        44
+      ]
+    ],
+    "canvas": [
+      {
+        "width": 1440,
+        "cssWidth": 1440,
+        "x": 0
+      },
+      {
+        "width": 1440,
+        "cssWidth": 1440,
+        "x": 0
+      }
+    ]
+  },
+  {
+    "label": "tablet-final",
+    "viewport": [
+      1024,
+      768,
+      2
+    ],
+    "scrollWidth": 1024,
+    "rendererWidth": 1024,
+    "scoreWidth": 1024,
+    "buttons": [
+      [
+        "谱面",
+        50,
+        44
+      ],
+      [
+        "三段同屏",
+        76,
+        44
+      ],
+      [
+        "瀑布流",
+        63,
+        44
+      ]
+    ],
+    "canvas": [
+      {
+        "width": 2048,
+        "cssWidth": 1024,
+        "x": 0
+      },
+      {
+        "width": 2048,
+        "cssWidth": 1024,
+        "x": 0
+      }
+    ]
+  },
+  {
+    "label": "mobile-final",
+    "viewport": [
+      390,
+      844,
+      2
+    ],
+    "scrollWidth": 390,
+    "rendererWidth": 375,
+    "scoreWidth": 375,
+    "buttons": [
+      [
+        "谱面",
+        44,
+        44
+      ],
+      [
+        "三段同屏",
+        66,
+        44
+      ],
+      [
+        "瀑布流",
+        53,
+        44
+      ]
+    ],
+    "canvas": [
+      {
+        "width": 750,
+        "cssWidth": 375,
+        "x": 0
+      },
+      {
+        "width": 750,
+        "cssWidth": 375,
+        "x": 0
+      }
+    ]
+  }
+]

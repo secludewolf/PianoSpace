@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectWindow, keyboardRange, scoreSeconds } from '../web/assets/waterfall-model.js';
+import { projectWindow, keyboardRange, scoreSeconds, beatAtSeconds } from '../web/assets/waterfall-model.js';
 
 const timeline = { minMidi: 60, maxMidi: 62, total: 8,
   tempo: [{ beat: 0, bpm: 120 }], ticks: [{ beat: 0, accent: true }],
@@ -17,6 +17,27 @@ test('score progress integrates tempo changes instead of assuming a single BPM',
   assert.equal(scoreSeconds(changing, 2), 1);
   assert.equal(scoreSeconds(changing, 6), 4);
   assert.equal(scoreSeconds(changing, 8), 6);
+  assert.equal(beatAtSeconds(changing, 4), 6);
+});
+
+test('arpeggio onset across a tempo boundary matches the audio seconds offset', () => {
+  const changing = { ...timeline, tempo: [{ beat: 0, bpm: 120 }, { beat: 1, bpm: 60 }],
+    events: [{ midi: 64, hand: 'R', start: .99, end: 2, arpIndex: 2 }] };
+  const note = projectWindow(changing, frame).notes[0];
+  assert.ok(Math.abs(note.startDistance - 1.055) < 1e-6);
+});
+
+test('simultaneous hands on the same pitch remain two distinct notes', () => {
+  const overlap = { ...timeline, events: [
+    { midi: 60, hand: 'L', start: 0, end: 2 },
+    { midi: 60, hand: 'R', start: 0, end: 1 }] };
+  const notes = projectWindow(overlap, frame).notes;
+  assert.deepEqual(notes.map(note => note.hand), ['L', 'R']);
+  assert.equal(notes[0].startDistance, notes[1].startDistance);
+  for (const [minMidi, maxMidi] of [[0, 0], [127, 127], [21, 108]]) {
+    const [lo, hi] = keyboardRange({ minMidi, maxMidi });
+    assert.ok(lo >= 0 && hi <= 127 && lo <= minMidi && hi >= maxMidi);
+  }
 });
 
 test('chords arrive together, sustained notes cross the line and rest remains empty', () => {

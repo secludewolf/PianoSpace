@@ -1,5 +1,24 @@
 # 瀑布流开发验证记录
 
+## 2026-10-29：收尾审计、同音与实时同步
+
+基线 `e2943ef` 上继续修改，最终资源壳 `6a38f2ae70cd`，独立 4198／`.local/waterfall-final`。本节为最新结论；下方历史条目中的“待复核”保留当时状态，以本节和验收矩阵为准。
+
+- 修正琶音紧邻 tempo 变化时的预览起点：将音频调度的秒偏移按分段 tempo 反算为拍位置。新增跨 tempo 琶音、双手同音与 MIDI 范围边缘回归，18 项测试通过。
+- 新增自制 `waterfall-unison.musicxml`，C4 双手同时持续、右手 C4/E4/G4 琶音。最初样例的 direction 缺少必填 direction-type，原谱面也为空；修正样例后两种布局均有四个音头，无需改渲染器。[同音截图](evidence/waterfall/unison-arpeggio-2026-10-29.jpg)显示 C4 双色分栏及 E4/G4 琶音距离。新布局琴键补充各八度 C 标记，原布局沿用原显示。
+- [真实事件记录](evidence/waterfall/semantic-events-2026-10-29.json)：复杂谱按 0/1/2/3/0/1/2/3 小节展开，7–9 拍的 C5 连音为一个事件，三连音起点为 4、4⅓、4⅔；第 12 拍转 6/8、120 BPM，第二遍恢复原 tempo。房子反复顺序为 0/1/0/2；跨谱表 G4 仍属 R；同音样例为两手 C4 加右手琶音索引 0/1/2。记录包含样例 SHA-256。
+- [复杂谱连续 60 秒](evidence/waterfall/complex-sync-performance-2026-10-29.json)：Ryzen 7 7700、Chrome 156；11999 个实际瀑布流绘制帧，显示更新主要路径 P95 0.6ms、最大 1.1ms。131 次键盘起音转换与真实 transport.timeAt 计划比较，最大差 10.45ms，状态不一致 0 次。采样使用输出延迟补偿时钟；这是浏览器计划与显示对比，未量测扬声器声波。用户已确认代表复杂谱听感与暂停正常。临时原型观测已自动恢复。
+- [连续三次循环](evidence/waterfall/loop-three-passes-2026-10-29.json)：实际 transport 设置 0–1 拍循环、空拍和逐遍加速；四次起播的速度依次 0.5/0.55/0.6/0.65，三段空拍均无亮键，范围始终 45–86，循环预览提示出现。配置为测试页临时状态，未改正式曲库；不是本轮新增的人耳三遍听音证据。
+- 播放中连续切换谱面→瀑布流→三段同屏，仍为 playing、速度 1.25、位置继续前进；暂停切换保留位置 4。[逐曲偏好](evidence/waterfall/layout-memory-2026-10-29.json)验证未知值回退 sheet，重新选择 combined 后刷新恢复。另有[播放中变速与 seek](evidence/waterfall/speed-seek-live-2026-10-29.json)，1600 次有限坐标检查，结束仍可暂停；起播边界与旧片段清除由真实 transport 回归测试覆盖，不将有限坐标检查当作逐音同步断言。
+- 简谱点击定位到最近一次对应小节实例（反复展开后的第 19 拍）；设置中放大谱面后恢复自动，切回五线谱正常。[全屏简谱](evidence/waterfall/fullscreen-jianpu-2026-10-29.jpg)保留当前乐句、音符和琴键，退出后恢复控制条。当前行边界另有两种真实渲染器映射证据。
+- [手别组合](evidence/waterfall/hand-matrix-2026-10-29.json)：右手静音仍保留右手亮键，隐藏右手后只剩左手，两手隐藏后无亮键；位置 4.286、范围 45–86 均不变，最后恢复双手显示与发声。结合先前左手画布哈希检查，覆盖左右手独立声音／提示行为。
+- [最终设备记录](evidence/waterfall/device-final-2026-10-29.json)：1440×900 DPR1、1024×768 DPR2、390×844 DPR2，等待原渲染器宽度与容器一致后截图，document 无横向溢出；两个画布 CSS 宽和 x 相同，像素尺寸按 DPR 放大。新增布局按钮全尺寸最小 44×44，节拍器按钮最小高度 44。[桌面](evidence/waterfall/desktop-final-2026-10-29.png)、[横屏平板](evidence/waterfall/tablet-final-2026-10-29.png)、[窄屏](evidence/waterfall/mobile-final-2026-10-29.png)为最终排版。窄屏允许纵向滚动，建议横屏或纯瀑布流；未声称实体平板性能通过。
+- [路由清理](evidence/waterfall/route-cleanup-2026-10-29.json)：返回曲库后旧 timer=null、state=stopped、旧根节点脱离、瀑布流区域数量 0。通过临时模拟 visibilitychange 的 hidden 读取执行原后台处理，playing→stopped、位置 4.286，两个连续帧画布完全一致；立即恢复原属性。此为处理函数验证，未模拟操作系统休眠。
+- 关闭本测试服务的所有旧标签后重开，缓存仅有 `piano-shell-pianospace-6a38f2ae70cd` 与 samples，逐曲模式恢复。最终再次离线刷新哈农，三段模式谱面和画布正常，点击播放后进度前进到 0:29，再暂停；[离线记录](evidence/waterfall/offline-final-2026-10-29.json)、[截图](evidence/waterfall/offline-final-2026-10-29.jpg)。已恢复网络，测试全局为空；解释模式仍显示点击提示，最终页面 error 日志为空。此次未重新做人耳离线听音。
+- [同页完整帧对比](evidence/waterfall/full-frame-comparison-2026-10-29.json)：临时包裹实际 Vt 帧回调，原谱面／三段各 30 秒、复杂谱循环；P95 分别 0.2／0.7ms，最大分别 0.4／2.3ms。浏览器实际约 200 帧/秒，未锁定 60Hz；结束自动还原 requestAnimationFrame，暂停并清除临时循环。加上复杂谱与哈农各约 60 秒显示路径观测，达到本机 8ms 目标，不外推到实体平板。
+
+[收尾检查记录](evidence/waterfall/final-checks-2026-10-29.json)：18 项测试、前端构建、48 项资源校验、文档检查；重复构建的产物哈希一致。代码与文档以同一阶段提交推送，版本／镜像发布未执行。执行结果详见验收矩阵，正式曲库未参与此次测试。
+
 ## 2026-10-29：最终时钟代码与缓存、离线及手别状态
 
 基线 `8aabbb5`，4198 独立曲库。通过注册更新、确认 waiting=installed 后关闭旧标签，再重新打开，缓存只保留 `piano-shell-pianospace-8e4b1043648c` 与音色缓存，controller=activated；读取到的瀑布流代码包含 `audioNow() - outputLatency()`，布局恢复 combined：[缓存接管记录](evidence/waterfall/final-cache-activation-2026-10-29.json)。

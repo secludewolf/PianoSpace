@@ -32,6 +32,16 @@ export function scoreSeconds(timeline, beat) {
   return seconds + (beat - previous) * 60 / bpm;
 }
 
+export function beatAtSeconds(timeline, seconds) {
+  let beat = 0, remaining = seconds, bpm = timeline.tempo[0]?.bpm ?? 120;
+  for (const point of timeline.tempo) {
+    const duration = (point.beat - beat) * 60 / bpm;
+    if (remaining < duration) return beat + remaining * bpm / 60;
+    remaining -= duration; beat = point.beat; bpm = point.bpm;
+  }
+  return beat + remaining * bpm / 60;
+}
+
 function instanceAt(timeline, beat) {
   return timeline.instances.findLast(instance => instance.start <= beat + EPS);
 }
@@ -85,9 +95,9 @@ export function projectWindow(timeline, frame, horizon = 4) {
       if (event.end <= span.sourceStart || !frame.showHands[event.hand]) continue;
       if (span.entryBeat !== undefined && event.start < span.entryBeat - EPS) continue;
       if (span.fresh && event.start < span.sourceStart - EPS) continue;
-      const onsetOffset = (event.arpIndex || 0) * .03 / Math.sqrt(span.speed)
-        * tempoAt(timeline, event.start) * span.speed / 60;
-      const start = event.start + onsetOffset;
+      const onsetSeconds = (event.arpIndex || 0) * .03 / Math.sqrt(span.speed);
+      const start = onsetSeconds ? beatAtSeconds(timeline,
+        scoreSeconds(timeline, event.start) + onsetSeconds * span.speed) : event.start;
       const end = Math.min(event.end, span.sourceEnd);
       if (start >= end || end <= span.sourceStart) continue;
       notes.push({ id: `${occurrence}:${index}`, midi: event.midi, hand: event.hand,

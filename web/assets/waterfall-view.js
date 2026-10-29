@@ -46,6 +46,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     region.hidden = mode === 'sheet';
     extras.hidden = mode === 'sheet';
     if (mode !== 'combined') scoreWrap.style.minHeight = '';
+    keyboard.waterfallLabels = mode !== 'sheet';
     if (mode === 'sheet') restoreRange(); else keyboard.setRange(...fixedRange);
     try { localStorage.setItem(key, mode); } catch {}
     systemSignature = ''; w = 0; onLayout();
@@ -118,6 +119,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
   }
   setLayout(mode);
   return { update, get mode() { return mode; }, destroy() {
+    keyboard.waterfallLabels = false;
     observer.disconnect(); region.remove(); switcher.remove(); extras.remove(); delete root.dataset.waterfall;
   } };
 }

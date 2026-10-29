@@ -1,10 +1,10 @@
 .waterfall-switch{display:flex;gap:2px;background:#ecebe7;border-radius:9px;padding:3px;flex:none}
 .waterfall-switch button{font:inherit;font-size:13px;padding:8px 12px;border:0;border-radius:7px;background:transparent;cursor:pointer;color:#333}
 .waterfall-switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002}
-.waterfall-switch button{min-width:44px}
+.waterfall-switch button{min-width:44px;min-height:44px}
 .waterfall-extras{display:flex;gap:12px;align-items:center;font-size:13px;flex-wrap:wrap}
 .waterfall-extras[hidden]{display:none}
-.waterfall-extras button{font:inherit;padding:9px 12px;border:1px solid #d8d8d4;border-radius:8px;background:#fff;cursor:pointer}
+.waterfall-extras button{font:inherit;padding:9px 12px;border:1px solid #d8d8d4;border-radius:8px;background:#fff;cursor:pointer;min-height:44px}
 .waterfall-extras button[aria-pressed=true]{background:#e1f6ee;border-color:#2dd4a8}
 .waterfall-region{position:relative;min-height:180px;flex:1;background:#24292d;overflow:hidden}
 .waterfall-region[hidden]{display:none}

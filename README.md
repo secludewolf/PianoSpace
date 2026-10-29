@@ -55,7 +55,7 @@ npm.cmd run docs:check
 
 ## 文档入口
 
-- [瀑布流功能与 UI 设计（开发验收中）](docs/design/waterfall-view.md)
+- [瀑布流功能与 UI 设计（已开发，尚未发布新镜像）](docs/design/waterfall-view.md)
 - [瀑布流使用说明](docs/design/waterfall-usage.md)
 - [瀑布流开发计划、技术与验收准备](docs/design/waterfall-development.md)
 - [协作与变更规则](AGENTS.md)

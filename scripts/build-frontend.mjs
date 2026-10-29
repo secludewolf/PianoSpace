@@ -68,6 +68,8 @@ patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`,entryBeat:this.l
 patchPlayer('anchorBeat:n,speed:e,waiting:!1}', 'anchorBeat:n,speed:e,waiting:!1,entryBeat:this.segAt(t).entryBeat}');
 patchPlayer('this.pos=this.beatAt(y()).beat,this.stopTimer()', 'this.pausedDisplayTime=y(),this.pausedDisplaySegment={...this.segAt(this.pausedDisplayTime)},this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer()');
 patchPlayer('else this.pos=e}', 'else this.pausedDisplaySegment=null,this.pos=e}');
+patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
+  'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
