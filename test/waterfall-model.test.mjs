@@ -34,6 +34,15 @@ test('loop does not retrigger notes that began before A', () => {
   assert.equal(result.notes.length, 1);
 });
 
+test('waiting at loop A does not preview pre-A sustained notes as retriggered', () => {
+  const result = projectWindow(timeline, { ...frame, phase: 'loopGap', position: 1,
+    waitingSeconds: .25, loop: { a: 1, b: 2 }, loopGap: true });
+  assert.equal(result.notes.length, 0);
+  assert.equal(result.spans[0].kind, 'gap');
+  assert.equal(result.spans[1].fresh, true);
+  assert.equal(result.boundaries[0].kind, 'loop');
+});
+
 test('waiting uses the entry tempo and speed; hidden hands do not change range', () => {
   const result = projectWindow(timeline, { ...frame, waitingSeconds: 1,
     currentSpeed: .5, showHands: { L: false, R: true } });

@@ -52,10 +52,10 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     const instance = timeline.instances.findLast(item => item.start <= frame.position);
     const system = instance && readScoreSystem(renderer, instance.measure);
     if (mode === 'combined' && system) {
-      scoreWrap.style.minHeight = `${Math.max(140, system.bottom - system.top + 64)}px`;
+      scoreWrap.style.minHeight = `${Math.max(140, system.bottom - system.top + 112)}px`;
       const signature = `${system.index}:${system.top}:${system.bottom}:${scoreWrap.clientHeight}`;
-      if (signature !== systemSignature || renderer.scroller.scrollTop !== Math.max(0, system.top - 32)) {
-        renderer.scroller.scrollTop = Math.max(0, system.top - 32);
+      if (signature !== systemSignature || renderer.scroller.scrollTop !== Math.max(0, system.top - 56)) {
+        renderer.scroller.scrollTop = Math.max(0, system.top - 56);
         systemSignature = signature;
       }
     }

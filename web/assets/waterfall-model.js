@@ -38,7 +38,8 @@ export function previewSpans(timeline, frame, horizon = 4) {
     distance = end;
   };
   gap(frame.waitingSeconds * tempoAt(timeline, source) * speed / 60);
-  let boundary = null, fresh = false;
+  let boundary = frame.phase === 'loopGap' ? 'loop' : null;
+  let fresh = frame.phase === 'loopGap' || frame.phase === 'countIn';
   const loop = frame.loop;
   if (loop && loop.b - loop.a <= EPS) return spans;
   while (distance < horizon - EPS) {
