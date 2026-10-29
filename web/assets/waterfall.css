@@ -18,7 +18,6 @@
 .player[data-waterfall=combined] .score-scroller{scroll-behavior:auto;overflow:hidden}
 .player[data-waterfall=waterfall]>.score-wrap{position:absolute;left:0;right:0;height:0;min-height:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .player[data-waterfall=combined]>.kb-wrap,.player[data-waterfall=waterfall]>.kb-wrap{display:block!important;flex:0 0 20%;min-height:100px;max-height:180px}
-.player[data-waterfall=combined] .explain-btn{display:initial}
 .player[data-waterfall=waterfall] .explain-btn{display:none}
 .waterfall-landscape{display:none}
 @media(max-width:767px){.player[data-waterfall]>.topbar{height:auto;min-height:56px;flex-wrap:wrap}.waterfall-switch{margin-left:auto}.waterfall-switch button{min-height:44px;padding:7px}.player[data-waterfall=combined]>.controls,.player[data-waterfall=waterfall]>.controls{flex-wrap:wrap}.player[data-waterfall=combined] .speeds,.player[data-waterfall=waterfall] .speeds{display:none}.waterfall-landscape{display:block;position:absolute;right:8px;top:8px;background:#39434a;color:white;border:0;border-radius:5px;padding:10px;cursor:pointer}}
