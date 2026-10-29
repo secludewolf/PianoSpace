@@ -12,6 +12,21 @@ const timeline = { minMidi: 60, maxMidi: 62, total: 8,
 const frame = { phase: 'paused', position: 0, currentSpeed: 1,
   waitingSeconds: 0, showHands: { L: true, R: true }, loop: null };
 
+test('keyboard presets use standard fixed ranges and auto follows the whole song', () => {
+  for (const [mode, range, keys] of [
+    ['full', [21, 108], 88], ['76', [28, 103], 76], ['61', [36, 96], 61],
+  ]) {
+    const actual = keyboardRange({ minMidi: 0, maxMidi: 127 }, mode);
+    assert.deepEqual(actual, range);
+    assert.equal(actual[1] - actual[0] + 1, keys);
+  }
+  const song = { minMidi: 48, maxMidi: 84 };
+  assert.deepEqual(keyboardRange(song, 'auto'), keyboardRange(song));
+  assert.deepEqual(keyboardRange(song, 'unknown'), keyboardRange(song));
+  const [lo, hi] = keyboardRange(song);
+  assert.ok(lo < song.minMidi && hi > song.maxMidi);
+});
+
 test('score progress integrates tempo changes instead of assuming a single BPM', () => {
   const changing = { ...timeline, tempo: [{ beat: 0, bpm: 120 }, { beat: 4, bpm: 60 }] };
   assert.equal(scoreSeconds(changing, 2), 1);

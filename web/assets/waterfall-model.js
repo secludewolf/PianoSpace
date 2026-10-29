@@ -1,7 +1,10 @@
 const EPS = 1e-7;
 const black = midi => [1, 3, 6, 8, 10].includes(midi % 12);
 
-export function keyboardRange(timeline) {
+export function keyboardRange(timeline, mode = 'auto') {
+  if (mode === 'full') return [21, 108];
+  if (mode === '76') return [28, 103];
+  if (mode === '61') return [36, 96];
   let lo = Math.max(0, timeline.minMidi - 2);
   let hi = Math.min(127, timeline.maxMidi + 2);
   while (hi - lo < 12) {

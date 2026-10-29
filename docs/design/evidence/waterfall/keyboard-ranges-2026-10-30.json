@@ -1,0 +1,262 @@
+{
+  "base": "353d7bd",
+  "date": "2026-10-30",
+  "matrix": [
+    {
+      "layout": "谱面",
+      "preset": "按曲子音域",
+      "mode": "sheet",
+      "range": [
+        57,
+        71
+      ],
+      "keys": 15,
+      "canvasWidth": 1060,
+      "waterfallWidth": 0,
+      "position": 0,
+      "state": "stopped",
+      "selected": "按曲子音域"
+    },
+    {
+      "layout": "谱面",
+      "preset": "61 键",
+      "mode": "sheet",
+      "range": [
+        36,
+        96
+      ],
+      "keys": 61,
+      "canvasWidth": 1060,
+      "waterfallWidth": 0,
+      "position": 0,
+      "state": "stopped",
+      "selected": "61 键"
+    },
+    {
+      "layout": "谱面",
+      "preset": "76 键",
+      "mode": "sheet",
+      "range": [
+        28,
+        103
+      ],
+      "keys": 76,
+      "canvasWidth": 1060,
+      "waterfallWidth": 0,
+      "position": 0,
+      "state": "stopped",
+      "selected": "76 键"
+    },
+    {
+      "layout": "谱面",
+      "preset": "88 键",
+      "mode": "sheet",
+      "range": [
+        21,
+        108
+      ],
+      "keys": 88,
+      "canvasWidth": 1060,
+      "waterfallWidth": 0,
+      "position": 0,
+      "state": "stopped",
+      "selected": "88 键"
+    },
+    {
+      "layout": "三段同屏",
+      "preset": "按曲子音域",
+      "mode": "combined",
+      "range": [
+        57,
+        71
+      ],
+      "keys": 15,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "按曲子音域"
+    },
+    {
+      "layout": "三段同屏",
+      "preset": "61 键",
+      "mode": "combined",
+      "range": [
+        36,
+        96
+      ],
+      "keys": 61,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "61 键"
+    },
+    {
+      "layout": "三段同屏",
+      "preset": "76 键",
+      "mode": "combined",
+      "range": [
+        28,
+        103
+      ],
+      "keys": 76,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "76 键"
+    },
+    {
+      "layout": "三段同屏",
+      "preset": "88 键",
+      "mode": "combined",
+      "range": [
+        21,
+        108
+      ],
+      "keys": 88,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "88 键"
+    },
+    {
+      "layout": "瀑布流",
+      "preset": "按曲子音域",
+      "mode": "waterfall",
+      "range": [
+        57,
+        71
+      ],
+      "keys": 15,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "按曲子音域"
+    },
+    {
+      "layout": "瀑布流",
+      "preset": "61 键",
+      "mode": "waterfall",
+      "range": [
+        36,
+        96
+      ],
+      "keys": 61,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "61 键"
+    },
+    {
+      "layout": "瀑布流",
+      "preset": "76 键",
+      "mode": "waterfall",
+      "range": [
+        28,
+        103
+      ],
+      "keys": 76,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "76 键"
+    },
+    {
+      "layout": "瀑布流",
+      "preset": "88 键",
+      "mode": "waterfall",
+      "range": [
+        21,
+        108
+      ],
+      "keys": 88,
+      "canvasWidth": 1060,
+      "waterfallWidth": 1060,
+      "position": 0,
+      "state": "stopped",
+      "selected": "88 键"
+    }
+  ],
+  "playingBefore": {
+    "state": "playing",
+    "position": 0.04250000000000398,
+    "anchor": 130.24133333333333,
+    "speed": 0.25
+  },
+  "playingAfter": {
+    "state": "playing",
+    "position": 0.17983333333333462,
+    "anchor": 130.24133333333333,
+    "speed": 0.25,
+    "range": [
+      21,
+      108
+    ]
+  },
+  "afterRefresh": {
+    "range": [
+      28,
+      103
+    ],
+    "selected": "76 键",
+    "cache": [
+      "piano-samples-v1",
+      "piano-shell-pianospace-27bf1681bd8a"
+    ],
+    "globals": []
+  },
+  "mobile": {
+    "options": [
+      {
+        "right": 138.421875,
+        "text": "按曲子音域",
+        "width": 105.421875,
+        "x": 33
+      },
+      {
+        "right": 211.28125,
+        "text": "61 键",
+        "width": 70.859375,
+        "x": 140.421875
+      },
+      {
+        "right": 284.140625,
+        "text": "76 键",
+        "width": 70.859375,
+        "x": 213.28125
+      },
+      {
+        "right": 357,
+        "text": "88 键",
+        "width": 70.859375,
+        "x": 286.140625
+      }
+    ],
+    "panelWidth": 366,
+    "scrollWidth": 390,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "finalCache": {
+    "caches": [
+      "piano-samples-v1",
+      "piano-shell-pianospace-a5bb6cd9195a"
+    ],
+    "selected": "76 键",
+    "options": [
+      "按曲子音域",
+      "61 键",
+      "76 键",
+      "88 键"
+    ],
+    "testGlobals": []
+  }
+}

@@ -71,6 +71,14 @@ patchPlayer('else this.pos=e}', 'else this.pausedDisplaySegment=null,this.pos=e}
 patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
   'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
+patchPlayer('from"./waterfall-view.js";', 'from"./waterfall-view.js";import{keyboardRange}from"./waterfall-model.js";');
+patchPlayer('j.keyboard===`full`?z.setRange(21,108):z.setRange(...Pe(A.minMidi,A.maxMidi))',
+  'z.setRange(...keyboardRange(A,j.keyboard))');
+patchPlayer('function Pe(e,t){let n=Math.floor(e/12)*12,r=Math.floor(t/12)*12+11;for(;r-n+1<48;)(n+r)/2>65.5&&n-12>=12?n-=12:r+12<=119?r+=12:n-=12;return n=Math.max(21,n),r=Math.min(108,r),[n,r]}', '');
+patchPlayer('n=[[`auto`,`按曲子音域`],[`full`,`88 键`]]',
+  'n=[[`auto`,`按曲子音域`],[`61`,`61 键`],[`76`,`76 键`],[`full`,`88 键`]]');
+patchPlayer('$(`div`,`row`,V);$(`span`,``,e).textContent=`键盘`;',
+  '$(`div`,`row keyboard-range`,V);$(`span`,``,e).textContent=`键盘`;');
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);waterfallView?.update();let f=e;');

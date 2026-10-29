@@ -1,6 +1,6 @@
 import { j as audioNow, I as outputLatency } from './index-CP54DnDJ.js';
 import { readPlayerFrame, readScoreSystem } from './waterfall-player.js';
-import { projectWindow, keyboardRange, tempoAt, scoreSeconds } from './waterfall-model.js';
+import { projectWindow, tempoAt, scoreSeconds } from './waterfall-model.js';
 
 const colors = { L: '#2dd4a8', R: '#f5a623' };
 const modes = [['sheet', '谱面'], ['combined', '三段同屏'], ['waterfall', '瀑布流']];
@@ -35,7 +35,6 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
   hint.textContent = '横屏观看更清晰 · 关闭'; hint.type = 'button';
   hint.addEventListener('click', () => hint.remove()); region.append(hint);
   const ctx = canvas.getContext('2d');
-  const fixedRange = keyboardRange(timeline);
   let w = 0, h = 0, systemSignature = '', lastStatus = '';
   const observer = new ResizeObserver(() => { w = 0; systemSignature = ''; });
   observer.observe(region);
@@ -47,14 +46,13 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     extras.hidden = mode === 'sheet';
     if (mode !== 'combined') scoreWrap.style.minHeight = '';
     keyboard.waterfallLabels = mode !== 'sheet';
-    if (mode === 'sheet') restoreRange(); else keyboard.setRange(...fixedRange);
+    restoreRange();
     try { localStorage.setItem(key, mode); } catch {}
     systemSignature = ''; w = 0; onLayout();
   }
 
   function update() {
     if (mode === 'sheet') return;
-    if (keyboard.lo !== fixedRange[0] || keyboard.hi !== fixedRange[1]) keyboard.setRange(...fixedRange);
     const renderer = getRenderer();
     const frame = readPlayerFrame(transport, audioNow() - outputLatency(), getShown());
     const time = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
