@@ -1,0 +1,21 @@
+{
+  "before": {
+    "hash": "bc9831086bd58734787340fa37e711677ef8661ce27963ccae5e62bdc5a5b56f",
+    "time": "0:08 / 1:05BPM 65节拍器",
+    "width": 1265
+  },
+  "muted": {
+    "hash": "bc9831086bd58734787340fa37e711677ef8661ce27963ccae5e62bdc5a5b56f",
+    "time": "0:08 / 1:05BPM 65节拍器",
+    "width": 1265
+  },
+  "hidden": {
+    "hash": "7bcdc00d5ee66f57971b1309b35c3b9f7ac30dbbbdb3b75394bc208c234e5914",
+    "time": "0:08 / 1:05BPM 65节拍器",
+    "width": 1265
+  },
+  "pauseTimeStable": true,
+  "mutePreservesNotes": true,
+  "hideChangesNotes": true,
+  "keyboardWidthStable": true
+}

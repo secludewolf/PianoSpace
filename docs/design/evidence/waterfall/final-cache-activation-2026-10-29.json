@@ -1,0 +1,9 @@
+{
+  "caches": [
+    "piano-samples-v1",
+    "piano-shell-pianospace-8e4b1043648c"
+  ],
+  "compensated": true,
+  "controller": "activated",
+  "layout": "combined"
+}
