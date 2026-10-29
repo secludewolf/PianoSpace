@@ -1,0 +1,117 @@
+{
+  "results": [
+    {
+      "events": 6,
+      "filename": "two-track-hands.mid",
+      "instances": 1,
+      "maxNotes": 6,
+      "modelP95ms": 0.10000014305114746,
+      "notes": 6,
+      "range": [
+        45,
+        79
+      ],
+      "repeatWindows": 0,
+      "samples": 32,
+      "sha256": "e8cd246b4874b4f2cbe5e677977f89dc518a8ada9c00fcadb4187a08e8be531d",
+      "total": 4
+    },
+    {
+      "events": 7,
+      "filename": "pickup-cross-staff.musicxml",
+      "instances": 2,
+      "maxNotes": 7,
+      "modelP95ms": 0,
+      "notes": 7,
+      "range": [
+        41,
+        79
+      ],
+      "repeatWindows": 0,
+      "samples": 40,
+      "sha256": "8d1692d280e985005ce86aa421cac5f20229e7e419fa536b038ba326e684b2bd",
+      "total": 5
+    },
+    {
+      "events": 4,
+      "filename": "repeat-endings.musicxml",
+      "instances": 4,
+      "maxNotes": 4,
+      "modelP95ms": 0.09999990463256836,
+      "notes": 3,
+      "range": [
+        67,
+        81
+      ],
+      "repeatWindows": 17,
+      "samples": 32,
+      "sha256": "a8da29e13617da688d0ef452e7e2e91bd0b36eaa4a590f91fff113bd3fa2983f",
+      "total": 4
+    },
+    {
+      "events": 44,
+      "filename": "rhythm-repeats.musicxml",
+      "instances": 8,
+      "maxNotes": 11,
+      "modelP95ms": 0.09999990463256836,
+      "notes": 23,
+      "range": [
+        45,
+        86
+      ],
+      "repeatWindows": 32,
+      "samples": 240,
+      "sha256": "242781cafd9559a6b704744ff13f15301efc9d1a5eca07cfc6d176ec981a4c7f",
+      "total": 30
+    },
+    {
+      "events": 2,
+      "filename": "simple.mid",
+      "instances": 1,
+      "maxNotes": 2,
+      "modelP95ms": 0,
+      "notes": 2,
+      "range": [
+        55,
+        67
+      ],
+      "repeatWindows": 0,
+      "samples": 32,
+      "sha256": "71a1db7ffacb64917132ff970b92fa85918ba6c87444e9b631c293e238ea9534",
+      "total": 4
+    },
+    {
+      "events": 6,
+      "filename": "simple.mxl",
+      "instances": 1,
+      "maxNotes": 6,
+      "modelP95ms": 0,
+      "notes": 6,
+      "range": [
+        45,
+        74
+      ],
+      "repeatWindows": 0,
+      "samples": 32,
+      "sha256": "8ada25a6540b5a26fb76e9b141b9e3c3671c72453f213d94fe44cc6ddc093515",
+      "total": 4
+    },
+    {
+      "events": 6,
+      "filename": "simple.musicxml",
+      "instances": 1,
+      "maxNotes": 6,
+      "modelP95ms": 0,
+      "notes": 6,
+      "range": [
+        45,
+        74
+      ],
+      "repeatWindows": 0,
+      "samples": 32,
+      "sha256": "f8f2d4e29e57e109e358cf0f75442d53b61c9c940fdfa2e825191e959e082dc4",
+      "total": 4
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+}

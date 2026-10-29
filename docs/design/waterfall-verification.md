@@ -1,5 +1,15 @@
 # 瀑布流开发验证记录
 
+## 2026-10-29：真实复杂谱例与渲染边界
+
+代码基线 `225bfe7`，独立 4198、`.local/waterfall-final`，Chrome 156。本轮 7 个样例经真实解码与手别修正生成时间轴，每 0.125 四分拍遍历一次预览，检查输出坐标有限、音符区间为正；记录样例 SHA-256、事件/实例数、反复窗口与模型 P95：[解析投影证据](evidence/waterfall/real-fixture-projections-2026-10-29.json)。短谱例模型 P95 为 0–0.1ms，精度受 performance.now 分辨率限制，不代表 60 秒整帧绘制性能已通过。
+
+真实 StaffRenderer 和 JianpuRenderer 加载跨谱表样例，逐小节读取系统映射，均有有效 top/bottom 且 bottom > top，临时宿主和渲染器已销毁：[系统边界证据](evidence/waterfall/renderer-systems-2026-10-29.json)。结合先前真实格式/几何和 transport 测试，W1 接入边界完成；布局切换调用 setLayout，不构造 transport，清理由原 D 队列注册 destroy。
+
+复杂节奏曲在三段模式播放后自动结束，页面为 0:19 / 0:19、BPM120、“播放结束”，键盘无发声高亮，控制台 error 列表为空：[实际终态](evidence/waterfall/rhythm-playback-2026-10-29.jpg)。本轮未量测扬声器听感与逐音同步，不将该截图记为全部音乐验收通过。
+
+ChordPro 原有歌词包含“第一行”，布局选择器数量为 0：[ChordPro 页面](evidence/waterfall/chordpro-original-2026-10-29.jpg)。其他格式已完成解析与投影检查，尚需更完整的 UI、循环和同步观察。
+
 ## 2026-10-29：起播边界与暂停冻结
 
 预览先前只在等待阶段过滤起播点之前的音，等待结束或跳转后仍可能显示不会重新触发的旧长音。现在 transport 显示片段记录 entryBeat，变速沿用原起播边界；暂停保留当前显示片段和暂停时刻，停止计时后等待距离不继续变化。暂停后重新定位会清除旧边界，按新位置预览。

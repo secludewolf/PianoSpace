@@ -1,0 +1,48 @@
+[
+  {
+    "kind": "staff",
+    "systems": [
+      {
+        "bottom": 203.78,
+        "index": 0,
+        "measures": [
+          0,
+          1
+        ],
+        "top": 61.18000000000001
+      },
+      {
+        "bottom": 203.78,
+        "index": 0,
+        "measures": [
+          0,
+          1
+        ],
+        "top": 61.18000000000001
+      }
+    ]
+  },
+  {
+    "kind": "digits",
+    "systems": [
+      {
+        "bottom": 221.7,
+        "index": 0,
+        "measures": [
+          0,
+          1
+        ],
+        "top": 88
+      },
+      {
+        "bottom": 221.7,
+        "index": 0,
+        "measures": [
+          0,
+          1
+        ],
+        "top": 88
+      }
+    ]
+  }
+]
