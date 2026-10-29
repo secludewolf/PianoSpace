@@ -4,16 +4,16 @@
 
 以 [此瞬练琴](https://piano.cishoon.top/#/) 为参考，先实现可在本地部署的功能复刻，再进行独立调整与迭代。
 
-当前版本：v0.1.0 本地复刻。复用参考站前端构建产物，使用本地 Node.js＋SQLite 服务保存共享曲库；适用范围与逐项结果见[交付审计](docs/versions/v0.1.0/release-audit.md)。
+当前版本：v0.2.0，新增三段同屏／瀑布流观看布局与 61／76／88 键音域切换。使用本地 Node.js＋SQLite 服务保存共享曲库；本次内容与发布状态见[发布说明](docs/versions/v0.2.0/release.md)，首版复刻范围见[交付审计](docs/versions/v0.1.0/release-audit.md)。
 
 首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
 
 ## Docker 镜像
 
-v0.1.0 镜像已发布至 [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)：`secludewolf/pianospace:0.1.0`。运行：
+镜像地址：[Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)，标签 `secludewolf/pianospace:0.2.0`。发布状态和升级步骤见[发布说明](docs/versions/v0.2.0/release.md)。运行：
 
 ```powershell
-docker pull secludewolf/pianospace:0.1.0
+docker pull secludewolf/pianospace:0.2.0
 docker compose -f compose.release.yaml up -d
 ```
 
@@ -55,7 +55,8 @@ npm.cmd run docs:check
 
 ## 文档入口
 
-- [瀑布流功能与 UI 设计（已开发，尚未发布新镜像）](docs/design/waterfall-view.md)
+- [v0.2.0 发布说明与升级](docs/versions/v0.2.0/release.md)
+- [瀑布流功能与 UI 设计](docs/design/waterfall-view.md)
 - [瀑布流使用说明](docs/design/waterfall-usage.md)
 - [瀑布流开发计划、技术与验收准备](docs/design/waterfall-development.md)
 - [协作与变更规则](AGENTS.md)
