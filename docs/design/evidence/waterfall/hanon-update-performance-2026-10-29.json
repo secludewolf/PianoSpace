@@ -1,0 +1,13 @@
+{
+  "done": true,
+  "dpr": 1,
+  "durationMs": 60001.90000009537,
+  "maxMs": 4,
+  "method": "readPlayerFrame position getter through keyboard.update; includes system layout, model and drawing; excludes final status text assignment",
+  "p95Ms": 1.5,
+  "samples": 11982,
+  "viewport": [
+    1201,
+    884
+  ]
+}

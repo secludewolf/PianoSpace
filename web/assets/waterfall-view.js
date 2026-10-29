@@ -1,4 +1,4 @@
-import { j as audioNow } from './index-CP54DnDJ.js';
+import { j as audioNow, I as outputLatency } from './index-CP54DnDJ.js';
 import { readPlayerFrame, readScoreSystem } from './waterfall-player.js';
 import { projectWindow, keyboardRange, tempoAt, scoreSeconds } from './waterfall-model.js';
 
@@ -55,7 +55,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     if (mode === 'sheet') return;
     if (keyboard.lo !== fixedRange[0] || keyboard.hi !== fixedRange[1]) keyboard.setRange(...fixedRange);
     const renderer = getRenderer();
-    const frame = readPlayerFrame(transport, audioNow(), getShown());
+    const frame = readPlayerFrame(transport, audioNow() - outputLatency(), getShown());
     const time = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
     progress.textContent = `${time(scoreSeconds(timeline, frame.position))} / ${time(scoreSeconds(timeline, timeline.total))}`;
     bpm.textContent = `BPM ${Math.round(tempoAt(timeline, frame.position) * frame.currentSpeed)}`;

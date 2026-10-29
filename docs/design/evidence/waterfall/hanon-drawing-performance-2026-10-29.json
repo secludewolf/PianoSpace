@@ -1,0 +1,15 @@
+{
+  "done": true,
+  "dpr": 1,
+  "durationMs": 60016.29999995232,
+  "hardwareConcurrency": 16,
+  "maxMs": 5.199999809265137,
+  "method": "fillRect waterfall background to keyboard.update end; excludes preprojection and layout work",
+  "p95Ms": 0.19999980926513672,
+  "samples": 11950,
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "viewport": [
+    1201,
+    884
+  ]
+}
