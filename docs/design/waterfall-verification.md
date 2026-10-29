@@ -1,5 +1,13 @@
 # 瀑布流开发验证记录
 
+## 2026-10-29：工具栏与设备布局检查
+
+补充原速谱面时间进度、当前有效 BPM 和节拍器快捷按钮，沿用原 transport 与逐曲 metronome 设置。原速时间明确不含预备拍／循环空拍，节拍器点击后 aria-pressed 为 true。时间计算新增跨 tempo 变化测试。
+
+独立 4197 服务、`.local/waterfall-device` 曲库，浏览器内置哈农三段模式显示完整乐句与瀑布流。1280px 桌面、1024×768 DPR2 和 390×844 DPR2 的 document scrollWidth 与 innerWidth 相等，无横向溢出；平板 Canvas CSS 宽 1009px、像素宽 2018px。窄屏布局按钮高度均为 44px，发现“谱面”按钮宽 40px，已补 min-width:44px，修复后尺寸待再次复核。截图为模拟视口，不等于实体平板测试。
+
+截图：[桌面](evidence/waterfall/desktop-controls-2026-10-29.jpg)、[平板](evidence/waterfall/tablet-controls-2026-10-29.jpg)、[窄屏](evidence/waterfall/mobile-controls-2026-10-29.jpg)。当前完整 T12 仍待复核；复杂音乐、性能和离线升级验收继续进行。
+
 ## 2026-10-29：等待段修复与真实 transport 测试
 
 修复循环空拍预览可能保留 A 前起音长音的问题；初始等待段现在与后续循环段一样，不把不会重触发的音显示为新起音。新增回归测试。

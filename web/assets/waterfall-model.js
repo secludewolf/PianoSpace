@@ -22,6 +22,16 @@ export function tempoAt(timeline, beat) {
   return bpm;
 }
 
+export function scoreSeconds(timeline, beat) {
+  let seconds = 0, previous = 0, bpm = timeline.tempo[0]?.bpm ?? 120;
+  for (const point of timeline.tempo) {
+    if (point.beat > beat) break;
+    seconds += (point.beat - previous) * 60 / bpm;
+    previous = point.beat; bpm = point.bpm;
+  }
+  return seconds + (beat - previous) * 60 / bpm;
+}
+
 function instanceAt(timeline, beat) {
   return timeline.instances.findLast(instance => instance.start <= beat + EPS);
 }

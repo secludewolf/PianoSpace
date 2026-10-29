@@ -70,7 +70,7 @@ patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);waterfallView?.update();let f=e;');
 patchPlayer('if(E)return Le;be.remove(),q();',
-  'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()}});D.push(()=>waterfallView.destroy())}be.remove(),q();');
+  'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()}});D.push(()=>waterfallView.destroy())}be.remove(),q();');
 // Named boundaries allow browser verification against the actual parser,
 // transport and renderers without creating a parallel playback engine.
 player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';

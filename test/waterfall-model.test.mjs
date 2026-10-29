@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectWindow, keyboardRange } from '../web/assets/waterfall-model.js';
+import { projectWindow, keyboardRange, scoreSeconds } from '../web/assets/waterfall-model.js';
 
 const timeline = { minMidi: 60, maxMidi: 62, total: 8,
   tempo: [{ beat: 0, bpm: 120 }], ticks: [{ beat: 0, accent: true }],
@@ -11,6 +11,13 @@ const timeline = { minMidi: 60, maxMidi: 62, total: 8,
     { midi: 62, hand: 'R', start: 2, end: 3 }] };
 const frame = { phase: 'paused', position: 0, currentSpeed: 1,
   waitingSeconds: 0, showHands: { L: true, R: true }, loop: null };
+
+test('score progress integrates tempo changes instead of assuming a single BPM', () => {
+  const changing = { ...timeline, tempo: [{ beat: 0, bpm: 120 }, { beat: 4, bpm: 60 }] };
+  assert.equal(scoreSeconds(changing, 2), 1);
+  assert.equal(scoreSeconds(changing, 6), 4);
+  assert.equal(scoreSeconds(changing, 8), 6);
+});
 
 test('chords arrive together, sustained notes cross the line and rest remains empty', () => {
   const result = projectWindow(timeline, { ...frame, position: .5 });

@@ -1,12 +1,12 @@
 import { j as audioNow } from './index-CP54DnDJ.js';
 import { readPlayerFrame, readScoreSystem } from './waterfall-player.js';
-import { projectWindow, keyboardRange } from './waterfall-model.js';
+import { projectWindow, keyboardRange, tempoAt, scoreSeconds } from './waterfall-model.js';
 
 const colors = { L: '#2dd4a8', R: '#f5a623' };
 const modes = [['sheet', '谱面'], ['combined', '三段同屏'], ['waterfall', '瀑布流']];
 
 export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timeline, songKey,
-  transport, keyboard, getRenderer, getShown, restoreRange, onLayout }) {
+  transport, keyboard, getRenderer, getShown, restoreRange, onLayout, setMetronome }) {
   const key = `pianospace.waterfall.view.v1:${songKey}`;
   let mode = 'sheet';
   try { const saved = localStorage.getItem(key); if (modes.some(([id]) => id === saved)) mode = saved; } catch {}
@@ -19,6 +19,12 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     switcher.append(button); return button;
   });
   toolbar.append(switcher);
+  const extras = document.createElement('div'); extras.className = 'waterfall-extras';
+  const progress = document.createElement('span'); progress.title = '谱面时间进度（原速），不计预备拍与循环空拍';
+  const bpm = document.createElement('span');
+  const metronome = document.createElement('button'); metronome.type = 'button'; metronome.textContent = '节拍器';
+  metronome.addEventListener('click', () => setMetronome(!transport.opts.metronome));
+  extras.append(progress, bpm, metronome); root.querySelector('.controls').append(extras);
   const region = document.createElement('section'); region.className = 'waterfall-region';
   region.setAttribute('aria-label', '音符瀑布流，预览 4 个四分拍');
   const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true');
@@ -38,6 +44,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     mode = next; root.dataset.waterfall = mode;
     buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(modes[index][0] === mode)));
     region.hidden = mode === 'sheet';
+    extras.hidden = mode === 'sheet';
     if (mode !== 'combined') scoreWrap.style.minHeight = '';
     if (mode === 'sheet') restoreRange(); else keyboard.setRange(...fixedRange);
     try { localStorage.setItem(key, mode); } catch {}
@@ -49,6 +56,10 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     if (keyboard.lo !== fixedRange[0] || keyboard.hi !== fixedRange[1]) keyboard.setRange(...fixedRange);
     const renderer = getRenderer();
     const frame = readPlayerFrame(transport, audioNow(), getShown());
+    const time = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+    progress.textContent = `${time(scoreSeconds(timeline, frame.position))} / ${time(scoreSeconds(timeline, timeline.total))}`;
+    bpm.textContent = `BPM ${Math.round(tempoAt(timeline, frame.position) * frame.currentSpeed)}`;
+    metronome.setAttribute('aria-pressed', String(Boolean(transport.opts.metronome)));
     const instance = timeline.instances.findLast(item => item.start <= frame.position);
     const system = instance && readScoreSystem(renderer, instance.measure);
     if (mode === 'combined' && system) {
@@ -107,6 +118,6 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
   }
   setLayout(mode);
   return { update, get mode() { return mode; }, destroy() {
-    observer.disconnect(); region.remove(); switcher.remove(); delete root.dataset.waterfall;
+    observer.disconnect(); region.remove(); switcher.remove(); extras.remove(); delete root.dataset.waterfall;
   } };
 }
