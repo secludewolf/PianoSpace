@@ -163,3 +163,19 @@ test('MIDI device events release real transport gates and disconnect pauses with
   access.remove('p');assert.equal(player.state,'stopped');assert.equal(controller.phase,'disconnected');
   assert.equal(controller.model.held.size,0);assert.ok(stops>0);await controller.dispose();
 });
+
+test('rhythm controller maps MIDI timestamp to actual transport and resumes pending targets',async()=>{
+  const {player,clock}=transportHarness();let now=0;player.opts.countIn=false;
+  player.tl.tempo=[{beat:0,bpm:120}];player.tl.events=[{midi:60,hand:'R',start:1,end:1.5},{midi:62,hand:'R',start:2,end:2.5}];
+  const access=createMockAccess(),port=access.add('p');
+  const bank=()=>({schedule(){},attack(){return {release(){},stop(){}};},stopAll(){},dispose(){}});
+  const controller=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
+  await controller.input.connect();await controller.input.select('p');await controller.startRhythm('R','standard');
+  now=.7;clock(now);port.emit([144,60,90],560);
+  assert.equal(controller.model.snapshot().accurate,1);port.emit([128,60,0],701);
+  now=.8;clock(now);controller.pause();now=10;clock(now);controller.update();assert.equal(controller.model.snapshot().missed,0);
+  await controller.resume();const target=controller.model.index.targets.find(t=>t.midi===62),at=controller.model.times.get(target.id);
+  assert.ok(at>10000);now=at/1000;clock(now);port.emit([144,62,90],at);
+  assert.equal(controller.model.snapshot().accurate,2);assert.equal(controller.model.snapshot().extra,0);
+  await controller.dispose();
+});
