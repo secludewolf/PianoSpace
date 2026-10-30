@@ -19,7 +19,14 @@ try{
     }
     if(name==='waterfall-unison')assert.ok(result.both.targets.some(t=>t.midi===60&&t.hands.includes('L')&&t.hands.includes('R')));
     if(name==='repeat-endings')assert.deepEqual(result.instances,[0,1,0,2]);
-    if(name==='rhythm-repeats')assert.equal(result.instances.length,8);
+    if(name==='rhythm-repeats'){
+      assert.equal(result.instances.length,8);
+      const tied=result.right.targets.filter(t=>t.midi===72&&t.endBeat-t.startBeat>1);
+      assert.equal(tied.length,2); // One cross-bar tied C5 in each performed repeat.
+      assert.ok(tied.every(t=>t.endBeat-t.startBeat===2));
+      assert.deepEqual(tied.map(t=>[t.startBeat,t.endBeat]),[[7,9],[22,24]]);
+      assert.ok(!result.right.targets.some(t=>t.midi===72&&[8,23].includes(t.startBeat)));
+    }
     results.push({name,status:'passed',...result});
   }
 }finally{await browser.close();}

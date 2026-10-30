@@ -1,0 +1,2902 @@
+{
+  "date": "2026-10-30T16:22:47.313Z",
+  "layer": "actual-parser-browser",
+  "results": [
+    {
+      "name": "pickup-cross-staff",
+      "status": "passed",
+      "right": {
+        "targets": [
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 71,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 72,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-3"
+          },
+          {
+            "id": "event-4",
+            "occurrenceIndex": 4,
+            "midi": 76,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3,
+            "arpIndex": 0,
+            "onsetSeconds": 1,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              4
+            ],
+            "groupId": "group-event-4"
+          },
+          {
+            "id": "event-5",
+            "occurrenceIndex": 5,
+            "midi": 67,
+            "startBeat": 3,
+            "effectiveBeat": 3,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              5
+            ],
+            "groupId": "group-event-5"
+          },
+          {
+            "id": "event-6",
+            "occurrenceIndex": 6,
+            "midi": 69,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 2,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              6
+            ],
+            "groupId": "group-event-6"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-1",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-1"
+            ]
+          },
+          {
+            "id": "group-event-3",
+            "onsetSeconds": 0.5,
+            "effectiveBeat": 1,
+            "targetIds": [
+              "event-3"
+            ]
+          },
+          {
+            "id": "group-event-4",
+            "onsetSeconds": 1,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-4"
+            ]
+          },
+          {
+            "id": "group-event-5",
+            "onsetSeconds": 1.5,
+            "effectiveBeat": 3,
+            "targetIds": [
+              "event-5"
+            ]
+          },
+          {
+            "id": "group-event-6",
+            "onsetSeconds": 2,
+            "effectiveBeat": 4,
+            "targetIds": [
+              "event-6"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 43,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 48,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 0.5,
+            "effectiveBeat": 1,
+            "targetIds": [
+              "event-2"
+            ]
+          }
+        ]
+      },
+      "both": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 43,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 71,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 48,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 72,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-4",
+            "occurrenceIndex": 4,
+            "midi": 76,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3,
+            "arpIndex": 0,
+            "onsetSeconds": 1,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              4
+            ],
+            "groupId": "group-event-4"
+          },
+          {
+            "id": "event-5",
+            "occurrenceIndex": 5,
+            "midi": 67,
+            "startBeat": 3,
+            "effectiveBeat": 3,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              5
+            ],
+            "groupId": "group-event-5"
+          },
+          {
+            "id": "event-6",
+            "occurrenceIndex": 6,
+            "midi": 69,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 2,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              6
+            ],
+            "groupId": "group-event-6"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0",
+              "event-1"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 0.5,
+            "effectiveBeat": 1,
+            "targetIds": [
+              "event-2",
+              "event-3"
+            ]
+          },
+          {
+            "id": "group-event-4",
+            "onsetSeconds": 1,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-4"
+            ]
+          },
+          {
+            "id": "group-event-5",
+            "onsetSeconds": 1.5,
+            "effectiveBeat": 3,
+            "targetIds": [
+              "event-5"
+            ]
+          },
+          {
+            "id": "group-event-6",
+            "onsetSeconds": 2,
+            "effectiveBeat": 4,
+            "targetIds": [
+              "event-6"
+            ]
+          }
+        ]
+      },
+      "instances": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "waterfall-unison",
+      "status": "passed",
+      "right": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 60,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 64,
+            "startBeat": 0,
+            "effectiveBeat": 0.029999999999999995,
+            "endBeat": 4,
+            "arpIndex": 1,
+            "onsetSeconds": 0.03,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 67,
+            "startBeat": 0,
+            "effectiveBeat": 0.05999999999999999,
+            "endBeat": 4,
+            "arpIndex": 2,
+            "onsetSeconds": 0.06,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 0.03,
+            "effectiveBeat": 0.029999999999999995,
+            "targetIds": [
+              "event-2"
+            ]
+          },
+          {
+            "id": "group-event-3",
+            "onsetSeconds": 0.06,
+            "effectiveBeat": 0.05999999999999999,
+            "targetIds": [
+              "event-3"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "targets": [
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 60,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-1"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-1",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-1"
+            ]
+          }
+        ]
+      },
+      "both": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 60,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R",
+              "L"
+            ],
+            "sourceIndices": [
+              0,
+              1
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 64,
+            "startBeat": 0,
+            "effectiveBeat": 0.029999999999999995,
+            "endBeat": 4,
+            "arpIndex": 1,
+            "onsetSeconds": 0.03,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 67,
+            "startBeat": 0,
+            "effectiveBeat": 0.05999999999999999,
+            "endBeat": 4,
+            "arpIndex": 2,
+            "onsetSeconds": 0.06,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 0.03,
+            "effectiveBeat": 0.029999999999999995,
+            "targetIds": [
+              "event-2"
+            ]
+          },
+          {
+            "id": "group-event-3",
+            "onsetSeconds": 0.06,
+            "effectiveBeat": 0.05999999999999999,
+            "targetIds": [
+              "event-3"
+            ]
+          }
+        ]
+      },
+      "instances": [
+        0
+      ]
+    },
+    {
+      "name": "rhythm-repeats",
+      "status": "passed",
+      "right": {
+        "targets": [
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 72,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 76,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 79,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-5",
+            "occurrenceIndex": 5,
+            "midi": 74,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3.5,
+            "arpIndex": 0,
+            "onsetSeconds": 1.3333333333333333,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              5
+            ],
+            "groupId": "group-event-5"
+          },
+          {
+            "id": "event-6",
+            "occurrenceIndex": 6,
+            "midi": 76,
+            "startBeat": 3.5,
+            "effectiveBeat": 3.5,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 2.3333333333333335,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              6
+            ],
+            "groupId": "group-event-6"
+          },
+          {
+            "id": "event-8",
+            "occurrenceIndex": 8,
+            "midi": 77,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 4.333333333333333,
+            "arpIndex": 0,
+            "onsetSeconds": 2.6666666666666665,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              8
+            ],
+            "groupId": "group-event-8"
+          },
+          {
+            "id": "event-9",
+            "occurrenceIndex": 9,
+            "midi": 79,
+            "startBeat": 4.333333333333333,
+            "effectiveBeat": 4.333333333333333,
+            "endBeat": 4.666666666666666,
+            "arpIndex": 0,
+            "onsetSeconds": 2.888888888888889,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              9
+            ],
+            "groupId": "group-event-9"
+          },
+          {
+            "id": "event-10",
+            "occurrenceIndex": 10,
+            "midi": 81,
+            "startBeat": 4.666666666666667,
+            "effectiveBeat": 4.666666666666667,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 3.111111111111111,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              10
+            ],
+            "groupId": "group-event-10"
+          },
+          {
+            "id": "event-11",
+            "occurrenceIndex": 11,
+            "midi": 83,
+            "startBeat": 5,
+            "effectiveBeat": 5,
+            "endBeat": 7,
+            "arpIndex": 0,
+            "onsetSeconds": 3.3333333333333335,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              11
+            ],
+            "groupId": "group-event-11"
+          },
+          {
+            "id": "event-12",
+            "occurrenceIndex": 12,
+            "midi": 72,
+            "startBeat": 7,
+            "effectiveBeat": 7,
+            "endBeat": 9,
+            "arpIndex": 0,
+            "onsetSeconds": 4.666666666666667,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              12
+            ],
+            "groupId": "group-event-12"
+          },
+          {
+            "id": "event-14",
+            "occurrenceIndex": 14,
+            "midi": 74,
+            "startBeat": 9,
+            "effectiveBeat": 9,
+            "endBeat": 10,
+            "arpIndex": 0,
+            "onsetSeconds": 6,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              14
+            ],
+            "groupId": "group-event-14"
+          },
+          {
+            "id": "event-16",
+            "occurrenceIndex": 16,
+            "midi": 76,
+            "startBeat": 10,
+            "effectiveBeat": 10,
+            "endBeat": 12,
+            "arpIndex": 0,
+            "onsetSeconds": 6.666666666666667,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              16
+            ],
+            "groupId": "group-event-16"
+          },
+          {
+            "id": "event-18",
+            "occurrenceIndex": 18,
+            "midi": 79,
+            "startBeat": 12,
+            "effectiveBeat": 12,
+            "endBeat": 13.5,
+            "arpIndex": 0,
+            "onsetSeconds": 8,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              18
+            ],
+            "groupId": "group-event-18"
+          },
+          {
+            "id": "event-19",
+            "occurrenceIndex": 19,
+            "midi": 77,
+            "startBeat": 13.5,
+            "effectiveBeat": 13.5,
+            "endBeat": 14,
+            "arpIndex": 0,
+            "onsetSeconds": 8.75,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              19
+            ],
+            "groupId": "group-event-19"
+          },
+          {
+            "id": "event-20",
+            "occurrenceIndex": 20,
+            "midi": 76,
+            "startBeat": 14,
+            "effectiveBeat": 14,
+            "endBeat": 14.5,
+            "arpIndex": 0,
+            "onsetSeconds": 9,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              20
+            ],
+            "groupId": "group-event-20"
+          },
+          {
+            "id": "event-21",
+            "occurrenceIndex": 21,
+            "midi": 74,
+            "startBeat": 14.5,
+            "effectiveBeat": 14.5,
+            "endBeat": 15,
+            "arpIndex": 0,
+            "onsetSeconds": 9.25,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              21
+            ],
+            "groupId": "group-event-21"
+          },
+          {
+            "id": "event-23",
+            "occurrenceIndex": 23,
+            "midi": 72,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              23
+            ],
+            "groupId": "group-event-23"
+          },
+          {
+            "id": "event-24",
+            "occurrenceIndex": 24,
+            "midi": 76,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              24
+            ],
+            "groupId": "group-event-23"
+          },
+          {
+            "id": "event-25",
+            "occurrenceIndex": 25,
+            "midi": 79,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              25
+            ],
+            "groupId": "group-event-23"
+          },
+          {
+            "id": "event-27",
+            "occurrenceIndex": 27,
+            "midi": 74,
+            "startBeat": 17,
+            "effectiveBeat": 17,
+            "endBeat": 18.5,
+            "arpIndex": 0,
+            "onsetSeconds": 10.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              27
+            ],
+            "groupId": "group-event-27"
+          },
+          {
+            "id": "event-28",
+            "occurrenceIndex": 28,
+            "midi": 76,
+            "startBeat": 18.5,
+            "effectiveBeat": 18.5,
+            "endBeat": 19,
+            "arpIndex": 0,
+            "onsetSeconds": 11.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              28
+            ],
+            "groupId": "group-event-28"
+          },
+          {
+            "id": "event-30",
+            "occurrenceIndex": 30,
+            "midi": 77,
+            "startBeat": 19,
+            "effectiveBeat": 19,
+            "endBeat": 19.333333333333332,
+            "arpIndex": 0,
+            "onsetSeconds": 12.166666666666666,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              30
+            ],
+            "groupId": "group-event-30"
+          },
+          {
+            "id": "event-31",
+            "occurrenceIndex": 31,
+            "midi": 79,
+            "startBeat": 19.333333333333332,
+            "effectiveBeat": 19.333333333333336,
+            "endBeat": 19.666666666666664,
+            "arpIndex": 0,
+            "onsetSeconds": 12.38888888888889,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              31
+            ],
+            "groupId": "group-event-31"
+          },
+          {
+            "id": "event-32",
+            "occurrenceIndex": 32,
+            "midi": 81,
+            "startBeat": 19.666666666666668,
+            "effectiveBeat": 19.666666666666664,
+            "endBeat": 20,
+            "arpIndex": 0,
+            "onsetSeconds": 12.61111111111111,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              32
+            ],
+            "groupId": "group-event-32"
+          },
+          {
+            "id": "event-33",
+            "occurrenceIndex": 33,
+            "midi": 83,
+            "startBeat": 20,
+            "effectiveBeat": 20,
+            "endBeat": 22,
+            "arpIndex": 0,
+            "onsetSeconds": 12.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              33
+            ],
+            "groupId": "group-event-33"
+          },
+          {
+            "id": "event-34",
+            "occurrenceIndex": 34,
+            "midi": 72,
+            "startBeat": 22,
+            "effectiveBeat": 22,
+            "endBeat": 24,
+            "arpIndex": 0,
+            "onsetSeconds": 14.166666666666668,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              34
+            ],
+            "groupId": "group-event-34"
+          },
+          {
+            "id": "event-36",
+            "occurrenceIndex": 36,
+            "midi": 74,
+            "startBeat": 24,
+            "effectiveBeat": 24,
+            "endBeat": 25,
+            "arpIndex": 0,
+            "onsetSeconds": 15.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              36
+            ],
+            "groupId": "group-event-36"
+          },
+          {
+            "id": "event-38",
+            "occurrenceIndex": 38,
+            "midi": 76,
+            "startBeat": 25,
+            "effectiveBeat": 25,
+            "endBeat": 27,
+            "arpIndex": 0,
+            "onsetSeconds": 16.166666666666668,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              38
+            ],
+            "groupId": "group-event-38"
+          },
+          {
+            "id": "event-40",
+            "occurrenceIndex": 40,
+            "midi": 79,
+            "startBeat": 27,
+            "effectiveBeat": 27,
+            "endBeat": 28.5,
+            "arpIndex": 0,
+            "onsetSeconds": 17.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              40
+            ],
+            "groupId": "group-event-40"
+          },
+          {
+            "id": "event-41",
+            "occurrenceIndex": 41,
+            "midi": 77,
+            "startBeat": 28.5,
+            "effectiveBeat": 28.5,
+            "endBeat": 29,
+            "arpIndex": 0,
+            "onsetSeconds": 18.25,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              41
+            ],
+            "groupId": "group-event-41"
+          },
+          {
+            "id": "event-42",
+            "occurrenceIndex": 42,
+            "midi": 76,
+            "startBeat": 29,
+            "effectiveBeat": 29,
+            "endBeat": 29.5,
+            "arpIndex": 0,
+            "onsetSeconds": 18.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              42
+            ],
+            "groupId": "group-event-42"
+          },
+          {
+            "id": "event-43",
+            "occurrenceIndex": 43,
+            "midi": 74,
+            "startBeat": 29.5,
+            "effectiveBeat": 29.5,
+            "endBeat": 30,
+            "arpIndex": 0,
+            "onsetSeconds": 18.75,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              43
+            ],
+            "groupId": "group-event-43"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-1",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-1",
+              "event-2",
+              "event-3"
+            ]
+          },
+          {
+            "id": "group-event-5",
+            "onsetSeconds": 1.3333333333333333,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-5"
+            ]
+          },
+          {
+            "id": "group-event-6",
+            "onsetSeconds": 2.3333333333333335,
+            "effectiveBeat": 3.5,
+            "targetIds": [
+              "event-6"
+            ]
+          },
+          {
+            "id": "group-event-8",
+            "onsetSeconds": 2.6666666666666665,
+            "effectiveBeat": 4,
+            "targetIds": [
+              "event-8"
+            ]
+          },
+          {
+            "id": "group-event-9",
+            "onsetSeconds": 2.888888888888889,
+            "effectiveBeat": 4.333333333333333,
+            "targetIds": [
+              "event-9"
+            ]
+          },
+          {
+            "id": "group-event-10",
+            "onsetSeconds": 3.111111111111111,
+            "effectiveBeat": 4.666666666666667,
+            "targetIds": [
+              "event-10"
+            ]
+          },
+          {
+            "id": "group-event-11",
+            "onsetSeconds": 3.3333333333333335,
+            "effectiveBeat": 5,
+            "targetIds": [
+              "event-11"
+            ]
+          },
+          {
+            "id": "group-event-12",
+            "onsetSeconds": 4.666666666666667,
+            "effectiveBeat": 7,
+            "targetIds": [
+              "event-12"
+            ]
+          },
+          {
+            "id": "group-event-14",
+            "onsetSeconds": 6,
+            "effectiveBeat": 9,
+            "targetIds": [
+              "event-14"
+            ]
+          },
+          {
+            "id": "group-event-16",
+            "onsetSeconds": 6.666666666666667,
+            "effectiveBeat": 10,
+            "targetIds": [
+              "event-16"
+            ]
+          },
+          {
+            "id": "group-event-18",
+            "onsetSeconds": 8,
+            "effectiveBeat": 12,
+            "targetIds": [
+              "event-18"
+            ]
+          },
+          {
+            "id": "group-event-19",
+            "onsetSeconds": 8.75,
+            "effectiveBeat": 13.5,
+            "targetIds": [
+              "event-19"
+            ]
+          },
+          {
+            "id": "group-event-20",
+            "onsetSeconds": 9,
+            "effectiveBeat": 14,
+            "targetIds": [
+              "event-20"
+            ]
+          },
+          {
+            "id": "group-event-21",
+            "onsetSeconds": 9.25,
+            "effectiveBeat": 14.5,
+            "targetIds": [
+              "event-21"
+            ]
+          },
+          {
+            "id": "group-event-23",
+            "onsetSeconds": 9.5,
+            "effectiveBeat": 15,
+            "targetIds": [
+              "event-23",
+              "event-24",
+              "event-25"
+            ]
+          },
+          {
+            "id": "group-event-27",
+            "onsetSeconds": 10.833333333333334,
+            "effectiveBeat": 17,
+            "targetIds": [
+              "event-27"
+            ]
+          },
+          {
+            "id": "group-event-28",
+            "onsetSeconds": 11.833333333333334,
+            "effectiveBeat": 18.5,
+            "targetIds": [
+              "event-28"
+            ]
+          },
+          {
+            "id": "group-event-30",
+            "onsetSeconds": 12.166666666666666,
+            "effectiveBeat": 19,
+            "targetIds": [
+              "event-30"
+            ]
+          },
+          {
+            "id": "group-event-31",
+            "onsetSeconds": 12.38888888888889,
+            "effectiveBeat": 19.333333333333336,
+            "targetIds": [
+              "event-31"
+            ]
+          },
+          {
+            "id": "group-event-32",
+            "onsetSeconds": 12.61111111111111,
+            "effectiveBeat": 19.666666666666664,
+            "targetIds": [
+              "event-32"
+            ]
+          },
+          {
+            "id": "group-event-33",
+            "onsetSeconds": 12.833333333333334,
+            "effectiveBeat": 20,
+            "targetIds": [
+              "event-33"
+            ]
+          },
+          {
+            "id": "group-event-34",
+            "onsetSeconds": 14.166666666666668,
+            "effectiveBeat": 22,
+            "targetIds": [
+              "event-34"
+            ]
+          },
+          {
+            "id": "group-event-36",
+            "onsetSeconds": 15.5,
+            "effectiveBeat": 24,
+            "targetIds": [
+              "event-36"
+            ]
+          },
+          {
+            "id": "group-event-38",
+            "onsetSeconds": 16.166666666666668,
+            "effectiveBeat": 25,
+            "targetIds": [
+              "event-38"
+            ]
+          },
+          {
+            "id": "group-event-40",
+            "onsetSeconds": 17.5,
+            "effectiveBeat": 27,
+            "targetIds": [
+              "event-40"
+            ]
+          },
+          {
+            "id": "group-event-41",
+            "onsetSeconds": 18.25,
+            "effectiveBeat": 28.5,
+            "targetIds": [
+              "event-41"
+            ]
+          },
+          {
+            "id": "group-event-42",
+            "onsetSeconds": 18.5,
+            "effectiveBeat": 29,
+            "targetIds": [
+              "event-42"
+            ]
+          },
+          {
+            "id": "group-event-43",
+            "onsetSeconds": 18.75,
+            "effectiveBeat": 29.5,
+            "targetIds": [
+              "event-43"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 48,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-4",
+            "occurrenceIndex": 4,
+            "midi": 55,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.3333333333333333,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              4
+            ],
+            "groupId": "group-event-4"
+          },
+          {
+            "id": "event-7",
+            "occurrenceIndex": 7,
+            "midi": 48,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 8,
+            "arpIndex": 0,
+            "onsetSeconds": 2.6666666666666665,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              7
+            ],
+            "groupId": "group-event-7"
+          },
+          {
+            "id": "event-13",
+            "occurrenceIndex": 13,
+            "midi": 48,
+            "startBeat": 8,
+            "effectiveBeat": 8,
+            "endBeat": 10,
+            "arpIndex": 0,
+            "onsetSeconds": 5.333333333333333,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              13
+            ],
+            "groupId": "group-event-13"
+          },
+          {
+            "id": "event-15",
+            "occurrenceIndex": 15,
+            "midi": 55,
+            "startBeat": 10,
+            "effectiveBeat": 10,
+            "endBeat": 12,
+            "arpIndex": 0,
+            "onsetSeconds": 6.666666666666667,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              15
+            ],
+            "groupId": "group-event-15"
+          },
+          {
+            "id": "event-17",
+            "occurrenceIndex": 17,
+            "midi": 48,
+            "startBeat": 12,
+            "effectiveBeat": 12,
+            "endBeat": 15,
+            "arpIndex": 0,
+            "onsetSeconds": 8,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              17
+            ],
+            "groupId": "group-event-17"
+          },
+          {
+            "id": "event-22",
+            "occurrenceIndex": 22,
+            "midi": 48,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 17,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              22
+            ],
+            "groupId": "group-event-22"
+          },
+          {
+            "id": "event-26",
+            "occurrenceIndex": 26,
+            "midi": 55,
+            "startBeat": 17,
+            "effectiveBeat": 17,
+            "endBeat": 19,
+            "arpIndex": 0,
+            "onsetSeconds": 10.833333333333334,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              26
+            ],
+            "groupId": "group-event-26"
+          },
+          {
+            "id": "event-29",
+            "occurrenceIndex": 29,
+            "midi": 48,
+            "startBeat": 19,
+            "effectiveBeat": 19,
+            "endBeat": 23,
+            "arpIndex": 0,
+            "onsetSeconds": 12.166666666666666,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              29
+            ],
+            "groupId": "group-event-29"
+          },
+          {
+            "id": "event-35",
+            "occurrenceIndex": 35,
+            "midi": 48,
+            "startBeat": 23,
+            "effectiveBeat": 23,
+            "endBeat": 25,
+            "arpIndex": 0,
+            "onsetSeconds": 14.833333333333332,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              35
+            ],
+            "groupId": "group-event-35"
+          },
+          {
+            "id": "event-37",
+            "occurrenceIndex": 37,
+            "midi": 55,
+            "startBeat": 25,
+            "effectiveBeat": 25,
+            "endBeat": 27,
+            "arpIndex": 0,
+            "onsetSeconds": 16.166666666666668,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              37
+            ],
+            "groupId": "group-event-37"
+          },
+          {
+            "id": "event-39",
+            "occurrenceIndex": 39,
+            "midi": 48,
+            "startBeat": 27,
+            "effectiveBeat": 27,
+            "endBeat": 30,
+            "arpIndex": 0,
+            "onsetSeconds": 17.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              39
+            ],
+            "groupId": "group-event-39"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-4",
+            "onsetSeconds": 1.3333333333333333,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-4"
+            ]
+          },
+          {
+            "id": "group-event-7",
+            "onsetSeconds": 2.6666666666666665,
+            "effectiveBeat": 4,
+            "targetIds": [
+              "event-7"
+            ]
+          },
+          {
+            "id": "group-event-13",
+            "onsetSeconds": 5.333333333333333,
+            "effectiveBeat": 8,
+            "targetIds": [
+              "event-13"
+            ]
+          },
+          {
+            "id": "group-event-15",
+            "onsetSeconds": 6.666666666666667,
+            "effectiveBeat": 10,
+            "targetIds": [
+              "event-15"
+            ]
+          },
+          {
+            "id": "group-event-17",
+            "onsetSeconds": 8,
+            "effectiveBeat": 12,
+            "targetIds": [
+              "event-17"
+            ]
+          },
+          {
+            "id": "group-event-22",
+            "onsetSeconds": 9.5,
+            "effectiveBeat": 15,
+            "targetIds": [
+              "event-22"
+            ]
+          },
+          {
+            "id": "group-event-26",
+            "onsetSeconds": 10.833333333333334,
+            "effectiveBeat": 17,
+            "targetIds": [
+              "event-26"
+            ]
+          },
+          {
+            "id": "group-event-29",
+            "onsetSeconds": 12.166666666666666,
+            "effectiveBeat": 19,
+            "targetIds": [
+              "event-29"
+            ]
+          },
+          {
+            "id": "group-event-35",
+            "onsetSeconds": 14.833333333333332,
+            "effectiveBeat": 23,
+            "targetIds": [
+              "event-35"
+            ]
+          },
+          {
+            "id": "group-event-37",
+            "onsetSeconds": 16.166666666666668,
+            "effectiveBeat": 25,
+            "targetIds": [
+              "event-37"
+            ]
+          },
+          {
+            "id": "group-event-39",
+            "onsetSeconds": 17.5,
+            "effectiveBeat": 27,
+            "targetIds": [
+              "event-39"
+            ]
+          }
+        ]
+      },
+      "both": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 48,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 72,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 76,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 79,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-4",
+            "occurrenceIndex": 4,
+            "midi": 55,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.3333333333333333,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              4
+            ],
+            "groupId": "group-event-4"
+          },
+          {
+            "id": "event-5",
+            "occurrenceIndex": 5,
+            "midi": 74,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3.5,
+            "arpIndex": 0,
+            "onsetSeconds": 1.3333333333333333,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              5
+            ],
+            "groupId": "group-event-4"
+          },
+          {
+            "id": "event-6",
+            "occurrenceIndex": 6,
+            "midi": 76,
+            "startBeat": 3.5,
+            "effectiveBeat": 3.5,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 2.3333333333333335,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              6
+            ],
+            "groupId": "group-event-6"
+          },
+          {
+            "id": "event-7",
+            "occurrenceIndex": 7,
+            "midi": 48,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 8,
+            "arpIndex": 0,
+            "onsetSeconds": 2.6666666666666665,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              7
+            ],
+            "groupId": "group-event-7"
+          },
+          {
+            "id": "event-8",
+            "occurrenceIndex": 8,
+            "midi": 77,
+            "startBeat": 4,
+            "effectiveBeat": 4,
+            "endBeat": 4.333333333333333,
+            "arpIndex": 0,
+            "onsetSeconds": 2.6666666666666665,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              8
+            ],
+            "groupId": "group-event-7"
+          },
+          {
+            "id": "event-9",
+            "occurrenceIndex": 9,
+            "midi": 79,
+            "startBeat": 4.333333333333333,
+            "effectiveBeat": 4.333333333333333,
+            "endBeat": 4.666666666666666,
+            "arpIndex": 0,
+            "onsetSeconds": 2.888888888888889,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              9
+            ],
+            "groupId": "group-event-9"
+          },
+          {
+            "id": "event-10",
+            "occurrenceIndex": 10,
+            "midi": 81,
+            "startBeat": 4.666666666666667,
+            "effectiveBeat": 4.666666666666667,
+            "endBeat": 5,
+            "arpIndex": 0,
+            "onsetSeconds": 3.111111111111111,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              10
+            ],
+            "groupId": "group-event-10"
+          },
+          {
+            "id": "event-11",
+            "occurrenceIndex": 11,
+            "midi": 83,
+            "startBeat": 5,
+            "effectiveBeat": 5,
+            "endBeat": 7,
+            "arpIndex": 0,
+            "onsetSeconds": 3.3333333333333335,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              11
+            ],
+            "groupId": "group-event-11"
+          },
+          {
+            "id": "event-12",
+            "occurrenceIndex": 12,
+            "midi": 72,
+            "startBeat": 7,
+            "effectiveBeat": 7,
+            "endBeat": 9,
+            "arpIndex": 0,
+            "onsetSeconds": 4.666666666666667,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              12
+            ],
+            "groupId": "group-event-12"
+          },
+          {
+            "id": "event-13",
+            "occurrenceIndex": 13,
+            "midi": 48,
+            "startBeat": 8,
+            "effectiveBeat": 8,
+            "endBeat": 10,
+            "arpIndex": 0,
+            "onsetSeconds": 5.333333333333333,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              13
+            ],
+            "groupId": "group-event-13"
+          },
+          {
+            "id": "event-14",
+            "occurrenceIndex": 14,
+            "midi": 74,
+            "startBeat": 9,
+            "effectiveBeat": 9,
+            "endBeat": 10,
+            "arpIndex": 0,
+            "onsetSeconds": 6,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              14
+            ],
+            "groupId": "group-event-14"
+          },
+          {
+            "id": "event-15",
+            "occurrenceIndex": 15,
+            "midi": 55,
+            "startBeat": 10,
+            "effectiveBeat": 10,
+            "endBeat": 12,
+            "arpIndex": 0,
+            "onsetSeconds": 6.666666666666667,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              15
+            ],
+            "groupId": "group-event-15"
+          },
+          {
+            "id": "event-16",
+            "occurrenceIndex": 16,
+            "midi": 76,
+            "startBeat": 10,
+            "effectiveBeat": 10,
+            "endBeat": 12,
+            "arpIndex": 0,
+            "onsetSeconds": 6.666666666666667,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              16
+            ],
+            "groupId": "group-event-15"
+          },
+          {
+            "id": "event-17",
+            "occurrenceIndex": 17,
+            "midi": 48,
+            "startBeat": 12,
+            "effectiveBeat": 12,
+            "endBeat": 15,
+            "arpIndex": 0,
+            "onsetSeconds": 8,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              17
+            ],
+            "groupId": "group-event-17"
+          },
+          {
+            "id": "event-18",
+            "occurrenceIndex": 18,
+            "midi": 79,
+            "startBeat": 12,
+            "effectiveBeat": 12,
+            "endBeat": 13.5,
+            "arpIndex": 0,
+            "onsetSeconds": 8,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              18
+            ],
+            "groupId": "group-event-17"
+          },
+          {
+            "id": "event-19",
+            "occurrenceIndex": 19,
+            "midi": 77,
+            "startBeat": 13.5,
+            "effectiveBeat": 13.5,
+            "endBeat": 14,
+            "arpIndex": 0,
+            "onsetSeconds": 8.75,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              19
+            ],
+            "groupId": "group-event-19"
+          },
+          {
+            "id": "event-20",
+            "occurrenceIndex": 20,
+            "midi": 76,
+            "startBeat": 14,
+            "effectiveBeat": 14,
+            "endBeat": 14.5,
+            "arpIndex": 0,
+            "onsetSeconds": 9,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              20
+            ],
+            "groupId": "group-event-20"
+          },
+          {
+            "id": "event-21",
+            "occurrenceIndex": 21,
+            "midi": 74,
+            "startBeat": 14.5,
+            "effectiveBeat": 14.5,
+            "endBeat": 15,
+            "arpIndex": 0,
+            "onsetSeconds": 9.25,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              21
+            ],
+            "groupId": "group-event-21"
+          },
+          {
+            "id": "event-22",
+            "occurrenceIndex": 22,
+            "midi": 48,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 17,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              22
+            ],
+            "groupId": "group-event-22"
+          },
+          {
+            "id": "event-23",
+            "occurrenceIndex": 23,
+            "midi": 72,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              23
+            ],
+            "groupId": "group-event-22"
+          },
+          {
+            "id": "event-24",
+            "occurrenceIndex": 24,
+            "midi": 76,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              24
+            ],
+            "groupId": "group-event-22"
+          },
+          {
+            "id": "event-25",
+            "occurrenceIndex": 25,
+            "midi": 79,
+            "startBeat": 15,
+            "effectiveBeat": 15,
+            "endBeat": 16,
+            "arpIndex": 0,
+            "onsetSeconds": 9.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              25
+            ],
+            "groupId": "group-event-22"
+          },
+          {
+            "id": "event-26",
+            "occurrenceIndex": 26,
+            "midi": 55,
+            "startBeat": 17,
+            "effectiveBeat": 17,
+            "endBeat": 19,
+            "arpIndex": 0,
+            "onsetSeconds": 10.833333333333334,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              26
+            ],
+            "groupId": "group-event-26"
+          },
+          {
+            "id": "event-27",
+            "occurrenceIndex": 27,
+            "midi": 74,
+            "startBeat": 17,
+            "effectiveBeat": 17,
+            "endBeat": 18.5,
+            "arpIndex": 0,
+            "onsetSeconds": 10.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              27
+            ],
+            "groupId": "group-event-26"
+          },
+          {
+            "id": "event-28",
+            "occurrenceIndex": 28,
+            "midi": 76,
+            "startBeat": 18.5,
+            "effectiveBeat": 18.5,
+            "endBeat": 19,
+            "arpIndex": 0,
+            "onsetSeconds": 11.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              28
+            ],
+            "groupId": "group-event-28"
+          },
+          {
+            "id": "event-29",
+            "occurrenceIndex": 29,
+            "midi": 48,
+            "startBeat": 19,
+            "effectiveBeat": 19,
+            "endBeat": 23,
+            "arpIndex": 0,
+            "onsetSeconds": 12.166666666666666,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              29
+            ],
+            "groupId": "group-event-29"
+          },
+          {
+            "id": "event-30",
+            "occurrenceIndex": 30,
+            "midi": 77,
+            "startBeat": 19,
+            "effectiveBeat": 19,
+            "endBeat": 19.333333333333332,
+            "arpIndex": 0,
+            "onsetSeconds": 12.166666666666666,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              30
+            ],
+            "groupId": "group-event-29"
+          },
+          {
+            "id": "event-31",
+            "occurrenceIndex": 31,
+            "midi": 79,
+            "startBeat": 19.333333333333332,
+            "effectiveBeat": 19.333333333333336,
+            "endBeat": 19.666666666666664,
+            "arpIndex": 0,
+            "onsetSeconds": 12.38888888888889,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              31
+            ],
+            "groupId": "group-event-31"
+          },
+          {
+            "id": "event-32",
+            "occurrenceIndex": 32,
+            "midi": 81,
+            "startBeat": 19.666666666666668,
+            "effectiveBeat": 19.666666666666664,
+            "endBeat": 20,
+            "arpIndex": 0,
+            "onsetSeconds": 12.61111111111111,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              32
+            ],
+            "groupId": "group-event-32"
+          },
+          {
+            "id": "event-33",
+            "occurrenceIndex": 33,
+            "midi": 83,
+            "startBeat": 20,
+            "effectiveBeat": 20,
+            "endBeat": 22,
+            "arpIndex": 0,
+            "onsetSeconds": 12.833333333333334,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              33
+            ],
+            "groupId": "group-event-33"
+          },
+          {
+            "id": "event-34",
+            "occurrenceIndex": 34,
+            "midi": 72,
+            "startBeat": 22,
+            "effectiveBeat": 22,
+            "endBeat": 24,
+            "arpIndex": 0,
+            "onsetSeconds": 14.166666666666668,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              34
+            ],
+            "groupId": "group-event-34"
+          },
+          {
+            "id": "event-35",
+            "occurrenceIndex": 35,
+            "midi": 48,
+            "startBeat": 23,
+            "effectiveBeat": 23,
+            "endBeat": 25,
+            "arpIndex": 0,
+            "onsetSeconds": 14.833333333333332,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              35
+            ],
+            "groupId": "group-event-35"
+          },
+          {
+            "id": "event-36",
+            "occurrenceIndex": 36,
+            "midi": 74,
+            "startBeat": 24,
+            "effectiveBeat": 24,
+            "endBeat": 25,
+            "arpIndex": 0,
+            "onsetSeconds": 15.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              36
+            ],
+            "groupId": "group-event-36"
+          },
+          {
+            "id": "event-37",
+            "occurrenceIndex": 37,
+            "midi": 55,
+            "startBeat": 25,
+            "effectiveBeat": 25,
+            "endBeat": 27,
+            "arpIndex": 0,
+            "onsetSeconds": 16.166666666666668,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              37
+            ],
+            "groupId": "group-event-37"
+          },
+          {
+            "id": "event-38",
+            "occurrenceIndex": 38,
+            "midi": 76,
+            "startBeat": 25,
+            "effectiveBeat": 25,
+            "endBeat": 27,
+            "arpIndex": 0,
+            "onsetSeconds": 16.166666666666668,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              38
+            ],
+            "groupId": "group-event-37"
+          },
+          {
+            "id": "event-39",
+            "occurrenceIndex": 39,
+            "midi": 48,
+            "startBeat": 27,
+            "effectiveBeat": 27,
+            "endBeat": 30,
+            "arpIndex": 0,
+            "onsetSeconds": 17.5,
+            "hands": [
+              "L"
+            ],
+            "sourceIndices": [
+              39
+            ],
+            "groupId": "group-event-39"
+          },
+          {
+            "id": "event-40",
+            "occurrenceIndex": 40,
+            "midi": 79,
+            "startBeat": 27,
+            "effectiveBeat": 27,
+            "endBeat": 28.5,
+            "arpIndex": 0,
+            "onsetSeconds": 17.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              40
+            ],
+            "groupId": "group-event-39"
+          },
+          {
+            "id": "event-41",
+            "occurrenceIndex": 41,
+            "midi": 77,
+            "startBeat": 28.5,
+            "effectiveBeat": 28.5,
+            "endBeat": 29,
+            "arpIndex": 0,
+            "onsetSeconds": 18.25,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              41
+            ],
+            "groupId": "group-event-41"
+          },
+          {
+            "id": "event-42",
+            "occurrenceIndex": 42,
+            "midi": 76,
+            "startBeat": 29,
+            "effectiveBeat": 29,
+            "endBeat": 29.5,
+            "arpIndex": 0,
+            "onsetSeconds": 18.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              42
+            ],
+            "groupId": "group-event-42"
+          },
+          {
+            "id": "event-43",
+            "occurrenceIndex": 43,
+            "midi": 74,
+            "startBeat": 29.5,
+            "effectiveBeat": 29.5,
+            "endBeat": 30,
+            "arpIndex": 0,
+            "onsetSeconds": 18.75,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              43
+            ],
+            "groupId": "group-event-43"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0",
+              "event-1",
+              "event-2",
+              "event-3"
+            ]
+          },
+          {
+            "id": "group-event-4",
+            "onsetSeconds": 1.3333333333333333,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-4",
+              "event-5"
+            ]
+          },
+          {
+            "id": "group-event-6",
+            "onsetSeconds": 2.3333333333333335,
+            "effectiveBeat": 3.5,
+            "targetIds": [
+              "event-6"
+            ]
+          },
+          {
+            "id": "group-event-7",
+            "onsetSeconds": 2.6666666666666665,
+            "effectiveBeat": 4,
+            "targetIds": [
+              "event-7",
+              "event-8"
+            ]
+          },
+          {
+            "id": "group-event-9",
+            "onsetSeconds": 2.888888888888889,
+            "effectiveBeat": 4.333333333333333,
+            "targetIds": [
+              "event-9"
+            ]
+          },
+          {
+            "id": "group-event-10",
+            "onsetSeconds": 3.111111111111111,
+            "effectiveBeat": 4.666666666666667,
+            "targetIds": [
+              "event-10"
+            ]
+          },
+          {
+            "id": "group-event-11",
+            "onsetSeconds": 3.3333333333333335,
+            "effectiveBeat": 5,
+            "targetIds": [
+              "event-11"
+            ]
+          },
+          {
+            "id": "group-event-12",
+            "onsetSeconds": 4.666666666666667,
+            "effectiveBeat": 7,
+            "targetIds": [
+              "event-12"
+            ]
+          },
+          {
+            "id": "group-event-13",
+            "onsetSeconds": 5.333333333333333,
+            "effectiveBeat": 8,
+            "targetIds": [
+              "event-13"
+            ]
+          },
+          {
+            "id": "group-event-14",
+            "onsetSeconds": 6,
+            "effectiveBeat": 9,
+            "targetIds": [
+              "event-14"
+            ]
+          },
+          {
+            "id": "group-event-15",
+            "onsetSeconds": 6.666666666666667,
+            "effectiveBeat": 10,
+            "targetIds": [
+              "event-15",
+              "event-16"
+            ]
+          },
+          {
+            "id": "group-event-17",
+            "onsetSeconds": 8,
+            "effectiveBeat": 12,
+            "targetIds": [
+              "event-17",
+              "event-18"
+            ]
+          },
+          {
+            "id": "group-event-19",
+            "onsetSeconds": 8.75,
+            "effectiveBeat": 13.5,
+            "targetIds": [
+              "event-19"
+            ]
+          },
+          {
+            "id": "group-event-20",
+            "onsetSeconds": 9,
+            "effectiveBeat": 14,
+            "targetIds": [
+              "event-20"
+            ]
+          },
+          {
+            "id": "group-event-21",
+            "onsetSeconds": 9.25,
+            "effectiveBeat": 14.5,
+            "targetIds": [
+              "event-21"
+            ]
+          },
+          {
+            "id": "group-event-22",
+            "onsetSeconds": 9.5,
+            "effectiveBeat": 15,
+            "targetIds": [
+              "event-22",
+              "event-23",
+              "event-24",
+              "event-25"
+            ]
+          },
+          {
+            "id": "group-event-26",
+            "onsetSeconds": 10.833333333333334,
+            "effectiveBeat": 17,
+            "targetIds": [
+              "event-26",
+              "event-27"
+            ]
+          },
+          {
+            "id": "group-event-28",
+            "onsetSeconds": 11.833333333333334,
+            "effectiveBeat": 18.5,
+            "targetIds": [
+              "event-28"
+            ]
+          },
+          {
+            "id": "group-event-29",
+            "onsetSeconds": 12.166666666666666,
+            "effectiveBeat": 19,
+            "targetIds": [
+              "event-29",
+              "event-30"
+            ]
+          },
+          {
+            "id": "group-event-31",
+            "onsetSeconds": 12.38888888888889,
+            "effectiveBeat": 19.333333333333336,
+            "targetIds": [
+              "event-31"
+            ]
+          },
+          {
+            "id": "group-event-32",
+            "onsetSeconds": 12.61111111111111,
+            "effectiveBeat": 19.666666666666664,
+            "targetIds": [
+              "event-32"
+            ]
+          },
+          {
+            "id": "group-event-33",
+            "onsetSeconds": 12.833333333333334,
+            "effectiveBeat": 20,
+            "targetIds": [
+              "event-33"
+            ]
+          },
+          {
+            "id": "group-event-34",
+            "onsetSeconds": 14.166666666666668,
+            "effectiveBeat": 22,
+            "targetIds": [
+              "event-34"
+            ]
+          },
+          {
+            "id": "group-event-35",
+            "onsetSeconds": 14.833333333333332,
+            "effectiveBeat": 23,
+            "targetIds": [
+              "event-35"
+            ]
+          },
+          {
+            "id": "group-event-36",
+            "onsetSeconds": 15.5,
+            "effectiveBeat": 24,
+            "targetIds": [
+              "event-36"
+            ]
+          },
+          {
+            "id": "group-event-37",
+            "onsetSeconds": 16.166666666666668,
+            "effectiveBeat": 25,
+            "targetIds": [
+              "event-37",
+              "event-38"
+            ]
+          },
+          {
+            "id": "group-event-39",
+            "onsetSeconds": 17.5,
+            "effectiveBeat": 27,
+            "targetIds": [
+              "event-39",
+              "event-40"
+            ]
+          },
+          {
+            "id": "group-event-41",
+            "onsetSeconds": 18.25,
+            "effectiveBeat": 28.5,
+            "targetIds": [
+              "event-41"
+            ]
+          },
+          {
+            "id": "group-event-42",
+            "onsetSeconds": 18.5,
+            "effectiveBeat": 29,
+            "targetIds": [
+              "event-42"
+            ]
+          },
+          {
+            "id": "group-event-43",
+            "onsetSeconds": 18.75,
+            "effectiveBeat": 29.5,
+            "targetIds": [
+              "event-43"
+            ]
+          }
+        ]
+      },
+      "instances": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "name": "repeat-endings",
+      "status": "passed",
+      "right": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 72,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 74,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 72,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3,
+            "arpIndex": 0,
+            "onsetSeconds": 1,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 76,
+            "startBeat": 3,
+            "effectiveBeat": 3,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-1",
+            "onsetSeconds": 0.5,
+            "effectiveBeat": 1,
+            "targetIds": [
+              "event-1"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 1,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-2"
+            ]
+          },
+          {
+            "id": "group-event-3",
+            "onsetSeconds": 1.5,
+            "effectiveBeat": 3,
+            "targetIds": [
+              "event-3"
+            ]
+          }
+        ]
+      },
+      "left": {
+        "targets": [],
+        "groups": []
+      },
+      "both": {
+        "targets": [
+          {
+            "id": "event-0",
+            "occurrenceIndex": 0,
+            "midi": 72,
+            "startBeat": 0,
+            "effectiveBeat": 0,
+            "endBeat": 1,
+            "arpIndex": 0,
+            "onsetSeconds": 0,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              0
+            ],
+            "groupId": "group-event-0"
+          },
+          {
+            "id": "event-1",
+            "occurrenceIndex": 1,
+            "midi": 74,
+            "startBeat": 1,
+            "effectiveBeat": 1,
+            "endBeat": 2,
+            "arpIndex": 0,
+            "onsetSeconds": 0.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              1
+            ],
+            "groupId": "group-event-1"
+          },
+          {
+            "id": "event-2",
+            "occurrenceIndex": 2,
+            "midi": 72,
+            "startBeat": 2,
+            "effectiveBeat": 2,
+            "endBeat": 3,
+            "arpIndex": 0,
+            "onsetSeconds": 1,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              2
+            ],
+            "groupId": "group-event-2"
+          },
+          {
+            "id": "event-3",
+            "occurrenceIndex": 3,
+            "midi": 76,
+            "startBeat": 3,
+            "effectiveBeat": 3,
+            "endBeat": 4,
+            "arpIndex": 0,
+            "onsetSeconds": 1.5,
+            "hands": [
+              "R"
+            ],
+            "sourceIndices": [
+              3
+            ],
+            "groupId": "group-event-3"
+          }
+        ],
+        "groups": [
+          {
+            "id": "group-event-0",
+            "onsetSeconds": 0,
+            "effectiveBeat": 0,
+            "targetIds": [
+              "event-0"
+            ]
+          },
+          {
+            "id": "group-event-1",
+            "onsetSeconds": 0.5,
+            "effectiveBeat": 1,
+            "targetIds": [
+              "event-1"
+            ]
+          },
+          {
+            "id": "group-event-2",
+            "onsetSeconds": 1,
+            "effectiveBeat": 2,
+            "targetIds": [
+              "event-2"
+            ]
+          },
+          {
+            "id": "group-event-3",
+            "onsetSeconds": 1.5,
+            "effectiveBeat": 3,
+            "targetIds": [
+              "event-3"
+            ]
+          }
+        ]
+      },
+      "instances": [
+        0,
+        1,
+        0,
+        2
+      ]
+    }
+  ]
+}

@@ -132,3 +132,14 @@ test('arpeggio delayed past a gate is not scheduled with a negative duration',as
   assert.equal(sounds.length,1);assert.ok(sounds[0][1]>.21);assert.ok(sounds[0][2]>0);
   player.dispose();
 });
+
+test('practice speed change during count-in preserves its deadline and first gate',async()=>{
+  const {player,clock}=transportHarness();const notes=[];
+  player.practiceAudio={schedule:(...args)=>notes.push(args),stopAll:()=>{}};
+  player.setPracticeGate(0);await player.play();const deadline=player.segs[0].anchorTime;
+  clock(.5);player.setSpeed(1.25);
+  assert.equal(player.segAt(.5).anchorTime,deadline);assert.equal(notes.length,0);
+  clock(deadline+.01);player.pump();assert.equal(player.practiceWaiting,true);
+  player.releasePracticeGate(null);clock(deadline+.05);player.pump();
+  assert.equal(notes.length,1);assert.equal(player.currentSpeed,1.25);player.dispose();
+});
