@@ -45,6 +45,8 @@ replace('else if(t===`#/login`||t===`#/register`||t===`#/forgot`)Ep=xu(Tp,t.slic
 replace('else if(t===`#/stats`){let{mountStats:t}=await wp(async()=>{let{mountStats:e}=await import(`./stats-page-DPUXxWQ1.js`);return{mountStats:e}},[]);if(e!==Dp)return;Ep=t(Tp)}',
   'else if(t===`#/stats`)location.hash=`#/`;');
 source = source.replaceAll('此瞬练琴', '琴间 PianoSpace');
+source = 'import{createPracticeVoices}from"./practice-audio.js";\n' + source;
+source += '\nexport async function createPracticeAudioBank(){await kl();await jl();const buffers=new Map();for(let midi=21;midi<=108;midi++){const name=gl(midi);if(hl()[name])buffers.set(midi,Tl.get(name).get())}return createPracticeVoices(Us().rawContext,buffers,10**(El/20))}\n';
 await writeFile(output, source);
 let player = (await readFile('web/upstream/page-Do55fU4S.js', 'utf8'))
   .replaceAll('此瞬练琴', '琴间 PianoSpace');
@@ -74,6 +76,13 @@ patchPlayer('tickStarts;constructor(e,t)', 'practiceGate=null;get practiceWaitin
 patchPlayer('i=this.loop?this.loop.b:this.tl.total;return r>i', 'i=Math.min(this.loop?this.loop.b:this.tl.total,this.practiceGate??Infinity);return r>i');
 patchPlayer('a=this.loop?this.loop.b:this.tl.total;if(n<t.anchorTime)', 'a=Math.min(this.loop?this.loop.b:this.tl.total,this.practiceGate??Infinity);if(n<t.anchorTime)');
 patchPlayer('let l=this.timeAt(a,t);if(this.loop)', 'let l=this.timeAt(a,t);if(this.practiceGate!==null&&a===this.practiceGate)break;if(this.loop)');
+patchPlayer('practiceGate=null;', 'practiceAudio=null;schedulePracticeNote(...args){return this.practiceAudio?this.practiceAudio.schedule(...args):ce(...args)}practiceGate=null;');
+patchPlayer('a>n&&ce(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)', 'a>n&&this.schedulePracticeNote(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)');
+patchPlayer('ce(n.midi,Math.max(i+c,e),s-i-c,n.velocity)', 'this.schedulePracticeNote(n.midi,Math.max(i+c,e),s-i-c,n.velocity)');
+patchPlayer('dispose(){this.stopTimer(),t()', 'dispose(){this.stopTimer(),this.practiceAudio?.stopAll(),t()');
+patchPlayer('this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer(),t()', 'this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer(),this.practiceAudio?.stopAll(),t()');
+patchPlayer('this.state===`playing`){t();let n=y()+.05;', 'this.state===`playing`){this.practiceAudio?.stopAll();t();let n=y()+.05;');
+patchPlayer('this.speed=e,this.accelBase=e,this.state===`playing`){let t=y(),n=this.segAt(t);', 'this.speed=e,this.accelBase=e,this.state===`playing`){let t=y(),n=this.segAt(t);if(this.practiceAudio&&t>=n.anchorTime){let r=this.beatAt(t).beat,i=t+.01;this.practiceAudio.stopAll();this.startAt(r,i,i);for(let n of this.tl.events){if(n.start>=r||n.end<=r||!this.opts.sound[n.hand])continue;let t=Math.min(n.end,this.practiceGate??(this.loop?this.loop.b:this.tl.total));if(t<=r)continue;let a=n.arpIndex?n.arpIndex*be/Math.sqrt(e):0,o=Math.max(i,this.timeAt(n.start,this.segs[0])+a),s=this.timeAt(t,this.segs[0]);s>o&&this.schedulePracticeNote(n.midi,o,s-o,n.velocity)}this.lastDisplaySpeed=e;this.onSpeedChange();this.pump();return}');
 patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
   'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
@@ -105,7 +114,7 @@ let worker = await readFile('web/upstream/sw.js', 'utf8');
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
-  "'/assets/table-CqKatb6L.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css'];");
+  "'/assets/table-CqKatb6L.js', '/assets/practice-audio.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -120,7 +129,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));

@@ -105,3 +105,20 @@ test('gate at entry releases exactly once without count-in or position restart',
   assert.equal(sounds.length,1);assert.ok(player.position>0);
   player.dispose();
 });
+
+test('practice speed change cancels committed voices and reschedules at the same beat',async()=>{
+  const {player,clock}=transportHarness();player.opts.countIn=false;
+  const notes=[],cancellations=[];
+  player.practiceAudio={schedule:(...args)=>notes.push(args),stopAll:()=>cancellations.push(true)};
+  player.tl.events=[{midi:48,hand:'L',start:0,end:4,velocity:.8},{midi:60,hand:'R',start:1,end:2,velocity:.8}];
+  await player.play();clock(.48);player.pump();
+  const beat=player.beatAt(.48).beat;
+  player.setSpeed(2);
+  assert.equal(cancellations.length,1);
+  assert.equal(player.segs[0].anchorBeat,beat);
+  assert.equal(player.segs[0].speed,2);
+  clock(.7);player.pump();
+  const restarted=notes.filter(n=>n[0]===60).at(-1);
+  assert.ok(Math.abs(restarted[1]-(.49+(1-beat)/4))<1e-9);
+  player.dispose();assert.equal(cancellations.length,2);
+});
