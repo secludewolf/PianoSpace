@@ -1,5 +1,13 @@
 # MIDI 跟弹开发记录
 
+## M1 第三检查点：独立声音句柄与原生音频验证
+
+新增 practice-audio.js，使用独立 Web Audio BufferSource／Gain bank 管理 MIDI 实时输入与伴奏；支持定时短音、实时按下／释放、指定时刻取消未来声音和独立销毁。当前尚未连接产品钢琴采样与控制器，示范仍沿用原音源。
+
+两项单元测试及 `node tools/midi/verify-audio.mjs` 通过。后者在 Chrome／Edge 的原生 OfflineAudioContext 中渲染固定波形，按采样值检查10ms短音结束、未来声音取消、伴奏停声不影响输入通道。首次渲染发现再次 stop 会覆盖原 stop 时间并延长短音；修正为最早停声优先并加回归断言。定时取消后的句柄保留至 onended，保证提前销毁仍能进一步缩短停声。
+
+报告见 [原生音频结果](evidence/midi/practice-audio-native.json)。这证明的是原生音频控制，不是钢琴采样听感或完整跟弹。M1 仍需完成采样接入、变速重排与真实解析测试，后续 M2–M6 未完成。
+
 ## M1 第二检查点：真实 transport 屏障
 
 构建脚本新增 setPracticeGate/releasePracticeGate 以及 practiceWaiting；gate 同时截断调度上限、伴奏时值和显示位置。未启用 gate 时保留示范行为。测试先复现缺方法失败，再验证实际生成 transport 在 150ms lookahead、延迟 pump、入口目标、跨界长音续接与节拍器边界下的调度调用。新增两项测试，项目共 39 项。
