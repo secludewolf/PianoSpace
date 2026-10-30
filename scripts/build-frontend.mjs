@@ -77,8 +77,8 @@ patchPlayer('i=this.loop?this.loop.b:this.tl.total;return r>i', 'i=Math.min(this
 patchPlayer('a=this.loop?this.loop.b:this.tl.total;if(n<t.anchorTime)', 'a=Math.min(this.loop?this.loop.b:this.tl.total,this.practiceGate??Infinity);if(n<t.anchorTime)');
 patchPlayer('let l=this.timeAt(a,t);if(this.loop)', 'let l=this.timeAt(a,t);if(this.practiceGate!==null&&a===this.practiceGate)break;if(this.loop)');
 patchPlayer('practiceGate=null;', 'practiceAudio=null;schedulePracticeNote(...args){return this.practiceAudio?this.practiceAudio.schedule(...args):ce(...args)}practiceGate=null;');
-patchPlayer('a>n&&ce(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)', 'a>n&&this.schedulePracticeNote(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)');
-patchPlayer('ce(n.midi,Math.max(i+c,e),s-i-c,n.velocity)', 'this.schedulePracticeNote(n.midi,Math.max(i+c,e),s-i-c,n.velocity)');
+patchPlayer('a>n&&ce(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)', 'if(a>n){let e=i.arpIndex?i.arpIndex*be/Math.sqrt(this.speed):0,t=Math.max(r,this.timeAt(i.start,this.segs[0])+e),n=this.timeAt(a,this.segs[0]);n>t&&this.schedulePracticeNote(i.midi,t,n-t,i.velocity)}');
+patchPlayer('ce(n.midi,Math.max(i+c,e),s-i-c,n.velocity)', 's>Math.max(i+c,e)&&this.schedulePracticeNote(n.midi,Math.max(i+c,e),s-Math.max(i+c,e),n.velocity)');
 patchPlayer('dispose(){this.stopTimer(),t()', 'dispose(){this.stopTimer(),this.practiceAudio?.stopAll(),t()');
 patchPlayer('this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer(),t()', 'this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer(),this.practiceAudio?.stopAll(),t()');
 patchPlayer('this.state===`playing`){t();let n=y()+.05;', 'this.state===`playing`){this.practiceAudio?.stopAll();t();let n=y()+.05;');

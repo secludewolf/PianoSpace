@@ -122,3 +122,13 @@ test('practice speed change cancels committed voices and reschedules at the same
   assert.ok(Math.abs(restarted[1]-(.49+(1-beat)/4))<1e-9);
   player.dispose();assert.equal(cancellations.length,2);
 });
+
+test('arpeggio delayed past a gate is not scheduled with a negative duration',async()=>{
+  const {player,clock,sounds}=transportHarness();player.opts.countIn=false;
+  player.tl.events=[{midi:64,hand:'L',start:0,end:2,arpIndex:4,velocity:.8}];
+  player.setPracticeGate(.1);await player.play();clock(.2);player.pump();
+  assert.equal(sounds.length,0);
+  player.releasePracticeGate(null);clock(.4);player.pump();
+  assert.equal(sounds.length,1);assert.ok(sounds[0][1]>.21);assert.ok(sounds[0][2]>0);
+  player.dispose();
+});
