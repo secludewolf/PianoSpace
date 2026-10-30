@@ -1,0 +1,81 @@
+import { createPracticeController } from './practice-controller.js';
+import { MidiInput } from './midi-input.js';
+import { createPracticeAudioBank, j as audioNow } from './index-CP54DnDJ.js';
+
+const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const note=n=>`${names[n%12]}${Math.floor(n/12)-1}`;
+export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
+  const host=document.createElement('section');host.className='practice-bar';host.setAttribute('aria-label','MIDI 跟弹');
+  host.innerHTML=`<div class="practice-actions"><label>模式 <select data-mode><option value="demo">示范播放</option><option value="wait">等我弹</option><option value="rhythm">节奏跟弹</option></select></label><button data-device>MIDI · 未连接</button><label>练习 <select data-hand><option value="R">右手</option><option value="L">左手</option><option value="both">双手</option></select></label><label>难度 <select data-difficulty><option value="relaxed">宽松</option><option value="standard">标准</option></select></label><button data-start>开始练习</button><button data-pause>暂停</button><button data-skip>跳过当前组</button><button data-end>结束本轮</button></div><div class="practice-device" hidden><button data-scan>授权并扫描</button><select data-ports aria-label="MIDI 输入设备"></select><button data-connect>连接所选设备</button><button data-close>断开</button><label><input type="checkbox" data-sound>网页钢琴声</label><p>默认由琴自身发声；单手练习请只弹选定的手。</p></div><div class="practice-feedback" role="status">选择练习模式，然后连接 MIDI 键盘。</div><div class="practice-summary" hidden></div>`;
+  root.insertBefore(host,root.querySelector('.score-wrap'));
+  const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
+  const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
+  let controller=null,loading=null,disposed=false,lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
+  async function ensure(){
+    if(controller)return controller;
+    if(!loading)loading=(async()=>{
+      const inputAudio=await createPracticeAudioBank(),accompaniment=await createPracticeAudioBank();
+      if(disposed){inputAudio.dispose();accompaniment.dispose();throw new Error('播放器已关闭');}
+      controller=createPracticeController({transport,timeline,MidiInput,inputAudio,accompaniment,audioNow,
+        requestAccess:options=>navigator.requestMIDIAccess(options),
+        onDevices:ports=>{const selected=$('[data-ports]').value;$('[data-ports]').replaceChildren(...ports.filter(p=>p.state==='connected').map(p=>new Option(p.name,p.id)));if(ports.some(p=>p.id===selected))$('[data-ports]').value=selected;},
+        onChange:()=>render(),
+      });return controller;
+    })().catch(error=>{loading=null;throw error;});
+    return loading;
+  }
+  function action(selector,fn){$(selector).onclick=async()=>{const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)feedback.textContent=error.name==='NotAllowedError'?'未获得 MIDI 权限，请在浏览器站点设置中允许后重试。':error.message;}finally{if(!disposed)button.disabled=false;}};}
+  function showSummary(){
+    if(!controller?.model)return;const result=controller.model.snapshot();summary.hidden=false;
+    summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}`;
+  }
+  action('[data-device]',()=>{controller?.pause();$('.practice-device').hidden=!$('.practice-device').hidden;});
+  action('[data-scan]',async()=>{if(!isSecureContext||!navigator.requestMIDIAccess)throw new Error('当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。');const c=await ensure();await c.input.connect();feedback.textContent=$('[data-ports]').options.length?'请选择设备并连接。':'尚未发现输入设备，请检查连接后重新扫描。';});
+  action('[data-connect]',async()=>{const c=await ensure();await c.input.select($('[data-ports]').value);feedback.textContent='已连接，可以试按琴键，再开始练习。';});
+  action('[data-close]',async()=>{if(controller){controller.pause();await controller.input.close();}render();});
+  action('[data-start]',async()=>{
+    if(mode.value==='demo')throw new Error('请先选择等我弹或节奏跟弹。');
+    const c=await ensure();summary.hidden=true;
+    if(['paused','releaseKeys'].includes(c.phase)&&c.model){await c.resume();return;}
+    if(mode.value==='wait')await c.startWait(hand.value);else await c.startRhythm(hand.value,difficulty.value);
+  });
+  action('[data-pause]',()=>controller?.pause());action('[data-skip]',()=>controller?.skip());
+  action('[data-end]',()=>{controller?.end();showSummary();});
+  $('[data-sound]').onchange=()=>{controller?.setInputSound($('[data-sound]').checked);};
+  for(const field of [mode,hand,difficulty])field.onchange=()=>{
+    if(controller?.model&&controller.phase!=='ended'){
+      controller.pause();if(!confirm('结束本轮，从当前位置开始新一轮？')){mode.value=lastConfig.mode;hand.value=lastConfig.hand;difficulty.value=lastConfig.difficulty;return;}
+      controller.end();showSummary();
+    }
+    lastConfig={mode:mode.value,hand:hand.value,difficulty:difficulty.value};
+    difficulty.disabled=mode.value!=='rhythm';render();
+  };
+  function draw(){
+    const dpr=devicePixelRatio||1,w=keyboard.cssW,h=keyboard.cssH;if(!w||!h)return;
+    if(overlay.width!==Math.round(w*dpr)||overlay.height!==Math.round(h*dpr)){overlay.width=Math.round(w*dpr);overlay.height=Math.round(h*dpr);}
+    const ctx=overlay.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    if(!controller||mode.value==='demo')return;
+    const held=controller.input.state.snapshot().notes.filter(n=>n.held),state=controller.model?.snapshot(),wrong=new Set(state?.wrong||[]);
+    const targets=controller.config?.mode==='wait'?controller.model?.targets||[]:[];
+    for(const target of targets){const key=keyboard.geom.get(target.midi);if(!key)continue;ctx.strokeStyle=hand.value==='L'?'#2dd4a8':'#f5a623';ctx.lineWidth=3;ctx.strokeRect(key.x+2,5,key.w-4,(key.black?h*.62:h)-8);}
+    for(const n of held){const key=keyboard.geom.get(n.note);if(!key)continue;const bottom=key.black?h*.62:h;ctx.fillStyle=wrong.has(n.note)?'#cf514e':'#377eb6';ctx.fillRect(key.x+3,bottom-22,key.w-6,20);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='13px system-ui';ctx.fillText(wrong.has(n.note)?'×':state?.correct?.includes(n.note)?'✓':'',key.x+key.w/2,bottom-7);}
+  }
+  function render(){
+    if(disposed)return;
+    $('[data-device]').textContent=`MIDI · ${controller?.input.port?.name||'未连接'}`;
+    if(controller?.model&&mode.value!=='demo'){
+      const c=controller,s=c.model.snapshot();
+      if(c.phase==='waiting')feedback.textContent=s.wrong.length?`请先松开 ${s.wrong.map(note).join('、')}`:`等待你弹奏 · 已按对 ${s.correct.length}/${s.correct.length+s.remaining.length} · 还需 ${s.remaining.map(note).join('、')}`;
+      else if(c.phase==='releaseKeys')feedback.textContent='请先松开所有琴键，再点击开始练习。';
+      else if(c.phase==='disconnected')feedback.textContent='MIDI 设备已断开，练习已暂停。';
+      else if(c.phase==='paused')feedback.textContent='已暂停 · 松键后点击开始练习继续。';
+      else if(c.phase==='countIn')feedback.textContent=`预备拍 · ${transport.countdown()}`;
+      else if(c.phase==='ended'){feedback.textContent='本轮已结束';showSummary();}
+      else feedback.textContent=c.config.mode==='rhythm'?`跟着节拍继续 · 准确 ${s.accurate} · 偏早 ${s.early} · 偏晚 ${s.late} · 漏音 ${s.missed}`:'按设定速度前进，到下一目标时等待。';
+      $('[data-skip]').disabled=c.phase!=='waiting';
+    }
+    draw();
+  }
+  difficulty.disabled=true;
+  return {update(){controller?.update();render();},destroy(){disposed=true;controller?.dispose();host.remove();overlay.remove();}};
+}

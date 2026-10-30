@@ -87,6 +87,7 @@ patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
   'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
 patchPlayer('from"./waterfall-view.js";', 'from"./waterfall-view.js";import{keyboardRange}from"./waterfall-model.js";');
+patchPlayer('from"./waterfall-model.js";', 'from"./waterfall-model.js";import{mountPractice}from"./practice-view.js";');
 patchPlayer('j.keyboard===`full`?z.setRange(21,108):z.setRange(...Pe(A.minMidi,A.maxMidi))',
   'z.setRange(...keyboardRange(A,j.keyboard))');
 patchPlayer('function Pe(e,t){let n=Math.floor(e/12)*12,r=Math.floor(t/12)*12+11;for(;r-n+1<48;)(n+r)/2>65.5&&n-12>=12?n-=12:r+12<=119?r+=12:n-=12;return n=Math.max(21,n),r=Math.min(108,r),[n,r]}', '');
@@ -94,17 +95,18 @@ patchPlayer('n=[[`auto`,`按曲子音域`],[`full`,`88 键`]]',
   'n=[[`auto`,`按曲子音域`],[`61`,`61 键`],[`76`,`76 键`],[`full`,`88 键`]]');
 patchPlayer('$(`div`,`row`,V);$(`span`,``,e).textContent=`键盘`;',
   '$(`div`,`row keyboard-range`,V);$(`span`,``,e).textContent=`键盘`;');
-patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null;let Q=``,Ft=-1');
+patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null,practiceView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
-patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);waterfallView?.update();let f=e;');
+patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update();let f=e;');
 patchPlayer('if(E)return Le;be.remove(),q();',
-  'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()}});D.push(()=>waterfallView.destroy())}be.remove(),q();');
+  'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()}});practiceView=mountPractice({root:s,transport:N,timeline:A,keyboard:z,keyboardWrap:Ie});D.push(()=>{practiceView.destroy();waterfallView.destroy()})}be.remove(),q();');
 // Named boundaries allow browser verification against the actual parser,
 // transport and renderers without creating a parallel playback engine.
 player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace')
-  .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"></head>');
+  .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"><link rel="stylesheet" href="/assets/practice.css"></head>');
+await writeFile('web/assets/midi-input.js',await readFile('lib/midi-input.js'));
 await writeFile('web/index.html', html);
 const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 'utf8'));
 manifest.name = '琴间 PianoSpace';
@@ -114,7 +116,7 @@ let worker = await readFile('web/upstream/sw.js', 'utf8');
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
-  "'/assets/table-CqKatb6L.js', '/assets/practice-audio.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css'];");
+  "'/assets/table-CqKatb6L.js', '/assets/practice-view.js', '/assets/practice-controller.js', '/assets/practice-model.js', '/assets/practice-wait.js', '/assets/practice-rhythm.js', '/assets/midi-input.js', '/assets/practice.css', '/assets/practice-audio.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -129,7 +131,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));
