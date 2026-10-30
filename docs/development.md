@@ -1,5 +1,9 @@
 # 开发准备与能力
 
+## MIDI 跟弹开发交接
+
+当前跟弹开发准备见 [M1–M6 开发计划](design/midi-practice-development.md)、[技术契约](design/midi-practice-technical.md) 与 [验收矩阵](design/midi-practice-acceptance.md)。输入基线、浏览器模拟和系统 loopMIDI 已有验证；跟弹产品代码尚未实现。下方环境与浏览器限制为初始化历史记录，当前能力以 [MIDI 验收记录](design/midi-verification.md) 为准。
+
 ## 已核验环境
 
 2026-10-24，Windows PowerShell，工作目录 `C:\Users\18638\Desktop\Piano`：

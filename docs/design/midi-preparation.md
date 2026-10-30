@@ -72,4 +72,6 @@ node tools/midi/verify.mjs --system --hotplug
 
 下一阶段先冻结两种跟弹模式的和弦匹配、错音处理、时机容差、暂停／循环规则及输入音色策略，再将本阶段统一事件接入播放器。不要把本阶段样例中的时间差直接当成产品评分阈值。暂不覆盖蓝牙、MIDI 2.0、局域网 HTTPS、手机浏览器或多设备合奏。
 
+后续准备已补齐：[功能与 UI 设计](midi-practice-design.md)、[技术方案](midi-practice-technical.md)、[开发计划](midi-practice-development.md) 与 [验收矩阵](midi-practice-acceptance.md)。开发阶段仍待开始，既有模拟结果仅作为输入层基线。
+
 参考：[Web MIDI 规范](https://www.w3.org/TR/webmidi/)、[Web MIDI 使用条件](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/requestMIDIAccess)、[loopMIDI 官网](https://www.tobias-erichsen.de/software/loopmidi.html)。loopMIDI 为第三方本机工具，不随仓库或镜像分发。安装包由 WinGet 核验，来源 `https://www.tobias-erichsen.de/wp-content/uploads/2020/01/loopMIDISetup_1_0_16_27.zip`，SHA-256 `975399eb76e2c5a1d553ecd8975ab361261ccab8fd9412b8060b19877cb4e0d5`。

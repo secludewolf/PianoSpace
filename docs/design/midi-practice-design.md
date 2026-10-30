@@ -4,6 +4,8 @@
 
 图稿： [连接准备](assets/midi-practice/prepare.png) · [和弦等待](assets/midi-practice/wait.png) · [单音等待](assets/midi-practice/single.png) · [错键提示](assets/midi-practice/wrong.png) · [节奏跟弹](assets/midi-practice/rhythm.png) · [暂停与异常](assets/midi-practice/states.png) · [本次总结](assets/midi-practice/summary.png) · [横屏平板](assets/midi-practice/tablet.png)。
 
+后续开发入口：[技术方案与内部契约](midi-practice-technical.md)、[M1–M6 开发计划](midi-practice-development.md)、[产品验收矩阵](midi-practice-acceptance.md)。这些为拟实现约定，已有 MIDI 接入验证不等于跟弹产品实现。
+
 ## 目标与已确认决策
 
 模式分为示范播放、等我弹、节奏跟弹，与谱面／三段同屏／瀑布流布局独立。默认保留示范播放；首次进入练习默认右手，节奏难度默认宽松。主要面向 Windows 本机 Chrome／Edge。MusicXML、MXL、MIDI 可跟弹，ChordPro 不显示跟弹入口。

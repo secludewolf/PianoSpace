@@ -2,6 +2,8 @@
 
 状态：设计场景，均未作为跟弹功能运行验收通过。对应 [功能规则](midi-practice-design.md) 与 [静态 UI 图册](assets/midi-practice/index.html)。已有数据来源为 `tools/midi/cases.json`，不修改已有验证基线。
 
+开发阶段按 [正式验收矩阵](midi-practice-acceptance.md) 的 A01–A19／H01 登记结果；本表保留设计走查及样例来源，不重复维护执行状态。
+
 | 场景 | 设计期望 | 输入素材／后续补充 |
 |---|---|---|
 | 单音、长音 | 新按键推进，提前松键不扣分 | basic |
