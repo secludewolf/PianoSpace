@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PianoSpace · MIDI 接入诊断</title>
+<style>body{font:16px system-ui;background:#f5f5f2;color:#252b31;max-width:1050px;margin:32px auto;padding:0 20px}section{background:white;border:1px solid #ddd;border-radius:12px;padding:20px;margin:16px 0}button,select{max-width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px;border:1px solid #ccc;border-radius:8px}button{cursor:pointer}h1{font-size:26px}#mode{color:#187257}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto}#notes{min-height:40px}small{color:#646b73}</style>
+<h1>PianoSpace · MIDI 接入诊断</h1><p id="mode"></p><small>独立验证工具，不修改曲库。不包含跟弹判定或评分。</small>
+<section><p id="capability"></p><p id="status">尚未连接</p><button id="connect">授权并扫描设备</button><select id="devices" aria-label="输入设备"></select><button id="select">连接所选设备</button><button id="close">关闭输入</button><p id="permission"></p></section>
+<section id="simulation" hidden><button id="add">添加模拟设备</button><button id="remove">断开模拟设备</button><select id="scenario" aria-label="测试样例"></select><button id="replay">回放样例</button><button id="deny">模拟拒绝授权</button></section>
+<section><h2>当前按键与踏板</h2><pre id="notes">[]</pre><p id="count">消息数：0</p><button id="clear">清空记录</button><button id="export">导出诊断结果</button><pre id="log"></pre></section>
+<p><a href="/?mode=mock">模拟设备模式</a> · <a href="/">真实设备模式</a> · <a href="/sender" target="_blank">系统通路发送页</a></p>
+<script type="module" src="/app.js"></script></html>

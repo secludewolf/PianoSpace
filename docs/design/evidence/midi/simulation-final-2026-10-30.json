@@ -1,0 +1,1648 @@
+{
+  "date": "2026-10-30T15:32:57.871Z",
+  "platform": "win32 10.0.28000",
+  "unit": "passed",
+  "browsers": [
+    {
+      "channel": "chrome",
+      "simulation": "passed",
+      "system": "not-run",
+      "scenarios": [
+        {
+          "id": "basic",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 333.7999999523163,
+              "raw": [
+                144,
+                60,
+                40
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 40,
+              "handledMs": 334.09999990463257,
+              "audioSeconds": null,
+              "renderedMs": 334.2000000476837,
+              "scheduledMs": 331.89999985694885
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1133.5999999046326,
+              "raw": [
+                128,
+                60,
+                20
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 20,
+              "handledMs": 1133.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1133.7999999523163,
+              "scheduledMs": 1131.8999998569489
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1233.5999999046326,
+              "raw": [
+                144,
+                64,
+                120
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 120,
+              "handledMs": 1233.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1233.7999999523163,
+              "scheduledMs": 1231.8999998569489
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1333.7000000476837,
+              "raw": [
+                144,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 1333.7999999523163,
+              "audioSeconds": null,
+              "renderedMs": 1333.8999998569489,
+              "scheduledMs": 1331.8999998569489
+            }
+          ]
+        },
+        {
+          "id": "chord",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1373.8999998569489,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1374,
+              "audioSeconds": null,
+              "renderedMs": 1374,
+              "scheduledMs": 1372.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1374.7000000476837,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 1374.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1374.7000000476837,
+              "scheduledMs": 1372.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1374.7999999523163,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 1374.7999999523163,
+              "audioSeconds": null,
+              "renderedMs": 1374.7999999523163,
+              "scheduledMs": 1372.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1573.5,
+              "raw": [
+                176,
+                123,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 123,
+              "value": 0,
+              "handledMs": 1573.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1573.7000000476837,
+              "scheduledMs": 1572.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1673.5999999046326,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1673.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 1673.7000000476837,
+              "scheduledMs": 1672.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1713.5999999046326,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 1713.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1713.7999999523163,
+              "scheduledMs": 1712.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1753.5999999046326,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 1753.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 1753.7000000476837,
+              "scheduledMs": 1752.7999999523163
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1873.5999999046326,
+              "raw": [
+                176,
+                120,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 120,
+              "value": 0,
+              "handledMs": 1873.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1873.7000000476837,
+              "scheduledMs": 1872.7999999523163
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1913.7000000476837,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1913.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1913.7999999523163,
+              "scheduledMs": 1912
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1942.2999999523163,
+              "raw": [
+                144,
+                60,
+                100
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 100,
+              "handledMs": 1942.2999999523163,
+              "audioSeconds": null,
+              "renderedMs": 1942.2999999523163,
+              "scheduledMs": 1942
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1973.7999999523163,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 1973.7999999523163,
+              "audioSeconds": null,
+              "renderedMs": 1973.7999999523163,
+              "scheduledMs": 1972
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2002.2999999523163,
+              "raw": [
+                144,
+                60,
+                80
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 80,
+              "handledMs": 2002.2999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2002.2999999523163,
+              "scheduledMs": 2002
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2033.7000000476837,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 2033.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2033.7000000476837,
+              "scheduledMs": 2032
+            }
+          ]
+        },
+        {
+          "id": "pedal",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2073.7000000476837,
+              "raw": [
+                176,
+                64,
+                127
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 64,
+              "value": 127,
+              "handledMs": 2073.7999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2073.7999999523163,
+              "scheduledMs": 2071.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2081.2999999523163,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 2081.2999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2081.2999999523163,
+              "scheduledMs": 2081.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2093.5999999046326,
+              "raw": [
+                145,
+                60,
+                70
+              ],
+              "channel": 2,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 70,
+              "handledMs": 2093.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2093.7000000476837,
+              "scheduledMs": 2091.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2173.5999999046326,
+              "raw": [
+                144,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 2173.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2173.7999999523163,
+              "scheduledMs": 2171.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2181.2999999523163,
+              "raw": [
+                129,
+                60,
+                0
+              ],
+              "channel": 2,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 2181.2999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2181.399999856949,
+              "scheduledMs": 2181.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2273.5999999046326,
+              "raw": [
+                176,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 64,
+              "value": 0,
+              "handledMs": 2273.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2273.7000000476837,
+              "scheduledMs": 2271.5999999046326
+            }
+          ]
+        },
+        {
+          "id": "waiting",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2313.7999999523163,
+              "raw": [
+                144,
+                61,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 61,
+              "velocity": 90,
+              "handledMs": 2313.7999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2313.899999856949,
+              "scheduledMs": 2311.7000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2361.2000000476837,
+              "raw": [
+                128,
+                61,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 61,
+              "velocity": 0,
+              "handledMs": 2361.2999999523163,
+              "audioSeconds": null,
+              "renderedMs": 2361.2999999523163,
+              "scheduledMs": 2361.7000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2413.7000000476837,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 2413.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2413.7000000476837,
+              "scheduledMs": 2411.7000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2463.5999999046326,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 2463.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 2463.7000000476837,
+              "scheduledMs": 2461.7000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2513.5999999046326,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 2513.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 2513.7999999523163,
+              "scheduledMs": 2511.7000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2913.7000000476837,
+              "raw": [
+                176,
+                123,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 123,
+              "value": 0,
+              "handledMs": 2913.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2913.7999999523163,
+              "scheduledMs": 2911.7000000476837
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3022.399999856949,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 3022.399999856949,
+              "audioSeconds": null,
+              "renderedMs": 3022.5,
+              "scheduledMs": 3021.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3103.5,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 3103.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 3103.5999999046326,
+              "scheduledMs": 3101.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3252.0999999046326,
+              "raw": [
+                144,
+                62,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 62,
+              "velocity": 90,
+              "handledMs": 3252.0999999046326,
+              "audioSeconds": null,
+              "renderedMs": 3252.0999999046326,
+              "scheduledMs": 3251.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3331.2000000476837,
+              "raw": [
+                128,
+                62,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 62,
+              "velocity": 0,
+              "handledMs": 3331.2000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3331.2999999523163,
+              "scheduledMs": 3331.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3493.5999999046326,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 3493.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 3493.5999999046326,
+              "scheduledMs": 3493.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3573.5999999046326,
+              "raw": [
+                128,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 3573.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 3573.7000000476837,
+              "scheduledMs": 3571.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3753.5999999046326,
+              "raw": [
+                144,
+                72,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 72,
+              "velocity": 90,
+              "handledMs": 3753.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 3753.5999999046326,
+              "scheduledMs": 3751.5
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3782.0999999046326,
+              "raw": [
+                128,
+                72,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 72,
+              "velocity": 0,
+              "handledMs": 3782.2000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3782.2000000476837,
+              "scheduledMs": 3781.5
+            }
+          ]
+        },
+        {
+          "id": "transport",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3868.5999999046326,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 3868.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3868.7000000476837,
+              "scheduledMs": 3866.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4068.5999999046326,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 4068.5999999046326,
+              "audioSeconds": null,
+              "renderedMs": 4068.7000000476837,
+              "scheduledMs": 4066.5999999046326
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4168.5,
+              "raw": [
+                144,
+                62,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 62,
+              "velocity": 90,
+              "handledMs": 4168.5,
+              "audioSeconds": null,
+              "renderedMs": 4168.599999904633,
+              "scheduledMs": 4166.599999904633
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4268.599999904633,
+              "raw": [
+                128,
+                62,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 62,
+              "velocity": 0,
+              "handledMs": 4268.599999904633,
+              "audioSeconds": null,
+              "renderedMs": 4268.700000047684,
+              "scheduledMs": 4266.599999904633
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4368.599999904633,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 4368.599999904633,
+              "audioSeconds": null,
+              "renderedMs": 4368.700000047684,
+              "scheduledMs": 4366.599999904633
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4468.5,
+              "raw": [
+                128,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 4468.599999904633,
+              "audioSeconds": null,
+              "renderedMs": 4468.599999904633,
+              "scheduledMs": 4466.599999904633
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4568.700000047684,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 4568.700000047684,
+              "audioSeconds": null,
+              "renderedMs": 4568.700000047684,
+              "scheduledMs": 4566.599999904633
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4618.599999904633,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 4618.599999904633,
+              "audioSeconds": null,
+              "renderedMs": 4618.599999904633,
+              "scheduledMs": 4616.599999904633
+            }
+          ]
+        }
+      ],
+      "version": "156.0.8078.48",
+      "capabilities": {
+        "secureContext": true,
+        "midi": true
+      },
+      "realPorts": []
+    },
+    {
+      "channel": "msedge",
+      "simulation": "passed",
+      "system": "not-run",
+      "scenarios": [
+        {
+          "id": "basic",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 275.80000019073486,
+              "raw": [
+                144,
+                60,
+                40
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 40,
+              "handledMs": 276,
+              "audioSeconds": null,
+              "renderedMs": 276.10000014305115,
+              "scheduledMs": 273.60000014305115
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1073.7000000476837,
+              "raw": [
+                128,
+                60,
+                20
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 20,
+              "handledMs": 1073.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1073.8000001907349,
+              "scheduledMs": 1073.6000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1174.7000000476837,
+              "raw": [
+                144,
+                64,
+                120
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 120,
+              "handledMs": 1174.8000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1174.9000000953674,
+              "scheduledMs": 1173.6000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1275.6000001430511,
+              "raw": [
+                144,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 1275.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1275.7000000476837,
+              "scheduledMs": 1273.6000001430511
+            }
+          ]
+        },
+        {
+          "id": "chord",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1310.8000001907349,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1310.8000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1310.8000001907349,
+              "scheduledMs": 1308.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1311.1000001430511,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 1311.2000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1311.2000000476837,
+              "scheduledMs": 1308.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1311.2000000476837,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 1311.2000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1311.2000000476837,
+              "scheduledMs": 1308.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1510.7000000476837,
+              "raw": [
+                176,
+                123,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 123,
+              "value": 0,
+              "handledMs": 1510.8000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1510.9000000953674,
+              "scheduledMs": 1508.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1608.9000000953674,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1609,
+              "audioSeconds": null,
+              "renderedMs": 1609.1000001430511,
+              "scheduledMs": 1608.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1650.6000001430511,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 1650.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1650.8000001907349,
+              "scheduledMs": 1648.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1688.5,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 1688.5,
+              "audioSeconds": null,
+              "renderedMs": 1688.6000001430511,
+              "scheduledMs": 1688.1000001430511
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1810.7000000476837,
+              "raw": [
+                176,
+                120,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 120,
+              "value": 0,
+              "handledMs": 1810.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1810.8000001907349,
+              "scheduledMs": 1808.1000001430511
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1845.7000000476837,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 1845.8000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1845.8000001907349,
+              "scheduledMs": 1843.3000001907349
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1873.6000001430511,
+              "raw": [
+                144,
+                60,
+                100
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 100,
+              "handledMs": 1873.6000001430511,
+              "audioSeconds": null,
+              "renderedMs": 1873.6000001430511,
+              "scheduledMs": 1873.3000001907349
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1903.1000001430511,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 1903.2000000476837,
+              "audioSeconds": null,
+              "renderedMs": 1903.2000000476837,
+              "scheduledMs": 1903.3000001907349
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1934.3000001907349,
+              "raw": [
+                144,
+                60,
+                80
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 80,
+              "handledMs": 1934.3000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1934.4000000953674,
+              "scheduledMs": 1933.3000001907349
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1962.9000000953674,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 1962.9000000953674,
+              "audioSeconds": null,
+              "renderedMs": 1962.9000000953674,
+              "scheduledMs": 1963.3000001907349
+            }
+          ]
+        },
+        {
+          "id": "pedal",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 1995.7000000476837,
+              "raw": [
+                176,
+                64,
+                127
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 64,
+              "value": 127,
+              "handledMs": 1995.8000001907349,
+              "audioSeconds": null,
+              "renderedMs": 1995.8000001907349,
+              "scheduledMs": 1993
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2003.6000001430511,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 2003.6000001430511,
+              "audioSeconds": null,
+              "renderedMs": 2003.7000000476837,
+              "scheduledMs": 2003
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2013.6000001430511,
+              "raw": [
+                145,
+                60,
+                70
+              ],
+              "channel": 2,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 70,
+              "handledMs": 2013.6000001430511,
+              "audioSeconds": null,
+              "renderedMs": 2013.7000000476837,
+              "scheduledMs": 2013
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2095.5,
+              "raw": [
+                144,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 2095.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2095.600000143051,
+              "scheduledMs": 2093
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2104.7000000476837,
+              "raw": [
+                129,
+                60,
+                0
+              ],
+              "channel": 2,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 2104.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 2104.7000000476837,
+              "scheduledMs": 2103
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2195.600000143051,
+              "raw": [
+                176,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 64,
+              "value": 0,
+              "handledMs": 2195.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2195.600000143051,
+              "scheduledMs": 2193
+            }
+          ]
+        },
+        {
+          "id": "waiting",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2230.7000000476837,
+              "raw": [
+                144,
+                61,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 61,
+              "velocity": 90,
+              "handledMs": 2230.800000190735,
+              "audioSeconds": null,
+              "renderedMs": 2230.800000190735,
+              "scheduledMs": 2228
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2280.600000143051,
+              "raw": [
+                128,
+                61,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 61,
+              "velocity": 0,
+              "handledMs": 2280.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2280.600000143051,
+              "scheduledMs": 2278
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2328.300000190735,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 2328.300000190735,
+              "audioSeconds": null,
+              "renderedMs": 2328.300000190735,
+              "scheduledMs": 2328
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2380.600000143051,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 2380.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2380.7000000476837,
+              "scheduledMs": 2378
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2430.600000143051,
+              "raw": [
+                144,
+                67,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 67,
+              "velocity": 90,
+              "handledMs": 2430.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2430.600000143051,
+              "scheduledMs": 2428
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2830.600000143051,
+              "raw": [
+                176,
+                123,
+                0
+              ],
+              "channel": 1,
+              "type": "control",
+              "controller": 123,
+              "value": 0,
+              "handledMs": 2830.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2830.7000000476837,
+              "scheduledMs": 2828
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 2935.600000143051,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 2935.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 2935.600000143051,
+              "scheduledMs": 2933.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3013.9000000953674,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 3013.9000000953674,
+              "audioSeconds": null,
+              "renderedMs": 3014,
+              "scheduledMs": 3013.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3165.600000143051,
+              "raw": [
+                144,
+                62,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 62,
+              "velocity": 90,
+              "handledMs": 3165.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 3165.600000143051,
+              "scheduledMs": 3163.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3245.600000143051,
+              "raw": [
+                128,
+                62,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 62,
+              "velocity": 0,
+              "handledMs": 3245.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 3245.600000143051,
+              "scheduledMs": 3243.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3405.300000190735,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 3405.300000190735,
+              "audioSeconds": null,
+              "renderedMs": 3405.4000000953674,
+              "scheduledMs": 3405.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3483.100000143051,
+              "raw": [
+                128,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 3483.100000143051,
+              "audioSeconds": null,
+              "renderedMs": 3483.2000000476837,
+              "scheduledMs": 3483.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3665.600000143051,
+              "raw": [
+                144,
+                72,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 72,
+              "velocity": 90,
+              "handledMs": 3665.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3665.7000000476837,
+              "scheduledMs": 3663.2000000476837
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3694.7000000476837,
+              "raw": [
+                128,
+                72,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 72,
+              "velocity": 0,
+              "handledMs": 3694.800000190735,
+              "audioSeconds": null,
+              "renderedMs": 3694.800000190735,
+              "scheduledMs": 3693.2000000476837
+            }
+          ]
+        },
+        {
+          "id": "transport",
+          "status": "passed",
+          "records": [
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3775.7000000476837,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 3775.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3775.7000000476837,
+              "scheduledMs": 3773.4000000953674
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 3975.7000000476837,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 3975.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 3975.7000000476837,
+              "scheduledMs": 3973.4000000953674
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4073.7000000476837,
+              "raw": [
+                144,
+                62,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 62,
+              "velocity": 90,
+              "handledMs": 4073.7000000476837,
+              "audioSeconds": null,
+              "renderedMs": 4073.800000190735,
+              "scheduledMs": 4073.4000000953674
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4175.600000143051,
+              "raw": [
+                128,
+                62,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 62,
+              "velocity": 0,
+              "handledMs": 4175.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 4175.700000047684,
+              "scheduledMs": 4173.400000095367
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4273.800000190735,
+              "raw": [
+                144,
+                64,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 64,
+              "velocity": 90,
+              "handledMs": 4273.800000190735,
+              "audioSeconds": null,
+              "renderedMs": 4273.900000095367,
+              "scheduledMs": 4273.400000095367
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4375.600000143051,
+              "raw": [
+                128,
+                64,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 64,
+              "velocity": 0,
+              "handledMs": 4375.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 4375.600000143051,
+              "scheduledMs": 4373.400000095367
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4475.600000143051,
+              "raw": [
+                144,
+                60,
+                90
+              ],
+              "channel": 1,
+              "type": "noteOn",
+              "note": 60,
+              "velocity": 90,
+              "handledMs": 4475.600000143051,
+              "audioSeconds": null,
+              "renderedMs": 4475.600000143051,
+              "scheduledMs": 4473.400000095367
+            },
+            {
+              "deviceId": "mock-1",
+              "timeMs": 4522.900000095367,
+              "raw": [
+                128,
+                60,
+                0
+              ],
+              "channel": 1,
+              "type": "noteOff",
+              "note": 60,
+              "velocity": 0,
+              "handledMs": 4522.900000095367,
+              "audioSeconds": null,
+              "renderedMs": 4523,
+              "scheduledMs": 4523.400000095367
+            }
+          ]
+        }
+      ],
+      "version": "156.0.4314.50",
+      "capabilities": {
+        "secureContext": true,
+        "midi": true
+      },
+      "realPorts": []
+    }
+  ],
+  "physicalHardware": "not-tested"
+}

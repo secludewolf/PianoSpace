@@ -55,6 +55,7 @@ npm.cmd run docs:check
 
 ## 文档入口
 
+- [MIDI 跟弹前置验证与模拟工具](docs/design/midi-preparation.md)
 - [v0.2.0 发布说明与升级](docs/versions/v0.2.0/release.md)
 - [瀑布流功能与 UI 设计](docs/design/waterfall-view.md)
 - [瀑布流使用说明](docs/design/waterfall-usage.md)

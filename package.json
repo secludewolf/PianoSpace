@@ -13,11 +13,17 @@
     "assets:check": "node scripts/verify-assets.mjs",
     "start": "node server/app.mjs",
     "backup": "node scripts/backup.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "midi:diagnose": "node tools/midi/server.mjs",
+    "midi:verify": "node tools/midi/verify.mjs",
+    "midi:verify:system": "node tools/midi/verify.mjs --system"
   },
   "dependencies": {
     "fast-xml-parser": "5.11.2",
     "fflate": "0.8.3",
     "midi-file": "1.2.4"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
   }
 }

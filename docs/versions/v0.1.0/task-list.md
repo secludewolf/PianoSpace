@@ -17,6 +17,7 @@
 | D05 | 发布 Docker Hub 0.1.0 镜像 | 已完成 | [发布工作流](https://github.com/secludewolf/PianoSpace/actions/runs/40696129707)构建、容器启动、推送与公开拉取检查通过；Docker Hub 标签 `secludewolf/pianospace:0.1.0` 已存在 |
 | F01 | 后续瀑布流视图开发 | 已完成 | 三布局、同步预览、谱面跟随及代表场景验收完成；见[执行结果](../../design/waterfall-acceptance.md)。本项是后续 Git 代码交付，不改变既有 v0.1.0 镜像 |
 | F02 | 后续 v0.2.0 发布 | 已完成 | 用户验收并允许发布；Release、公开镜像、匿名拉取运行及原 0.1.0 保留均确认，见[发布证据](../v0.2.0/release.md) |
+| F03 | MIDI 输入与模拟验证准备 | 已完成 | 共用解析、独立诊断、7 组样例、Chrome／Edge 模拟及系统虚拟通路与断连重连通过；实琴和跟弹判定不在已通过范围，见[MIDI 验收](../../design/midi-verification.md) |
 
 V01 对应 WP1，V02 对应 WP2–WP4，V03/V04 对应 WP5。各项已依据[交付审计](release-audit.md)在用户确认的个人本地范围内完成；公开再分发授权不在通过结论中。
 

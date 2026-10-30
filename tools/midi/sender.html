@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>MIDI 系统通路发送器</title><style>body{font:17px system-ui;max-width:900px;margin:40px auto;padding:20px}button,select{font:inherit;padding:10px;margin:6px}pre{white-space:pre-wrap}</style>
+<h1>MIDI 系统通路发送器</h1><p>仅向名称含 PianoSpace-Test 的虚拟端口发送。不向实体琴输出。</p>
+<button id="scan">授权并扫描输出</button><select id="ports" aria-label="测试输出"></select><select id="cases" aria-label="样例"></select><button id="send">发送样例</button><p id="status">尚未授权</p><pre id="log"></pre>
+<script type="module">
+const cases = await fetch('/cases.json').then(r=>r.json()), $ = id=>document.getElementById(id);
+$('cases').replaceChildren(...cases.map(c=>new Option(c.name,c.id)));
+let access; window.sentRecords=[];
+$('scan').onclick=async()=>{try{access=await navigator.requestMIDIAccess({sysex:false}); const list=[...access.outputs.values()].filter(p=>p.state==='connected' && p.name?.includes('PianoSpace-Test')); $('ports').replaceChildren(...list.map(p=>new Option(p.name,p.id))); $('status').textContent=`测试输出：${list.length}`;}catch(e){$('status').textContent=e.message;}};
+$('send').onclick=async()=>{const port=access?.outputs.get($('ports').value);if(!port){$('status').textContent='请选择测试端口';return;} $('send').disabled=true;
+try{await port.open();window.sentRecords=[];const start=performance.now()+100;const sample=cases.find(c=>c.id===$('cases').value);
+// Submit simultaneous chord messages in one packet to preserve their order.
+const groups=new Map();for(const m of sample.messages){if(!groups.has(m.at))groups.set(m.at,[]);groups.get(m.at).push(m);}
+for(const [at,messages] of groups){const scheduledMs=start+at;port.send(messages.flatMap(m=>m.data),scheduledMs);for(const m of messages)window.sentRecords.push({data:m.data,scheduledMs,timeOrigin:performance.timeOrigin});}
+await new Promise(r=>setTimeout(r,200+sample.messages.at(-1).at));$('status').textContent='发送完成';$('log').textContent=JSON.stringify(window.sentRecords,null,2);
+}catch(e){$('status').textContent=e.message;}finally{await port.close();$('send').disabled=false;}};
+</script></html>
