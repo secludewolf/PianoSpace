@@ -13,8 +13,9 @@ function transportHarness() {
   assert.ok(start >= 0 && end > start, 'pinned transport boundary exists');
   let now = 0;
   const sounds = [];
+  const ticks = [];
   const context = {
-    y: () => now, o: () => 0, c: async () => {}, t: () => {}, s: () => {},
+    y: () => now, o: () => 0, c: async () => {}, t: () => {}, s: (...args) => ticks.push(args),
     ce: (...args) => sounds.push(args),
     le: () => 120, ue: (_tl, beat) => beat / 2, de: (_tl, sec) => sec * 2,
     ge: () => 0, w: (events, beat) => {
@@ -27,7 +28,7 @@ function transportHarness() {
   const timeline = { total: 8, events: [{ midi: 60, hand: 'R', start: 0, end: .5, velocity: .8 }],
     ticks: [], instances: [{ start: 0, beats: 4, beatType: 4 }] };
   const player = new Transport(timeline, { countIn: true, sound: { L: true, R: true }, loopGap: true, loopAccel: true });
-  return { player, sounds, clock: value => { now = value; } };
+  return { player, sounds, ticks, clock: value => { now = value; } };
 }
 
 test('real transport count-in, loop gap and acceleration retain the display phase', async () => {
@@ -68,5 +69,39 @@ test('real transport seek preserves playback and replaces obsolete segments', as
   assert.equal(readPlayerFrame(player, 9, { L: true, R: true }).entryBeat, 4);
   player.seek(2);
   assert.equal(readPlayerFrame(player, 9, { L: true, R: true }).entryBeat, undefined);
+  player.dispose();
+});
+
+test('practice gate clips lookahead sound and ticks before the boundary even with delayed UI', async () => {
+  const {player,clock,sounds,ticks}=transportHarness();
+  player.opts.countIn=false;
+  player.opts.metronome=true;
+  player.tl.ticks=[{beat:0,accent:true},{beat:1,accent:false}];
+  player.tickStarts=player.tl.ticks.map(t=>({start:t.beat}));
+  player.tl.events=[{midi:48,hand:'L',start:0,end:4,velocity:.8},{midi:60,hand:'R',start:1,end:2,velocity:.8}];
+  player.setPracticeGate(1);
+  await player.play(); clock(.5); player.pump();
+  assert.equal(sounds.length,1);
+  assert.equal(ticks.length,1);
+  assert.equal(sounds[0][2],.5);
+  clock(5);player.pump();
+  assert.equal(player.position,1);
+  assert.equal(player.practiceWaiting,true);
+  assert.equal(sounds.length,1);
+  player.releasePracticeGate(3);
+  clock(5.1);player.pump();
+  assert.equal(sounds.filter(s=>s[0]===60).length,1);
+  assert.equal(ticks.length,2);
+  assert.equal(sounds.filter(s=>s[0]===48).length,2);
+  assert.ok(player.position>1);
+  player.dispose();
+});
+
+test('gate at entry releases exactly once without count-in or position restart', async()=>{
+  const {player,clock,sounds}=transportHarness();player.opts.countIn=false;
+  player.setPracticeGate(0);await player.play();clock(.2);player.pump();
+  assert.equal(player.position,0);assert.equal(sounds.length,0);
+  player.releasePracticeGate(null);clock(.3);player.pump();
+  assert.equal(sounds.length,1);assert.ok(player.position>0);
   player.dispose();
 });

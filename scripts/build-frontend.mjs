@@ -68,6 +68,12 @@ patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`,entryBeat:this.l
 patchPlayer('anchorBeat:n,speed:e,waiting:!1}', 'anchorBeat:n,speed:e,waiting:!1,entryBeat:this.segAt(t).entryBeat}');
 patchPlayer('this.pos=this.beatAt(y()).beat,this.stopTimer()', 'this.pausedDisplayTime=y(),this.pausedDisplaySegment={...this.segAt(this.pausedDisplayTime)},this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer()');
 patchPlayer('else this.pos=e}', 'else this.pausedDisplaySegment=null,this.pos=e}');
+// A practice boundary limits both audio lookahead and score time. It is dormant
+// in demonstration mode and must be installed before scheduling past its beat.
+patchPlayer('tickStarts;constructor(e,t)', 'practiceGate=null;get practiceWaiting(){return this.practiceGate!==null&&this.state===`playing`&&y()>=this.timeAt(this.practiceGate,this.segAt(y()))}setPracticeGate(e){if(e!==null&&(!Number.isFinite(e)||e<0||e>this.tl.total))throw new Error(`Invalid practice gate`);if(e!==null&&this.state===`playing`&&this.scheduledTo>e+1e-7)throw new Error(`Practice gate is behind scheduled audio`);this.practiceGate=e}releasePracticeGate(e=null){if(!this.practiceWaiting)return;let n=this.practiceGate;this.practiceGate=e;let r=y()+.01;this.startAt(n,r,r);for(let i of this.tl.events){if(i.start>=n||i.end<=n||!this.opts.sound[i.hand])continue;let a=Math.min(i.end,e??this.tl.total);a>n&&ce(i.midi,r,this.timeAt(a,this.segs[0])-r,i.velocity)}this.pump()}tickStarts;constructor(e,t)');
+patchPlayer('i=this.loop?this.loop.b:this.tl.total;return r>i', 'i=Math.min(this.loop?this.loop.b:this.tl.total,this.practiceGate??Infinity);return r>i');
+patchPlayer('a=this.loop?this.loop.b:this.tl.total;if(n<t.anchorTime)', 'a=Math.min(this.loop?this.loop.b:this.tl.total,this.practiceGate??Infinity);if(n<t.anchorTime)');
+patchPlayer('let l=this.timeAt(a,t);if(this.loop)', 'let l=this.timeAt(a,t);if(this.practiceGate!==null&&a===this.practiceGate)break;if(this.loop)');
 patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
   'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
