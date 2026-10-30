@@ -1,5 +1,13 @@
 # MIDI 跟弹开发记录
 
+## 等待模式控制器联动检查点
+
+新增 practice-controller.js，依赖注入共用 MidiInput、真实 transport、独立输入／伴奏 bank，管理输入设备、开练、暂停、松键恢复、跳过、结束与销毁；复用原 RAF 驱动 update，不新增播放 timer。输入音色依 MidiState 的实际按住／延音快照释放，伴奏取消不影响输入通道。
+
+新测试通过设备替身的原始 MIDI 字节进入真实解析器和实际生成 PlayerTransport，验证首目标完成设置下个 gate、连续同音须松开、设备断开暂停并清键。还检查迟到回调的原始时间戳：系统收到时间早于目标开放时，即便处理时已到 gate 也不能记通过。音频／performance 时钟由控制器回调现场锚定。
+
+全项目49项测试通过。控制器未挂载产品UI；节奏模式、统计计时／循环分账、M1共享琶音及节拍器审计仍需完成。此检查点不代表A04–A18端到端通过，整体开发保持进行中。
+
 ## M1 补验与等待模式模型检查点
 
 Chrome／Edge 原生离线渲染真实 C4.mp3，0.1–0.2 秒有声，0.2 秒后峰值严格为0；报告见 [钢琴采样停声](evidence/midi/practice-piano-gate.json)。预备拍中变速保持 deadline、首个 gate 和恢复后速度的实际 transport 测试通过。真实 parser 的 C5 连音目标明确为 [7,9]、[22,24]，在8/23拍无重复起音，结果见 [连音专项](evidence/midi/practice-ties.json)。

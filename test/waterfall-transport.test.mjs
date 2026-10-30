@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { readPlayerFrame } from '../web/assets/waterfall-player.js';
+import { createPracticeController } from '../web/assets/practice-controller.js';
+import { MidiInput } from '../lib/midi-input.js';
+import { createMockAccess } from '../tools/midi/mock.js';
 
 // Exercise the actual generated transport, with only the audio hardware and
 // clock replaced. No browser/application global is exposed in production.
@@ -142,4 +145,21 @@ test('practice speed change during count-in preserves its deadline and first gat
   clock(deadline+.01);player.pump();assert.equal(player.practiceWaiting,true);
   player.releasePracticeGate(null);clock(deadline+.05);player.pump();
   assert.equal(notes.length,1);assert.equal(player.currentSpeed,1.25);player.dispose();
+});
+
+test('MIDI device events release real transport gates and disconnect pauses without restarting',async()=>{
+  const {player,clock}=transportHarness();let now=0;player.opts.countIn=false;
+  player.tl.minMidi=60;player.tl.maxMidi=60;player.tl.tempo=[{beat:0,bpm:120}];
+  player.tl.events=[{midi:60,hand:'R',start:0,end:.5},{midi:60,hand:'R',start:1,end:1.5}];
+  const access=createMockAccess(),port=access.add('p');let attacks=0,stops=0;
+  const bank=()=>({schedule(){},attack(){attacks++;return {release(){},stop(){}};},stopAll(){stops++;},dispose(){}});
+  const controller=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
+  await controller.input.connect();await controller.input.select('p');controller.setInputSound(true);
+  await controller.startWait();now=.2;clock(now);port.emit([144,60,90],0);
+  assert.equal(controller.model.completed,0);port.emit([128,60,0],190);port.emit([144,60,90],200);
+  assert.equal(controller.model.completed,1);assert.equal(player.practiceGate,1);assert.equal(attacks,2);
+  now=.8;clock(now);port.emit([144,60,90],800);assert.equal(controller.model.completed,1);
+  port.emit([128,60,0],801);port.emit([144,60,90],802);assert.equal(controller.model.completed,2);
+  access.remove('p');assert.equal(player.state,'stopped');assert.equal(controller.phase,'disconnected');
+  assert.equal(controller.model.held.size,0);assert.ok(stops>0);await controller.dispose();
 });
