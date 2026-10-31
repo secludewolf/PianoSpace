@@ -15,6 +15,8 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   root.insertBefore(host,root.querySelector('.score-wrap'));
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
   const notice=document.createElement('div');notice.className='practice-notice';notice.setAttribute('role','alert');notice.hidden=true;host.insertBefore(notice,feedback);
+  const rangeNotice=document.createElement('div');rangeNotice.className='practice-range';rangeNotice.hidden=true;rangeNotice.append(document.createTextNode('部分目标超出当前显示音域 '));
+  const expandRange=document.createElement('button');expandRange.textContent='按曲子音域显示';expandRange.onclick=setKeyboardAuto;rangeNotice.append(expandRange);host.insertBefore(rangeNotice,summary);
   function showError(error){notice.textContent=typeof error==='string'?error:error.name==='NotAllowedError'?'未获得 MIDI 权限，请在浏览器站点设置中允许后重试。':error.message;notice.hidden=false;}
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
   const notation=createScorePracticeFeedback(getRenderer,timeline,getShown);
@@ -71,13 +73,19 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     lastConfig={mode:mode.value,hand:hand.value,difficulty:difficulty.value};
     difficulty.disabled=mode.value!=='rhythm';render();
   };
+  function currentTargets(){
+    if(!controller?.model)return [];
+    if(controller.config.mode==='wait')return controller.model.targets;
+    const pending=controller.model.index.targets.filter(t=>!controller.model.results.has(t.id));
+    return pending.filter(t=>t.groupId===pending[0]?.groupId);
+  }
   function draw(){
     const dpr=devicePixelRatio||1,w=keyboard.cssW,h=keyboard.cssH;if(!w||!h)return;
     if(overlay.width!==Math.round(w*dpr)||overlay.height!==Math.round(h*dpr)){overlay.width=Math.round(w*dpr);overlay.height=Math.round(h*dpr);}
     const ctx=overlay.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     if(!controller||mode.value==='demo')return;
     const held=controller.input.state.snapshot().notes.filter(n=>n.held),state=controller.model?.snapshot(),wrong=new Set(state?.wrong||[]);
-    const targets=controller.config?.mode==='wait'?(controller.model?.targets||[]).filter(t=>t.hands.some(h=>getShown()[h])):[];
+    const targets=currentTargets().filter(t=>t.hands.some(h=>getShown()[h]));
     for(const target of targets){const key=keyboard.geom.get(target.midi);if(!key)continue;const hands=target.hands.filter(h=>getShown()[h]);
       if(hands.length>1){const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#2dd4a8');gradient.addColorStop(.5,'#2dd4a8');gradient.addColorStop(.5,'#f5a623');gradient.addColorStop(1,'#f5a623');ctx.strokeStyle=gradient;}else ctx.strokeStyle=hands[0]==='L'?'#2dd4a8':'#f5a623';
       ctx.lineWidth=3;ctx.strokeRect(key.x+2,5,key.w-4,(key.black?h*.62:h)-8);}
@@ -89,6 +97,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     $('[data-device]').textContent=`MIDI · ${controller?.input.port?.name||'未连接'}`;
     if(controller){const pressed=Object.values(controller.input.state.snapshot().pedals).some(Boolean);$('[data-pedal]').textContent=pressed?'踏板 ● 按下':'踏板 ○ 松开';}
     $('[data-other-sound]').disabled=hand.value==='both';
+    rangeNotice.hidden=true;
     if(controller?.model&&mode.value!=='demo'){
       const c=controller,s=c.model.snapshot();
       if(c.phase==='waiting')feedback.textContent=s.wrong.length?`请先松开 ${s.wrong.map(note).join('、')}`:`等待你弹奏 · 已按对 ${s.correct.length}/${s.correct.length+s.remaining.length} · 还需 ${s.remaining.map(note).join('、')}`;
@@ -99,8 +108,8 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
       else if(c.phase==='ended'){feedback.textContent='本轮已结束';showSummary();}
       else feedback.textContent=c.config.mode==='rhythm'?`第 ${c.round.iteration} 遍 · 跟着节拍继续 · 准确 ${s.accurate} · 偏早 ${s.early} · 偏晚 ${s.late} · 漏音 ${s.missed}`:`第 ${c.round.iteration} 遍 · 按设定速度前进，到下一目标时等待。`;
       if(c.config.mode==='rhythm'&&s.last){const labels={accurate:'✓ 准确',early:'← 偏早',late:'→ 偏晚',extra:'× 错音／多弹'};feedback.textContent+=` · ${note(s.last.note)} ${labels[s.last.kind]}${Number.isFinite(s.last.deltaMs)?' '+Math.round(s.last.deltaMs)+'ms':''}`;}
-      const hidden=c.config.mode==='wait'?c.model.targets.filter(t=>!keyboard.geom.has(t.midi)):[];
-      if(hidden.length){feedback.append(document.createTextNode(' · 部分目标超出当前显示音域 '));const expand=document.createElement('button');expand.textContent='按曲子音域显示';expand.onclick=setKeyboardAuto;feedback.append(expand);}
+      const hidden=currentTargets().filter(t=>!keyboard.geom.has(t.midi));
+      rangeNotice.hidden=hidden.length===0;
       $('[data-skip]').disabled=c.phase!=='waiting';
     }
     draw();

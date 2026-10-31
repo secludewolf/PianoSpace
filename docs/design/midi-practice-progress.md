@@ -1,5 +1,15 @@
 # MIDI 跟弹开发记录
 
+## M4 音域、真实绘制几何与快捷切换
+
+新增 `verify-practice-range.mjs`，以 simple.musicxml 的自制极端音域变体（右手 F4→A0、G4→C8）进入实际播放器。通过 Canvas 原生绘制调用记录，按独立白键数量计算 F♯4 输入标记和 A0 目标框的横坐标／宽度，并核对三段／瀑布流中的 A0 音符条；不读取产品内部 geom 来生成预期。三种布局×auto/61/76/88共12组合在 Chrome、Edge 都通过，切换后保持暂停与当前目标。
+
+真实点击先复现“按曲子音域显示”每帧重建，Playwright 连续报告 element detached，30秒无法点击。改为常驻提示／按钮，仅更新显隐后，通过正常 click 切回自动音域。另补节奏模式待弹组的琴键轮廓与超音域提示，采用下一未判定目标组，复用相同坐标来源；节奏模式自动音域按钮与目标轮廓也有实际页面断言。
+
+输入 F♯4 时观察错误键标记；隐藏右手提示、切61键后仍能用原始 A0 NoteOn/Off 完成当前目标并等候 C8，证明提示与显示音域不限制判定。报告：[Chrome](evidence/midi/practice-range-chrome-20261031.json)、[Edge](evidence/midi/practice-range-edge-20261031.json)、[节奏模式待弹键截图](evidence/midi/practice-range-rhythm-20261031.png)。命令：`node tools/midi/verify-practice-range.mjs http://127.0.0.1:4210 --isolated`，Edge 加 `--edge`。报告记录了测试时未提交改动，所有 MIDI 输入为替身，不是实琴。
+
+80项测试、构建与资源校验通过。A16按上述双浏览器产品范围通过；M4/M5整体继续，下一步仍为播放器综合控制、系统热插拔、缓存升级与干净部署，不把音域检查当完整交付。
+
 ## M4 异常提示与配置决策检查点
 
 修复已有练习模型时，错误消息被逐帧状态反馈覆盖的问题：独立的 alert 区域保留权限、连接和异步操作错误；重试操作时清理旧提示，总结中的重练失败也进入同一区域。没有改变 MIDI 判定或窗口。
