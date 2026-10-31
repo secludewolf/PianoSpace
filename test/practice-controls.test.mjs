@@ -1,5 +1,13 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {bindPracticeControls} from '../web/assets/practice-controls.js';
+test('page confirmation defers loop changes until accepted and preserves state on cancel',async()=>{
+  const calls=[];let resolve;
+  const transport={toggle(){},seek(n){calls.push(['seek',n]);},setLoop(n){calls.push(['loop',n]);}};
+  const c={model:{},phase:'waiting',config:{mode:'wait',hand:'R'},pause(){this.phase='paused';},end(){this.phase='ended';},startWait(){calls.push('start');this.phase='waiting';return Promise.resolve();}};
+  bindPracticeControls(transport,()=>c,{confirmChange:()=>new Promise(r=>resolve=r),changed:change=>calls.push(change.method),failed:assert.fail});
+  assert.equal(transport.setLoop({a:1,b:2}),false);assert.deepEqual(calls,[]);resolve(false);await Promise.resolve();assert.deepEqual(calls,[]);
+  transport.setLoop({a:1,b:2});resolve(true);await Promise.resolve();assert.deepEqual(calls,[['loop',{a:1,b:2}],'setLoop',['seek',1],'start']);
+});
 test('native transport actions confirm new rounds while controller operations do not',async()=>{
   const calls=[];let accept=false;
   const transport={toggle(){calls.push('demo');},seek(n){calls.push(['seek',n]);},setLoop(n){calls.push(['loop',n]);}};

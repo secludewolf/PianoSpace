@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import { chromium } from 'playwright';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ try{
  const mock=(await readFile(new URL('mock.js',import.meta.url),'utf8')).replace('export function','function');
  await context.addInitScript(`${mock};window.testMidi=createMockAccess();window.testPort=testMidi.add('wait-test');navigator.requestMIDIAccess=async()=>testMidi;`);
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);
- await page.locator('[data-mode]').waitFor();for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
+ await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
  await page.locator('[data-mode]').selectOption('wait');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();await page.locator('[data-ports] option').waitFor({state:'attached'});await page.locator('[data-connect]').click();await page.locator('[data-start]').click();
  const send=async(...messages)=>page.evaluate(list=>{for(const data of list)testPort.emit(data,performance.now());},messages);
  const wait=async text=>page.waitForFunction(text=>document.querySelector('.practice-feedback').textContent.includes(text),text,{timeout:15000});

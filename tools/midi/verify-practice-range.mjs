@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import {chromium} from 'playwright';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ try{
    // Observe actual Canvas calls; do not expose or replace the product model.
    for(const method of ['clearRect','strokeRect','fillRect','roundRect']){const original=CanvasRenderingContext2D.prototype[method];CanvasRenderingContext2D.prototype[method]=function(...args){if(this.canvas.classList.contains('practice-key-overlay')){if(method==='clearRect')window.practiceRects=[];else (window.practiceRects??=[]).push({method,args,color:method==='fillRect'?this.fillStyle:this.strokeStyle});}if(this.canvas.parentElement?.classList.contains('waterfall-region')){if(method==='fillRect'&&args[0]===0&&args[1]===0)window.fallRects=[];if(method==='roundRect')(window.fallRects??=[]).push({args,color:this.fillStyle});}return original.apply(this,args);};}
  });
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor();
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);
  for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
  await page.locator('[data-mode]').selectOption('wait');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();await page.locator('[data-ports] option').waitFor({state:'attached'});await page.locator('[data-connect]').click();await page.locator('[data-start]').click();
  const wait=text=>page.waitForFunction(t=>document.querySelector('.practice-feedback').textContent.includes(t),text);
@@ -43,7 +44,7 @@ try{
  await page.getByRole('button',{name:'按曲子音域显示',exact:true}).click();await page.waitForTimeout(100);assert.ok(!(await page.locator('.practice-range').isVisible()));
  await page.getByRole('button',{name:'设置',exact:true}).click();await page.locator('.keyboard-range').getByRole('button',{name:'61 键',exact:true}).click();await page.locator('.backdrop').click({position:{x:2,y:2}});
  await page.getByRole('button',{name:'右手隐藏',exact:true}).click();await send([128,66,0]);await page.locator('[data-start]').click();await wait('还需 A0');await send([144,21,90]);await send([128,21,0]);await wait('还需 C8');
- await page.reload();await page.locator('[data-mode]').waitFor();await page.locator('[data-mode]').selectOption('rhythm');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();await page.locator('[data-ports] option').waitFor({state:'attached'});await page.locator('[data-connect]').click();
+ await page.reload();await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);await page.locator('[data-mode]').selectOption('rhythm');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();await page.locator('[data-ports] option').waitFor({state:'attached'});await page.locator('[data-connect]').click();
  await page.locator('[data-start]').click();await page.locator('[data-pause]').click();assert.ok(await page.locator('.practice-range').isVisible(),'rhythm has the same out-of-range warning');
  await page.getByRole('button',{name:'按曲子音域显示',exact:true}).click();await page.waitForTimeout(100);assert.ok(!(await page.locator('.practice-range').isVisible()));
  await page.getByRole('button',{name:'右手显示',exact:true}).click();await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>practiceRects.filter(r=>r.method==='strokeRect').length),1,'rhythm upcoming group has a target key outline');

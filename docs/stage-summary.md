@@ -1,5 +1,9 @@
 # 阶段记录
 
+## MIDI 界面统一与菜单开关
+
+应用练习确认改为页内弹窗，MIDI菜单默认隐藏，由顶部统一开关启用；关闭结束练习并释放连接。83项测试与双浏览器完整回归通过，详见[本轮记录](design/midi-practice-progress.md)和[使用说明](design/midi-practice-usage.md)。未更新发布版本／镜像。
+
 ## MIDI 跟弹开发交付完成
 
 M1–M6完成，A01–A19自动验证、系统loopMIDI验证及用户实琴最低补验均已记录。用户最后确认和弦／重复音／错键阻塞“已测，三项都正常”，H01关闭。范围、证据及硬件型号未记录等边界见[交付审计](design/midi-practice-delivery.md)，使用及统一回归见[说明](design/midi-practice-usage.md)。代码交付与镜像发布分开，本轮未更新发布标签。下面阶段记录按历史保留。

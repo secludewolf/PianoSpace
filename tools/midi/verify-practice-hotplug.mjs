@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import {chromium} from 'playwright';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -16,7 +17,7 @@ try{
    window.voiceRecords=[];const original=AudioContext.prototype.createBufferSource;AudioContext.prototype.createBufferSource=function(...args){const source=original.apply(this,args),record={context:this,source,stack:new Error().stack,ended:false,start:Infinity,stop:Infinity};voiceRecords.push(record);const start=source.start.bind(source),stop=source.stop.bind(source);source.start=(at=this.currentTime,...rest)=>{record.start=at;return start(at,...rest);};source.stop=(at=this.currentTime)=>{record.stop=Math.min(record.stop,at);return stop(at);};source.addEventListener('ended',()=>record.ended=true);return source;};
    const clear=CanvasRenderingContext2D.prototype.clearRect,fill=CanvasRenderingContext2D.prototype.fillRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.classList.contains('practice-key-overlay'))window.inputRects=[];return clear.apply(this,args);};CanvasRenderingContext2D.prototype.fillRect=function(...args){if(this.canvas.classList.contains('practice-key-overlay'))(window.inputRects??=[]).push(args);return fill.apply(this,args);};
  });
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor();
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);
  for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
  await page.locator('[data-mode]').selectOption('wait');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();
  async function select(){const option=page.locator('[data-ports] option').filter({hasText:'PianoSpace-Test'});await option.waitFor({state:'attached',timeout:20000});await page.locator('[data-ports]').selectOption(await option.getAttribute('value'));await page.locator('[data-connect]').click();}

@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import {chromium} from 'playwright';import {readFile,mkdir,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 const origin=process.argv[2];if(!origin||!process.argv.includes('--isolated'))throw new Error('Specify isolated test server URL and --isolated');
@@ -8,7 +9,7 @@ const mock=(await readFile(new URL('mock.js',import.meta.url),'utf8')).replace('
 try{for(const state of ['unsupported','denied','empty','normal']){
  const context=await browser.newContext({serviceWorkers:'block'}),page=await context.newPage(),errors=[];let trial=null;page.on('pageerror',e=>errors.push(e.message));
  await context.addInitScript(`${mock};window.testAccess=createMockAccess();${state==='normal'?"window.testPort=testAccess.add('states');":''}navigator.requestMIDIAccess=${state==='unsupported'?'undefined':state==='denied'?"async()=>{throw new DOMException('denied','NotAllowedError')}":'async()=>testAccess'};`);
- await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor();
+ await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);
  for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
  await page.locator('[data-mode]').selectOption('wait');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();
  if(state==='unsupported'||state==='denied'){
@@ -22,13 +23,13 @@ try{for(const state of ['unsupported','denied','empty','normal']){
    await page.evaluate(()=>{testPort.emit([144,60,73],performance.now());testPort.emit([128,60,0],performance.now());});await page.waitForFunction(()=>document.querySelector('.practice-feedback').textContent.includes('收到 C4 · 力度 73'),{},{timeout:3000});
    trial=await page.locator('.practice-feedback').innerText();
    await page.locator('[data-start]').click();await page.waitForFunction(()=>document.querySelector('.practice-feedback').textContent.includes('等待你弹奏'));
-   page.once('dialog',d=>d.dismiss());await page.locator('[data-hand]').selectOption('L');assert.equal(await page.locator('[data-hand]').inputValue(),'R');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
-   page.once('dialog',d=>d.accept());await page.locator('[data-hand]').selectOption('L');await page.locator('[data-start]').click();await page.waitForFunction(()=>document.querySelector('.practice-feedback').textContent.includes('还需 C3'));
+   await decide(page,()=>page.locator('[data-hand]').selectOption('L'), false);assert.equal(await page.locator('[data-hand]').inputValue(),'R');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
+   await decide(page,()=>page.locator('[data-hand]').selectOption('L'), true);await page.locator('[data-start]').click();await page.waitForFunction(()=>document.querySelector('.practice-feedback').textContent.includes('还需 C3'));
    await page.getByRole('button',{name:'三段同屏',exact:true}).click();await page.getByRole('button',{name:'瀑布流',exact:true}).click();assert.ok((await page.locator('.practice-feedback').innerText()).includes('C3'));
-   page.once('dialog',d=>d.dismiss());await page.locator('[data-mode]').selectOption('rhythm');assert.equal(await page.locator('[data-mode]').inputValue(),'wait');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
-   page.once('dialog',d=>d.accept());await page.locator('[data-mode]').selectOption('rhythm');assert.ok((await page.locator('.practice-summary').innerText()).includes('未完成'));await page.locator('[data-start]').click();await page.locator('[data-pause]').click();
-   page.once('dialog',d=>d.dismiss());await page.locator('[data-difficulty]').selectOption('standard');assert.equal(await page.locator('[data-difficulty]').inputValue(),'relaxed');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
-   page.once('dialog',d=>d.accept());await page.locator('[data-difficulty]').selectOption('standard');assert.equal(await page.locator('[data-difficulty]').inputValue(),'standard');assert.ok((await page.locator('.practice-summary').innerText()).includes('未完成'));await page.locator('[data-start]').click();await page.locator('[data-pause]').click();
+   await decide(page,()=>page.locator('[data-mode]').selectOption('rhythm'), false);assert.equal(await page.locator('[data-mode]').inputValue(),'wait');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
+   await decide(page,()=>page.locator('[data-mode]').selectOption('rhythm'), true);assert.ok((await page.locator('.practice-summary').innerText()).includes('未完成'));await page.locator('[data-start]').click();await page.locator('[data-pause]').click();
+   await decide(page,()=>page.locator('[data-difficulty]').selectOption('standard'), false);assert.equal(await page.locator('[data-difficulty]').inputValue(),'relaxed');assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
+   await decide(page,()=>page.locator('[data-difficulty]').selectOption('standard'), true);assert.equal(await page.locator('[data-difficulty]').inputValue(),'standard');assert.ok((await page.locator('.practice-summary').innerText()).includes('未完成'));await page.locator('[data-start]').click();await page.locator('[data-pause]').click();
    await page.evaluate(()=>testAccess.remove('states'));await page.locator('[data-start]').click();await page.waitForFunction(()=>document.querySelector('[role=alert]').textContent.includes('请先连接'));
    await page.waitForTimeout(350);assert.ok((await page.locator('[role=alert]').innerText()).includes('请先连接'));
  }

@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import {chromium} from 'playwright';import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
 const origin=process.argv[2];if(!origin||!process.argv.includes('--isolated'))throw new Error('Use isolated test server and --isolated');
 const channel=process.argv.includes('--edge')?'msedge':'chrome',browser=await chromium.launch({channel}),checks=[];
@@ -6,7 +7,7 @@ try{for(const fixture of ['chord-lines.cho','simple.mid','simple.mxl']){
  const context=await browser.newContext({serviceWorkers:'block'});await context.addInitScript(()=>{window.sampleStarts=0;window.midiRequests=0;const request=navigator.requestMIDIAccess?.bind(navigator);if(request)navigator.requestMIDIAccess=(...args)=>{midiRequests++;return request(...args);};const create=AudioContext.prototype.createBufferSource;AudioContext.prototype.createBufferSource=function(...args){const source=create.apply(this,args),start=source.start.bind(source);source.start=(...args)=>{if(source.buffer)sampleStarts++;return start(...args);};return source;};});
  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('.controls .play-btn').waitFor();
  for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
- if(fixture.endsWith('.cho'))assert.equal(await page.locator('.practice-bar').count(),0,'ChordPro has no MIDI practice entry');else{await page.locator('[data-mode]').waitFor();assert.equal(await page.locator('[data-mode]').inputValue(),'demo');}
+ if(fixture.endsWith('.cho'))assert.equal(await page.locator('.practice-bar').count(),0,'ChordPro has no MIDI practice entry');else{await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);assert.equal(await page.locator('[data-mode]').inputValue(),'demo');}
  await page.locator('.controls .play-btn').click();await page.waitForFunction(()=>sampleStarts>0,{},{timeout:20000});await page.locator('.controls .play-btn').click();await page.waitForFunction(()=>document.querySelector('.controls .play-btn').getAttribute('aria-label')==='播放');
  const actual=await page.evaluate(()=>({sampleStarts,midiRequests}));assert.equal(actual.midiRequests,0,'demonstration must not request MIDI permission');assert.deepEqual(errors,[]);checks.push({fixture,...actual,practiceEntry:!fixture.endsWith('.cho'),nativePlayPause:'passed',pageErrors:errors});await context.close();
 }}finally{await browser.close();}

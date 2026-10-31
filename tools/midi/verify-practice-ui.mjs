@@ -1,3 +1,4 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import { chromium } from 'playwright';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -15,7 +16,7 @@ try{
   else await context.addInitScript(`${source};window.testMidi=createMockAccess();window.testPort=testMidi.add('ui-test');navigator.requestMIDIAccess=async()=>testMidi;`);
   const page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
   await page.goto(`${origin}/#/play/cloud/${song.id}`);
-  await page.locator('[data-mode]').waitFor();
+  await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);
   for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
   await page.locator('[data-mode]').selectOption(rhythm?'rhythm':'wait');await page.locator('[data-device]').click();
   await page.locator('[data-scan]').click();await page.locator('[data-ports] option').first().waitFor({state:'attached'});

@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-31T07:41:42.238Z",
+  "sourceCommit": "8ab5d59eddd5194fc3cce00b07e05faa50cc4512",
+  "sourceWorktree": "includes early native binding and preparation feedback fixes",
+  "channel": "chrome",
+  "browserVersion": "156.0.8078.48",
+  "layer": "product-ui-mock-raw-MIDI",
+  "fixture": "test/fixtures/simple.musicxml",
+  "paused": "Practice-controls-check · 全曲 · 右手\n本次等我弹：完成 2/4 组 · 跳过 0 · 错音 0 · 第 1 遍 · 有效用时 1.5 秒 · 速度 1× · 未完成再练一次返回乐谱",
+  "checks": [
+    "unconnected native play reports MIDI requirement without starting demonstration",
+    "tablet and narrow More hides secondary controls, pauses on open and retains 44px primary controls",
+    "native pause ignores raw wrong note and resume preserves two completed groups",
+    "native play after ending starts a fresh practice round rather than demo",
+    "restart cancel preserves current target and pauses",
+    "restart confirmation starts a fresh round at beginning",
+    "progress drag cancel preserves target; confirmation excludes earlier targets",
+    "loop range cancellation restores inactive button",
+    "loop range confirmation asks once and begins at A",
+    "loop exit cancel preserves loop; confirm ends and pauses",
+    "selecting demonstration restores original native play and pause",
+    "internal dialog cancel/Escape/confirm and MIDI master disable release connection; re-enable stays disconnected"
+  ],
+  "pageErrors": [],
+  "status": "passed"
+}

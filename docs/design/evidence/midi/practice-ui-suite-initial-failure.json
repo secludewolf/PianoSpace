@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-31T07:37:57.596Z",
+  "directory": "C:\\Users\\18638\\Desktop\\Piano\\.local\\practice-suite-2026-10-31T07-37-57-595Z",
+  "system": "not-run",
+  "hardware": "not-tested",
+  "checks": [
+    {
+      "command": [
+        "--test"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "scripts/verify-assets.mjs"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "scripts/check-docs.mjs"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-states.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-wait.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-controls.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-summary.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-range.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-performance.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    },
+    {
+      "command": [
+        "tools/midi/verify-practice-formats.mjs",
+        "http://127.0.0.1:55410",
+        "--isolated"
+      ],
+      "status": "passed"
+    }
+  ],
+  "origin": "http://127.0.0.1:55410",
+  "status": "failed",
+  "error": "exit 1: tools/midi/verify-practice-cache.mjs http://127.0.0.1:55410 --isolated"
+}

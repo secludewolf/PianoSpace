@@ -1,5 +1,17 @@
 # MIDI 跟弹开发记录
 
+## MIDI 界面调整：页内确认与统一开关
+
+按用户截图反馈，去除练习配置和原生进度／循环入口的浏览器confirm，统一为网页内dialog，沿用播放器浅色背景、圆角与按钮风格，支持确认／取消及Esc，背景不可操作，取消保持原配置且暂停。确认改为异步后，原生范围入口先不提交，用户确认后再更新实际loop和原界面状态，避免双确认或界面与transport不同步。
+
+顶部新增“MIDI 跟弹”统一开关，默认隐藏菜单，不影响示范播放；启用才显示。关闭活动练习前在页内确认，确认后结束本轮、停网页输入音色、关闭输入连接并隐藏菜单；重新启用不自动连接或起播，刷新／重新进入默认关闭。ChordPro仍没有入口。浏览器自身MIDI安全授权仍由浏览器处理，应用不模拟该授权。
+
+新增异步确认回归，83项Node测试通过。浏览器工具改为通过真实开关启用并点击页内按钮，验证配置、回到开头、进度、A–B确认／取消及Esc；两浏览器验证关闭连接、菜单隐藏和重开不连接，未发生原生JS对话框。[Chrome报告](evidence/midi/practice-ui-toggle-dialog-chrome.json)、[Edge报告](evidence/midi/practice-ui-toggle-dialog-edge.json)、[页内弹窗截图](evidence/midi/practice-internal-confirm.png)、[关闭后截图](evidence/midi/practice-midi-disabled.png)。
+
+首次完整回归因旧缓存测试要求data-mode可见而失败，属于菜单默认隐藏后的测试预期变化；改为检查控件已挂载，未强制显示以绕过要求。保留[初次报告](evidence/midi/practice-ui-suite-initial-failure.json)及[完整复验通过报告](evidence/midi/practice-ui-suite-passed.json)。统一命令完成双浏览器16组页面、格式／反复／循环／音域／缓存与原生音频、解析目标验证；资源校验通过。本次未重跑系统驱动热插拔或要求用户重复实琴，音乐逻辑未改变。
+
+使用说明和设计基线已同步。本次仍是Git提交，不改版本或镜像；查看新UI需关闭该站所有标签页后重新打开，避免旧worker仍控制已有页面。
+
 ## M6 最终实琴确认与交付完成
 
 用户对剩余C4/E4/G4和弦同时持键、连续C4松键重按、错键阻塞明确回复“已测，三项都正常”，见[原话与范围](evidence/midi/hardware-chord-repeat-wrong.json)。结合此前授权／识别／试按、两种音源、松键、踏板、物理断连清音及手动恢复确认，H01通过。没有浏览器版本／设备型号及原始硬件录制，不填造、不扩大为普遍兼容性或延迟结论。

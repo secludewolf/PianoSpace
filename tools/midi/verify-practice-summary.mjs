@@ -1,10 +1,11 @@
+import {enablePractice,decide} from './practice-ui-helpers.mjs';
 import {chromium} from 'playwright';import {readFile,mkdir,writeFile} from 'node:fs/promises';import {execFileSync} from 'node:child_process';import assert from 'node:assert/strict';
 const origin=process.argv[2];if(!origin||!process.argv.includes('--isolated'))throw new Error('Use isolated URL and --isolated');
 const response=await fetch(`${origin}/api/songs?filename=practice-summary.musicxml&title=小步练习`,{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:await readFile(new URL('../../test/fixtures/practice-summary.musicxml',import.meta.url))});assert.equal(response.status,201);const song=await response.json();
 const mock=(await readFile(new URL('mock.js',import.meta.url),'utf8')).replace('export function','function'),channel=process.argv.includes('--edge')?'msedge':'chrome',browser=await chromium.launch({channel});
 try{
  const context=await browser.newContext({serviceWorkers:'block',viewport:{width:1280,height:1000}});await context.addInitScript(`${mock};window.testAccess=createMockAccess();window.testPort=testAccess.add('summary');navigator.requestMIDIAccess=async()=>testAccess;`);
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor();for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto(`${origin}/#/play/cloud/${song.id}`);await page.locator('[data-mode]').waitFor({state:'attached'});await enablePractice(page);for(let i=0;i<3;i++){const tip=page.getByRole('button',{name:/知道了/});if(await tip.isVisible())await tip.click();}
  await page.locator('[data-mode]').selectOption('wait');await page.locator('[data-device]').click();await page.locator('[data-scan]').click();await page.locator('[data-ports] option').waitFor({state:'attached'});await page.locator('[data-connect]').click();await page.locator('[data-start]').click();
  const wait=text=>page.waitForFunction(text=>document.querySelector('.practice-feedback').textContent.includes(text),text,{timeout:15000}),send=messages=>page.evaluate(messages=>{for(const data of messages)testPort.emit(data,performance.now());},messages);
  const groups=[[60],[62],[64],[67],[64],[65],[67],[60,64,67],[62],[64],[60]],name={60:'C4',62:'D4',64:'E4',65:'F4',67:'G4'};
