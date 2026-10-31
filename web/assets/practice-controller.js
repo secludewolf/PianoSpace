@@ -64,6 +64,9 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     model.setTimes(times);
   }
   function update(){
+    if(['running','waiting','countIn'].includes(phase)&&inputAudio.contextState&&inputAudio.contextState!=='running'){
+      pause();silence();return;
+    }
     account();
     if(!model||!['running','waiting','countIn'].includes(phase))return;
     if(transport.loop&&transport.practiceGate===transport.loop.b&&transport.practiceWaiting){

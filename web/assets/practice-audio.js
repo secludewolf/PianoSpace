@@ -17,6 +17,7 @@ export function createPracticeVoices(context, buffers, volume = 1) {
     active.add(voice);source.start(when);return voice;
   }
   return {attack,
+    get contextState(){return context.state;},
     tick(when,accent,until=Infinity){
       const end=Math.min(when+.04,until);if(end<=when)return;
       const source=context.createOscillator(),gain=context.createGain();source.type='triangle';source.frequency.setValueAtTime(accent?1760:1175,when);

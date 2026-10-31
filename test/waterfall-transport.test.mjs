@@ -210,3 +210,12 @@ test('practice metronome gets the same hard boundary as scheduled piano notes',a
   player.setPracticeGate(.1);await player.play();assert.equal(ticks.length,2);
   assert.ok(ticks.every(t=>Math.abs(t[2]-.11)<1e-9));player.dispose();
 });
+
+test('suspended audio pauses judgement until explicit resume',async()=>{
+  const {player,clock}=transportHarness();let now=0;player.opts.countIn=false;player.tl.tempo=[{beat:0,bpm:120}];
+  const access=createMockAccess(),port=access.add('p');const bank=()=>({contextState:'running',schedule(){},attack(){return {release(){},stop(){}};},stopAll(){},dispose(){}}),inputAudio=bank();
+  const c=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio,accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
+  await c.input.connect();await c.input.select('p');await c.startWait();now=.2;clock(now);inputAudio.contextState='suspended';c.update();
+  assert.equal(c.phase,'paused');port.emit([144,60,90],200);assert.equal(c.model.completed,0);
+  port.emit([128,60,0],201);inputAudio.contextState='running';await c.resume();now=.4;clock(now);port.emit([144,60,90],400);assert.equal(c.model.completed,1);await c.dispose();
+});

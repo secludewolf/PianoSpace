@@ -1,5 +1,13 @@
 # MIDI 跟弹开发记录
 
+## M2 等待模式完整路径退出
+
+新增自制 practice-wait.musicxml（CEG和弦、重复C、跳过D、提前持E）和 verify-practice-wait.mjs。Chrome／Edge均通过真实页面控件与原始MIDI替身输入，完成分次和弦、踏板不替代持键、错音阻塞与释放、重复NoteOn不推进、松键重按、暂停／预备拍恢复、跳过、提前持键不缓存及最终4/5完成＋1跳过＋1错音总结。
+
+脚本在测试浏览器捕获原生AudioContext实例并真实调用suspend/resume，确认音频挂起使练习暂停、恢复后需手动继续，当前目标不丢失。生产音源仅暴露contextState，控制器检测非running状态后暂停与清音，不在挂起时判定。另补旧长音在谱面end之前可保持、到期后不再豁免多余按键的模型测试。全项目76项测试。
+
+报告：[Chrome等待全路径](evidence/midi/practice-wait-chrome.json)、[Edge等待全路径](evidence/midi/practice-wait-edge.json)。结合真实transport的循环分账／变速／预备拍测试，M2自动化范围退出条件通过；M3–M6继续，系统热拔插及实琴H01不据此标通过。
+
 ## M1 调度与目标基础退出
 
 播放器、瀑布流和练习目标共用 waterfall-model 的 arpeggioOffset，消除三份琶音公式漂移。跟弹音源增加可取消的triangle节拍器，普通拍点与预备拍均传入有效结束边界，不再用不可单独取消的示范节拍器跨过gate。

@@ -25,3 +25,9 @@ test('skip and disconnect clear state without marking completion',()=>{
   const {model,send}=setup();model.advance(0);send('noteOn',60);model.clearKeys();assert.deepEqual(model.snapshot().correct,[]);
   assert.equal(model.skip().skipped,1);assert.equal(model.completed,0);
 });
+test('a prior sustained score note is allowed only until its written end',()=>{
+  const index=buildPracticeTargets({total:8,tempo:[{beat:0,bpm:120}],events:[{midi:60,hand:'R',start:0,end:4},{midi:62,hand:'R',start:1,end:2},{midi:64,hand:'R',start:5,end:6}]});
+  const model=new WaitPractice(index);const send=(type,note)=>model.accept({type,note,channel:1,deviceId:'p'});
+  model.advance(0);send('noteOn',60);model.advance(1);assert.equal(send('noteOn',62).completed,2);
+  model.advance(5);assert.deepEqual(send('noteOn',64).wrong,[60,62]);send('noteOff',60);assert.equal(send('noteOff',62).completed,3);
+});
