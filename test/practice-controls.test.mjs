@@ -20,3 +20,12 @@ test('committing a loop positions the new round at A once; cancelling exit leave
   assert.equal(transport.setLoop({a:2,b:4}),true);assert.deepEqual(calls,[['loop',{a:2,b:4}],['seek',2],'new']);assert.equal(prompts,1);
   accept=false;assert.equal(transport.setLoop(null),false);assert.equal(calls.length,3);assert.equal(controller.phase,'paused');
 });
+
+test('native play follows selected practice mode before a model exists and after a round ends',()=>{
+  let controller=null,practice=true,starts=0,demos=0;
+  const transport={toggle(){demos++;},seek(){},setLoop(){}};
+  bindPracticeControls(transport,()=>controller,{confirmChange:()=>true,changed(){},failed:assert.fail,isPractice:()=>practice,startNew:()=>starts++});
+  transport.toggle();assert.equal(starts,1);assert.equal(demos,0);
+  controller={model:{},phase:'ended'};transport.toggle();assert.equal(starts,2);assert.equal(demos,0);
+  practice=false;transport.toggle();assert.equal(demos,1);assert.equal(starts,2);
+});

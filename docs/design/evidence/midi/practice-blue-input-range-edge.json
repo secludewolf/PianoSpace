@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-31T03:18:17.289Z",
+  "sourceCommit": "e62919f55505ce1510fea314b1a8efd7bc118e59",
+  "sourceWorktree": "includes uncommitted range notice and rhythm outline fixes",
+  "channel": "msedge",
+  "browserVersion": "156.0.4314.56",
+  "layer": "product-ui-mock",
+  "fixture": "simple.musicxml with F4→A0, G4→C8",
+  "checks": [
+    {
+      "layout": "谱面",
+      "range": "按曲子音域",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "谱面",
+      "range": "61 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "谱面",
+      "range": "76 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "谱面",
+      "range": "88 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "三段同屏",
+      "range": "按曲子音域",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "三段同屏",
+      "range": "61 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "三段同屏",
+      "range": "76 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "三段同屏",
+      "range": "88 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "瀑布流",
+      "range": "按曲子音域",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "瀑布流",
+      "range": "61 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "瀑布流",
+      "range": "76 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": false,
+      "geometry": "passed",
+      "paused": true
+    },
+    {
+      "layout": "瀑布流",
+      "range": "88 键",
+      "inputMidi": 66,
+      "targetMidi": 21,
+      "targetVisible": true,
+      "geometry": "passed",
+      "paused": true
+    }
+  ],
+  "automaticRangeShortcut": true,
+  "hiddenHintAndOutOfRangeKeepJudgement": true,
+  "rhythmRangeShortcut": true,
+  "rhythmUpcomingOutline": true,
+  "waterfallAlignment": "actual Canvas roundRect compared with independent key geometry",
+  "pageErrors": [],
+  "status": "passed"
+}

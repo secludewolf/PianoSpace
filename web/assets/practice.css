@@ -1,6 +1,7 @@
 .practice-bar{flex:none;padding:8px 16px;background:#f8f7f3;border-bottom:1px solid #ddd;color:#283038;font-size:13px}
 .player[data-waterfall=combined]>.practice-bar,.player[data-waterfall=waterfall]>.practice-bar{order:-1}
 .practice-actions,.practice-device{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.practice-secondary{display:contents}.practice-actions>.practice-more{display:none}
 .practice-bar button,.practice-bar select{font:inherit;min-height:44px;max-width:100%;padding:8px 10px;background:white;border:1px solid #d9dddc;border-radius:8px;color:inherit}
 .practice-bar button{cursor:pointer}.practice-bar button:disabled{opacity:.5;cursor:default}.practice-bar label{display:inline-flex;align-items:center;gap:4px}
 .practice-device{padding:12px 0}.practice-device[hidden],.practice-summary[hidden]{display:none}.practice-device p{flex-basis:100%;margin:0;color:#65727a}
@@ -10,7 +11,9 @@
 .practice-score-marks{position:absolute;inset:0;pointer-events:none}.practice-score-badge{position:absolute;font:700 12px system-ui;background:#fff;border:1px solid #b8c9cf;border-radius:4px;padding:0 2px;color:#294451;white-space:nowrap}
 .practice-score-badge.early,.practice-score-badge.late{color:#77551e}.practice-score-badge.missed{color:#68747a;border-style:dashed}
 .practice-fall-mark{position:absolute;bottom:4px;transform:translateX(-50%);background:#edf5f8;color:#243d4b;border-radius:5px;padding:2px 5px;font-size:12px;pointer-events:none;white-space:nowrap}
+.practice-fall-mark[data-kind=extra]{border:1px solid #cf514e}
 @media(max-width:700px){.practice-bar{padding:6px 10px}.practice-actions{gap:5px}.practice-bar button,.practice-bar select{padding:7px}.practice-device select{width:100%}}
+@media(max-width:1100px){.practice-actions>.practice-more{display:inline-flex}.practice-secondary{display:none}.more-open .practice-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%;border-top:1px solid #d9dddc;padding-top:8px}}
 @media(min-width:700px) and (max-height:900px){
 .player[data-practice]:not([data-practice=demo])[data-waterfall=combined]>.score-wrap{flex:0 0 240px;min-height:240px!important}
 .player[data-practice]:not([data-practice=demo]) .waterfall-region{min-height:80px}

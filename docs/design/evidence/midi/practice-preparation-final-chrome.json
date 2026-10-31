@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-31T03:18:40.091Z",
+  "channel": "chrome",
+  "browserVersion": "156.0.8078.48",
+  "sourceCommit": "e62919f55505ce1510fea314b1a8efd7bc118e59",
+  "sourceWorktree": "includes preparation feedback and responsive More controls",
+  "layer": "product-ui-mock",
+  "fixture": "test/fixtures/simple.musicxml",
+  "configurationChecks": [
+    "trial raw C4 velocity 73",
+    "hand cancel/confirm",
+    "mode cancel/confirm",
+    "difficulty cancel/confirm",
+    "layout preserves target",
+    "disconnected start notice persists"
+  ],
+  "checks": [
+    {
+      "state": "unsupported",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "trial": null,
+      "notice": "当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。",
+      "pageErrors": []
+    },
+    {
+      "state": "denied",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "trial": null,
+      "notice": "未获得 MIDI 权限，请在浏览器站点设置中允许后重试。",
+      "pageErrors": []
+    },
+    {
+      "state": "empty",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "trial": null,
+      "notice": "",
+      "pageErrors": []
+    },
+    {
+      "state": "normal",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "trial": "试按收到 C4 · 力度 73 · 可以开始练习。",
+      "notice": "请先连接 MIDI 输入设备",
+      "pageErrors": []
+    }
+  ],
+  "status": "passed"
+}

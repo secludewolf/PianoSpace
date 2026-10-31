@@ -1,9 +1,9 @@
 // Native player controls and practice buttons share one transport. Controller
 // operations use the internal proxy so a loop rollover does not prompt the user.
-export function bindPracticeControls(transport, getController, { confirmChange, changed, failed }) {
+export function bindPracticeControls(transport, getController, { confirmChange, changed, failed, isPractice=()=>Boolean(getController()?.model), startNew }) {
   const original={toggle:transport.toggle,seek:transport.seek,setLoop:transport.setLoop};
   let internal=0;
-  const active=()=>getController()?.model&&getController().phase!=='ended';
+  const active=()=>isPractice()&&getController()?.model&&getController().phase!=='ended';
   const internalTransport=new Proxy(transport,{get(target,key){
     const value=Reflect.get(target,key,target);
     if(typeof value!=='function')return value;
@@ -11,7 +11,8 @@ export function bindPracticeControls(transport, getController, { confirmChange, 
   }});
   transport.toggle=function(){
     const c=getController();
-    if(internal||!active())return original.toggle.call(transport);
+    if(internal||!isPractice())return original.toggle.call(transport);
+    if(!c?.model||c.phase==='ended')return startNew?startNew():original.toggle.call(transport);
     if(['running','waiting','countIn','loopGap'].includes(c.phase))c.pause();
     else void c.resume().catch(failed);
   };

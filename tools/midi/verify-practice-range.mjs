@@ -28,15 +28,16 @@ try{
    for(const [label,lo,hi] of [['按曲子音域',19,110],['61 键',36,96],['76 键',28,103],['88 键',21,108]]){
      await page.getByRole('button',{name:'设置',exact:true}).click();await page.locator('.keyboard-range').getByRole('button',{name:label,exact:true}).click();await page.locator('.backdrop').click({position:{x:2,y:2}});await page.waitForTimeout(120);
      const actual=await page.evaluate(()=>({width:document.querySelector('canvas.keyboard').getBoundingClientRect().width,rects:window.practiceRects,fallRects:window.fallRects}));
-     const input=actual.rects.find(r=>r.method==='fillRect'&&r.color==='#cf514e');assert.ok(input,`${layout}/${label}: actual input missing ${JSON.stringify(actual.rects)}`);const key=geometry(lo,hi,66,actual.width);assert.ok(Math.abs(input.args[0]-(key.x+3))<.1);assert.ok(Math.abs(input.args[2]-(key.w-6))<.1);
-     const targets=actual.rects.filter(r=>r.method==='strokeRect');const visible=lo<=21&&hi>=21;assert.equal(targets.length,visible?1:0,`${layout}/${label}: target visibility`);
+     const input=actual.rects.find(r=>r.method==='fillRect'&&r.color==='#377eb6');assert.ok(input,`${layout}/${label}: actual input missing ${JSON.stringify(actual.rects)}`);const key=geometry(lo,hi,66,actual.width);assert.ok(Math.abs(input.args[0]-(key.x+3))<.1);assert.ok(Math.abs(input.args[2]-(key.w-6))<.1);
+     const wrong=actual.rects.find(r=>r.method==='strokeRect'&&r.color==='#cf514e');assert.ok(wrong);assert.ok(Math.abs(wrong.args[0]-(key.x+2))<.1);
+     const targets=actual.rects.filter(r=>r.method==='strokeRect'&&r.color==='#f5a623');const visible=lo<=21&&hi>=21;assert.equal(targets.length,visible?1:0,`${layout}/${label}: target visibility`);
      if(visible){const key=geometry(lo,hi,21,actual.width);assert.ok(Math.abs(targets[0].args[0]-(key.x+2))<.1);assert.ok(Math.abs(targets[0].args[2]-(key.w-4))<.1);if(layout!=='谱面')assert.ok(actual.fallRects.some(r=>r.color==='#f5a623'&&Math.abs(r.args[0]-(key.x+1))<.1&&Math.abs(r.args[2]-(key.w-2))<.1),`${layout}/${label}: waterfall A0 alignment ${JSON.stringify(actual.fallRects)}`);}
      assert.equal(await page.locator('.practice-range').isVisible(),!visible);assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
      checks.push({layout,range:label,inputMidi:66,targetMidi:21,targetVisible:visible,geometry:'passed',paused:true});
    }
  }
  // Hidden hint does not change the target or range. Actual raw input still scores.
- await page.getByRole('button',{name:'右手隐藏',exact:true}).click();await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>practiceRects.filter(r=>r.method==='strokeRect').length),0);
+ await page.getByRole('button',{name:'右手隐藏',exact:true}).click();await page.waitForTimeout(100);assert.equal(await page.evaluate(()=>practiceRects.filter(r=>r.method==='strokeRect'&&r.color==='#f5a623').length),0);
  await page.getByRole('button',{name:'右手显示',exact:true}).click();
  await page.getByRole('button',{name:'设置',exact:true}).click();await page.locator('.keyboard-range').getByRole('button',{name:'61 键',exact:true}).click();await page.locator('.backdrop').click({position:{x:2,y:2}});assert.ok(await page.locator('.practice-range').isVisible());
  await page.getByRole('button',{name:'按曲子音域显示',exact:true}).click();await page.waitForTimeout(100);assert.ok(!(await page.locator('.practice-range').isVisible()));

@@ -108,6 +108,8 @@ patchPlayer('it.addEventListener(`click`,()=>{G===`off`?G=`pickA`:(G=`off`,K=nul
   'it.addEventListener(`click`,()=>{if(G===`off`)G=`pickA`;else{K=null;const e=N.loop?N.setLoop(null):void 0;if(e!==false){j.loop=null;M()}G=N.loop?`on`:`off`}q()})');
 patchPlayer('K=null,G=`on`,N.setLoop(t),j.loop=t,M(),N.state!==`playing`&&N.seek(t.a)',
   'K=null;const n=N.setLoop(t);if(n!==false){j.loop=t;M();n!==true&&N.state!==`playing`&&N.seek(t.a)}G=N.loop?`on`:`off`');
+patchPlayer('e.code===`Space`&&!(e.target instanceof HTMLInputElement)',
+  'e.code===`Space`&&!(e.target instanceof Element&&e.target.closest(`input,select,textarea,button`))');
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null,practiceView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update();let f=e;');

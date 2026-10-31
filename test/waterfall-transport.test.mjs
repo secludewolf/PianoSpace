@@ -158,11 +158,13 @@ test('MIDI device events release real transport gates and disconnect pauses with
   const controller=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
   await controller.input.connect();await controller.input.select('p');controller.setInputSound(true);
   await controller.startWait();now=.2;clock(now);port.emit([144,60,90],0);
+  assert.equal(controller.lastInput.note,60);assert.equal(controller.lastInput.velocity,90);
   assert.equal(controller.model.completed,0);port.emit([128,60,0],190);port.emit([144,60,90],200);
   assert.equal(controller.model.completed,1);assert.equal(player.practiceGate,1);assert.equal(attacks,2);
   now=.8;clock(now);port.emit([144,60,90],800);assert.equal(controller.model.completed,1);
   port.emit([128,60,0],801);port.emit([144,60,90],802);assert.equal(controller.model.completed,2);
   access.remove('p');assert.equal(player.state,'stopped');assert.equal(controller.phase,'disconnected');
+  assert.equal(controller.lastInput,null);
   assert.equal(controller.model.held.size,0);assert.ok(stops>0);
   controller.setSounds({otherHand:false,demo:true});assert.equal(player.opts.sound.L,false);assert.equal(player.opts.sound.R,true);
   await controller.dispose();assert.equal(player.opts.sound.L,true);assert.equal(player.opts.sound.R,true);

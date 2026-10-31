@@ -1,5 +1,15 @@
 # MIDI 跟弹开发记录
 
+## M4 准备反馈、原生播放与平板更多面板收尾
+
+复现并修复原生播放按钮在尚无练习模型时启动示范的问题：控件绑定提前至播放器挂载，按选定模式开始；未连接时提示连接且不播放，结束后从当前位置开启新轮，切回示范后恢复原生播放。按钮与空格共用transport入口。另复现模式下拉框按空格误切播放，快捷键现避开input/select/textarea/button，让控件自己的键盘操作生效。
+
+准备阶段显示最近试按音名和原始力度，切换／断开设备清除；双浏览器用C4、力度73验证。1100px及以下新增更多按钮，收起难度、结束及设备／音色设置，展开先暂停；主画面保留模式、设备、手别、开始／暂停。1024×768三段同屏实际读图确认谱面、瀑布流、键盘可见，390×844无横向溢出，主要按钮44px。实际按键保持蓝色标记，错键叠加红框与×；重新跑两浏览器12种布局／音域组合验证几何。
+
+证据：[Chrome准备状态](evidence/midi/practice-preparation-final-chrome.json)、[Edge准备状态](evidence/midi/practice-preparation-final-edge.json)、[Chrome原生入口与更多](evidence/midi/practice-native-more-chrome.json)、[Edge原生入口与更多](evidence/midi/practice-native-more-edge.json)、[Chrome音域复验](evidence/midi/practice-blue-input-range-chrome.json)、[Edge音域复验](evidence/midi/practice-blue-input-range-edge.json)、[平板主画面](evidence/midi/practice-more-tablet-main.png)、[展开更多](evidence/midi/practice-more-tablet-open.png)。82项测试、构建、资源检查通过。准备状态测试句柄失效后，已核对无运行进程且两份新报告均为passed，不重复启动已完成测试。
+
+结合已有连接／异常、单音／和弦／错键、节奏反馈、暂停／断线、总结与平板证据，A17及M4自动可测部分完成；H01仍未测，不把屏幕尺寸模拟当平板MIDI兼容性验收。M5继续A12综合变速／循环／反复与A19格式／示范回归、干净部署，M6再做交付审计与实琴边界确认。
+
 ## M4/M5 总结信息、手算样例与原生控制决策
 
 先补失败断言，复现总结缺曲名／范围／手别／难度。补齐元信息、返回乐谱与显式再次打开，返回后不被RAF重新弹出；新练习进行中隐藏旧总结。节奏总结切到等我弹时，难度控件随模式禁用，避免保留上个模式的可操作状态。片段范围按实际演奏顺序列小节，完整范围显示全曲。

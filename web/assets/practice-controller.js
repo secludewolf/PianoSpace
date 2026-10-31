@@ -6,7 +6,7 @@ import { RhythmPractice } from './practice-rhythm.js';
 // its existing RAF; the controller never creates another playback timer.
 export function createPracticeController({ transport, timeline, MidiInput, requestAccess,
   inputAudio, accompaniment, audioNow, performanceNow = () => performance.now(), onChange = () => {}, onDevices = () => {} }) {
-  let model=null,phase='ready',inputSound=false,config=null,pendingStart=null;
+  let model=null,phase='ready',inputSound=false,config=null,pendingStart=null,lastInput=null;
   let elapsed=0,lastClock=null,iteration=1,lastRound=null,lastCompleteRound=null,closed=false,cycling=false;
   let acceptanceFrom=Infinity,revision=0;
   let speedMin=transport.speed,speedMax=transport.speed;
@@ -37,6 +37,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   const input=new MidiInput({requestAccess,
     onDevices:ports=>{if(model&&!input.port&&phase!=='ended'){pause();phase='disconnected';silence();model.clearKeys();}onDevices(ports);publish();},
     onEvent:event=>{
+      if(event.type==='noteOn')lastInput=event;
       if(inputSound&&event.type==='noteOn'){
         const key=`${event.deviceId}:${event.channel}:${event.note}`;
         voices.get(key)?.stop(audioNow());voices.set(key,inputAudio.attack(event.note,audioNow(),event.velocity/127));
@@ -55,7 +56,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
       }
       publish();
     },
-    onState:state=>{syncSound(state);publish();},
+    onState:state=>{if(!input.port)lastInput=null;syncSound(state);publish();},
   });
   function retimeRhythm(all=false){
     if(config?.mode!=='rhythm'||!transport.segs.length)return;
@@ -130,6 +131,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   function end(){revision++;transport.practiceStartAllowed=null;account();pendingStart=null;if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
   return {input,update,startWait:hand=>start('wait',hand),startRhythm:(hand,difficulty)=>start('rhythm',hand,difficulty),pause,resume,skip,end,
     get phase(){return phase;},get model(){return model;},get config(){return config;},
+    get lastInput(){return lastInput;},
     get round(){return round();},get lastRound(){return lastRound;},
     get lastCompleteRound(){return lastCompleteRound;},
     setSounds({otherHand=otherHandSound,demo=practiceDemoSound}={}){
