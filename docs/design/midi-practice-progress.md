@@ -1,5 +1,13 @@
 # MIDI 跟弹开发记录
 
+## M5 格式示范回归与全新目录部署
+
+新增 `verify-practice-formats.mjs`，Chrome／Edge在实际播放器导入自制ChordPro、MIDI、MXL：原生播放启动非空AudioBuffer采样，暂停按钮恢复播放状态；整个示范流程未请求MIDI权限，ChordPro没有跟弹入口，MIDI/MXL保留入口且默认示范。证据：[Chrome](evidence/midi/practice-formats-chrome.json)、[Edge](evidence/midi/practice-formats-edge.json)。命令：`node tools/midi/verify-practice-formats.mjs http://127.0.0.1:4210 --isolated`，Edge加`--edge`。
+
+4210原服务已停止监听（ECONNREFUSED），确认后重新以原隔离目录启动。另从44b189b的Git归档创建全新 `.local/midi-clean-44b189b/app`，运行npm ci、构建、82项测试、资源与文档检查全部通过，再以独立data目录和4211端口启动，通过原生播放、暂停、进度、A–B、准备及更多面板的完整Chrome路径。[干净安装报告](evidence/midi/practice-clean-44b189b.json)、[全新服务控制报告](evidence/midi/practice-clean-controls-44b189b.json)。
+
+核对21份构建资源：除midi-input.js的CRLF/LF及由其导致的SW内容哈希差异，其余字节一致；规范换行并去除BUILD值后全部内容一致。没有把缓存标识不同误报为相同构建。此项完成A19格式与干净部署分支，A12变速／循环／反复的综合页面验证仍待完成；不据此结束M5或整体目标。
+
 ## M4 准备反馈、原生播放与平板更多面板收尾
 
 复现并修复原生播放按钮在尚无练习模型时启动示范的问题：控件绑定提前至播放器挂载，按选定模式开始；未连接时提示连接且不播放，结束后从当前位置开启新轮，切回示范后恢复原生播放。按钮与空格共用transport入口。另复现模式下拉框按空格误切播放，快捷键现避开input/select/textarea/button，让控件自己的键盘操作生效。

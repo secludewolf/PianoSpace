@@ -1,0 +1,118 @@
+{
+  "sourceCommit": "44b189b4b9166fa46348deadac0aff4833ce725c",
+  "cleanDirectory": "C:\\Users\\18638\\Desktop\\Piano\\.local\\midi-clean-44b189b\\app",
+  "install": "npm ci passed",
+  "build": "passed",
+  "nodeTests": 82,
+  "assetsCheck": "passed",
+  "docsCheck": "passed",
+  "port": 4211,
+  "artifactComparison": [
+    {
+      "file": "web\\sw.js",
+      "byteEqual": false,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\index-CP54DnDJ.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\index-GEgUKeLJ.css",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\midi-input.js",
+      "byteEqual": false,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\page-Do55fU4S.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-audio.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-controller.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-controls.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-feedback.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-model.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-rhythm.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-view.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice-wait.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\practice.css",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\score-hands.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\stats-page-DPUXxWQ1.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\table-CqKatb6L.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\waterfall-model.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\waterfall-player.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\waterfall-view.js",
+      "byteEqual": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "web\\assets\\waterfall.css",
+      "byteEqual": true,
+      "normalizedEqual": true
+    }
+  ],
+  "cacheBuildDifference": "Only CRLF/LF differences in text assets; SW BUILD content hash consequently differs; normalized sources and worker logic match."
+}
