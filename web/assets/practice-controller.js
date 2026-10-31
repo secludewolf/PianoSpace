@@ -22,6 +22,11 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   function archive(complete){if(!closed){lastRound={...round(),complete};if(complete)lastCompleteRound=lastRound;closed=true;}}
   const nextGate=()=>model.group?.effectiveBeat??transport.loop?.b??null;
   const voices=new Map(), originalSound={...transport.opts.sound};
+  let otherHandSound=true,practiceDemoSound=false;
+  function applySounds(){
+    if(!config)return;
+    transport.opts.sound={L:config.hand==='R'?otherHandSound:practiceDemoSound,R:config.hand==='L'?otherHandSound:practiceDemoSound};
+  }
   const publish=()=>onChange({phase,model:model?.snapshot()??null,device:input.port?.name??null,inputSound});
   const silence=()=>{inputAudio.stopAll();voices.clear();};
   function syncSound(state){
@@ -100,7 +105,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     const index=buildPracticeTargets(timeline,{hand,from:transport.position,to:transport.loop?.b??timeline.total,speed:transport.speed});
     model=mode==='rhythm'?new RhythmPractice(index,difficulty):new WaitPractice(index);
     transport.practiceAudio=accompaniment;
-    transport.opts.sound={L:hand==='R',R:hand==='L'};
+    applySounds();
     transport.setPracticeGate(mode==='wait'?nextGate():transport.loop?.b??null);
     // Held keys entering a loop must be released and re-struck; do not bank them.
     if(mode==='wait')for(const n of input.state.snapshot().notes.filter(n=>n.held))model.accept({type:'noteOn',deviceId:n.deviceId,channel:n.channel,note:n.note});
@@ -118,6 +123,11 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     get phase(){return phase;},get model(){return model;},get config(){return config;},
     get round(){return round();},get lastRound(){return lastRound;},
     get lastCompleteRound(){return lastCompleteRound;},
+    setSounds({otherHand=otherHandSound,demo=practiceDemoSound}={}){
+      otherHandSound=Boolean(otherHand);practiceDemoSound=Boolean(demo);applySounds();
+      if(transport.practiceAudio&&transport.state==='playing')transport.setSpeed(transport.speed);
+      publish();
+    },
     setInputSound(value){inputSound=Boolean(value);if(!inputSound)silence();publish();},
     async dispose(){end();await input.dispose();inputAudio.dispose();accompaniment.dispose();},
   };

@@ -161,7 +161,9 @@ test('MIDI device events release real transport gates and disconnect pauses with
   now=.8;clock(now);port.emit([144,60,90],800);assert.equal(controller.model.completed,1);
   port.emit([128,60,0],801);port.emit([144,60,90],802);assert.equal(controller.model.completed,2);
   access.remove('p');assert.equal(player.state,'stopped');assert.equal(controller.phase,'disconnected');
-  assert.equal(controller.model.held.size,0);assert.ok(stops>0);await controller.dispose();
+  assert.equal(controller.model.held.size,0);assert.ok(stops>0);
+  controller.setSounds({otherHand:false,demo:true});assert.equal(player.opts.sound.L,false);assert.equal(player.opts.sound.R,true);
+  await controller.dispose();assert.equal(player.opts.sound.L,true);assert.equal(player.opts.sound.R,true);
 });
 
 test('rhythm controller maps MIDI timestamp to actual transport and resumes pending targets',async()=>{

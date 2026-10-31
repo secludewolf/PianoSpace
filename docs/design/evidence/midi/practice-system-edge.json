@@ -1,0 +1,10 @@
+{
+  "songId": "8dd1b18d-43a9-4cb4-8b5d-16af3560488a",
+  "channel": "msedge",
+  "version": "156.0.4314.56",
+  "layer": "real-web-midi-loopback-through-product-ui",
+  "disconnect": "manual-close",
+  "before": "等待你弹奏 · 已按对 0/1 · 还需 F4",
+  "status": "passed",
+  "errors": []
+}

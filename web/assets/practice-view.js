@@ -5,9 +5,12 @@ import { createPracticeAudioBank, j as audioNow } from './index-CP54DnDJ.js';
 
 const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const note=n=>`${names[n%12]}${Math.floor(n/12)-1}`;
-export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
+export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,setKeyboardAuto}){
   const host=document.createElement('section');host.className='practice-bar';host.setAttribute('aria-label','MIDI 跟弹');
   host.innerHTML=`<div class="practice-actions"><label>模式 <select data-mode><option value="demo">示范播放</option><option value="wait">等我弹</option><option value="rhythm">节奏跟弹</option></select></label><button data-device>MIDI · 未连接</button><label>练习 <select data-hand><option value="R">右手</option><option value="L">左手</option><option value="both">双手</option></select></label><label>难度 <select data-difficulty><option value="relaxed">宽松</option><option value="standard">标准</option></select></label><button data-start>开始练习</button><button data-pause>暂停</button><button data-skip>跳过当前组</button><button data-end>结束本轮</button></div><div class="practice-device" hidden><button data-scan>授权并扫描</button><select data-ports aria-label="MIDI 输入设备"></select><button data-connect>连接所选设备</button><button data-close>断开</button><label><input type="checkbox" data-sound>网页钢琴声</label><p>默认由琴自身发声；单手练习请只弹选定的手。</p></div><div class="practice-feedback" role="status">选择练习模式，然后连接 MIDI 键盘。</div><div class="practice-summary" hidden></div>`;
+  const sounds=document.createElement('div');sounds.className='practice-sounds';
+  sounds.innerHTML='<label><input type="checkbox" data-other-sound checked>另一手伴奏</label><label><input type="checkbox" data-demo-sound>练习手示范声</label><span data-pedal>踏板 ○ 松开</span>';
+  host.querySelector('.practice-device').append(sounds);
   root.insertBefore(host,root.querySelector('.score-wrap'));
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
@@ -22,7 +25,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
         requestAccess:options=>navigator.requestMIDIAccess(options),
         onDevices:ports=>{const selected=$('[data-ports]').value;$('[data-ports]').replaceChildren(...ports.filter(p=>p.state==='connected').map(p=>new Option(p.name,p.id)));if(ports.some(p=>p.id===selected))$('[data-ports]').value=selected;},
         onChange:()=>render(),
-      });return controller;
+      });controller.setInputSound($('[data-sound]').checked);controller.setSounds({otherHand:$('[data-other-sound]').checked,demo:$('[data-demo-sound]').checked});return controller;
     })().catch(error=>{loading=null;throw error;});
     return loading;
   }
@@ -47,6 +50,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
   action('[data-pause]',()=>controller?.pause());action('[data-skip]',()=>controller?.skip());
   action('[data-end]',()=>{controller?.end();showSummary();});
   $('[data-sound]').onchange=()=>{controller?.setInputSound($('[data-sound]').checked);};
+  for(const selector of ['[data-other-sound]','[data-demo-sound]'])$(selector).onchange=()=>controller?.setSounds({otherHand:$('[data-other-sound]').checked,demo:$('[data-demo-sound]').checked});
   for(const field of [mode,hand,difficulty])field.onchange=()=>{
     if(controller?.model&&controller.phase!=='ended'){
       controller.pause();if(!confirm('结束本轮，从当前位置开始新一轮？')){mode.value=lastConfig.mode;hand.value=lastConfig.hand;difficulty.value=lastConfig.difficulty;return;}
@@ -68,6 +72,8 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
   function render(){
     if(disposed)return;
     $('[data-device]').textContent=`MIDI · ${controller?.input.port?.name||'未连接'}`;
+    if(controller){const pressed=Object.values(controller.input.state.snapshot().pedals).some(Boolean);$('[data-pedal]').textContent=pressed?'踏板 ● 按下':'踏板 ○ 松开';}
+    $('[data-other-sound]').disabled=hand.value==='both';
     if(controller?.model&&mode.value!=='demo'){
       const c=controller,s=c.model.snapshot();
       if(c.phase==='waiting')feedback.textContent=s.wrong.length?`请先松开 ${s.wrong.map(note).join('、')}`:`等待你弹奏 · 已按对 ${s.correct.length}/${s.correct.length+s.remaining.length} · 还需 ${s.remaining.map(note).join('、')}`;
@@ -77,6 +83,9 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap}){
       else if(c.phase==='countIn')feedback.textContent=`预备拍 · ${transport.countdown()}`;
       else if(c.phase==='ended'){feedback.textContent='本轮已结束';showSummary();}
       else feedback.textContent=c.config.mode==='rhythm'?`第 ${c.round.iteration} 遍 · 跟着节拍继续 · 准确 ${s.accurate} · 偏早 ${s.early} · 偏晚 ${s.late} · 漏音 ${s.missed}`:`第 ${c.round.iteration} 遍 · 按设定速度前进，到下一目标时等待。`;
+      if(c.config.mode==='rhythm'&&s.last){const labels={accurate:'✓ 准确',early:'← 偏早',late:'→ 偏晚',extra:'× 错音／多弹'};feedback.textContent+=` · ${note(s.last.note)} ${labels[s.last.kind]}${Number.isFinite(s.last.deltaMs)?' '+Math.round(s.last.deltaMs)+'ms':''}`;}
+      const hidden=c.config.mode==='wait'?c.model.targets.filter(t=>!keyboard.geom.has(t.midi)):[];
+      if(hidden.length){feedback.append(document.createTextNode(' · 部分目标超出当前显示音域 '));const expand=document.createElement('button');expand.textContent='按曲子音域显示';expand.onclick=setKeyboardAuto;feedback.append(expand);}
       $('[data-skip]').disabled=c.phase!=='waiting';
     }
     draw();
