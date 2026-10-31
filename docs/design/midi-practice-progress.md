@@ -1,5 +1,29 @@
 # MIDI 跟弹开发记录
 
+## M4/M5 网页音色开关、暂停试弹与离开清理
+
+在同一实际系统热插拔脚本中补测：恢复后关闭网页音色和另一手伴奏，F4原始消息仍推进到G4，同时原生采样源数量不增加；暂停后重新打开网页音色，错键F♯4实际创建采样源；点击播放器返回链接离开，再发送原始消息不创建新采样源，离开时仍按住的音已清音。Chrome／Edge都通过，不依靠听感推测静音成功。
+
+新增报告保留此前热插拔快照：[Chrome音源生命周期](evidence/midi/practice-sound-lifecycle-chrome-20261031.json)、[Edge音源生命周期](evidence/midi/practice-sound-lifecycle-edge-20261031.json)。A13自动可测分支齐备；实琴与琴自身音源听感仍属于H01未验证。80项测试、资源及文档检查通过，未改产品版本。
+
+## M5 真实 Service Worker 升级与离线示范
+
+新增 `verify-practice-cache.mjs`，测试代理实际提供 Git 标签 v0.2.0 的前端和当前工作树前端，API及采样读取隔离4210服务。没有注入MIDI替身，没有修改产品worker生命周期。旧页面已受旧worker控制时切换服务文件，等待新worker安装；旧标签继续取得旧播放器脚本哈希。关闭旧标签后以旧壳缓存确实被activate清理为依据，再开新页，核对当前脚本SHA-256和所有新预缓存模块存在、旧壳已移除。
+
+首次测试误用worker内registration.active的activated状态判断新版本就绪，实际可能仍指旧版本，因过早开页继续受旧壳控制而失败。改为观察真实activate清理结果，不强制skipWaiting、不清浏览器缓存、不放宽资源一致性断言。Chrome重复运行和Edge均通过。示范播放实际启动非空AudioBuffer采样；随后离线刷新仍显示哈农谱面和跟弹控件，示范播放从缓存启动采样。
+
+证据：[Chrome缓存报告](evidence/midi/practice-cache-chrome-20261031.json)、[Edge缓存报告](evidence/midi/practice-cache-edge-20261031.json)、[Edge离线播放截图](evidence/midi/practice-cache-offline-edge-20261031.png)。命令：`node tools/midi/verify-practice-cache.mjs http://127.0.0.1:4210 --isolated`，Edge加`--edge`。本项证明A19的缓存升级、内置谱面离线与示范采样分支；ChordPro、循环／反复综合回归和干净部署仍未据此通过。
+
+## M5 实际播放器系统热插拔
+
+新增 `verify-practice-hotplug.mjs`，Chrome／Edge 使用真实 Web MIDI 与 Windows loopMIDI，不注入输入替身。脚本先校验 loopMIDI 仅配置 `PianoSpace-Test`，核对已有进程路径后停止并隐藏重启该进程，不改驱动、注册表或物理键盘。必须显式传 `--restart-loopmidi`；存在其它虚拟端口时拒绝执行。
+
+两浏览器都收到同一原始序列：F♯4错键 NoteOn、CC64按下；等待F4时实际移除系统端口，页面暂停、输入高亮和踏板清空，已启动的网页采样源停止；端口恢复后手动选择仍暂停，点击开始后用F4 NoteOn/Off推进到G4。自动权限仅在临时浏览器上下文授权，不能代替H01人工授权。
+
+音源断言最初错误地包含音频兼容层的无缓冲探测源，堆栈定位为 Gi() 的二次 start 能力检测；它没有 AudioBuffer，不能发出采样声。修正为先断言真实非空 AudioBuffer 源已启动，再检查断线后这些源的结束／停止时刻，无需修改产品清音逻辑。
+
+证据：[Chrome系统报告](evidence/midi/practice-product-hotplug-chrome-20261031.json)、[Edge系统报告](evidence/midi/practice-product-hotplug-edge-20261031.json)、[Edge恢复后暂停画面](evidence/midi/practice-product-hotplug-edge-20261031.png)。命令：`node tools/midi/verify-practice-hotplug.mjs http://127.0.0.1:4210 --isolated --restart-loopmidi`，Edge 加 `--edge`。A18通过上述实际播放器系统范围；A13仅新增真实错音采样发声与断线清音证据，关闭音色／离开监听等完整场景继续审计。缓存升级回归仍在执行，未计为通过。
+
 ## M4 音域、真实绘制几何与快捷切换
 
 新增 `verify-practice-range.mjs`，以 simple.musicxml 的自制极端音域变体（右手 F4→A0、G4→C8）进入实际播放器。通过 Canvas 原生绘制调用记录，按独立白键数量计算 F♯4 输入标记和 A0 目标框的横坐标／宽度，并核对三段／瀑布流中的 A0 音符条；不读取产品内部 geom 来生成预期。三种布局×auto/61/76/88共12组合在 Chrome、Edge 都通过，切换后保持暂停与当前目标。

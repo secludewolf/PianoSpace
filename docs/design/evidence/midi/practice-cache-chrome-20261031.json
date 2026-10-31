@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-31T02:54:20.286Z",
+  "channel": "chrome",
+  "browserVersion": "156.0.8078.48",
+  "sourceCommit": "b9449344745371b957a053ceb7ee43ce6669ad50",
+  "baseline": "v0.2.0",
+  "oldBuild": "pianospace-a5bb6cd9195a",
+  "newBuild": "pianospace-eade706f7964",
+  "checks": [
+    "v0.2.0 shell controls the original tab",
+    "new worker waits; old tab continues with old assets",
+    "closing old tab activates complete new shell and removes old shell",
+    "current demonstration starts native sample sources",
+    "offline reload renders built-in score and demonstration starts cached sample sources"
+  ],
+  "precacheAssets": [
+    "/assets/index-CP54DnDJ.js",
+    "/assets/index-GEgUKeLJ.css",
+    "/assets/page-Do55fU4S.js",
+    "/assets/stats-page-DPUXxWQ1.js",
+    "/assets/table-CqKatb6L.js",
+    "/assets/practice-feedback.js",
+    "/assets/practice-controls.js",
+    "/assets/practice-view.js",
+    "/assets/practice-controller.js",
+    "/assets/practice-model.js",
+    "/assets/practice-wait.js",
+    "/assets/practice-rhythm.js",
+    "/assets/midi-input.js",
+    "/assets/practice.css",
+    "/assets/practice-audio.js",
+    "/assets/score-hands.js",
+    "/assets/waterfall-player.js",
+    "/assets/waterfall-model.js",
+    "/assets/waterfall-view.js",
+    "/assets/waterfall.css"
+  ],
+  "pageErrors": [],
+  "layer": "real-service-worker-and-native-audio-no-MIDI-mock",
+  "status": "passed"
+}

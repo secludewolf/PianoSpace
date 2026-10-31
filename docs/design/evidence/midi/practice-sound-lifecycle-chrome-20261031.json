@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-31T02:56:19.628Z",
+  "sourceCommit": "b9449344745371b957a053ceb7ee43ce6669ad50",
+  "channel": "chrome",
+  "browserVersion": "156.0.8078.48",
+  "layer": "real-Web-MIDI-loopMIDI-product",
+  "permission": "ephemeral automation grant, sysex:false requested",
+  "fixture": "test/fixtures/simple.musicxml",
+  "rawMessages": [
+    [
+      144,
+      66,
+      100
+    ],
+    [
+      176,
+      64,
+      127
+    ],
+    [
+      144,
+      65,
+      100
+    ],
+    [
+      128,
+      65,
+      0
+    ],
+    [
+      144,
+      66,
+      100
+    ],
+    [
+      144,
+      66,
+      100
+    ],
+    [
+      128,
+      66,
+      0
+    ]
+  ],
+  "disconnect": "actual loopMIDI process stop/restart; only PianoSpace-Test configured",
+  "checkpoints": [
+    "real raw wrong note and pedal received and native sample is active",
+    "system port removal pauses, clears held keys/pedal and stops voices",
+    "system port restored and manually selected without auto-play",
+    "explicit continue and same raw NoteOn/Off advance next target",
+    "web sound disabled preserves judgement without sample attacks",
+    "paused practice can audition actual wrong-key input",
+    "leaving player clears held sample and removes MIDI input listener"
+  ],
+  "activeVoicesAfterDisconnect": 0,
+  "excludedAudioCompatibilityProbes": "bufferless sources cannot produce sample audio",
+  "pageErrors": [],
+  "status": "passed"
+}
