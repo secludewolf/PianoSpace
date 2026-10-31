@@ -1,0 +1,11 @@
+{
+  "layer": "hardware-user-confirmation",
+  "status": "sound-pedal-disconnect-passed-only",
+  "userResponse": "正常",
+  "browser": null,
+  "deviceName": null,
+  "page": "http://127.0.0.1:4210/#/play/cloud/77bb7add-616e-4eee-84e6-79f75c12dcb8",
+  "confirmed": ["instrument sound with web sound off", "web sound for correct and wrong notes", "note release ends web sound normally", "pedal state follows physical pedal", "web sustain and release", "physical MIDI disconnect clears web sound and input highlights and pauses practice", "reconnect does not auto-start; manual continue works"],
+  "notYetConfirmed": ["chord holding", "repeated note release and restrike", "wrong-key blocking"],
+  "note": "User answered normal to the final listening/pedal/disconnect group. The separate chord/repeat/wrong-key question is still pending; no raw hardware capture or device model is claimed."
+}
