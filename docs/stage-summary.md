@@ -1,5 +1,9 @@
 # 阶段记录
 
+## 原始文件名并入元信息行
+
+按用户补充要求，格式、日期和原始文件名合并到同一个元信息元素，以中点分隔，删除“原文件：”前缀及独立行。空间足够时同一行显示，空间不足自然换行，长连续文件名可断行。Chrome验证1280px短名保持一行、390px长名无横向溢出，构建／资源检查通过，[记录](design/evidence/library-filename-inline.json)。本次未更新Docker镜像。
+
 ## MIDI 开关移入设置菜单
 
 按用户截图要求，将统一开关从顶部移至齿轮菜单“练习”分组，使用已有row／switch样式，顶部不再常驻按钮。保留默认关闭、启用显示菜单、关闭确认／停音／断开、取消或Esc恢复开启状态。Chrome／Edge完整控制路径通过；另核对菜单内checkbox语义、顶部无重复入口、1053px与390px无溢出。83项Node测试、构建、资源和36份文档检查通过。[菜单截图](design/evidence/midi/practice-settings-switch.png) · [Chrome](design/evidence/midi/practice-settings-switch-chrome.json) · [Edge](design/evidence/midi/practice-settings-switch-edge.json)。本次未更新已发布的0.3.0镜像，旧记录中的顶部位置为历史设计。
