@@ -1,5 +1,13 @@
 # MIDI 跟弹开发记录
 
+## M5 综合变速、反复与循环页面验收
+
+新增 `verify-practice-performance.mjs`，Chrome／Edge通过真实控件与原始MIDI替身输入验证：0.75→1.25变速保留成绩；一二房子实际顺序C5/D5/C5/E5，第二个C5须新按键，最终4/4；A=0/B=2排除B点反复C5，两遍等待模式分别2/2和1/2，节奏模式也分别2/2与1/2，完整遍与未完成遍分账。节奏测试须先回到A点，否则按设计从当前位置开始，不能将其误作全圈输入。
+
+切回示范并退出循环后，原生AudioBuffer实际启动4个采样源完成谱面反复；重新设A–B后采样数越过首圈，原生暂停有效。结合既有实际transport排队音源／变速重排、原生离线音频边界、缓存升级、格式回归和干净安装，A12/A19自动可测范围通过。生产web搜索createMockAccess/testPort/testAccess/testMidi和requestMIDIAccess赋值均无命中，测试替身仅在工具中注入。
+
+证据：[Chrome综合报告](evidence/midi/practice-performance-chrome.json)、[Edge综合报告](evidence/midi/practice-performance-edge.json)。命令：`node tools/midi/verify-practice-performance.mjs http://127.0.0.1:4210 --isolated`，Edge加`--edge`。M5自动验证完成，M6仍需文档与全项交付审计及H01实琴补验或用户接受明确边界；未发布，未宣称整体目标完成。
+
 ## M5 格式示范回归与全新目录部署
 
 新增 `verify-practice-formats.mjs`，Chrome／Edge在实际播放器导入自制ChordPro、MIDI、MXL：原生播放启动非空AudioBuffer采样，暂停按钮恢复播放状态；整个示范流程未请求MIDI权限，ChordPro没有跟弹入口，MIDI/MXL保留入口且默认示范。证据：[Chrome](evidence/midi/practice-formats-chrome.json)、[Edge](evidence/midi/practice-formats-edge.json)。命令：`node tools/midi/verify-practice-formats.mjs http://127.0.0.1:4210 --isolated`，Edge加`--edge`。

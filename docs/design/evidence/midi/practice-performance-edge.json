@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-31T07:16:16.079Z",
+  "sourceCommit": "6c9ce5ecdd3342c3d72eaf804c656c0e9c0fe14b",
+  "channel": "msedge",
+  "browserVersion": "156.0.4314.56",
+  "layer": "product-ui-raw-MIDI-mock-and-native-demo-audio",
+  "fixture": "test/fixtures/repeat-endings.musicxml",
+  "inputOrder": [
+    72,
+    74,
+    72,
+    76
+  ],
+  "repeated": "Performance-sequence · 全曲 · 右手\n本次等我弹：完成 4/4 组 · 跳过 0 · 错音 0 · 第 1 遍 · 有效用时 2.2 秒 · 速度 0.75–1.25×再练一次返回乐谱",
+  "loop": "Performance-sequence · 演奏顺序第 1–2 小节（所选片段） · 右手\n本次等我弹：完成 1/2 组 · 跳过 0 · 错音 0 · 第 2 遍 · 有效用时 0.4 秒 · 速度 1.25× · 未完成 · 最近完成第 1 遍：2 组再练一次返回乐谱",
+  "rhythmLoop": "Performance-sequence · 演奏顺序第 1–2 小节（所选片段） · 右手 · 宽松\n本次节奏跟弹：匹配 1/2 音 · 准确 1 · 偏早 0 · 偏晚 0 · 漏音 0 · 多弹 0 · 未练 1 · 第 2 遍 · 有效用时 0.0 秒 · 速度 1.25× · 未完成 · 最近完成第 1 遍：2 音再练一次切到等我弹返回乐谱",
+  "demoRepeat": 4,
+  "demoLoop": 4,
+  "checks": [
+    "actual repeat order C5 D5 C5 E5; speed changes preserve four independent targets",
+    "A=0 B=2 excludes the repeat C at B; completed first lap and partial second lap are separate",
+    "continuous rhythm loop retains completed first lap and one matched note in the second",
+    "demonstration starts four real sample sources for score repeats and continues beyond first A-B lap"
+  ],
+  "pageErrors": [],
+  "status": "passed"
+}
