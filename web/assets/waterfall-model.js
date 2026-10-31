@@ -1,4 +1,7 @@
 const EPS = 1e-7;
+export function arpeggioOffset(event, speed) {
+  return (event.arpIndex || 0) * .03 / Math.sqrt(speed);
+}
 const black = midi => [1, 3, 6, 8, 10].includes(midi % 12);
 
 export function keyboardRange(timeline, mode = 'auto') {
@@ -98,7 +101,7 @@ export function projectWindow(timeline, frame, horizon = 4) {
       if (event.end <= span.sourceStart || !frame.showHands[event.hand]) continue;
       if (span.entryBeat !== undefined && event.start < span.entryBeat - EPS) continue;
       if (span.fresh && event.start < span.sourceStart - EPS) continue;
-      const onsetSeconds = (event.arpIndex || 0) * .03 / Math.sqrt(span.speed);
+      const onsetSeconds = arpeggioOffset(event, span.speed);
       const start = onsetSeconds ? beatAtSeconds(timeline,
         scoreSeconds(timeline, event.start) + onsetSeconds * span.speed) : event.start;
       const end = Math.min(event.end, span.sourceEnd);

@@ -1,4 +1,4 @@
-import { scoreSeconds, beatAtSeconds } from './waterfall-model.js';
+import { scoreSeconds, beatAtSeconds, arpeggioOffset } from './waterfall-model.js';
 
 // Consume the existing hand-corrected, repeat-expanded, tie-merged timeline.
 // Times are score seconds unless explicitly named audio/onsetSeconds.
@@ -8,7 +8,7 @@ export function buildPracticeTargets(timeline, { hand = 'R', from = 0, to = time
     if (hand !== 'both' && event.hand !== hand) return;
     if (event.start < from || event.start >= to) return;
     const arpIndex = event.arpIndex || 0;
-    const offset = arpIndex * .03 / Math.sqrt(speed);
+    const offset = arpeggioOffset(event, speed);
     const effectiveBeat = beatAtSeconds(timeline, scoreSeconds(timeline, event.start) + offset * speed);
     if (effectiveBeat >= to) return;
     const key = `${event.start}:${arpIndex}:${event.midi}`;
@@ -40,5 +40,5 @@ export function buildPracticeTargets(timeline, { hand = 'R', from = 0, to = time
 
 export function targetAudioTime(timeline, target, segment) {
   return segment.anchorTime + (scoreSeconds(timeline, target.startBeat) - scoreSeconds(timeline, segment.anchorBeat)) / segment.speed
-    + target.arpIndex * .03 / Math.sqrt(segment.speed);
+    + arpeggioOffset(target, segment.speed);
 }

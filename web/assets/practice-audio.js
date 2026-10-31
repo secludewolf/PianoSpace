@@ -17,6 +17,14 @@ export function createPracticeVoices(context, buffers, volume = 1) {
     active.add(voice);source.start(when);return voice;
   }
   return {attack,
+    tick(when,accent,until=Infinity){
+      const end=Math.min(when+.04,until);if(end<=when)return;
+      const source=context.createOscillator(),gain=context.createGain();source.type='triangle';source.frequency.setValueAtTime(accent?1760:1175,when);
+      gain.gain.setValueAtTime(accent ? .15 : .08,when);gain.gain.linearRampToValueAtTime(0,end);source.connect(gain);gain.connect(output);
+      const voice={start:when,end,stop(at=context.currentTime){voice.end=Math.min(voice.end,at);source.stop(voice.end);}};
+      source.onended=()=>{active.delete(voice);source.disconnect();gain.disconnect();};
+      active.add(voice);source.start(when);voice.stop(end);return voice;
+    },
     schedule(midi,when,duration,velocity){const voice=attack(midi,when,velocity);voice.stop(when+Math.max(0,duration));return voice;},
     stopAll(at=context.currentTime){for(const voice of active)voice.stop(at);},
     get activeCount(){return [...active].filter(voice=>voice.end>context.currentTime).length;},

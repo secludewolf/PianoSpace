@@ -30,7 +30,14 @@ try{for(const channel of ['chrome','msedge']){
       const result={beforeGatePeak:peak(4800,9600),afterGatePeak:peak(9601,48000)};bank.dispose();return result;
     });
     assert.ok(piano.beforeGatePeak>0);assert.equal(piano.afterGatePeak,0);
-    report.browsers.push({channel,version:browser.version(),status:'passed',samples:result,piano});
+    const tick=await page.evaluate(async()=>{
+      const {createPracticeVoices}=await import('/audio.js');const context=new OfflineAudioContext(1,48000,48000);
+      const bank=createPracticeVoices(context,new Map());bank.tick(.1,true,.11);
+      const data=(await context.startRendering()).getChannelData(0);
+      let before=0,after=0;for(let i=4800;i<5280;i++)before=Math.max(before,Math.abs(data[i]));for(let i=5281;i<data.length;i++)after=Math.max(after,Math.abs(data[i]));bank.dispose();return {before,after};
+    });
+    assert.ok(tick.before>0);assert.equal(tick.after,0);
+    report.browsers.push({channel,version:browser.version(),status:'passed',samples:result,piano,tick});
   }finally{await browser.close();}
 }}finally{server.close();await mkdir('.local/midi-audio',{recursive:true});await writeFile('.local/midi-audio/report.json',JSON.stringify(report,null,2));}
 console.log(JSON.stringify(report,null,2));

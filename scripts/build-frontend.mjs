@@ -87,7 +87,15 @@ patchPlayer('let l=this.geom.get(60);l&&!s.get(60)&&(',
   'if(this.waterfallLabels){for(let[e,t]of this.geom)if(e%12===0&&!s.get(e)){n.fillStyle=`#9aa0a8`;n.font=`600 ${Math.min(14,t.w*.5)}px -apple-system, system-ui, sans-serif`;n.textAlign=`center`;n.textBaseline=`alphabetic`;n.fillText(`C${Math.floor(e/12)-1}`,t.x+t.w/2,4+a-6)}}let l=this.geom.get(60);!this.waterfallLabels&&l&&!s.get(60)&&(');
 patchPlayer('from"./score-hands.js";', 'from"./score-hands.js";import{mountWaterfall}from"./waterfall-view.js";');
 patchPlayer('from"./waterfall-view.js";', 'from"./waterfall-view.js";import{keyboardRange}from"./waterfall-model.js";');
+patchPlayer('import{keyboardRange}from', 'import{keyboardRange,arpeggioOffset}from');
 patchPlayer('from"./waterfall-model.js";', 'from"./waterfall-model.js";import{mountPractice}from"./practice-view.js";');
+patchPlayer('c=n.arpIndex?n.arpIndex*be/Math.sqrt(t.speed):0', 'c=arpeggioOffset(n,t.speed)');
+patchPlayer('let e=i.arpIndex?i.arpIndex*be/Math.sqrt(this.speed):0', 'let e=arpeggioOffset(i,this.speed)');
+patchPlayer('let a=n.arpIndex?n.arpIndex*be/Math.sqrt(e):0', 'let a=arpeggioOffset(n,e)');
+patchPlayer('practiceAudio=null;', 'practiceAudio=null;schedulePracticeTick(at,accent,until=Infinity){return this.practiceAudio?.tick?this.practiceAudio.tick(at,accent,until):s(at,accent)}');
+patchPlayer('s(Math.max(this.timeAt(n.beat,t),e),n.accent)', 'this.schedulePracticeTick(Math.max(this.timeAt(n.beat,t),e),n.accent,this.practiceGate===null?Infinity:this.timeAt(this.practiceGate,t))');
+patchPlayer('s(t+e*i,e===0)', 'this.schedulePracticeTick(t+e*i,e===0,t+r.sec)');
+patchPlayer('s(l+n*e,n===0)', 'this.schedulePracticeTick(l+n*e,n===0,l+t.sec)');
 patchPlayer('j.keyboard===`full`?z.setRange(21,108):z.setRange(...Pe(A.minMidi,A.maxMidi))',
   'z.setRange(...keyboardRange(A,j.keyboard))');
 patchPlayer('function Pe(e,t){let n=Math.floor(e/12)*12,r=Math.floor(t/12)*12+11;for(;r-n+1<48;)(n+r)/2>65.5&&n-12>=12?n-=12:r+12<=119?r+=12:n-=12;return n=Math.max(21,n),r=Math.min(108,r),[n,r]}', '');

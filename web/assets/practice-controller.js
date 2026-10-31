@@ -34,7 +34,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     for(const [key,voice] of voices)if(!live.has(key)){voice.release(audioNow());voices.delete(key);}
   }
   const input=new MidiInput({requestAccess,
-    onDevices:ports=>{if(model&&!input.port){pause();phase='disconnected';silence();model.clearKeys();}onDevices(ports);publish();},
+    onDevices:ports=>{if(model&&!input.port&&phase!=='ended'){pause();phase='disconnected';silence();model.clearKeys();}onDevices(ports);publish();},
     onEvent:event=>{
       if(inputSound&&event.type==='noteOn'){
         const key=`${event.deviceId}:${event.channel}:${event.note}`;

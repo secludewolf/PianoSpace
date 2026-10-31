@@ -6,6 +6,7 @@ import { readPlayerFrame } from '../web/assets/waterfall-player.js';
 import { createPracticeController } from '../web/assets/practice-controller.js';
 import { MidiInput } from '../lib/midi-input.js';
 import { createMockAccess } from '../tools/midi/mock.js';
+import { arpeggioOffset } from '../web/assets/waterfall-model.js';
 
 // Exercise the actual generated transport, with only the audio hardware and
 // clock replaced. No browser/application global is exposed in production.
@@ -18,6 +19,7 @@ function transportHarness() {
   const sounds = [];
   const ticks = [];
   const context = {
+    arpeggioOffset,
     y: () => now, o: () => 0, c: async () => {}, t: () => {}, s: (...args) => ticks.push(args),
     ce: (...args) => sounds.push(args),
     le: () => 120, ue: (_tl, beat) => beat / 2, de: (_tl, sec) => sec * 2,
@@ -199,4 +201,12 @@ test('waiting loop archives each round, applies acceleration, and excludes activ
   assert.equal(controller.lastCompleteRound.iteration,1);controller.pause();assert.equal(controller.phase,'ended');
   const speeds=[controller.round.speedMin,controller.round.speedMax];player.setSpeed(1.5);controller.update();
   assert.deepEqual([controller.round.speedMin,controller.round.speedMax],speeds);await controller.dispose();
+});
+
+test('practice metronome gets the same hard boundary as scheduled piano notes',async()=>{
+  const {player}=transportHarness();const ticks=[];player.opts.countIn=false;player.opts.metronome=true;
+  player.tl.events=[];player.tl.ticks=[{beat:0,accent:true},{beat:.05,accent:false}];player.tickStarts=player.tl.ticks.map(t=>({start:t.beat}));
+  player.practiceAudio={schedule(){},stopAll(){},tick:(...args)=>ticks.push(args)};
+  player.setPracticeGate(.1);await player.play();assert.equal(ticks.length,2);
+  assert.ok(ticks.every(t=>Math.abs(t[2]-.11)<1e-9));player.dispose();
 });
