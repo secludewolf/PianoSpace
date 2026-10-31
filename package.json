@@ -1,6 +1,6 @@
 {
   "name": "piano-space",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "本地共享曲库与练琴播放器",
   "type": "module",
