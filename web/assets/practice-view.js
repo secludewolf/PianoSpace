@@ -14,7 +14,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   root.insertBefore(host,root.querySelector('.score-wrap'));
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
-  let controller=null,loading=null,binding=null,disposed=false,lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
+  let controller=null,loading=null,binding=null,disposed=false,summaryKey='',lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
   async function ensure(){
     if(controller)return controller;
     if(!loading)loading=(async()=>{
@@ -32,10 +32,16 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   function action(selector,fn){$(selector).onclick=async()=>{const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)feedback.textContent=error.name==='NotAllowedError'?'未获得 MIDI 权限，请在浏览器站点设置中允许后重试。':error.message;}finally{if(!disposed)button.disabled=false;}};}
   function showSummary(){
     if(!controller?.model)return;const result=controller.model.snapshot();summary.hidden=false;
+    const key=JSON.stringify([controller.round,controller.lastRound,controller.lastCompleteRound]);if(key===summaryKey)return;summaryKey=key;
     summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}`;
     const r=controller.round;summary.textContent+=` · 第 ${r.iteration} 遍 · 有效用时 ${r.elapsedSeconds.toFixed(1)} 秒 · 速度 ${r.speedMin===r.speedMax?r.speedMin:r.speedMin+'–'+r.speedMax}×`;
     if(controller.lastRound?.iteration===r.iteration&&!controller.lastRound.complete)summary.textContent+=' · 未完成';
     if(controller.lastCompleteRound?.iteration<r.iteration){const previous=controller.lastCompleteRound;const count=previous.results.completed??previous.results.matched;summary.textContent+=` · 最近完成第 ${previous.iteration} 遍：${count} ${previous.config.mode==='wait'?'组':'音'}`;}
+    for(const [label,wait] of [['再练一次',false],...(controller.config.mode==='rhythm'?[['切到等我弹',true]]:[])]){
+      const button=document.createElement('button');button.textContent=label;
+      button.onclick=async()=>{try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){feedback.textContent=error.message;}};
+      summary.append(button);
+    }
   }
   action('[data-device]',()=>{controller?.pause();$('.practice-device').hidden=!$('.practice-device').hidden;});
   action('[data-scan]',async()=>{if(!isSecureContext||!navigator.requestMIDIAccess)throw new Error('当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。');const c=await ensure();await c.input.connect();feedback.textContent=$('[data-ports]').options.length?'请选择设备并连接。':'尚未发现输入设备，请检查连接后重新扫描。';});

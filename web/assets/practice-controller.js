@@ -6,17 +6,17 @@ import { RhythmPractice } from './practice-rhythm.js';
 // its existing RAF; the controller never creates another playback timer.
 export function createPracticeController({ transport, timeline, MidiInput, requestAccess,
   inputAudio, accompaniment, audioNow, performanceNow = () => performance.now(), onChange = () => {}, onDevices = () => {} }) {
-  let model=null,phase='ready',inputSound=false,config=null;
+  let model=null,phase='ready',inputSound=false,config=null,pendingStart=null;
   let elapsed=0,lastClock=null,iteration=1,lastRound=null,lastCompleteRound=null,closed=false,cycling=false;
   let speedMin=transport.speed,speedMax=transport.speed;
   function account(){
     const now=audioNow();
     if(lastClock!==null&&['running','waiting','countIn'].includes(phase)&&transport.segs.length){
-      let until=transport.state==='playing'?now:Math.min(now,transport.pausedDisplayTime??now);
+      let until=transport.state==='playing'?now:transport.position>=timeline.total?Math.min(now,transport.timeAt(timeline.total,transport.segAt(now))):Math.min(now,transport.pausedDisplayTime??now);
       if(transport.loop&&transport.practiceGate===transport.loop.b&&transport.practiceWaiting)until=Math.min(until,transport.timeAt(transport.loop.b,transport.segAt(now)));
       elapsed+=Math.max(0,until-Math.max(lastClock,transport.segAt(until).anchorTime));
     }
-    lastClock=now;speedMin=Math.min(speedMin,transport.speed);speedMax=Math.max(speedMax,transport.speed);
+    lastClock=now;if(!closed){speedMin=Math.min(speedMin,transport.speed);speedMax=Math.max(speedMax,transport.speed);}
   }
   const round=()=>({iteration,elapsedSeconds:elapsed,speedMin,speedMax,config:{...config},results:model?.snapshot()??null});
   function archive(complete){if(!closed){lastRound={...round(),complete};if(complete)lastCompleteRound=lastRound;closed=true;}}
@@ -96,12 +96,14 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   }
   async function start(mode,hand='R',difficulty='relaxed',nextIteration=false){
     if(!input.port)throw new Error('请先连接 MIDI 输入设备');
-    if(!nextIteration&&input.state.snapshot().notes.some(n=>n.held)){phase='releaseKeys';publish();return false;}
+    if(!nextIteration&&input.state.snapshot().notes.some(n=>n.held)){pendingStart=[mode,hand,difficulty,nextIteration];phase='releaseKeys';publish();return false;}
+    pendingStart=null;
     transport.pause();silence();config={mode,hand,difficulty};
     elapsed=0;lastClock=null;closed=false;speedMin=speedMax=transport.speed;
     if(nextIteration)iteration++;else{iteration=1;lastRound=null;lastCompleteRound=null;}
     if(transport.loop&&(transport.position<transport.loop.a||transport.position>=transport.loop.b))transport.seek(transport.loop.a);
     else if(!transport.loop&&transport.position>=timeline.total)transport.seek(0);
+    config.from=transport.position;config.to=transport.loop?.b??timeline.total;
     const index=buildPracticeTargets(timeline,{hand,from:transport.position,to:transport.loop?.b??timeline.total,speed:transport.speed});
     model=mode==='rhythm'?new RhythmPractice(index,difficulty):new WaitPractice(index);
     transport.practiceAudio=accompaniment;
@@ -111,14 +113,15 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     if(mode==='wait')for(const n of input.state.snapshot().notes.filter(n=>n.held))model.accept({type:'noteOn',deviceId:n.deviceId,channel:n.channel,note:n.note});
     phase='countIn';await transport.play();retimeRhythm(true);update();publish();return true;
   }
-  function pause(){account();if(model){transport.pause();model.open=false;phase='paused';}publish();}
+  function pause(){account();transport.pause();if(model&&phase!=='ended'){model.open=false;phase='paused';}publish();}
   async function resume(){
+    if(pendingStart)return start(...pendingStart);
     if(!model||!input.port)throw new Error('请先连接 MIDI 输入设备');
     if(input.state.snapshot().notes.some(n=>n.held)){phase='releaseKeys';publish();return false;}
     model.clearKeys();lastClock=null;phase='countIn';await transport.play();retimeRhythm(true);update();publish();return true;
   }
   function skip(){update();if(phase!=='waiting')return;model.skip();transport.releasePracticeGate(nextGate());phase='running';publish();}
-  function end(){account();if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
+  function end(){account();pendingStart=null;if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
   return {input,update,startWait:hand=>start('wait',hand),startRhythm:(hand,difficulty)=>start('rhythm',hand,difficulty),pause,resume,skip,end,
     get phase(){return phase;},get model(){return model;},get config(){return config;},
     get round(){return round();},get lastRound(){return lastRound;},

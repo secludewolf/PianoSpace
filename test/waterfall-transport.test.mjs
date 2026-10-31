@@ -196,5 +196,7 @@ test('waiting loop archives each round, applies acceleration, and excludes activ
   assert.equal(controller.lastRound.complete,true);assert.equal(controller.lastRound.results.completed,1);
   assert.equal(controller.round.iteration,2);assert.equal(player.speed,.8);assert.equal(controller.model.completed,0);
   assert.equal(player.practiceGate,0);controller.end();assert.equal(controller.lastRound.complete,false);
-  assert.equal(controller.lastCompleteRound.iteration,1);await controller.dispose();
+  assert.equal(controller.lastCompleteRound.iteration,1);controller.pause();assert.equal(controller.phase,'ended');
+  const speeds=[controller.round.speedMin,controller.round.speedMax];player.setSpeed(1.5);controller.update();
+  assert.deepEqual([controller.round.speedMin,controller.round.speedMax],speeds);await controller.dispose();
 });
