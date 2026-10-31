@@ -179,3 +179,20 @@ test('rhythm controller maps MIDI timestamp to actual transport and resumes pend
   assert.equal(controller.model.snapshot().accurate,2);assert.equal(controller.model.snapshot().extra,0);
   await controller.dispose();
 });
+
+test('waiting loop archives each round, applies acceleration, and excludes active pause time',async()=>{
+  const {player,clock}=transportHarness();let now=0;player.opts.countIn=false;player.opts.loopGap=false;player.speed=.75;
+  player.loop={a:0,b:1};player.tl.tempo=[{beat:0,bpm:120}];player.tl.events=[{midi:60,hand:'R',start:0,end:.5}];
+  const access=createMockAccess(),port=access.add('p');const bank=()=>({schedule(){},attack(){return {release(){},stop(){}};},stopAll(){},dispose(){}});
+  const controller=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
+  await controller.input.connect();await controller.input.select('p');await controller.startWait();
+  now=.2;clock(now);controller.update();const waiting=controller.round.elapsedSeconds;assert.ok(waiting>0);
+  controller.pause();now=5;clock(now);controller.update();assert.equal(controller.round.elapsedSeconds,waiting);
+  await controller.resume();now=5.2;clock(now);port.emit([144,60,90],5200);port.emit([128,60,0],5201);
+  assert.equal(player.practiceGate,1);now=6;clock(now);player.pump();controller.update();
+  await Promise.resolve();await Promise.resolve();
+  assert.equal(controller.lastRound.complete,true);assert.equal(controller.lastRound.results.completed,1);
+  assert.equal(controller.round.iteration,2);assert.equal(player.speed,.8);assert.equal(controller.model.completed,0);
+  assert.equal(player.practiceGate,0);controller.end();assert.equal(controller.lastRound.complete,false);
+  assert.equal(controller.lastCompleteRound.iteration,1);await controller.dispose();
+});
