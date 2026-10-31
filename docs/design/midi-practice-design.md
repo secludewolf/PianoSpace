@@ -1,6 +1,6 @@
 # PianoSpace MIDI 跟弹功能与 UI 设计
 
-后续UI决策：MIDI菜单默认隐藏，顶部统一“MIDI 跟弹”开关启用后显示；关闭结束练习并释放连接。应用内练习确认使用网页弹窗，支持Esc取消，不使用浏览器confirm；浏览器自身MIDI授权不属于应用确认框。
+后续UI决策：MIDI菜单默认隐藏，齿轮菜单“练习”分组的“MIDI 跟弹”开关启用后显示；关闭结束练习并释放连接。应用内练习确认使用网页弹窗，支持Esc取消，不使用浏览器confirm；浏览器自身MIDI授权不属于应用确认框。
 
 日期：2026-10-30。状态：已交付的设计基线；当前开发状态见[开发记录](midi-practice-progress.md)，尚未发布。本文与 [UI 图册](assets/midi-practice/index.html)、[评审场景](midi-practice-review.md) 共同构成设计基线。图册使用静态数据，不连接 MIDI、不发声、不判分。
 

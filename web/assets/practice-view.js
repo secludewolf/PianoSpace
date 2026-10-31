@@ -14,7 +14,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   host.querySelector('.practice-device').append(sounds);
   root.insertBefore(host,root.querySelector('.score-wrap'));
   let enabled=false;host.hidden=true;
-  const toggle=document.createElement('button');toggle.className='practice-toggle';toggle.textContent='MIDI 跟弹';toggle.dataset.practiceEnabled='';toggle.setAttribute('aria-pressed','false');root.querySelector('.topbar').append(toggle);
+  const toggleRow=document.createElement('label');toggleRow.className='row practice-toggle-row';const toggleLabel=document.createElement('span');toggleLabel.textContent='MIDI 跟弹';const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='switch';toggle.dataset.practiceEnabled='';toggleRow.append(toggleLabel,toggle);root.querySelector('.panel .panel-title').after(toggleRow);
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
   const secondary=document.createElement('div');secondary.className='practice-secondary';secondary.append(difficulty.closest('label'),$('[data-end]'));
   const more=document.createElement('button');more.dataset.more='';more.className='practice-more';more.textContent='更多';more.setAttribute('aria-expanded','false');$('.practice-actions').append(more,secondary);
@@ -34,7 +34,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     return new Promise(resolve=>{dialog.querySelector('p').textContent=message;finishConfirmation=value=>{dialog.close();finishConfirmation=null;resolve(value);};dialog.showModal();dialog.querySelector('[data-cancel]').focus();});
   }
   dialog.querySelector('[data-cancel]').onclick=()=>finishConfirmation?.(false);dialog.querySelector('[data-confirm]').onclick=()=>finishConfirmation?.(true);dialog.addEventListener('cancel',e=>{e.preventDefault();finishConfirmation?.(false);});
-  toggle.onclick=async()=>{toggle.disabled=true;try{if(enabled){controller?.pause();if(controller?.model&&controller.phase!=='ended'&&!await confirmChange('关闭 MIDI 跟弹并结束本轮？'))return;enabled=false;controller?.end();await controller?.input.close();mode.value='demo';lastConfig.mode='demo';summaryDismissed=true;summary.hidden=true;setPanel(false);}else enabled=true;host.hidden=!enabled;toggle.setAttribute('aria-pressed',String(enabled));toggle.textContent=enabled?'MIDI 跟弹 · 开':'MIDI 跟弹';render();}finally{toggle.disabled=false;}};
+  toggle.onclick=async()=>{toggle.disabled=true;try{if(enabled){controller?.pause();if(controller?.model&&controller.phase!=='ended'&&!await confirmChange('关闭 MIDI 跟弹并结束本轮？'))return;enabled=false;controller?.end();await controller?.input.close();mode.value='demo';lastConfig.mode='demo';summaryDismissed=true;summary.hidden=true;setPanel(false);}else enabled=true;host.hidden=!enabled;toggle.checked=enabled;render();}finally{toggle.checked=enabled;toggle.disabled=false;}};
   const gear=root.querySelector('button[aria-label="设置"]'),pauseForSettings=()=>controller?.pause();gear?.addEventListener('click',pauseForSettings,true);
   async function ensure(){
     if(controller)return controller;
@@ -149,5 +149,5 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   }
   binding=bindPracticeControls(transport,()=>controller,{confirmChange,changed:change=>{if(change?.method==='setLoop')onRangeChange();summaryDismissed=false;showSummary();},failed:showError,isPractice:()=>enabled&&mode.value!=='demo',startNew:()=>$('[data-start]').click()});
   render();
-  return {update(){controller?.update();render();},destroy(){disposed=true;finishConfirmation?.(false);dialog.remove();toggle.remove();delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
+  return {update(){controller?.update();render();},destroy(){disposed=true;finishConfirmation?.(false);dialog.remove();toggleRow.remove();delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
 }

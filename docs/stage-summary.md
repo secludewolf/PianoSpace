@@ -1,5 +1,9 @@
 # 阶段记录
 
+## MIDI 开关移入设置菜单
+
+按用户截图要求，将统一开关从顶部移至齿轮菜单“练习”分组，使用已有row／switch样式，顶部不再常驻按钮。保留默认关闭、启用显示菜单、关闭确认／停音／断开、取消或Esc恢复开启状态。Chrome／Edge完整控制路径通过；另核对菜单内checkbox语义、顶部无重复入口、1053px与390px无溢出。83项Node测试、构建、资源和36份文档检查通过。[菜单截图](design/evidence/midi/practice-settings-switch.png) · [Chrome](design/evidence/midi/practice-settings-switch-chrome.json) · [Edge](design/evidence/midi/practice-settings-switch-edge.json)。本次未更新已发布的0.3.0镜像，旧记录中的顶部位置为历史设计。
+
 ## 曲库原始文件名显示
 
 曲库每首曲目的格式／日期下增加“原文件：…”信息，直接读取已有filename字段，不修改曲名、数据库或文件。原名通过textContent显示；长文件名自动换行。隔离曲库上传不同曲名与长中文／英文文件名，在Chrome的1280px及390px检查原名完整、无横向溢出通过。构建和资源校验通过，[检查记录](design/evidence/library-filename.json)。本次Git修改未更新0.3.0镜像。
