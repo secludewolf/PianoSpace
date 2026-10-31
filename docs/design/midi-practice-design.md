@@ -1,6 +1,6 @@
 # PianoSpace MIDI 跟弹功能与 UI 设计
 
-日期：2026-10-30。状态：设计交付，未开发。本文与 [UI 图册](assets/midi-practice/index.html)、[评审场景](midi-practice-review.md) 共同构成设计基线。图册使用静态数据，不连接 MIDI、不发声、不判分。
+日期：2026-10-30。状态：已交付的设计基线；当前开发状态见[开发记录](midi-practice-progress.md)，尚未发布。本文与 [UI 图册](assets/midi-practice/index.html)、[评审场景](midi-practice-review.md) 共同构成设计基线。图册使用静态数据，不连接 MIDI、不发声、不判分。
 
 图稿： [连接准备](assets/midi-practice/prepare.png) · [和弦等待](assets/midi-practice/wait.png) · [单音等待](assets/midi-practice/single.png) · [错键提示](assets/midi-practice/wrong.png) · [节奏跟弹](assets/midi-practice/rhythm.png) · [暂停与异常](assets/midi-practice/states.png) · [本次总结](assets/midi-practice/summary.png) · [横屏平板](assets/midi-practice/tablet.png)。
 

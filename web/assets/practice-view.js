@@ -14,6 +14,8 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   host.querySelector('.practice-device').append(sounds);
   root.insertBefore(host,root.querySelector('.score-wrap'));
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
+  const notice=document.createElement('div');notice.className='practice-notice';notice.setAttribute('role','alert');notice.hidden=true;host.insertBefore(notice,feedback);
+  function showError(error){notice.textContent=typeof error==='string'?error:error.name==='NotAllowedError'?'未获得 MIDI 权限，请在浏览器站点设置中允许后重试。':error.message;notice.hidden=false;}
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
   const notation=createScorePracticeFeedback(getRenderer,timeline,getShown);
   const fallMark=document.createElement('span');fallMark.className='practice-fall-mark';root.querySelector('.waterfall-region')?.append(fallMark);
@@ -24,16 +26,16 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     if(!loading)loading=(async()=>{
       const inputAudio=await createPracticeAudioBank(),accompaniment=await createPracticeAudioBank();
       if(disposed){inputAudio.dispose();accompaniment.dispose();throw new Error('播放器已关闭');}
-      binding=bindPracticeControls(transport,()=>controller,{confirmChange:()=>confirm('结束本轮，从当前位置开始新一轮？'),changed:()=>showSummary(),failed:error=>{feedback.textContent=error.message;}});
+      binding=bindPracticeControls(transport,()=>controller,{confirmChange:()=>confirm('结束本轮，从当前位置开始新一轮？'),changed:()=>showSummary(),failed:showError});
       controller=createPracticeController({transport:binding.internalTransport,timeline,MidiInput,inputAudio,accompaniment,audioNow,
         requestAccess:options=>navigator.requestMIDIAccess(options),
         onDevices:ports=>{const selected=$('[data-ports]').value;$('[data-ports]').replaceChildren(...ports.filter(p=>p.state==='connected').map(p=>new Option(p.name,p.id)));if(ports.some(p=>p.id===selected))$('[data-ports]').value=selected;},
-        onChange:()=>render(),
+        onChange:snapshot=>{if(snapshot.error)showError(snapshot.error);render();},
       });controller.setInputSound($('[data-sound]').checked);controller.setSounds({otherHand:$('[data-other-sound]').checked,demo:$('[data-demo-sound]').checked});return controller;
     })().catch(error=>{loading=null;throw error;});
     return loading;
   }
-  function action(selector,fn){$(selector).onclick=async()=>{const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)feedback.textContent=error.name==='NotAllowedError'?'未获得 MIDI 权限，请在浏览器站点设置中允许后重试。':error.message;}finally{if(!disposed)button.disabled=false;}};}
+  function action(selector,fn){$(selector).onclick=async()=>{notice.hidden=true;const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)showError(error);}finally{if(!disposed)button.disabled=false;}};}
   function showSummary(){
     if(!controller?.model)return;const result=controller.model.snapshot();summary.hidden=false;
     const key=JSON.stringify([controller.round,controller.lastRound,controller.lastCompleteRound]);if(key===summaryKey)return;summaryKey=key;
@@ -43,7 +45,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     if(controller.lastCompleteRound?.iteration<r.iteration){const previous=controller.lastCompleteRound;const count=previous.results.completed??previous.results.matched;summary.textContent+=` · 最近完成第 ${previous.iteration} 遍：${count} ${previous.config.mode==='wait'?'组':'音'}`;}
     for(const [label,wait] of [['再练一次',false],...(controller.config.mode==='rhythm'?[['切到等我弹',true]]:[])]){
       const button=document.createElement('button');button.textContent=label;
-      button.onclick=async()=>{try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){feedback.textContent=error.message;}};
+      button.onclick=async()=>{notice.hidden=true;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){showError(error);}};
       summary.append(button);
     }
   }

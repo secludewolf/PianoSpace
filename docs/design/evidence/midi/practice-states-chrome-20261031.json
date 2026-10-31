@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-31T02:36:14.919Z",
+  "channel": "chrome",
+  "browserVersion": "156.0.8078.48",
+  "sourceCommit": "ae970a65618abe3ae5edd262366a2a88264249c6",
+  "sourceWorktree": "includes uncommitted notice fix and this verifier",
+  "layer": "product-ui-mock",
+  "fixture": "test/fixtures/simple.musicxml",
+  "configurationChecks": [
+    "hand cancel/confirm",
+    "mode cancel/confirm",
+    "difficulty cancel/confirm",
+    "layout preserves target",
+    "disconnected start notice persists"
+  ],
+  "checks": [
+    {
+      "state": "unsupported",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "notice": "当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。",
+      "pageErrors": []
+    },
+    {
+      "state": "denied",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "notice": "未获得 MIDI 权限，请在浏览器站点设置中允许后重试。",
+      "pageErrors": []
+    },
+    {
+      "state": "empty",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "notice": "",
+      "pageErrors": []
+    },
+    {
+      "state": "normal",
+      "status": "passed",
+      "layouts": [
+        {
+          "width": 1280,
+          "height": 1000,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 1024,
+          "height": 768,
+          "horizontalOverflow": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "horizontalOverflow": false
+        }
+      ],
+      "notice": "请先连接 MIDI 输入设备",
+      "pageErrors": []
+    }
+  ],
+  "status": "passed"
+}
