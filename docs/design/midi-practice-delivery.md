@@ -1,6 +1,6 @@
 # MIDI 跟弹交付审计
 
-状态：M6进行中，尚不能判定整体目标完成。当前Git已实现功能，未改发布版本或Docker标签。产品范围以[设计](midi-practice-design.md)为准；操作与回归见[使用说明](midi-practice-usage.md)。
+状态：开发与M6交付审计完成，A01–A19和H01均有对应验证记录。当前Git功能已交付，未改发布版本或Docker标签。产品范围以[设计](midi-practice-design.md)为准；操作与回归见[使用说明](midi-practice-usage.md)。
 
 ## 核对依据
 
@@ -14,7 +14,7 @@
 | A13–A17：声音、配置、总结、音域、准备与布局 | 原生采样生命周期、双浏览器配置决策、11组13音手算、12组合几何与三尺寸页面 | 自动验证通过；屏幕尺寸模拟不证明平板MIDI兼容 |
 | A18：真实系统通路 | Chrome／Edge实际loopMIDI端口移除／恢复、清键清音、手动继续 | 系统验证通过，未当作实琴 |
 | A19：格式、示范、缓存、离线、干净部署、无生产mock | 格式／原生示范重复循环、真实SW升级与离线报告、Git归档全新安装，生产目录注入搜索 | 自动验证通过；构建换行差异已说明 |
-| H01：人工实琴 | 用户确认[第1步](evidence/midi/hardware-step1.json)及[声音／踏板／断连](evidence/midi/hardware-sound-pedal-disconnect.json)正常 | 和弦／重复／错键阻塞结果仍待回复 |
+| H01：人工实琴 | 用户确认[第1步](evidence/midi/hardware-step1.json)、[声音／踏板／断连](evidence/midi/hardware-sound-pedal-disconnect.json)及[和弦／重复／错键](evidence/midi/hardware-chord-repeat-wrong.json)正常 | 实琴最低补验通过；型号／浏览器版本未提供，不扩大为通用硬件兼容结论 |
 | 一条命令回归 | [统一回归汇总](evidence/midi/practice-suite-final-20261031.json)，82项测试及双浏览器16组页面、音源和解析完成 | 本次system=not-run、hardware=not-tested；此前系统证据单列 |
 | 中文文档、来源与安全边界 | 使用／设计／技术契约／阶段／任务入口齐备；原资源来源声明沿用 | 不新增账号、数据库表、服务器MIDI转发或成绩持久化 |
 | Git交付与发布 | 当前已配置origin，阶段提交均推送；发布0.2.0未改 | 最终提交后复核；本轮不发布镜像 |
@@ -23,4 +23,4 @@
 
 ## 当前人工验收
 
-用户选择进行实琴补验，不接受直接跳过。第1步已确认正常；浏览器与设备名待补充。[最后一组声音／踏板／断连恢复](evidence/midi/hardware-sound-pedal-disconnect.json)也获用户回复“正常”。独立短谱的C4/E4/G4和弦、连续C4、错键阻塞尚待第2步结果；没有这些结果不得关闭H01和整体目标。
+用户完成实际补验：第1步和声音／踏板／断连恢复均回复“正常”，最后对C4/E4/G4和弦、连续C4、错键阻塞明确回复“已测，三项都正常”。H01关闭。浏览器与设备名未提供，保留为空，不填造；本结论是本次用户设备的基础行为验证，不代表所有USB／蓝牙设备、平板或延迟条件均已验证。发布镜像仍需另行安排。

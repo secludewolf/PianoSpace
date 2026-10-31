@@ -1,6 +1,6 @@
 # MIDI 跟弹使用与验证
 
-状态：Git 开发版，未发布到 Docker 0.2.0。自动验收与实琴验收分别记录于[验收矩阵](midi-practice-acceptance.md)，H01尚未完成。
+状态：Git功能交付完成，未发布到 Docker 0.2.0。自动验收与用户实琴最低补验分别记录于[验收矩阵](midi-practice-acceptance.md)及[交付审计](midi-practice-delivery.md)。
 
 ## 开始练习
 

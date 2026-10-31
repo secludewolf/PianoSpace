@@ -1,5 +1,9 @@
 # 阶段记录
 
+## MIDI 跟弹开发交付完成
+
+M1–M6完成，A01–A19自动验证、系统loopMIDI验证及用户实琴最低补验均已记录。用户最后确认和弦／重复音／错键阻塞“已测，三项都正常”，H01关闭。范围、证据及硬件型号未记录等边界见[交付审计](design/midi-practice-delivery.md)，使用及统一回归见[说明](design/midi-practice-usage.md)。代码交付与镜像发布分开，本轮未更新发布标签。下面阶段记录按历史保留。
+
 ## MIDI 跟弹 M6 交付审计进行中
 
 M1–M3与M4/M5自动可测范围已完成，实际产品证据见[开发记录](design/midi-practice-progress.md)和[验收矩阵](design/midi-practice-acceptance.md)。新增[使用及回归说明](design/midi-practice-usage.md)与统一回归入口，当前尚未整体交付、未发布镜像。用户选择做一次实琴补验，H01第1步为本机Chrome／Edge人工授权、识别真实设备与试按反馈；不得将自动授权或loopMIDI代替其结果。以下早期记录按历史保留，不代表当前仍在M1。

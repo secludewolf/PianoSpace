@@ -1,0 +1,10 @@
+{
+  "layer": "hardware-user-confirmation",
+  "status": "chord-repeat-wrong-key-passed",
+  "userResponse": "已测，三项都正常",
+  "browser": null,
+  "deviceName": null,
+  "page": "http://127.0.0.1:4210/#/play/cloud/77bb7add-616e-4eee-84e6-79f75c12dcb8",
+  "confirmed": ["C4/E4/G4 chord requires all three keys held together", "repeated C4 requires release and restrike; holding cannot pass twice", "held wrong key blocks progress until released"],
+  "note": "Closes the remaining H01 behavior checks together with hardware-step1.json and hardware-sound-pedal-disconnect.json. Browser and device model were not supplied; no raw hardware recording or model-specific compatibility claim is made."
+}
