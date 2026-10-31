@@ -19,7 +19,8 @@
 | F02 | 后续 v0.2.0 发布 | 已完成 | 用户验收并允许发布；Release、公开镜像、匿名拉取运行及原 0.1.0 保留均确认，见[发布证据](../v0.2.0/release.md) |
 | F03 | MIDI 输入与模拟验证准备 | 已完成 | 共用解析、独立诊断、7 组样例、Chrome／Edge 模拟及系统虚拟通路与断连重连通过；实琴和跟弹判定不在已通过范围，见[MIDI 验收](../../design/midi-verification.md) |
 | F04 | MIDI 跟弹功能与 UI 设计 | 已完成 | 功能规则、8 张静态图稿、视觉状态与评审场景已整理；仅设计交付，见[设计文档](../../design/midi-practice-design.md) |
-| F05 | MIDI 跟弹开发准备文档 | 已完成 | 当前代码核对、内部契约、M1–M6 顺序和 A01–A19/H01 退出标准齐备，见[开发计划](../../design/midi-practice-development.md)；当前 M1–M3 已完成，M4/M5 继续验证，整体产品未交付 |
+| F05 | MIDI 跟弹开发准备文档 | 已完成 | 当前代码核对、内部契约、M1–M6 顺序和 A01–A19/H01 退出标准齐备，见[开发计划](../../design/midi-practice-development.md) |
+| F06 | MIDI 跟弹开发与交付审计 | 进行中 | M1–M3及M4/M5自动验收完成；M6文档／统一回归与H01实琴补验继续，未发布，见[使用说明](../../design/midi-practice-usage.md) |
 
 V01 对应 WP1，V02 对应 WP2–WP4，V03/V04 对应 WP5。各项已依据[交付审计](release-audit.md)在用户确认的个人本地范围内完成；公开再分发授权不在通过结论中。
 

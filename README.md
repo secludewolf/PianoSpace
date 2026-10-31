@@ -55,6 +55,7 @@ npm.cmd run docs:check
 
 ## 文档入口
 
+- [MIDI 跟弹使用与自动回归（Git开发版，未发布）](docs/design/midi-practice-usage.md)
 - [MIDI 跟弹功能与 UI 设计（开发中，未发布）](docs/design/midi-practice-design.md)
 - [MIDI 跟弹开发计划与验收入口](docs/design/midi-practice-development.md)
 - [MIDI 跟弹前置验证与模拟工具](docs/design/midi-preparation.md)

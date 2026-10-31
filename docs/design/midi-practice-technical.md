@@ -1,6 +1,15 @@
 # MIDI 跟弹技术设计与内部契约
 
-状态：拟实现，尚未开发。代码基线 `48543d5`，本次核对当前工作区。产品规则以 [功能设计](midi-practice-design.md) 为准；执行顺序见 [开发计划](midi-practice-development.md)，验收见 [验收矩阵](midi-practice-acceptance.md)。本文中的新增接口均为目标约定，不表示现有代码已提供。
+状态：原开发准备契约，开发前基线为 `48543d5`。下面“已有能力与实际缺口”保留当时调查，不作为当前缺口清单。当前已实现模块与差异见下表，执行进度以[开发计划](midi-practice-development.md)和[验收矩阵](midi-practice-acceptance.md)为准；当前使用见[使用说明](midi-practice-usage.md)。
+
+| 实现位置 | 当前职责 |
+|---|---|
+| practice-model.js／practice-wait.js／practice-rhythm.js | 目标索引、等待持键、节奏匹配分别实现，不将所有匹配放在model一个文件 |
+| practice-controller.js／practice-audio.js | 单一transport时钟与gate；独立输入／伴奏采样句柄，原生音频取消；不增加服务器转发 |
+| practice-controls.js | 原生按钮、进度与范围确认接入；控制器内部调用不重复弹确认 |
+| practice-view.js／practice-feedback.js／practice.css | 设备、准备、练习、总结、更多面板、谱面／瀑布流／琴键反馈 |
+| lib/midi-input.js | 唯一实时输入解析源码，构建复制到生产assets，校验副本一致 |
+| verify-practice-all.mjs | 独立数据目录、双浏览器回归与报告，测试替身不进入生产资源 |
 
 ## 1. 已有能力与实际缺口
 

@@ -1,5 +1,9 @@
 # 阶段记录
 
+## MIDI 跟弹 M6 交付审计进行中
+
+M1–M3与M4/M5自动可测范围已完成，实际产品证据见[开发记录](design/midi-practice-progress.md)和[验收矩阵](design/midi-practice-acceptance.md)。新增[使用及回归说明](design/midi-practice-usage.md)与统一回归入口，当前尚未整体交付、未发布镜像。用户选择做一次实琴补验，H01第1步为本机Chrome／Edge人工授权、识别真实设备与试按反馈；不得将自动授权或loopMIDI代替其结果。以下早期记录按历史保留，不代表当前仍在M1。
+
 ## MIDI 跟弹 M1 开发检查点：目标模型
 
 新增目标构建与音频段时间映射、5 项对应单元测试；已核查现有采样器与停声函数。详细证据及下一步见 [开发记录](design/midi-practice-progress.md)。M1 进行中，调度屏障与音源句柄尚未完成；整体跟弹功能未完成，产品界面尚未接入。

@@ -16,6 +16,7 @@
     "test": "node --test",
     "midi:diagnose": "node tools/midi/server.mjs",
     "midi:verify": "node tools/midi/verify.mjs",
+    "practice:verify": "node tools/midi/verify-practice-all.mjs",
     "midi:verify:system": "node tools/midi/verify.mjs --system"
   },
   "dependencies": {
