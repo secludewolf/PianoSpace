@@ -194,7 +194,7 @@ test('waiting loop archives each round, applies acceleration, and excludes activ
   controller.pause();now=5;clock(now);controller.update();assert.equal(controller.round.elapsedSeconds,waiting);
   await controller.resume();now=5.2;clock(now);port.emit([144,60,90],5200);port.emit([128,60,0],5201);
   assert.equal(player.practiceGate,1);now=6;clock(now);player.pump();controller.update();
-  await Promise.resolve();await Promise.resolve();
+  await new Promise(resolve=>setImmediate(resolve));
   assert.equal(controller.lastRound.complete,true);assert.equal(controller.lastRound.results.completed,1);
   assert.equal(controller.round.iteration,2);assert.equal(player.speed,.8);assert.equal(controller.model.completed,0);
   assert.equal(player.practiceGate,0);controller.end();assert.equal(controller.lastRound.complete,false);
@@ -218,4 +218,24 @@ test('suspended audio pauses judgement until explicit resume',async()=>{
   await c.input.connect();await c.input.select('p');await c.startWait();now=.2;clock(now);inputAudio.contextState='suspended';c.update();
   assert.equal(c.phase,'paused');port.emit([144,60,90],200);assert.equal(c.model.completed,0);
   port.emit([128,60,0],201);inputAudio.contextState='running';await c.resume();now=.4;clock(now);port.emit([144,60,90],400);assert.equal(c.model.completed,1);await c.dispose();
+});
+
+test('rhythm loops settle unfinished notes and reject input timestamps from the previous lap',async()=>{
+  const {player,clock}=transportHarness();let now=0;player.opts.countIn=false;player.opts.loopGap=false;player.opts.loopAccel=false;
+  player.loop={a:0,b:1};player.tl.tempo=[{beat:0,bpm:120}];player.tl.events=[{midi:60,hand:'R',start:0,end:.25},{midi:62,hand:'R',start:.5,end:.75},{midi:64,hand:'R',start:1,end:2}];
+  const access=createMockAccess(),port=access.add('p');const bank=()=>({contextState:'running',schedule(){},attack(){return {release(){},stop(){}};},stopAll(){},dispose(){}});
+  const c=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>now,performanceNow:()=>now*1000});
+  await c.input.connect();await c.input.select('p');await c.startRhythm();now=.1;clock(now);port.emit([144,60,90],60);port.emit([128,60,0],61);
+  now=.7;clock(now);player.pump();c.update();await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(c.lastCompleteRound.results.accurate,1);assert.equal(c.lastCompleteRound.results.missed,1);assert.equal(c.lastCompleteRound.results.total,2);assert.equal(c.round.iteration,2);
+  now=.9;clock(now);port.emit([144,60,90],60);assert.equal(c.model.snapshot().extra,0);assert.equal(c.model.snapshot().matched,0);
+  port.emit([144,60,90],760);assert.equal(c.model.snapshot().accurate,1);await c.dispose();
+});
+
+test('ending while audio start is pending cannot schedule sounds or restart transport',async()=>{
+  const {player,sounds}=transportHarness();player.opts.countIn=false;player.tl.tempo=[{beat:0,bpm:120}];
+  const access=createMockAccess();access.add('p');const bank=()=>({contextState:'running',schedule(){},attack(){},stopAll(){},dispose(){}});
+  const c=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>0,performanceNow:()=>0});
+  await c.input.connect();await c.input.select('p');const pending=c.startRhythm();c.end();await pending;
+  assert.equal(player.state,'stopped');assert.equal(c.phase,'ended');assert.equal(sounds.length,0);await c.dispose();
 });

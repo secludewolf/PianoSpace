@@ -8,6 +8,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   inputAudio, accompaniment, audioNow, performanceNow = () => performance.now(), onChange = () => {}, onDevices = () => {} }) {
   let model=null,phase='ready',inputSound=false,config=null,pendingStart=null;
   let elapsed=0,lastClock=null,iteration=1,lastRound=null,lastCompleteRound=null,closed=false,cycling=false;
+  let acceptanceFrom=Infinity,revision=0;
   let speedMin=transport.speed,speedMax=transport.speed;
   function account(){
     const now=audioNow();
@@ -44,7 +45,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
         update();const active=phase==='running'||phase==='waiting';
         const eventAudio=audioNow()+(event.timeMs-performanceNow())/1000;
         if(config.mode==='rhythm'){
-          if(active)model.accept(event,eventAudio*1000);
+          if(active&&eventAudio>=acceptanceFrom&&(!transport.loop||eventAudio<transport.timeAt(transport.loop.b,transport.segAt(audioNow()))))model.accept(event,eventAudio*1000);
         }else{
           const openedAt=model.group&&transport.segs.length?transport.timeAt(model.group.effectiveBeat,transport.segAt(audioNow())):Infinity;
           if(!active||eventAudio<openedAt)model.open=false;
@@ -98,6 +99,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     try{await start(settings.mode,settings.hand,settings.difficulty,true);}finally{transport.opts.countIn=saved;}
   }
   async function start(mode,hand='R',difficulty='relaxed',nextIteration=false){
+    const operation=++revision;
     if(!input.port)throw new Error('请先连接 MIDI 输入设备');
     if(!nextIteration&&input.state.snapshot().notes.some(n=>n.held)){pendingStart=[mode,hand,difficulty,nextIteration];phase='releaseKeys';publish();return false;}
     pendingStart=null;
@@ -114,17 +116,18 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     transport.setPracticeGate(mode==='wait'?nextGate():transport.loop?.b??null);
     // Held keys entering a loop must be released and re-struck; do not bank them.
     if(mode==='wait')for(const n of input.state.snapshot().notes.filter(n=>n.held))model.accept({type:'noteOn',deviceId:n.deviceId,channel:n.channel,note:n.note});
-    phase='countIn';await transport.play();retimeRhythm(true);update();publish();return true;
+    transport.practiceStartAllowed=()=>operation===revision;
+    phase='countIn';await transport.play();if(operation!==revision){transport.pause();return false;}acceptanceFrom=transport.segs[0].anchorTime;retimeRhythm(true);update();publish();return true;
   }
-  function pause(){account();transport.pause();if(model&&phase!=='ended'){model.open=false;phase='paused';}publish();}
+  function pause(){revision++;account();transport.pause();if(model&&phase!=='ended'){model.open=false;phase='paused';}publish();}
   async function resume(){
     if(pendingStart)return start(...pendingStart);
     if(!model||!input.port)throw new Error('请先连接 MIDI 输入设备');
     if(input.state.snapshot().notes.some(n=>n.held)){phase='releaseKeys';publish();return false;}
-    model.clearKeys();lastClock=null;phase='countIn';await transport.play();retimeRhythm(true);update();publish();return true;
+    const operation=++revision;transport.practiceStartAllowed=()=>operation===revision;model.clearKeys();lastClock=null;phase='countIn';await transport.play();if(operation!==revision){transport.pause();return false;}acceptanceFrom=transport.segs[0].anchorTime;retimeRhythm(true);update();publish();return true;
   }
   function skip(){update();if(phase!=='waiting')return;model.skip();transport.releasePracticeGate(nextGate());phase='running';publish();}
-  function end(){account();pendingStart=null;if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
+  function end(){revision++;transport.practiceStartAllowed=null;account();pendingStart=null;if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
   return {input,update,startWait:hand=>start('wait',hand),startRhythm:(hand,difficulty)=>start('rhythm',hand,difficulty),pause,resume,skip,end,
     get phase(){return phase;},get model(){return model;},get config(){return config;},
     get round(){return round();},get lastRound(){return lastRound;},

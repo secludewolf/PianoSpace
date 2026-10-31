@@ -28,3 +28,17 @@ test('noteOff does not score and retiming preserves existing matches',()=>{
   m.accept({type:'noteOn',note:60},1000);m.setTimes(new Map([['a',5000],['b',6000]]));
   assert.equal(m.times.get('a'),1000);assert.equal(m.times.get('b'),6000);
 });
+test('thirteen target summary uses targets as denominator and counts extras separately',()=>{
+  const targets=Array.from({length:13},(_,i)=>({id:String(i),midi:60}));const model=new RhythmPractice({targets});
+  model.setTimes(new Map(targets.map((t,i)=>[t.id,1000+i*1000])));
+  for(let i=0;i<11;i++)model.accept({type:'noteOn',note:60},1000+i*1000+(i===8?-250:i>=9?250:0));
+  for(let i=0;i<3;i++)model.accept({type:'noteOn',note:90},1000+i*1000);
+  model.advance(20000);const s=model.snapshot();
+  assert.deepEqual([s.accurate,s.early,s.late,s.missed,s.matched,s.extra,s.total,s.pending],[8,1,2,2,11,3,13,0]);
+});
+test('simultaneous chord pitches match independently and repeated input scores only once',()=>{
+  const targets=[60,64,67].map(midi=>({id:String(midi),midi})),model=new RhythmPractice({targets},'standard');
+  model.setTimes(new Map(targets.map(t=>[t.id,1000])));
+  model.accept({type:'noteOn',note:60},1000);model.accept({type:'noteOn',note:64},1101);model.accept({type:'noteOn',note:67},1050);model.accept({type:'noteOn',note:67},1060);
+  assert.deepEqual([model.snapshot().accurate,model.snapshot().late,model.snapshot().extra,model.snapshot().matched],[2,1,1,3]);
+});

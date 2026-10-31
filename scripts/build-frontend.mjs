@@ -66,6 +66,7 @@ function patchPlayer(before, after) {
   player = player.replace(before, after);
 }
 patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`,entryBeat:e}');
+patchPlayer('return;await c();let e=this.pos;', 'return;let allowed=this.practiceStartAllowed;await c();if(allowed&&!allowed())return;let e=this.pos;');
 patchPlayer('waiting:n>l}', 'waiting:n>l,displayPhase:`loopGap`,entryBeat:this.loop.a}');
 patchPlayer('anchorBeat:n,speed:e,waiting:!1}', 'anchorBeat:n,speed:e,waiting:!1,entryBeat:this.segAt(t).entryBeat}');
 patchPlayer('this.pos=this.beatAt(y()).beat,this.stopTimer()', 'this.pausedDisplayTime=y(),this.pausedDisplaySegment={...this.segAt(this.pausedDisplayTime)},this.pos=this.beatAt(this.pausedDisplayTime).beat,this.stopTimer()');
