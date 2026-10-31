@@ -4,16 +4,16 @@
 
 以 [此瞬练琴](https://piano.cishoon.top/#/) 为参考，先实现可在本地部署的功能复刻，再进行独立调整与迭代。
 
-当前版本：v0.2.0，新增三段同屏／瀑布流观看布局与 61／76／88 键音域切换。使用本地 Node.js＋SQLite 服务保存共享曲库；本次内容与发布状态见[发布说明](docs/versions/v0.2.0/release.md)，首版复刻范围见[交付审计](docs/versions/v0.1.0/release-audit.md)。
+当前版本：v0.3.0，新增 MIDI 等我弹／节奏跟弹、页内确认和菜单统一开关，保留三段同屏／瀑布流与 61／76／88 键音域选择。使用本地 Node.js＋SQLite 服务保存共享曲库；本次内容与发布状态见[发布说明](docs/versions/v0.3.0/release.md)，首版复刻范围见[交付审计](docs/versions/v0.1.0/release-audit.md)。
 
 首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
 
 ## Docker 镜像
 
-镜像地址：[Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)，标签 `secludewolf/pianospace:0.2.0`。发布状态和升级步骤见[发布说明](docs/versions/v0.2.0/release.md)。运行：
+镜像地址：[Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)，标签 `secludewolf/pianospace:0.3.0`。发布状态和升级步骤见[发布说明](docs/versions/v0.3.0/release.md)。运行：
 
 ```powershell
-docker pull secludewolf/pianospace:0.2.0
+docker pull secludewolf/pianospace:0.3.0
 docker compose -f compose.release.yaml up -d
 ```
 
@@ -55,12 +55,12 @@ npm.cmd run docs:check
 
 ## 文档入口
 
-- [MIDI 跟弹使用与自动回归（Git功能已交付，未发布镜像）](docs/design/midi-practice-usage.md)
+- [MIDI 跟弹使用与自动回归（v0.3.0）](docs/design/midi-practice-usage.md)
 - [MIDI 跟弹交付审计与实琴待验项](docs/design/midi-practice-delivery.md)
 - [MIDI 跟弹功能与 UI 设计](docs/design/midi-practice-design.md)
 - [MIDI 跟弹开发计划与验收入口](docs/design/midi-practice-development.md)
 - [MIDI 跟弹前置验证与模拟工具](docs/design/midi-preparation.md)
-- [v0.2.0 发布说明与升级](docs/versions/v0.2.0/release.md)
+- [v0.3.0 发布说明与升级](docs/versions/v0.3.0/release.md)
 - [瀑布流功能与 UI 设计](docs/design/waterfall-view.md)
 - [瀑布流使用说明](docs/design/waterfall-usage.md)
 - [瀑布流开发计划、技术与验收准备](docs/design/waterfall-development.md)

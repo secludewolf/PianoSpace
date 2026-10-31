@@ -22,6 +22,7 @@
 | F05 | MIDI 跟弹开发准备文档 | 已完成 | 当前代码核对、内部契约、M1–M6 顺序和 A01–A19/H01 退出标准齐备，见[开发计划](../../design/midi-practice-development.md) |
 | F06 | MIDI 跟弹开发与交付审计 | 已完成 | M1–M6、统一回归与H01用户实琴最低补验通过；未发布新镜像，见[交付审计](../../design/midi-practice-delivery.md) |
 | F07 | MIDI 界面统一与菜单开关 | 已完成 | 页内确认、默认关闭的统一开关、关闭清音断开与菜单隐藏；83项测试及双浏览器完整回归通过，见[记录](../../design/midi-practice-progress.md) |
+| F08 | v0.3.0 发布 | 已完成 | 用户授权后公开GitHub Release与Docker 0.3.0，Linux构建／容器／匿名拉取通过，旧镜像摘要保留，见[发布说明](../v0.3.0/release.md) |
 
 V01 对应 WP1，V02 对应 WP2–WP4，V03/V04 对应 WP5。各项已依据[交付审计](release-audit.md)在用户确认的个人本地范围内完成；公开再分发授权不在通过结论中。
 

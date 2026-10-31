@@ -1,5 +1,9 @@
 # 阶段记录
 
+## v0.3.0 发布完成
+
+用户验收UI并授权发布后，以2fc47ad创建v0.3.0标签。GitHub Actions 41182289627通过Linux重建一致性、83项测试、容器持久性与MIDI资源检查，镜像推送及匿名拉取运行均通过；GitHub Release已公开。0.2.0／0.1.0摘要保持不变，不覆盖Docker latest，不改用户运行容器。详见[发布说明与证据](versions/v0.3.0/release.md)。
+
 ## MIDI 界面统一与菜单开关
 
 应用练习确认改为页内弹窗，MIDI菜单默认隐藏，由顶部统一开关启用；关闭结束练习并释放连接。83项测试与双浏览器完整回归通过，详见[本轮记录](design/midi-practice-progress.md)和[使用说明](design/midi-practice-usage.md)。未更新发布版本／镜像。

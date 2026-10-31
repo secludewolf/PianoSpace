@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-31",
+  "timezone": "Asia/Shanghai",
+  "status": "published",
+  "tag": "v0.3.0",
+  "sourceCommit": "2fc47ad0aa428f84fb90141092e06d6a97b1377d",
+  "workflow": {
+    "conclusion": "success",
+    "headSha": "2fc47ad0aa428f84fb90141092e06d6a97b1377d",
+    "status": "completed",
+    "url": "https://github.com/secludewolf/PianoSpace/actions/runs/41182289627"
+  },
+  "dockerTags": [
+    {
+      "tag": "0.3.0",
+      "digest": "sha256:94573505e1050f1fa60b86bd56017f90ad531c12d5fd6b07def2c1ead01072c7",
+      "images": {
+        "architecture": "amd64",
+        "os": "linux",
+        "digest": "sha256:94573505e1050f1fa60b86bd56017f90ad531c12d5fd6b07def2c1ead01072c7"
+      }
+    },
+    {
+      "tag": "0.2.0",
+      "digest": "sha256:8fc7c31db4951d130065a5aff91ce53b7ff3f546a1e16abdf657110d7fc75cca",
+      "images": {
+        "architecture": "amd64",
+        "os": "linux",
+        "digest": "sha256:8fc7c31db4951d130065a5aff91ce53b7ff3f546a1e16abdf657110d7fc75cca"
+      }
+    },
+    {
+      "tag": "0.1.0",
+      "digest": "sha256:6758e5e4a0d397049bb90cb7f8398265226022a52f497a793cc6a6b388909353",
+      "images": {
+        "architecture": "amd64",
+        "os": "linux",
+        "digest": "sha256:6758e5e4a0d397049bb90cb7f8398265226022a52f497a793cc6a6b388909353"
+      }
+    }
+  ],
+  "releaseUrl": "https://github.com/secludewolf/PianoSpace/releases/tag/v0.3.0",
+  "anonymousPull": "passed in GitHub Actions after docker logout",
+  "oldTagsUnchanged": true,
+  "latestDockerTagUpdated": false,
+  "localUserContainersUpdated": false
+}
