@@ -35,6 +35,8 @@ replace('w=()=>{g.textContent=``,n?(g.href=`#/account`,g.innerHTML=J.user,X(`spa
 replace('if(n.source===`cloud`){let e=Y(`button`,`icon-btn row-btn ${t.shareToken?`sharing`:``}`,o,J.share);e.setAttribute(`aria-label`,`分享`),e.addEventListener(`click`,e=>{e.preventDefault(),dp(t,()=>void j())})}', '');
 replace('v.hidden=!0,n){if(a.songs.length&&!c){', 'v.hidden=!0,!0){if(!1&&a.songs.length&&!c){');
 replace('re(`我的曲库`', 're(`共享曲库`');
+replace('X(`div`,`song-meta`,s,l.filter(Boolean).join(` · `)),!n||a',
+  'X(`div`,`song-meta`,s,l.filter(Boolean).join(` · `)),t.filename&&X(`div`,`song-meta song-original`,s,`原文件：${t.filename}`),!n||a');
 replace('`已保存到账号：${t}`', '`已保存到共享曲库：${t}`');
 replace('j=async()=>{n=await iu();try{a=await up.list(),o=!0}catch{a={songs:[],folders:[]},o=!1}if(n)try{r=await Kf.list(),i=``}catch(e){r=null,ou(e)?n=null:i=Ul(e,`无法连接服务器`)}else r=null;c?.store.source===`cloud`&&!r&&(c=null),ae()}',
   'j=async()=>{n=null;try{a=await up.list(),o=!0}catch{a={songs:[],folders:[]},o=!1}try{r=await Kf.list(),i=``}catch(e){r=null,i=Ul(e,`无法连接服务器`)}c?.store.source===`cloud`&&!r&&(c=null),ae()}');
