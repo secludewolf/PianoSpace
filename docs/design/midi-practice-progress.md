@@ -1,5 +1,17 @@
 # MIDI 跟弹开发记录
 
+## M4/M5 总结信息、手算样例与原生控制决策
+
+先补失败断言，复现总结缺曲名／范围／手别／难度。补齐元信息、返回乐谱与显式再次打开，返回后不被RAF重新弹出；新练习进行中隐藏旧总结。节奏总结切到等我弹时，难度控件随模式禁用，避免保留上个模式的可操作状态。片段范围按实际演奏顺序列小节，完整范围显示全曲。
+
+新增自制 `practice-summary.musicxml` 与 `verify-practice-summary.mjs`，完全按设计《小步练习》输入：等待模式10/11完成、1跳过、3错音；节奏13音中8准、1早、2晚、2漏、3多弹，11匹配；重新开始立即结束显示0/13匹配、13未练、0漏音、未完成。Chrome／Edge实际页面与原始MIDI替身输入都通过，预期向量手写而非由判定器生成。证据：[Chrome总结](evidence/midi/practice-summary-chrome-20261031.json)、[Edge总结](evidence/midi/practice-summary-edge-20261031.json)、[运行截图](evidence/midi/practice-summary-edge-20261031.png)。
+
+新增 `verify-practice-controls.mjs`，复现A–B取消后按钮仍显示循环中，修复为仅在transport接受后提交按钮／偏好状态。练习控制器返回已处理标记，确认循环时内部一次定位到A点并开始新轮，原界面不再额外seek触发第二次确认。确认、取消退出循环均保持界面与底层一致；示范模式保留原范围定位行为。补1项Node回归，合计81项通过。
+
+双浏览器通过原生暂停／恢复、暂停期间错键不计成绩、回到开头和进度拖动确认／取消、A–B建立／退出确认／取消及一次操作仅一次提示。证据：[Chrome控制路径](evidence/midi/practice-control-decisions-chrome-20261031.json)、[Edge控制路径](evidence/midi/practice-control-decisions-edge-20261031.json)。完整等待流程、真实AudioContext挂起／恢复也复验：[Chrome](evidence/midi/practice-wait-summary-recheck-chrome-20261031.json)、[Edge](evidence/midi/practice-wait-summary-recheck-edge-20261031.json)。结合实际transport中的精确计时／节奏暂停测试，A11、A14、A15通过；A12综合变速／循环／反复页面路径仍待验收。
+
+重跑上述两新增脚本：`node tools/midi/verify-practice-summary.mjs http://127.0.0.1:4210 --isolated`、`node tools/midi/verify-practice-controls.mjs http://127.0.0.1:4210 --isolated`，Edge加`--edge`。本轮构建、81项测试、资源检查通过。M4/M5不据此整体退出：仍需准备页试按明细、平板更多面板、结束后原生播放与模式一致性检查、A12/A19及干净部署；H01未测。
+
 ## M4/M5 网页音色开关、暂停试弹与离开清理
 
 在同一实际系统热插拔脚本中补测：恢复后关闭网页音色和另一手伴奏，F4原始消息仍推进到G4，同时原生采样源数量不增加；暂停后重新打开网页音色，错键F♯4实际创建采样源；点击播放器返回链接离开，再发送原始消息不创建新采样源，离开时仍按住的音已清音。Chrome／Edge都通过，不依靠听感推测静音成功。

@@ -18,12 +18,16 @@ export function bindPracticeControls(transport, getController, { confirmChange, 
   for(const method of ['seek','setLoop'])transport[method]=function(value){
     if(internal||!active())return original[method].call(transport,value);
     const c=getController(),settings={...c.config};c.pause();
-    if(!confirmChange())return;
+    if(!confirmChange())return false;
     c.end();original[method].call(transport,value);changed();
     // Leaving a loop shows the last completed lap and pauses for review.
-    if(method==='setLoop'&&value===null)return;
+    if(method==='setLoop'&&value===null)return true;
+    if(method==='setLoop')original.seek.call(transport,value.a);
     const start=settings.mode==='wait'?c.startWait(settings.hand):c.startRhythm(settings.hand,settings.difficulty);
     void start.catch(failed);
+    // true tells the original range picker that the practice controller already
+    // positioned/started the new round; it must not perform another seek.
+    return true;
   };
   return {internalTransport,destroy(){Object.assign(transport,original);}};
 }

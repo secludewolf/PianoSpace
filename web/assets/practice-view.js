@@ -21,14 +21,14 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
   const notation=createScorePracticeFeedback(getRenderer,timeline,getShown);
   const fallMark=document.createElement('span');fallMark.className='practice-fall-mark';root.querySelector('.waterfall-region')?.append(fallMark);
-  let controller=null,loading=null,binding=null,disposed=false,summaryKey='',lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
+  let controller=null,loading=null,binding=null,disposed=false,summaryKey='',summaryDismissed=false,lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
   const gear=root.querySelector('button[aria-label="设置"]'),pauseForSettings=()=>controller?.pause();gear?.addEventListener('click',pauseForSettings,true);
   async function ensure(){
     if(controller)return controller;
     if(!loading)loading=(async()=>{
       const inputAudio=await createPracticeAudioBank(),accompaniment=await createPracticeAudioBank();
       if(disposed){inputAudio.dispose();accompaniment.dispose();throw new Error('播放器已关闭');}
-      binding=bindPracticeControls(transport,()=>controller,{confirmChange:()=>confirm('结束本轮，从当前位置开始新一轮？'),changed:()=>showSummary(),failed:showError});
+      binding=bindPracticeControls(transport,()=>controller,{confirmChange:()=>confirm('结束本轮，从当前位置开始新一轮？'),changed:()=>{summaryDismissed=false;showSummary();},failed:showError});
       controller=createPracticeController({transport:binding.internalTransport,timeline,MidiInput,inputAudio,accompaniment,audioNow,
         requestAccess:options=>navigator.requestMIDIAccess(options),
         onDevices:ports=>{const selected=$('[data-ports]').value;$('[data-ports]').replaceChildren(...ports.filter(p=>p.state==='connected').map(p=>new Option(p.name,p.id)));if(ports.some(p=>p.id===selected))$('[data-ports]').value=selected;},
@@ -39,17 +39,21 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   }
   function action(selector,fn){$(selector).onclick=async()=>{notice.hidden=true;const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)showError(error);}finally{if(!disposed)button.disabled=false;}};}
   function showSummary(){
-    if(!controller?.model)return;const result=controller.model.snapshot();summary.hidden=false;
+    if(!controller?.model||summaryDismissed)return;const result=controller.model.snapshot();summary.hidden=false;
     const key=JSON.stringify([controller.round,controller.lastRound,controller.lastCompleteRound]);if(key===summaryKey)return;summaryKey=key;
     summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}`;
+    const config=controller.config,first=timeline.instances.findIndex(i=>i.start+i.length>config.from),last=timeline.instances.findLastIndex(i=>i.start<config.to);
+    const range=config.from===0&&config.to===timeline.total?'全曲':`演奏顺序第 ${first+1}–${last+1} 小节（所选片段）`;
     const r=controller.round;summary.textContent+=` · 第 ${r.iteration} 遍 · 有效用时 ${r.elapsedSeconds.toFixed(1)} 秒 · 速度 ${r.speedMin===r.speedMax?r.speedMin:r.speedMin+'–'+r.speedMax}×`;
     if(controller.lastRound?.iteration===r.iteration&&!controller.lastRound.complete)summary.textContent+=' · 未完成';
     if(controller.lastCompleteRound?.iteration<r.iteration){const previous=controller.lastCompleteRound;const count=previous.results.completed??previous.results.matched;summary.textContent+=` · 最近完成第 ${previous.iteration} 遍：${count} ${previous.config.mode==='wait'?'组':'音'}`;}
+    const details=document.createElement('div');details.textContent=`${root.querySelector('.song-title').textContent} · ${range} · ${{R:'右手',L:'左手',both:'双手'}[config.hand]}${config.mode==='rhythm'?' · '+(config.difficulty==='standard'?'标准':'宽松'):''}`;summary.prepend(details);
     for(const [label,wait] of [['再练一次',false],...(controller.config.mode==='rhythm'?[['切到等我弹',true]]:[])]){
       const button=document.createElement('button');button.textContent=label;
-      button.onclick=async()=>{notice.hidden=true;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){showError(error);}};
+      button.onclick=async()=>{notice.hidden=true;summaryDismissed=false;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){showError(error);}};
       summary.append(button);
     }
+    const back=document.createElement('button');back.textContent='返回乐谱';back.onclick=()=>{summaryDismissed=true;summary.hidden=true;};summary.append(back);
   }
   action('[data-device]',()=>{controller?.pause();$('.practice-device').hidden=!$('.practice-device').hidden;});
   action('[data-scan]',async()=>{if(!isSecureContext||!navigator.requestMIDIAccess)throw new Error('当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。');const c=await ensure();await c.input.connect();feedback.textContent=$('[data-ports]').options.length?'请选择设备并连接。':'尚未发现输入设备，请检查连接后重新扫描。';});
@@ -57,21 +61,21 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   action('[data-close]',async()=>{if(controller){controller.pause();await controller.input.close();}render();});
   action('[data-start]',async()=>{
     if(mode.value==='demo')throw new Error('请先选择等我弹或节奏跟弹。');
-    const c=await ensure();summary.hidden=true;
+    const c=await ensure();summaryDismissed=false;summary.hidden=true;
     if(['paused','releaseKeys'].includes(c.phase)&&c.model){await c.resume();return;}
     if(mode.value==='wait')await c.startWait(hand.value);else await c.startRhythm(hand.value,difficulty.value);
   });
   action('[data-pause]',()=>controller?.pause());action('[data-skip]',()=>controller?.skip());
-  action('[data-end]',()=>{controller?.end();showSummary();});
+  action('[data-end]',()=>{summaryDismissed=false;controller?.end();showSummary();});
   $('[data-sound]').onchange=()=>{controller?.setInputSound($('[data-sound]').checked);};
   for(const selector of ['[data-other-sound]','[data-demo-sound]'])$(selector).onchange=()=>controller?.setSounds({otherHand:$('[data-other-sound]').checked,demo:$('[data-demo-sound]').checked});
   for(const field of [mode,hand,difficulty])field.onchange=()=>{
     if(controller?.model&&controller.phase!=='ended'){
       controller.pause();if(!confirm('结束本轮，从当前位置开始新一轮？')){mode.value=lastConfig.mode;hand.value=lastConfig.hand;difficulty.value=lastConfig.difficulty;return;}
-      controller.end();showSummary();
+      summaryDismissed=false;controller.end();showSummary();
     }
     lastConfig={mode:mode.value,hand:hand.value,difficulty:difficulty.value};
-    difficulty.disabled=mode.value!=='rhythm';render();
+    render();
   };
   function currentTargets(){
     if(!controller?.model)return [];
@@ -94,12 +98,14 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   function render(){
     if(disposed)return;
     root.dataset.practice=mode.value;
+    difficulty.disabled=mode.value!=='rhythm';
     $('[data-device]').textContent=`MIDI · ${controller?.input.port?.name||'未连接'}`;
     if(controller){const pressed=Object.values(controller.input.state.snapshot().pedals).some(Boolean);$('[data-pedal]').textContent=pressed?'踏板 ● 按下':'踏板 ○ 松开';}
     $('[data-other-sound]').disabled=hand.value==='both';
     rangeNotice.hidden=true;
     if(controller?.model&&mode.value!=='demo'){
       const c=controller,s=c.model.snapshot();
+      if(c.phase!=='ended')summary.hidden=true;
       if(c.phase==='waiting')feedback.textContent=s.wrong.length?`请先松开 ${s.wrong.map(note).join('、')}`:`等待你弹奏 · 已按对 ${s.correct.length}/${s.correct.length+s.remaining.length} · 还需 ${s.remaining.map(note).join('、')}`;
       else if(c.phase==='releaseKeys')feedback.textContent='请先松开所有琴键，再点击开始练习。';
       else if(c.phase==='disconnected')feedback.textContent='MIDI 设备已断开，练习已暂停。';
@@ -121,7 +127,6 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
       if(key){fallMark.style.left=`${key.x+key.w/2}px`;fallMark.textContent=({accurate:'✓',early:'←偏早',late:'→偏晚',extra:'×错音'})[result.kind]||'';}
     }
   }
-  difficulty.disabled=true;
   render();
   return {update(){controller?.update();render();},destroy(){disposed=true;delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
 }

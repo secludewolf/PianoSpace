@@ -33,10 +33,15 @@ try{
     await page.waitForFunction(()=>!document.querySelector('.practice-summary').hidden,{},{timeout:15000});
     const text=await page.locator('.practice-summary').innerText();
     for(const value of ['匹配 3/4','准确 1','偏早 1','偏晚 1','漏音 1','多弹 1'])assert.ok(text.includes(value),text);
+    for(const value of ['Practice-UI-check','全曲','右手','宽松'])assert.ok(text.includes(value),`summary metadata missing ${value}: ${text}`);
     await page.locator('[data-device]').click();assert.ok((await page.locator('.practice-feedback').innerText()).includes('本轮已结束'));
     await page.getByRole('button',{name:'再练一次',exact:true}).click();
     await page.waitForFunction(()=>document.querySelector('.practice-summary').hidden);
     await page.locator('[data-end]').click();assert.ok((await page.locator('.practice-summary').innerText()).includes('未完成'));
+    await page.getByRole('button',{name:'返回乐谱',exact:true}).click();await page.waitForTimeout(350);assert.ok(await page.locator('.practice-summary').isHidden(),'dismissed summary remains closed during RAF');
+    await page.locator('[data-end]').click();assert.ok(await page.locator('.practice-summary').isVisible());
+    await page.getByRole('button',{name:'切到等我弹',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.practice-feedback').textContent.includes('还需 F4'));assert.equal(await page.locator('[data-mode]').inputValue(),'wait');assert.ok(await page.locator('[data-difficulty]').isDisabled());await page.locator('[data-end]').click();
+    for(const value of ['本次等我弹','Practice-UI-check','全曲','右手','未完成'])assert.ok((await page.locator('.practice-summary').innerText()).includes(value),value);
     await mkdir('.local/practice-ui',{recursive:true});await page.screenshot({path:'.local/practice-ui/rhythm-summary.png',fullPage:true});
     assert.deepEqual(errors,[]);await writeFile('.local/practice-ui/rhythm-report.json',JSON.stringify({date:new Date().toISOString(),channel,version:browser.version(),layer:'browser-mock-through-product-ui',summary:text,status:'passed',errors},null,2));
     console.log('Full rhythm performance and summary passed');

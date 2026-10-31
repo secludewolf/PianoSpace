@@ -104,6 +104,10 @@ patchPlayer('n=[[`auto`,`按曲子音域`],[`full`,`88 键`]]',
   'n=[[`auto`,`按曲子音域`],[`61`,`61 键`],[`76`,`76 键`],[`full`,`88 键`]]');
 patchPlayer('$(`div`,`row`,V);$(`span`,``,e).textContent=`键盘`;',
   '$(`div`,`row keyboard-range`,V);$(`span`,``,e).textContent=`键盘`;');
+patchPlayer('it.addEventListener(`click`,()=>{G===`off`?G=`pickA`:(G=`off`,K=null,N.setLoop(null),j.loop=null,M()),q()})',
+  'it.addEventListener(`click`,()=>{if(G===`off`)G=`pickA`;else{K=null;const e=N.loop?N.setLoop(null):void 0;if(e!==false){j.loop=null;M()}G=N.loop?`on`:`off`}q()})');
+patchPlayer('K=null,G=`on`,N.setLoop(t),j.loop=t,M(),N.state!==`playing`&&N.seek(t.a)',
+  'K=null;const n=N.setLoop(t);if(n!==false){j.loop=t;M();n!==true&&N.state!==`playing`&&N.seek(t.a)}G=N.loop?`on`:`off`');
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null,practiceView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>(j.zoom>0?j.zoom:P())*(s.dataset.waterfall===`combined`?1.25:1)');
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update();let f=e;');
