@@ -1,0 +1,11 @@
+{
+  "layer": "hardware-user-confirmation",
+  "status": "step-1-passed-only",
+  "userResponse": "正常",
+  "browser": null,
+  "deviceName": null,
+  "page": "http://127.0.0.1:4210/#/play/cloud/409d1406-1737-4710-b526-73291c297b4e",
+  "confirmed": ["manual MIDI permission", "real device identified", "trial pitch and velocity displayed", "blue input markers follow press and release"],
+  "notYetConfirmed": ["chord holding", "repeated note release and restrike", "wrong-key blocking", "pedal", "physical disconnect and reconnect", "instrument versus web piano listening"],
+  "note": "User confirmed step 1; browser and device names were not supplied. No raw hardware MIDI capture is claimed."
+}
