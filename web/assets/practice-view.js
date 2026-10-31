@@ -1,11 +1,12 @@
 import { createPracticeController } from './practice-controller.js';
 import { MidiInput } from './midi-input.js';
 import { bindPracticeControls } from './practice-controls.js';
+import { createScorePracticeFeedback } from './practice-feedback.js';
 import { createPracticeAudioBank, j as audioNow } from './index-CP54DnDJ.js';
 
 const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const note=n=>`${names[n%12]}${Math.floor(n/12)-1}`;
-export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,setKeyboardAuto}){
+export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,setKeyboardAuto,getRenderer,getShown}){
   const host=document.createElement('section');host.className='practice-bar';host.setAttribute('aria-label','MIDI 跟弹');
   host.innerHTML=`<div class="practice-actions"><label>模式 <select data-mode><option value="demo">示范播放</option><option value="wait">等我弹</option><option value="rhythm">节奏跟弹</option></select></label><button data-device>MIDI · 未连接</button><label>练习 <select data-hand><option value="R">右手</option><option value="L">左手</option><option value="both">双手</option></select></label><label>难度 <select data-difficulty><option value="relaxed">宽松</option><option value="standard">标准</option></select></label><button data-start>开始练习</button><button data-pause>暂停</button><button data-skip>跳过当前组</button><button data-end>结束本轮</button></div><div class="practice-device" hidden><button data-scan>授权并扫描</button><select data-ports aria-label="MIDI 输入设备"></select><button data-connect>连接所选设备</button><button data-close>断开</button><label><input type="checkbox" data-sound>网页钢琴声</label><p>默认由琴自身发声；单手练习请只弹选定的手。</p></div><div class="practice-feedback" role="status">选择练习模式，然后连接 MIDI 键盘。</div><div class="practice-summary" hidden></div>`;
   const sounds=document.createElement('div');sounds.className='practice-sounds';
@@ -14,7 +15,10 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   root.insertBefore(host,root.querySelector('.score-wrap'));
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
+  const notation=createScorePracticeFeedback(getRenderer,timeline,getShown);
+  const fallMark=document.createElement('span');fallMark.className='practice-fall-mark';root.querySelector('.waterfall-region')?.append(fallMark);
   let controller=null,loading=null,binding=null,disposed=false,summaryKey='',lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
+  const gear=root.querySelector('button[aria-label="设置"]'),pauseForSettings=()=>controller?.pause();gear?.addEventListener('click',pauseForSettings,true);
   async function ensure(){
     if(controller)return controller;
     if(!loading)loading=(async()=>{
@@ -45,7 +49,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   }
   action('[data-device]',()=>{controller?.pause();$('.practice-device').hidden=!$('.practice-device').hidden;});
   action('[data-scan]',async()=>{if(!isSecureContext||!navigator.requestMIDIAccess)throw new Error('当前环境无法连接 MIDI，请使用本机 Chrome 或 Edge。');const c=await ensure();await c.input.connect();feedback.textContent=$('[data-ports]').options.length?'请选择设备并连接。':'尚未发现输入设备，请检查连接后重新扫描。';});
-  action('[data-connect]',async()=>{const c=await ensure();await c.input.select($('[data-ports]').value);feedback.textContent='已连接，可以试按琴键，再开始练习。';});
+  action('[data-connect]',async()=>{const c=await ensure();await c.input.select($('[data-ports]').value);$('.practice-device').hidden=true;feedback.textContent='已连接，可以试按琴键，再开始练习。';});
   action('[data-close]',async()=>{if(controller){controller.pause();await controller.input.close();}render();});
   action('[data-start]',async()=>{
     if(mode.value==='demo')throw new Error('请先选择等我弹或节奏跟弹。');
@@ -71,12 +75,15 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     const ctx=overlay.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     if(!controller||mode.value==='demo')return;
     const held=controller.input.state.snapshot().notes.filter(n=>n.held),state=controller.model?.snapshot(),wrong=new Set(state?.wrong||[]);
-    const targets=controller.config?.mode==='wait'?controller.model?.targets||[]:[];
-    for(const target of targets){const key=keyboard.geom.get(target.midi);if(!key)continue;ctx.strokeStyle=hand.value==='L'?'#2dd4a8':'#f5a623';ctx.lineWidth=3;ctx.strokeRect(key.x+2,5,key.w-4,(key.black?h*.62:h)-8);}
+    const targets=controller.config?.mode==='wait'?(controller.model?.targets||[]).filter(t=>t.hands.some(h=>getShown()[h])):[];
+    for(const target of targets){const key=keyboard.geom.get(target.midi);if(!key)continue;const hands=target.hands.filter(h=>getShown()[h]);
+      if(hands.length>1){const gradient=ctx.createLinearGradient(0,0,0,h);gradient.addColorStop(0,'#2dd4a8');gradient.addColorStop(.5,'#2dd4a8');gradient.addColorStop(.5,'#f5a623');gradient.addColorStop(1,'#f5a623');ctx.strokeStyle=gradient;}else ctx.strokeStyle=hands[0]==='L'?'#2dd4a8':'#f5a623';
+      ctx.lineWidth=3;ctx.strokeRect(key.x+2,5,key.w-4,(key.black?h*.62:h)-8);}
     for(const n of held){const key=keyboard.geom.get(n.note);if(!key)continue;const bottom=key.black?h*.62:h;ctx.fillStyle=wrong.has(n.note)?'#cf514e':'#377eb6';ctx.fillRect(key.x+3,bottom-22,key.w-6,20);ctx.fillStyle='white';ctx.textAlign='center';ctx.font='13px system-ui';ctx.fillText(wrong.has(n.note)?'×':state?.correct?.includes(n.note)?'✓':'',key.x+key.w/2,bottom-7);}
   }
   function render(){
     if(disposed)return;
+    root.dataset.practice=mode.value;
     $('[data-device]').textContent=`MIDI · ${controller?.input.port?.name||'未连接'}`;
     if(controller){const pressed=Object.values(controller.input.state.snapshot().pedals).some(Boolean);$('[data-pedal]').textContent=pressed?'踏板 ● 按下':'踏板 ○ 松开';}
     $('[data-other-sound]').disabled=hand.value==='both';
@@ -95,7 +102,15 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
       $('[data-skip]').disabled=c.phase!=='waiting';
     }
     draw();
+    if(mode.value==='demo'){notation.clear();fallMark.hidden=true;}
+    else{
+      notation.update(controller,transport.position);
+      const result=controller?.config?.mode==='rhythm'?controller.model?.snapshot().last:null,key=result&&keyboard.geom.get(result.note);
+      fallMark.hidden=!key||!result;
+      if(key){fallMark.style.left=`${key.x+key.w/2}px`;fallMark.textContent=({accurate:'✓',early:'←偏早',late:'→偏晚',extra:'×错音'})[result.kind]||'';}
+    }
   }
   difficulty.disabled=true;
-  return {update(){controller?.update();render();},destroy(){disposed=true;controller?.dispose();binding?.destroy();host.remove();overlay.remove();}};
+  render();
+  return {update(){controller?.update();render();},destroy(){disposed=true;delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
 }

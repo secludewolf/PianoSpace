@@ -16,7 +16,17 @@ try{
  const send=async(...messages)=>page.evaluate(list=>{for(const data of list)testPort.emit(data,performance.now());},messages);
  const wait=async text=>page.waitForFunction(text=>document.querySelector('.practice-feedback').textContent.includes(text),text,{timeout:15000});
  const record=async name=>checkpoints.push({name,text:await page.locator('.practice-feedback').innerText()});
- await wait('0/3');await send([144,60,90],[176,64,127],[128,60,0],[144,64,90],[144,67,90]);await wait('2/3');await wait('还需 C4');await record('pedal-does-not-replace-physical-C');
+ await wait('0/3');await page.waitForFunction(()=>document.querySelectorAll('.practice-score-badge.pending').length>=3,{},{timeout:3000});
+ await page.getByRole('button',{name:'三段同屏',exact:true}).click();assert.ok(await page.locator('.waterfall-region').isVisible());await wait('0/3');
+ await page.getByRole('button',{name:'设置',exact:true}).click();await wait('已暂停');await page.getByRole('button',{name:'简谱',exact:true}).click();
+ await page.locator('.jp-svg').waitFor();await page.locator('.backdrop').click({position:{x:2,y:2}});
+ await page.waitForFunction(()=>document.querySelectorAll('.practice-score-badge.pending').length>=3);
+ await page.getByRole('button',{name:'右手隐藏',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.practice-score-badge').length===0);
+ await page.getByRole('button',{name:'右手显示',exact:true}).click();await page.waitForFunction(()=>document.querySelectorAll('.practice-score-badge.pending').length>=3);
+ await mkdir('.local/practice-wait',{recursive:true});
+ for(const [width,height] of [[1024,768],[390,844]]){await page.setViewportSize({width,height});await page.waitForTimeout(300);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:`.local/practice-wait/view-${width}.png`,fullPage:true});await record(`layout-${width}x${height}-notation-and-input-aligned`);}
+ await page.setViewportSize({width:1280,height:1000});await page.locator('[data-start]').click();await wait('0/3');
+ await send([144,60,90],[176,64,127],[128,60,0],[144,64,90],[144,67,90]);await wait('2/3');await wait('还需 C4');assert.ok(await page.locator('.practice-score-badge.correct').count()>=2);await record('pedal-does-not-replace-physical-C');
  await send([144,63,90],[144,60,90]);await wait('请先松开 D♯4');await record('wrong-key-blocks-complete-chord');
  await send([128,63,0],[128,64,0],[128,67,0],[176,64,0]);await wait('还需 C4');
  await send([144,60,90]);await wait('0/1');await record('held-C-cannot-satisfy-next-onset');

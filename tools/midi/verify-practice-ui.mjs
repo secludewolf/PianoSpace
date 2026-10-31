@@ -47,7 +47,7 @@ try{
   else await page.evaluate(()=>testPort.emit([144,65,100],performance.now()));
   await page.waitForFunction(()=>!document.querySelector('.practice-feedback').textContent.includes('还需 F4'));
   await page.locator('[data-pause]').click();assert.ok((await page.locator('.practice-feedback').innerText()).includes('已暂停'));
-  if(system)await page.locator('[data-close]').click();else await page.evaluate(()=>testMidi.remove('ui-test'));
+  if(system){await page.locator('[data-device]').click();await page.locator('[data-close]').click();}else await page.evaluate(()=>testMidi.remove('ui-test'));
   assert.ok((await page.locator('[data-device]').innerText()).includes('未连接'));
   await mkdir('.local/practice-ui',{recursive:true});await page.screenshot({path:'.local/practice-ui/desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

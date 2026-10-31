@@ -64,8 +64,10 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     if (mode === 'combined' && system) {
       scoreWrap.style.minHeight = `${Math.max(140, system.bottom - system.top + 112)}px`;
       const signature = `${system.index}:${system.top}:${system.bottom}:${scoreWrap.clientHeight}`;
-      if (signature !== systemSignature || renderer.scroller.scrollTop !== Math.max(0, system.top - 56)) {
-        renderer.scroller.scrollTop = Math.max(0, system.top - 56);
+      const practiceMargin=renderer.header?Math.max(96,renderer.F*2.5):40;
+      const top = Math.max(0, system.top + (root.dataset.practice && root.dataset.practice !== 'demo' ? (renderer.header?.offsetHeight || 0) - practiceMargin : -56));
+      if (signature !== systemSignature || renderer.scroller.scrollTop !== top) {
+        renderer.scroller.scrollTop = top;
         systemSignature = signature;
       }
     }

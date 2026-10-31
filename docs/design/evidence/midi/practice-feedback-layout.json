@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-31T02:30:33.818Z",
+  "channel": "chrome",
+  "version": "156.0.8078.48",
+  "layer": "product-ui-mock",
+  "checkpoints": [
+    {
+      "name": "layout-1024x768-notation-and-input-aligned",
+      "text": "已暂停 · 松键后点击开始练习继续。"
+    },
+    {
+      "name": "layout-390x844-notation-and-input-aligned",
+      "text": "已暂停 · 松键后点击开始练习继续。"
+    },
+    {
+      "name": "pedal-does-not-replace-physical-C",
+      "text": "等待你弹奏 · 已按对 2/3 · 还需 C4"
+    },
+    {
+      "name": "wrong-key-blocks-complete-chord",
+      "text": "请先松开 D♯4"
+    },
+    {
+      "name": "held-C-cannot-satisfy-next-onset",
+      "text": "等待你弹奏 · 已按对 0/1 · 还需 C4"
+    },
+    {
+      "name": "duplicate-note-on-does-not-advance",
+      "text": "等待你弹奏 · 已按对 0/1 · 还需 C4"
+    },
+    {
+      "name": "real-audio-context-suspension-pauses-judgement",
+      "text": "已暂停 · 松键后点击开始练习继续。"
+    },
+    {
+      "name": "pause-and-count-in-restore-current-target",
+      "text": "等待你弹奏 · 已按对 0/1 · 还需 D4"
+    },
+    {
+      "name": "early-held-E-does-not-bank-credit",
+      "text": "等待你弹奏 · 已按对 0/1 · 还需 E4"
+    }
+  ],
+  "summary": "本次等我弹：完成 4/5 组 · 跳过 1 · 错音 1 · 第 1 遍 · 有效用时 3.4 秒 · 速度 1×再练一次",
+  "status": "passed",
+  "errors": []
+}
