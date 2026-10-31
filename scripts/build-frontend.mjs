@@ -121,7 +121,7 @@ player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRende
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace')
   .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"><link rel="stylesheet" href="/assets/practice.css"></head>');
-await writeFile('web/assets/midi-input.js',await readFile('lib/midi-input.js'));
+await writeFile('web/assets/midi-input.js',(await readFile('lib/midi-input.js','utf8')).replaceAll('\r\n','\n'));
 await writeFile('web/index.html', html);
 const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 'utf8'));
 manifest.name = '琴间 PianoSpace';

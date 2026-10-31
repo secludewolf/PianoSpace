@@ -32,7 +32,7 @@
 - `practice-model.js`：纯目标构建、匹配、轮次统计；可控时钟，不访问 DOM、音频或浏览器存储。
 - `practice-controller.js`：连接输入与现有 transport，管理会话状态、预备拍、目标屏障和网页输入音符生命周期。
 - `practice-view.js` / `practice.css`：按设计图绘制状态、控件、输入键及总结；在现有 RAF 内更新，不另建播放时钟。
-- `lib/midi-input.js` 仍为唯一输入源码；构建时复制到 `web/assets/midi-input.js`。诊断工具继续直接读取源码，生产只加载复制产物；校验检查两者字节相同。
+- `lib/midi-input.js` 仍为唯一输入源码；构建时复制到 `web/assets/midi-input.js`。诊断工具继续直接读取源码，生产只加载复制产物；构建统一为LF换行，校验规范换行后的源码与副本相同。
 
 数据流：修正并展开的 Timeline → 目标索引 → 模型；Web MIDI → 共用解析与物理按键状态 → 控制器时间映射 → 模型 → 只读练习快照 → UI。伴奏仍由原 transport 调度，用户试弹使用独立输入音色通道。
 

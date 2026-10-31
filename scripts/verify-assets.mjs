@@ -23,7 +23,7 @@ const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/practice-feedback.js', 'web/assets/practice-controls.js', 'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
 const shellHash = createHash('sha256');
-if (!(await readFile('lib/midi-input.js')).equals(await readFile('web/assets/midi-input.js')))
+if ((await readFile('lib/midi-input.js','utf8')).replaceAll('\r\n','\n') !== await readFile('web/assets/midi-input.js','utf8'))
   throw new Error('生产 MIDI 输入模块与共用源码不一致');
 for (const file of shellFiles) shellHash.update(await readFile(file));
 const worker = await readFile('web/sw.js', 'utf8');
