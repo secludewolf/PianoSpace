@@ -50,6 +50,3 @@ try{
  await writeFile(`.local/practice-range/${channel}.json`,JSON.stringify({date:new Date().toISOString(),sourceCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),sourceWorktree:'includes uncommitted range notice and rhythm outline fixes',channel,browserVersion:browser.version(),layer:'product-ui-mock',fixture:'simple.musicxml with F4→A0, G4→C8',checks,automaticRangeShortcut:true,hiddenHintAndOutOfRangeKeepJudgement:true,rhythmRangeShortcut:true,rhythmUpcomingOutline:true,waterfallAlignment:'actual Canvas roundRect compared with independent key geometry',pageErrors:errors,status:'passed'},null,2));
  console.log(`${channel}: 3 layouts × 4 ranges, actual black-key geometry, hidden target and automatic range passed`);
 }finally{await browser.close();}
-
-
-
