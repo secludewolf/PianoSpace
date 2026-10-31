@@ -1,6 +1,6 @@
 # MIDI 跟弹开发计划与交接
 
-状态：M1–M3 已完成；M4/M5 自动可测部分完成（实琴听感仍列H01）；M6 正在交付审计。使用和回归入口见[使用说明](midi-practice-usage.md)。前置： [功能与 UI](midi-practice-design.md)、[技术契约](midi-practice-technical.md)、[验收矩阵](midi-practice-acceptance.md)。当前产品尚未完成整体交付验收。
+状态：M1–M3 已完成；M4/M5 自动可测部分完成，实琴声音、踏板与断连已获用户确认；M6 等待和弦／重复／错键实琴结果。使用和回归入口见[使用说明](midi-practice-usage.md)。前置： [功能与 UI](midi-practice-design.md)、[技术契约](midi-practice-technical.md)、[验收矩阵](midi-practice-acceptance.md)。当前产品尚未完成整体交付验收。
 
 ## 顺序与退出条件
 
