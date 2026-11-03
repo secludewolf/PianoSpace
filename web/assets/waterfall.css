@@ -25,3 +25,4 @@
 .keyboard-range .seg{width:100%;display:flex;flex-wrap:wrap}
 .keyboard-range .seg-btn{padding:0 8px;font-size:14px;white-space:nowrap;flex:1 0 auto}
 @media(max-width:767px){.player[data-waterfall]>.topbar{height:auto;min-height:56px;flex-wrap:wrap}.waterfall-switch{margin-left:auto}.waterfall-switch button{min-height:44px;padding:7px}.player[data-waterfall=combined]>.controls,.player[data-waterfall=waterfall]>.controls{flex-wrap:wrap}.player[data-waterfall=combined] .speeds,.player[data-waterfall=waterfall] .speeds{display:none}.waterfall-landscape{display:block;position:absolute;right:8px;top:8px;background:#39434a;color:white;border:0;border-radius:5px;padding:10px;cursor:pointer}}
+.player[data-waterfall=waterfall] .score-size-row{display:none}
