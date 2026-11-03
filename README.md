@@ -55,6 +55,7 @@ npm.cmd run docs:check
 
 ## 文档入口
 
+- [曲谱管理开发设计与验收](docs/design/library-management-development.md) · [API 契约](docs/design/library-management-api.md) · [UI 图册](docs/design/library-management-ui.md)
 - [MIDI 跟弹使用与自动回归](docs/design/midi-practice-usage.md)
 - [MIDI 跟弹交付审计与实琴待验项](docs/design/midi-practice-delivery.md)
 - [MIDI 跟弹功能与 UI 设计](docs/design/midi-practice-design.md)

@@ -309,3 +309,7 @@ Git 交付更新：用户已命名项目为 PianoSpace，并指定私有仓库 `
 
 已公开 GitHub Release 和 Docker Hub 镜像 secludewolf/pianospace:0.3.2。发布工作流 41682686569 通过 84 项测试、容器资源与持久化检查、匿名拉取及启动检查。Docker Hub 摘要 sha256:e9da05a583ad14005edb4be29002f52b9b387590b43116f8e452ac39b8092191。
 
+
+## 曲谱管理开发准备
+
+完成[技术设计与验收矩阵](design/library-management-development.md)、[接口契约](design/library-management-api.md)和[八张 UI 图稿](design/library-management-ui.md)。Chrome 渲染 SVG 并导出 PNG，检查文字边界和文档链接。旧库、同名导出和内置谱生命周期按文档走查，运行验收待开发。下一阶段从 W1 迁移与内置谱开始。
