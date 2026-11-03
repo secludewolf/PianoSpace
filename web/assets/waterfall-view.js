@@ -51,7 +51,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     systemSignature = ''; w = 0; onLayout();
   }
 
-  function update() {
+  function update(next) {
     if (mode === 'sheet') return;
     const renderer = getRenderer();
     const frame = readPlayerFrame(transport, audioNow() - outputLatency(), getShown());
@@ -112,7 +112,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     }
     ctx.fillStyle = '#dce5e9'; ctx.font = '12px sans-serif'; ctx.fillText('发声线', 10, h - 7);
     ctx.fillStyle = '#dce5e9'; ctx.fillRect(0, h - 2, w, 2);
-    keyboard.update({ down, next: new Map() });
+    keyboard.update({ down, next: frame.phase === 'ended' ? new Map() : next });
     const text = frame.phase === 'ended' ? '播放结束' : frame.phase === 'countIn' ? `预备拍 ${frame.countdown}` :
       frame.phase === 'loopGap' ? `循环空拍 ${frame.countdown}` : '预览 4 个四分拍';
     if (lastStatus !== text) { status.textContent = text; lastStatus = text; }

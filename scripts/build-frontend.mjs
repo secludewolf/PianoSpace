@@ -115,7 +115,7 @@ patchPlayer('e.code===`Space`&&!(e.target instanceof HTMLInputElement)',
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null,practiceView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>j.zoom>0?j.zoom:Math.min(1.6,P()*(s.dataset.waterfall===`combined`?1.25:1))');
 patchPlayer('$(`span`,``,t).textContent=`谱面大小`', 't.classList.add(`score-size-row`),$(`span`,``,t).textContent=`谱面大小`');
-patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update();let f=e;');
+patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update(o);let f=e;');
 patchPlayer('if(E)return Le;be.remove(),q();',
   'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()}});practiceView=mountPractice({root:s,transport:N,timeline:A,keyboard:z,keyboardWrap:Ie,getRenderer:()=>L,getShown:()=>j.show,setKeyboardAuto:()=>{j.keyboard=`auto`;Xe();M()},onRangeChange:()=>{G=N.loop?`on`:`off`;j.loop=N.loop?{...N.loop}:null;M();q()}});D.push(()=>{practiceView.destroy();waterfallView.destroy()})}be.remove(),q();');
 // Named boundaries allow browser verification against the actual parser,
