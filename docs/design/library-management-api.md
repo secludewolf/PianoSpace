@@ -5,7 +5,7 @@
 | 方法与路径 | 请求示例 | 成功响应 |
 |---|---|---|
 | GET /api/songs | 默认可见，管理页用 ?visibility=hidden 查隐藏 | 保留 songs/folders/usage/limits，增加 tags。Song 增加 displayName、originalTitle、aliases、source、hidden、tagIds、builtinKey，title 返回已解析显示名 |
-| POST /api/songs | ?filename=Gate.musicxml&title=Gate&folder=目录ID，正文为原始字节 | 201，Song。客户端多文件逐个提交并记录结果 |
+| POST /api/songs | ?filename=Gate.musicxml&title=Gate&folder=目录ID，正文为原始字节 | 201，Song。客户端多文件逐个提交，页面拖入与上传按钮默认不带 folder，失败结果交由弹窗呈现 |
 | GET /api/songs/:id/meta | 曲目 ID | 200，Song，含隐藏项 |
 | PATCH /api/songs/:id | {"displayName":"命运石之门主题曲","aliases":["石头门"]}。旧 title 输入仍支持，不与 displayName 同时提交 | 200，更新后的 Song |
 | GET /api/songs/:id | 原谱播放 | 200，原始字节，隐藏曲也可读取 |

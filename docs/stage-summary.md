@@ -313,3 +313,7 @@ Git 交付更新：用户已命名项目为 PianoSpace，并指定私有仓库 `
 ## 曲谱管理开发准备
 
 完成[技术设计与验收矩阵](design/library-management-development.md)、[接口契约](design/library-management-api.md)和[八张 UI 图稿](design/library-management-ui.md)。Chrome 渲染 SVG 并导出 PNG，检查文字边界和文档链接。旧库、同名导出和内置谱生命周期按文档走查，运行验收待开发。下一阶段从 W1 迁移与内置谱开始。
+
+## 曲库 UI 设计修订
+
+按现有页面重画单栏树形曲库和弹窗，更新八张 SVG 与 PNG，以及需求、接口和验收规则。全页拖入文件默认上传到根目录，失败用弹窗反馈。下一步按修订图册开发。
