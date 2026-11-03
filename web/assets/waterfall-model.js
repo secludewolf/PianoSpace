@@ -106,7 +106,7 @@ export function projectWindow(timeline, frame, horizon = 4) {
         scoreSeconds(timeline, event.start) + onsetSeconds * span.speed) : event.start;
       const end = Math.min(event.end, span.sourceEnd);
       if (start >= end || end <= span.sourceStart) continue;
-      notes.push({ id: `${occurrence}:${index}`, midi: event.midi, hand: event.hand,
+      notes.push({ id: `${occurrence}:${index}`, midi: event.midi, hand: event.hand, finger: event.finger ?? '',
         startDistance: distanceAt(start), endDistance: distanceAt(end) });
     }
     for (const tick of timeline.ticks) {

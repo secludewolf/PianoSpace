@@ -103,7 +103,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
       ctx.fillStyle = colors[note.hand];
       ctx.beginPath(); ctx.roundRect(x + 1, top, Math.max(1, width - 2), bottom - top, 3); ctx.fill();
       if (note.startDistance <= 0 && note.endDistance > 0 && !['countIn', 'loopGap', 'ended'].includes(frame.phase)) {
-        const hands = down.get(note.midi) ?? {}; hands[note.hand] = ''; down.set(note.midi, hands);
+        const hands = down.get(note.midi) ?? {}; hands[note.hand] = note.finger; down.set(note.midi, hands);
       }
     }
     for (const boundary of projection.boundaries) {

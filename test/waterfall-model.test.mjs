@@ -103,3 +103,13 @@ test('waiting uses the entry tempo and speed; hidden hands do not change range',
   assert.ok(hi - lo >= 12 && lo < 60 && hi > 62);
   assert.equal(projectWindow(timeline, { ...frame, phase: 'ended' }).notes.length, 0);
 });
+
+test('waterfall preserves explicit fingering for both hands and leaves missing fingers empty', () => {
+  const source = { ...timeline, events: [
+    { midi: 60, hand: 'R', start: 0, end: 2, finger: '3' },
+    { midi: 60, hand: 'L', start: 0, end: 2, finger: '1' },
+    { midi: 64, hand: 'R', start: 0, end: 2 },
+  ] };
+  assert.deepEqual(projectWindow(source, frame).notes.map(n => [n.hand, n.finger]),
+    [['R', '3'], ['L', '1'], ['R', '']]);
+});
