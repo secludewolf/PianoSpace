@@ -123,6 +123,7 @@ export function mountLibrary(root, editChord) {
     const previous = document.activeElement;
     dialog?.close();
     const box = element(page, 'dialog', '', 'manage-dialog');
+    box.setAttribute('closedby', 'any');
     dialog = box;
     const heading = element(box, 'div', '', 'manage-dialog-head');
     element(heading, 'h2', title);
@@ -219,12 +220,6 @@ export function mountLibrary(root, editChord) {
   button(controls, '选择', () => { choosing = !choosing; reset(); });
   button(controls, '管理标签', () => {
     const { box, heading, feedback, open } = popup('管理标签');
-    box.addEventListener('click', event => {
-      if (event.target !== box) return;
-      const bounds = box.getBoundingClientRect();
-      if (event.clientX < bounds.left || event.clientX >= bounds.right ||
-          event.clientY < bounds.top || event.clientY >= bounds.bottom) box.close();
-    });
     const addForm = element(heading, 'form', '', 'manage-tag-add');
     heading.insertBefore(addForm, heading.lastElementChild);
     const add = element(addForm, 'input', '', 'input');

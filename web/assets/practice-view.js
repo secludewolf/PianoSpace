@@ -29,6 +29,17 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   let controller=null,loading=null,binding=null,disposed=false,summaryKey='',summaryDismissed=false,lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
   const dialog=document.createElement('dialog');dialog.className='practice-confirm';dialog.setAttribute('aria-label','确认练习操作');dialog.innerHTML='<h3>确认操作</h3><p></p><div><button data-cancel>取消</button><button data-confirm>确认</button></div>';root.append(dialog);
   let finishConfirmation=null;
+  function isBackdrop(event) {
+    const bounds = dialog.getBoundingClientRect();
+    return event.target === dialog && (event.clientX < bounds.left || event.clientX >= bounds.right ||
+      event.clientY < bounds.top || event.clientY >= bounds.bottom);
+  }
+  let pressedBackdrop = false;
+  dialog.addEventListener('pointerdown', event => { pressedBackdrop = isBackdrop(event); });
+  dialog.addEventListener('click', event => {
+    if (pressedBackdrop && isBackdrop(event)) finishConfirmation?.(false);
+    pressedBackdrop = false;
+  });
   function confirmChange(message='结束本轮，从当前位置开始新一轮？'){
     if(finishConfirmation||disposed)return Promise.resolve(false);
     return new Promise(resolve=>{dialog.querySelector('p').textContent=message;finishConfirmation=value=>{dialog.close();finishConfirmation=null;resolve(value);};dialog.showModal();dialog.querySelector('[data-cancel]').focus();});
