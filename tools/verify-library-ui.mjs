@@ -119,7 +119,7 @@ try {
   await p.getByText('没有找到曲谱').waitFor();
   await other.reload();
   await other.getByRole('button', { name: /哈农.*1 首/ }).waitFor();
-  await click('已隐藏／曲库', other);
+  await click('已隐藏', other);
   await other.getByRole('link', { name: '同名', exact: true }).waitFor();
   const visible = (await (await fetch(base + '/api/songs')).json()).songs
     .find(item => item.source === 'imported');
@@ -220,9 +220,23 @@ try {
   await click('编辑曲目信息', desktop);
   await desktop.getByLabel('显示名', { exact: true }).fill('命运石之门主题曲');
   await desktop.getByLabel('别名（用逗号分隔）').fill('石头门');
+  const editDialog = desktop.getByRole('dialog', { name: '编辑曲目信息' });
+  assert.equal(await editDialog.getByLabel('原曲名').getAttribute('readonly'), '');
+  assert.equal(await editDialog.getByLabel('原始文件名').inputValue(), 'fingerings.musicxml');
+  await editDialog.getByLabel('添加标签').fill('专题');
   await click('保存', desktop);
   const namedLink = desktop.getByRole('link', { name: '命运石之门主题曲', exact: true });
   await namedLink.waitFor();
+  const shortcut = desktop.locator('.manage-shortcuts').getByRole('button', { name: '专题' });
+  await shortcut.click();
+  await namedLink.waitFor();
+  assert.equal(await shortcut.getAttribute('aria-pressed'), 'true');
+  assert.equal(await desktop.locator('.manage-song').count(), 1);
+  await click('全部', desktop);
+  const sort = desktop.getByLabel('排序', { exact: true });
+  await sort.selectOption('name');
+  assert.equal(await sort.inputValue(), 'name');
+  console.log('新版曲库：编辑弹窗新增标签、快捷筛选及列表上方排序通过。');
   for (const query of ['命运石之门', 'gate OF steiner', '石头门', 'fingerings.musicxml']) {
     await desktop.getByRole('searchbox').fill(query);
     await namedLink.waitFor();
@@ -242,6 +256,10 @@ try {
       name, mimeType: 'application/octet-stream', buffer: Buffer.from(bytes),
     })));
   await desktop.getByRole('status').getByText('已上传 2 首曲谱').waitFor();
+  await sort.selectOption('name');
+  const titles = await desktop.locator('.manage-song .song-name').allTextContents();
+  assert.ok(titles.length > 1);
+  assert.deepEqual(titles, [...titles].sort((a, b) => a.localeCompare(b, 'zh-CN')));
   const imported = (await (await fetch(base + '/api/songs')).json()).songs
     .filter(song => Object.hasOwn(entries, song.filename));
   assert.equal(imported.length, 2);
@@ -293,7 +311,7 @@ try {
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const longSong = (await (await fetch(base + '/api/songs')).json()).songs.find(song => song.filename === longName);
   await post('songs/batch', { ids: [longSong.id], action: 'hide' });
-  await click('已隐藏／曲库', p);
+  await click('已隐藏', p);
   await p.getByRole('link', { name: '同名', exact: true }).waitFor();
   await click('选择', p);
   await p.getByRole('checkbox', { name: '选择 同名', exact: true }).check();

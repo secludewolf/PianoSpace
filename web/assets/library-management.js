@@ -1,4 +1,19 @@
 const formats = { musicxml: 'MusicXML', mxl: 'MXL', midi: 'MIDI', chordpro: 'ChordPro' };
+const icons = {
+  folder: 'M3 6h6l2 2h10v12H3z',
+  music: 'M9 18V6l12-3v12M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0Zm12-3a3 2 0 1 1-6 0 3 2 0 1 1 6 0Z',
+  search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
+};
+function icon(parent, name, css) {
+  const holder = element(parent, 'span', '', css);
+  holder.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  path.setAttribute('d', icons[name]);
+  svg.append(path);
+  holder.append(svg);
+}
 function element(parent, tag, label, className) {
   const node = document.createElement(tag);
   if (label) node.textContent = label;
@@ -49,16 +64,25 @@ export function mountLibrary(root, editChord) {
   input.hidden = true;
   const upload = button(tools, '上传', () => input.click(), 'btn primary');
   const controls = element(page, 'div', '', 'manage-controls');
-  const status = element(controls, 'span', '共享曲库');
-  const search = element(page, 'input', '', 'input manage-search');
+  const libraryInfo = element(controls, 'div', '', 'manage-library-info');
+  element(libraryInfo, 'strong', '共享曲库');
+  const status = element(libraryInfo, 'span');
+  const toolbar = element(page, 'div', '', 'manage-toolbar');
+  const searchField = element(toolbar, 'div', '', 'manage-search-field');
+  icon(searchField, 'search', 'manage-search-icon');
+  const search = element(searchField, 'input', '', 'input manage-search');
   search.type = 'search';
   search.placeholder = '搜索曲名、别名或文件名';
   search.setAttribute('aria-label', search.placeholder);
+  const shortcuts = element(page, 'div', '', 'manage-shortcuts');
+  const summary = element(page, 'div', '', 'manage-controls manage-summary');
   const list = element(page, 'div', '', 'song-list');
-  const selection = element(page, 'div', '', 'manage-controls');
+  const selection = element(page, 'div', '', 'manage-controls manage-selection');
   const footer = element(page, 'footer', '', 'lib-foot');
+  element(footer, 'span', '将文件拖入页面即可上传');
   link(footer, '使用帮助', '#/help');
   const notice = element(page, 'div');
+  notice.className = 'manage-notice';
   notice.setAttribute('role', 'status');
   let songs = [], folders = [], tags = [], filters = {}, hidden = false, sort = 'recent';
   let choosing = false, dragging = [], loading = false, disposed = false, readVersion = 0;
@@ -69,7 +93,9 @@ export function mountLibrary(root, editChord) {
     dialog?.close();
     const box = element(page, 'dialog', '', 'manage-dialog');
     dialog = box;
-    element(box, 'h2', title);
+    const heading = element(box, 'div', '', 'manage-dialog-head');
+    element(heading, 'h2', title);
+    button(heading, '×', () => box.close(), 'btn manage-close').setAttribute('aria-label', '关闭弹窗');
     box.setAttribute('aria-label', title);
     const feedback = element(box, 'p', '', 'form-error');
     feedback.setAttribute('role', 'alert');
@@ -83,7 +109,7 @@ export function mountLibrary(root, editChord) {
   function form(title, submitLabel, build, action) {
     const { box, feedback, open } = popup(title);
     const value = build(box);
-    const bar = element(box, 'div', '', 'manage-controls');
+    const bar = element(box, 'div', '', 'manage-controls manage-dialog-actions');
     const cancel = button(bar, '取消', () => box.close());
     const submit = button(bar, submitLabel, async () => {
       submit.disabled = true;
@@ -135,28 +161,26 @@ export function mountLibrary(root, editChord) {
     const state = await json('songs' + (hidden ? '?visibility=hidden' : ''));
     if (disposed || version !== readVersion) return;
     ({ songs, folders, tags } = state);
-    status.textContent = '共享曲库 · ' + state.usage.songs + ' / ' + state.limits.songs + ' 首';
+    const mb = bytes => Number((bytes / 1048576).toFixed(1));
+    status.textContent = state.usage.songs + ' / ' + state.limits.songs + ' 首 · ' +
+      mb(state.usage.bytes) + ' / ' + mb(state.limits.bytes) + ' MB';
     render();
   }
   const filterActive = () => Boolean(search.value.trim() || filters.folder || filters.source || filters.format || filters.tags?.length);
   const reset = () => { selected.clear(); render(); };
   search.oninput = reset;
-  button(controls, '筛选', () => form('筛选曲谱', '应用', box => ({
+  button(toolbar, '筛选', () => form('筛选曲谱', '应用', box => ({
     folder: select(box, '文件夹', [['', '全部'], ['root', '根目录'], ...folders.map(f => [f.id, f.name])], filters.folder),
     source: select(box, '来源', [['', '全部'], ['builtin', '内置'], ['imported', '导入']], filters.source),
     format: select(box, '格式', [['', '全部'], ...Object.entries(formats)], filters.format),
     tags: checkTags(box, filters.tags),
-    order: select(box, '排序', [['recent', '最近导入'], ['name', '曲名']], sort),
   }), data => {
     filters = { folder: data.folder.value, source: data.source.value, format: data.format.value, tags: checked(data.tags) };
-    sort = data.order.value;
     reset();
   }));
-  button(controls, '已隐藏／曲库', async () => {
-    hidden = !hidden;
-    selected.clear();
-    await refresh();
-  });
+  const order = select(toolbar, '排序', [['recent', '最近导入'], ['name', '曲名']], sort);
+  order.setAttribute('aria-label', '排序');
+  order.onchange = () => { sort = order.value; reset(); };
   button(controls, '新建文件夹', () => form('新建文件夹', '保存', box => field(box, '文件夹名称'), async node => {
     await json('folders', 'POST', { name: node.value });
     await refresh();
@@ -181,8 +205,6 @@ export function mountLibrary(root, editChord) {
     button(box, '关闭', () => box.close());
     open();
   });
-  const summary = element(page, 'div', '', 'manage-controls');
-  page.insertBefore(summary, list);
   async function batch(ids, action, details = {}) {
     const { results } = await json('songs/batch', 'POST', { ids, action, ...details });
     for (const item of results) if (item.ok) selected.delete(item.id);
@@ -213,11 +235,22 @@ export function mountLibrary(root, editChord) {
     form('编辑曲目信息', '保存', box => {
       const name = field(box, '显示名', song.displayName);
       field(box, '原曲名', song.originalTitle || '未标注').readOnly = true;
-      field(box, '原始文件名', song.filename).readOnly = true;
       const aliases = field(box, '别名（用逗号分隔）', song.aliases.join('，'));
-      return { name, aliases, tags: checkTags(box, song.tagIds) };
+      const group = element(box, 'fieldset', '', 'manage-tag-fields');
+      element(group, 'legend', '标签');
+      const tagChecks = checkTags(group, song.tagIds);
+      const newTag = field(group, '添加标签');
+      field(box, '原始文件名', song.filename).readOnly = true;
+      return { name, aliases, tags: tagChecks, newTag };
     }, async value => {
       const desired = checked(value.tags);
+      const tagName = value.newTag.value.trim();
+      if (tagName) {
+        const existing = tags.find(tag => tag.name === tagName);
+        const tag = existing || await json('tags', 'POST', { name: tagName });
+        if (!desired.includes(tag.id)) desired.push(tag.id);
+        if (!existing) tags.push(tag);
+      }
       await json(songPath(song.id), 'PATCH', { displayName: value.name.value,
         aliases: value.aliases.value.split(/[,，]/).map(s => s.trim()).filter(Boolean) });
       for (const [action, tagIds] of [
@@ -273,15 +306,21 @@ export function mountLibrary(root, editChord) {
       check.checked = picked;
       check.setAttribute('aria-label', '选择 ' + song.title);
       check.onchange = () => toggle(song.id);
-    } else element(item, 'span', '♫', 'song-icon');
+    } else icon(item, 'music', 'song-icon');
     const info = element(item, 'div', '', 'song-info');
-    const title = link(info, song.title, '#/play/cloud/' + encodeURIComponent(song.id), 'song-name');
-    if (choosing) title.onclick = event => { event.preventDefault(); toggle(song.id); };
-    if (song.originalTitle && song.originalTitle !== song.title) element(info, 'div', song.originalTitle, 'song-meta');
+    const titleLine = element(info, 'div', '', 'manage-title');
+    const title = link(titleLine, song.title, '#/play/cloud/' + encodeURIComponent(song.id), 'song-name');
+    if (choosing) item.onclick = event => {
+      if (event.target.closest('input,button')) return;
+      event.preventDefault();
+      toggle(song.id);
+    };
+    if (picked) item.classList.add('is-selected');
+    if (song.originalTitle && song.originalTitle !== song.title) element(info, 'div', song.originalTitle, 'song-original');
     element(info, 'div', [formats[song.format] || song.format, song.source === 'builtin' ? '自带' :
       new Date(song.addedAt).toLocaleDateString('zh-CN'), song.filename].join(' · '), 'song-meta');
     for (const tag of tags.filter(tag => song.tagIds.includes(tag.id))) {
-      button(info, tag.name, () => { filters.tags = [...new Set([...(filters.tags || []), tag.id])]; reset(); }, 'btn manage-tag');
+      button(titleLine, tag.name, () => { filters.tags = [...new Set([...(filters.tags || []), tag.id])]; reset(); }, 'btn manage-tag');
     }
     if (!choosing) {
       const more = button(item, '⋯', () => {
@@ -291,7 +330,7 @@ export function mountLibrary(root, editChord) {
         actions(box, [song.id]);
         button(box, '关闭', () => box.close());
         open();
-      });
+      }, 'btn manage-more');
       more.setAttribute('aria-label', '更多 · ' + song.title);
     }
     item.draggable = true;
@@ -309,12 +348,18 @@ export function mountLibrary(root, editChord) {
   function directory(folder, contents) {
     const open = expanded.has(folder.id);
     const line = element(list, 'div', '', 'folder-head manage-folder');
-    const arrow = button(line, (open ? '⌄　' : '›　') + folder.name + ' · ' + contents.length + ' 首', () => {
+    const arrow = button(line, '', () => {
       if (open) expanded.delete(folder.id); else expanded.add(folder.id);
       render();
-    });
+    }, 'manage-folder-toggle');
+    element(arrow, 'span', open ? '⌄' : '›', 'manage-chevron').setAttribute('aria-hidden', 'true');
+    icon(arrow, 'folder', 'manage-folder-icon');
+    const info = element(arrow, 'span', '', 'manage-folder-info');
+    element(info, 'strong', folder.name);
+    element(info, 'span', contents.length + ' 首' +
+      (contents.length && contents.every(song => song.source === 'builtin') ? ' · 自带' : ''), 'song-meta');
     arrow.setAttribute('aria-expanded', String(open));
-    button(line, '文件夹操作', () => {
+    button(line, '⋯', () => {
       const { box, open } = popup(folder.name);
       button(box, '重命名', () => form('重命名文件夹', '保存', body => field(body, '文件夹名称', folder.name),
         async node => { await json('folders/' + folder.id, 'PATCH', { name: node.value }); await refresh(); }));
@@ -323,7 +368,7 @@ export function mountLibrary(root, editChord) {
         async () => { await json('folders/' + folder.id, 'DELETE'); await refresh(); }));
       button(box, '关闭', () => box.close());
       open();
-    });
+    }, 'btn manage-more').setAttribute('aria-label', '文件夹操作');
     line.ondragover = event => {
       if (!dragging.length) return;
       event.preventDefault();
@@ -342,6 +387,27 @@ export function mountLibrary(root, editChord) {
   }
   const normalize = value => (value || '').normalize('NFKC').toLowerCase();
   function render() {
+    shortcuts.replaceChildren();
+    const chip = (label, active, action) => {
+      const node = button(shortcuts, label, action, 'btn manage-chip');
+      node.setAttribute('aria-pressed', String(active));
+    };
+    const visibility = async value => {
+      hidden = value;
+      filters = {};
+      search.value = '';
+      selected.clear();
+      await refresh();
+    };
+    chip('全部', !hidden && !filterActive(), () => visibility(false));
+    for (const tag of tags.slice(0, 4)) {
+      const active = filters.tags?.includes(tag.id);
+      chip(tag.name, Boolean(active), () => {
+        filters.tags = active ? filters.tags.filter(id => id !== tag.id) : [...(filters.tags || []), tag.id];
+        reset();
+      });
+    }
+    chip('已隐藏', hidden, () => visibility(!hidden));
     const query = normalize(search.value.trim());
     const filtered = songs.filter(song =>
       (!query || [song.title, song.originalTitle, song.filename, ...song.aliases].some(value => normalize(value).includes(query))) &&
@@ -351,6 +417,7 @@ export function mountLibrary(root, editChord) {
       (!filters.tags || filters.tags.every(id => song.tagIds.includes(id))));
     if (sort === 'name') filtered.sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'));
     summary.replaceChildren();
+    summary.hidden = !filterActive() && !hidden;
     element(summary, 'span', (hidden ? '已隐藏 · ' : '') + filtered.length + ' 首');
     for (const label of [filters.folder && (folders.find(f => f.id === filters.folder)?.name || '根目录'),
       filters.source && (filters.source === 'builtin' ? '内置' : '导入'), formats[filters.format],

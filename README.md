@@ -56,6 +56,8 @@ npm.cmd run docs:check
 ## 文档入口
 
 - [曲谱管理开发设计与验收](docs/design/library-management-development.md) · [API 契约](docs/design/library-management-api.md) · [UI 图册](docs/design/library-management-ui.md)
+
+曲库管理页支持树形文件夹、列表上方搜索与排序、快捷标签和「已隐藏」视图。从曲目右侧菜单打开编辑弹窗，可修改显示名、别名与标签。将曲谱拖到曲库页面任意位置即可上传到根目录，失败项可在站内弹窗中重试。
 - [MIDI 跟弹使用与自动回归](docs/design/midi-practice-usage.md)
 - [MIDI 跟弹交付审计与实琴待验项](docs/design/midi-practice-delivery.md)
 - [MIDI 跟弹功能与 UI 设计](docs/design/midi-practice-design.md)
