@@ -28,7 +28,10 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   t.after(() => app.close());
   let response = await request('/api/songs');
   assert.equal(response.status, 200);
-  assert.deepEqual((await response.json()).songs, []);
+  const initial = (await response.json()).songs;
+  assert.equal(initial.length, 1);
+  assert.equal(initial[0].builtinKey, 'hanon-01');
+  assert.equal(initial[0].source, 'builtin');
 
   response = await request('/assets/index-CP54DnDJ.js');
   assert.equal(response.headers.get('cache-control'), 'no-cache');
@@ -110,7 +113,7 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   const library = await response.json();
   assert.equal(library.songs.find(song => song.id === item.id).title, '新曲名');
   assert.equal(library.songs.find(song => song.id === item.id).folderId, null);
-  assert.equal(library.usage.songs, 3);
+  assert.equal(library.usage.songs, 4);
 
   response = await json(`/api/folders/${folder.id}`, 'PATCH', { name: '新文件夹' });
   assert.equal(response.status, 200);
@@ -178,7 +181,7 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
     upload.write(xml.subarray(0, 20), () => upload.destroy());
   });
   response = await request('/api/songs');
-  assert.equal((await response.json()).songs.length, 3);
+  assert.equal((await response.json()).songs.length, 4);
 
   response = await request('/api/songs?filename=race.musicxml&title=race', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
@@ -199,7 +202,7 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(response.status, 200);
   upload.end(xml.subarray(20));
   assert.equal(await uploaded, 404);
-  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 4);
 
   response = await json('/api/folders', 'POST', { name: '并发文件夹' });
   assert.equal(response.status, 201);
@@ -218,7 +221,7 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(response.status, 200);
   folderUpload.end(xml.subarray(20));
   assert.equal(await folderUploaded, 400);
-  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 4);
 
   response = await request('/api/songs?filename=parallel.musicxml&title=parallel', {
     method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
@@ -247,10 +250,10 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(await secondPut.result, 200);
   response = await request(`/api/songs/${parallel.id}`);
   assert.deepEqual(Buffer.from(await response.arrayBuffer()), laterXml);
-  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 4);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 5);
   response = await request(`/api/songs/${parallel.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);
-  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 3);
+  assert.equal(readdirSync(path.join(process.env.PIANO_DATA_DIR, 'scores')).length, 4);
 
   response = await request(`/api/songs/${item.id}`, { method: 'DELETE' });
   assert.equal(response.status, 200);
@@ -259,5 +262,5 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   response = await json(`/api/songs/${item.id}`, 'PATCH', { title: '过期编辑' });
   assert.equal(response.status, 404);
   response = await request('/api/songs');
-  assert.equal((await response.json()).usage.songs, 2);
+  assert.equal((await response.json()).usage.songs, 3);
 });
