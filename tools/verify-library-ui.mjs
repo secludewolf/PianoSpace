@@ -75,9 +75,17 @@ try {
   await p.getByLabel('新标签').fill('临时标签');
   await p.getByLabel('新标签').press('Enter');
   await click('删除 临时标签');
+  const tagManager = p.getByRole('dialog', { name: '管理标签' });
+  const tagConfirm = tagManager.locator('.manage-tag-confirm:popover-open');
+  await tagConfirm.getByText('删除标签「临时标签」？').waitFor();
+  await click('取消', tagConfirm);
+  await tagConfirm.waitFor({ state: 'hidden' });
+  await click('删除 临时标签');
   await click('删除标签');
-  await p.getByRole('dialog').waitFor({ state: 'hidden' });
+  await p.getByRole('button', { name: '删除 临时标签' }).waitFor({ state: 'hidden' });
+  assert.ok(await tagManager.isVisible());
   assert.ok(!(await (await fetch(base + '/api/songs')).json()).tags.some(tag => tag.name === '临时标签'));
+  await click('关闭弹窗', tagManager);
   await click('选择');
   await p.getByRole('checkbox', { name: '选择 同名' }).first().check();
   await click('打标签');

@@ -56,15 +56,10 @@ export function mountLibrary(root, editChord) {
     node.onclick = () => Promise.resolve().then(fn).catch(error => showError(error.message));
     return node;
   }
-  function dropdown(parent, label, build) {
-    const trigger = element(parent, 'button', '⋯', 'btn manage-more');
-    trigger.type = 'button';
-    trigger.setAttribute('aria-label', label);
-    const menu = element(parent, 'div', '', 'manage-dropdown');
-    menu.id = 'library-menu-' + list.children.length;
+  function anchorPopover(menu, trigger, id) {
+    menu.id = id;
     menu.setAttribute('popover', 'auto');
     trigger.setAttribute('popovertarget', menu.id);
-    build(menu);
     menu.addEventListener('toggle', event => {
       if (event.newState !== 'open') return;
       const anchor = trigger.getBoundingClientRect();
@@ -76,6 +71,14 @@ export function mountLibrary(root, editChord) {
       menu.style.left = Math.max(8, anchor.right - bounds.width) + 'px';
       menu.style.top = (flip ? anchor.top - bounds.height - 4 : anchor.bottom + 4) + 'px';
     });
+  }
+  function dropdown(parent, label, build) {
+    const trigger = element(parent, 'button', '⋯', 'btn manage-more');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', label);
+    const menu = element(parent, 'div', '', 'manage-dropdown');
+    anchorPopover(menu, trigger, 'library-menu-' + list.children.length);
+    build(menu);
     menu.addEventListener('click', event => {
       if (event.target.closest('button')) {
         menu.hidePopover();
@@ -229,19 +232,46 @@ export function mountLibrary(root, editChord) {
     function renderTags() {
       existing.replaceChildren();
       for (const tag of tags) {
-        const badge = element(existing, 'span', '', 'manage-tag');
+        const badge = element(existing, 'div', '', 'manage-tag');
         const rename = button(badge, tag.name, () => form('重命名标签', '保存',
           body => field(body, '标签名称', tag.name), async node => {
             await json('tags/' + tag.id, 'PATCH', { name: node.value });
             await refresh();
           }), 'manage-tag-name');
         rename.title = '重命名标签';
-        button(badge, '×', () => form('删除标签「' + tag.name + '」？', '删除标签',
-          body => element(body, 'p', '此操作会解除曲目与该标签的关联。'), async () => {
+        const remove = element(badge, 'button', '×', 'manage-tag-delete');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', '删除 ' + tag.name);
+        const confirm = element(badge, 'div', '', 'manage-dropdown manage-tag-confirm');
+        const question = '删除标签「' + tag.name + '」？';
+        confirm.setAttribute('role', 'group');
+        confirm.setAttribute('aria-label', question);
+        anchorPopover(confirm, remove, 'library-tag-confirm-' + tag.id);
+        element(confirm, 'strong', question);
+        element(confirm, 'p', '此操作会解除曲目与该标签的关联。');
+        const errorText = element(confirm, 'p', '', 'form-error');
+        errorText.setAttribute('role', 'alert');
+        const controls = element(confirm, 'div', '', 'manage-tag-confirm-actions');
+        const cancel = button(controls, '取消', () => {
+          confirm.hidePopover();
+          remove.focus();
+        });
+        cancel.autofocus = true;
+        const apply = button(controls, '删除标签', async () => {
+          apply.disabled = true;
+          errorText.textContent = '';
+          try {
             await json('tags/' + tag.id, 'DELETE');
             filters.tags = filters.tags?.filter(id => id !== tag.id);
             await refresh();
-          }), 'manage-tag-delete').setAttribute('aria-label', '删除 ' + tag.name);
+            renderTags();
+            add.focus();
+          } catch (error) {
+            errorText.textContent = error.message;
+          } finally {
+            apply.disabled = false;
+          }
+        }, 'btn primary');
       }
       if (!tags.length) element(existing, 'span', '暂无标签', 'song-meta');
     }

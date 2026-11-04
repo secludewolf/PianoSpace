@@ -86,6 +86,14 @@
 .manage-tag-inventory button { color: inherit; font: inherit; overflow-wrap: anywhere; }
 .manage-tag-inventory .manage-tag-delete { flex: none; font-size: 1rem; }
 .manage-tag-inventory button:hover { color: var(--ink); text-decoration: underline; }
+.manage-tag-inventory .manage-tag-confirm {
+  width: min(17rem, calc(100vw - 16px)); padding: .75rem; font-size: .875rem;
+}
+.manage-tag-confirm p { margin: .4rem 0; }
+.manage-tag-confirm-actions { display: flex; justify-content: flex-end; gap: .35rem; }
+.manage-tag-confirm-actions .btn { width: auto; padding-inline: .65rem; }
+.manage-tag-confirm-actions .primary { background: var(--ink); color: white; }
+.manage-tag-confirm-actions .primary:hover, .manage-tag-confirm-actions .primary:focus-visible { background: #343c46; color: white; }
 .manage-tag { display: inline-flex; align-items: center; gap: .25rem; margin: .15rem 0; padding: .2rem .45rem; border-radius: 8px; background: #fff0d3; color: #765019; }
 .manage-notice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 600px) {
