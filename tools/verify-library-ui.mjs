@@ -85,7 +85,8 @@ try {
   await p.getByRole('button', { name: '删除 临时标签' }).waitFor({ state: 'hidden' });
   assert.ok(await tagManager.isVisible());
   assert.ok(!(await (await fetch(base + '/api/songs')).json()).tags.some(tag => tag.name === '临时标签'));
-  await click('关闭弹窗', tagManager);
+  await p.mouse.click(5, 5);
+  await tagManager.waitFor({ state: 'hidden' });
   await click('选择');
   await p.getByRole('checkbox', { name: '选择 同名' }).first().check();
   await click('打标签');
