@@ -132,7 +132,7 @@ export function mountLibrary(root, editChord) {
       if (dialog === box) dialog = undefined;
       if (previous?.isConnected) previous.focus();
     }, { once: true });
-    return { box, feedback, open: () => box.showModal() };
+    return { box, heading, feedback, open: () => box.showModal() };
   }
   function form(title, submitLabel, build, action) {
     const { box, feedback, open } = popup(title);
@@ -215,22 +215,53 @@ export function mountLibrary(root, editChord) {
   }));
   button(controls, '选择', () => { choosing = !choosing; reset(); });
   button(controls, '管理标签', () => {
-    const { box, open } = popup('管理标签');
-    const add = field(box, '新标签');
-    const mutate = async (path, method, data) => {
-      await json(path, method, data);
-      box.close();
-      await refresh();
-    };
-    button(box, '添加标签', () => mutate('tags', 'POST', { name: add.value }));
-    for (const tag of tags) {
-      const name = field(box, '标签名称', tag.name);
-      button(box, '保存名称', () => mutate('tags/' + tag.id, 'PATCH', { name: name.value }));
-      button(box, '删除 ' + tag.name, () => form('删除标签「' + tag.name + '」？', '删除标签',
-        body => element(body, 'p', '此操作会解除曲目与该标签的关联。'),
-        () => mutate('tags/' + tag.id, 'DELETE')));
+    const { box, heading, feedback, open } = popup('管理标签');
+    const addForm = element(heading, 'form', '', 'manage-tag-add');
+    heading.insertBefore(addForm, heading.lastElementChild);
+    const add = element(addForm, 'input', '', 'input');
+    add.placeholder = '新标签';
+    add.setAttribute('aria-label', '新标签');
+    add.required = true;
+    const submit = element(addForm, 'button', '添加', 'btn primary');
+    submit.type = 'submit';
+    const existing = element(box, 'div', '', 'manage-tag-options manage-tag-inventory');
+    existing.setAttribute('aria-label', '现有标签');
+    function renderTags() {
+      existing.replaceChildren();
+      for (const tag of tags) {
+        const badge = element(existing, 'span', '', 'manage-tag');
+        const rename = button(badge, tag.name, () => form('重命名标签', '保存',
+          body => field(body, '标签名称', tag.name), async node => {
+            await json('tags/' + tag.id, 'PATCH', { name: node.value });
+            await refresh();
+          }), 'manage-tag-name');
+        rename.title = '重命名标签';
+        button(badge, '×', () => form('删除标签「' + tag.name + '」？', '删除标签',
+          body => element(body, 'p', '此操作会解除曲目与该标签的关联。'), async () => {
+            await json('tags/' + tag.id, 'DELETE');
+            filters.tags = filters.tags?.filter(id => id !== tag.id);
+            await refresh();
+          }), 'manage-tag-delete').setAttribute('aria-label', '删除 ' + tag.name);
+      }
+      if (!tags.length) element(existing, 'span', '暂无标签', 'song-meta');
     }
-    button(box, '关闭', () => box.close());
+    addForm.onsubmit = async event => {
+      event.preventDefault();
+      submit.disabled = true;
+      feedback.textContent = '';
+      try {
+        await json('tags', 'POST', { name: add.value });
+        add.value = '';
+        await refresh();
+        renderTags();
+        add.focus();
+      } catch (error) {
+        feedback.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+      }
+    };
+    renderTags();
     open();
   });
   async function batch(ids, action, details = {}) {

@@ -76,6 +76,16 @@
 .manage-tag-options { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-height: 2.5rem; }
 .manage-tag-options .btn { height: auto; min-height: 36px; margin: 0; white-space: normal; overflow-wrap: anywhere; }
 .manage-tag-options .btn[aria-label^="添加"] { background: #f2f0eb; color: var(--ink); }
+.manage-tag-add { display: flex; flex: 1; min-width: 0; gap: .35rem; }
+.manage-tag-add .input { min-width: 0; width: 100%; height: 36px; }
+.manage-tag-add .btn { height: 36px; min-height: 0; margin: 0; padding-inline: .55rem; }
+.manage-dialog-head:has(.manage-tag-add) h2 { font-size: 1.05rem; white-space: nowrap; }
+.manage-dialog-head:has(.manage-tag-add) .manage-close { width: 28px; min-height: 0; height: 32px; padding: 0; }
+.manage-tag-inventory { margin-top: .85rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.manage-tag-inventory .manage-tag { gap: .35rem; font-size: .8125rem; }
+.manage-tag-inventory button { color: inherit; font: inherit; overflow-wrap: anywhere; }
+.manage-tag-inventory .manage-tag-delete { flex: none; font-size: 1rem; }
+.manage-tag-inventory button:hover { color: var(--ink); text-decoration: underline; }
 .manage-tag { display: inline-flex; align-items: center; gap: .25rem; margin: .15rem 0; padding: .2rem .45rem; border-radius: 8px; background: #fff0d3; color: #765019; }
 .manage-notice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 600px) {
