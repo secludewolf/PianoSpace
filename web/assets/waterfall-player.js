@@ -28,9 +28,43 @@ export function readKeyboardGeometry(keyboard) {
   };
 }
 
-export function readScoreSystem(renderer, measure) {
+const scoreInk = new WeakMap();
+
+export function readScoreSystem(renderer, measure, includeInk = false) {
   const index = renderer.measureSystem[measure];
   const system = renderer.systems[index];
-  return system ? { index, top: system.top, bottom: system.bottom,
-    measures: [...system.measures] } : null;
+  if (!system) return null;
+  let { top, bottom } = system;
+  if (includeInk && renderer.osmd && renderer.host) {
+    let layout = scoreInk.get(renderer.systems);
+    if (!layout) {
+      const systems = renderer.osmd.GraphicSheet.MusicPages.flatMap(page => page.MusicSystems);
+      const groups = [...renderer.host.querySelectorAll('svg > .staffline')];
+      let offset = 0;
+      const rows = systems.map(row => {
+        const end = offset + row.StaffLines.length;
+        const staff = groups.slice(offset, end);
+        offset = end;
+        return staff;
+      });
+      layout = { rows: offset === groups.length && rows.length === renderer.systems.length ? rows : [], bounds: new Map() };
+      scoreInk.set(renderer.systems, layout);
+    }
+    if (!layout.bounds.has(index) && layout.rows[index]?.length) {
+      const origin = renderer.content.getBoundingClientRect().top;
+      const boxes = layout.rows[index].map(group => group.getBoundingClientRect());
+      if (boxes.some(box => box.height > 0)) {
+        layout.bounds.set(index, {
+          top: Math.min(...boxes.map(box => box.top - origin)),
+          bottom: Math.max(...boxes.map(box => box.bottom - origin)),
+        });
+      }
+    }
+    const ink = layout.bounds.get(index);
+    if (ink) {
+      top = Math.min(top, ink.top);
+      bottom = Math.max(bottom, ink.bottom);
+    }
+  }
+  return { index, top, bottom, measures: [...system.measures] };
 }

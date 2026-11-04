@@ -60,14 +60,16 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     bpm.textContent = `BPM ${Math.round(tempoAt(timeline, frame.position) * frame.currentSpeed)}`;
     metronome.setAttribute('aria-pressed', String(Boolean(transport.opts.metronome)));
     const instance = timeline.instances.findLast(item => item.start <= frame.position);
-    const system = instance && readScoreSystem(renderer, instance.measure);
-    if (mode === 'combined' && system) {
-      scoreWrap.style.minHeight = `${Math.max(140, system.bottom - system.top + 112)}px`;
+    const system = mode === 'combined' && instance && readScoreSystem(renderer, instance.measure, true);
+    if (system) {
+      const margin = root.dataset.practice && root.dataset.practice !== 'demo' ? 34 : 20;
+      const top = Math.max(0, Math.floor(system.top - margin));
+      const height = `${Math.max(140, Math.ceil(system.bottom - top + 20))}px`;
+      if (scoreWrap.style.minHeight !== height) scoreWrap.style.minHeight = height;
       const signature = `${system.index}:${system.top}:${system.bottom}:${scoreWrap.clientHeight}`;
-      const practiceMargin=renderer.header?Math.max(96,renderer.F*2.5):40;
-      const top = Math.max(0, system.top + (root.dataset.practice && root.dataset.practice !== 'demo' ? (renderer.header?.offsetHeight || 0) - practiceMargin : -56));
-      if (signature !== systemSignature || renderer.scroller.scrollTop !== top) {
-        renderer.scroller.scrollTop = top;
+      const target = Math.min(top, Math.max(0, renderer.scroller.scrollHeight - renderer.scroller.clientHeight));
+      if (signature !== systemSignature || Math.abs(renderer.scroller.scrollTop - target) > 1) {
+        renderer.scroller.scrollTop = target;
         systemSignature = signature;
       }
     }

@@ -39,3 +39,24 @@ test('score system follows renderer mapping rather than estimated row height', (
     index: 1, top: 230, bottom: 440, measures: [2] });
   assert.equal(readScoreSystem(renderer, 9), null);
 });
+
+test('combined score includes marks beyond both staff edges on the current system', () => {
+  const first = { top: 20, bottom: 180, measures: [0] };
+  const second = { top: 220, bottom: 380, measures: [1] };
+  const renderer = {
+    measureSystem: [0, 1], systems: [first, second],
+    osmd: { GraphicSheet: { MusicPages: [{ MusicSystems: [
+      { StaffLines: [{}] }, { StaffLines: [{}, {}] },
+    ] }] } },
+    content: { getBoundingClientRect: () => ({ top: -50 }) },
+    host: { querySelectorAll: () => [
+      { top: -48, bottom: 120, height: 168 },
+      { top: 135, bottom: 230, height: 95 },
+      { top: 240, bottom: 395, height: 155 },
+    ].map(bounds => ({ getBoundingClientRect: () => bounds })) },
+  };
+  assert.deepEqual(readScoreSystem(renderer, 1, true), {
+    index: 1, top: 185, bottom: 445, measures: [1],
+  });
+  assert.equal(readScoreSystem(renderer, 1).bottom, 380);
+});
