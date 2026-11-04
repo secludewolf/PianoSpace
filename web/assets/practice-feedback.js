@@ -23,12 +23,14 @@ export function createScorePracticeFeedback(getRenderer,timeline,getShown){
       }
     }
     const origin=layer.getBoundingClientRect(),slots=new Map();
+    const scale=Number(renderer.scroller.style.getPropertyValue('--score-fit'))||1;
     for(const [index,{kind,target}] of latest){
       if(!kind)continue;let elements=renderer.noteHeads?.get(index)||renderer.digits?.get(index)||[];if(!elements.length&&renderer.noteOfGraphic){for(const [graphic,noteIndex] of renderer.noteOfGraphic)if(noteIndex===index){try{elements=graphic.getNoteheadSVGs()||[];}catch{elements=[];}break;}}
       const rects=elements.map(element=>element.getBoundingClientRect()).filter(rect=>rect.width&&rect.height);let fallback=false;if(!rects.length){const source=renderer.score.notes[index],geom=renderer.geom?.[source.measure];if(geom){let x=geom.noteLeft;for(const point of geom.points)if(point.beat<=source.onset)x=point.x;const key=source.measure+`:`+source.onset,slot=slots.get(key)||0;slots.set(key,slot+1);rects.push({right:origin.left+x+slot*44,top:origin.top+geom.top});fallback=true;}}for(const rect of rects){
         const badge=document.createElement('span');badge.className=`practice-score-badge ${kind}`;badge.textContent=(glyphs[kind]||'')+(fallback?' '+['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][target.midi%12]+(Math.floor(target.midi/12)-1):'');
         badge.title=`MIDI ${target.midi} · ${kind}`;badge.dataset.practiceTarget=target.id;
-        badge.style.left=`${rect.right-origin.left+3}px`;badge.style.top=`${rect.top-origin.top-13}px`;layer.append(badge);
+        const fit=fallback?1:scale;
+        badge.style.left=`${(rect.right-origin.left)/fit+3}px`;badge.style.top=`${(rect.top-origin.top)/fit-13}px`;layer.append(badge);
       }
     }
   },clear(){layer?.replaceChildren();},destroy(){layer?.remove();}};

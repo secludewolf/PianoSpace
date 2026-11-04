@@ -17,7 +17,7 @@
 @media(max-width:700px){.practice-bar{padding:6px 10px}.practice-actions{gap:5px}.practice-bar button,.practice-bar select{padding:7px}.practice-device select{width:100%}}
 @media(max-width:1100px){.practice-actions>.practice-more{display:inline-flex}.practice-secondary{display:none}.more-open .practice-secondary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex-basis:100%;border-top:1px solid #d9dddc;padding-top:8px}}
 @media(min-width:700px) and (max-height:900px){
-.player[data-practice]:not([data-practice=demo])[data-waterfall=combined]>.score-wrap{flex:0 0 240px;min-height:240px!important}
-.player[data-practice]:not([data-practice=demo]) .waterfall-region{min-height:80px}
+.player[data-practice]:not([data-practice=demo])[data-waterfall=combined]>.score-wrap{flex:0 1 min(240px,30%)}
+.player[data-practice]:not([data-practice=demo])[data-waterfall=waterfall] .waterfall-region{min-height:80px}
 .player[data-practice]:not([data-practice=demo])[data-waterfall=combined]>.kb-wrap{flex:0 0 100px;min-height:80px}
 }

@@ -44,7 +44,11 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(modes[index][0] === mode)));
     region.hidden = mode === 'sheet';
     extras.hidden = mode === 'sheet';
-    if (mode !== 'combined') scoreWrap.style.minHeight = '';
+    if (mode !== 'combined') {
+      const scroller = getRenderer().scroller;
+      scroller.style.removeProperty('--score-fit');
+      scroller.style.removeProperty('--score-fit-height');
+    }
     keyboard.waterfallLabels = mode !== 'sheet';
     restoreRange();
     try { localStorage.setItem(key, mode); } catch {}
@@ -64,9 +68,15 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     if (system) {
       const margin = root.dataset.practice && root.dataset.practice !== 'demo' ? 34 : 20;
       const top = Math.max(0, Math.floor(system.top - margin));
-      const height = `${Math.max(140, Math.ceil(system.bottom - top + 20))}px`;
-      if (scoreWrap.style.minHeight !== height) scoreWrap.style.minHeight = height;
-      const signature = `${system.index}:${system.top}:${system.bottom}:${scoreWrap.clientHeight}`;
+      const available = scoreWrap.clientHeight;
+      const required = Math.ceil(system.bottom - top + 20);
+      const scale = available > 0 ? Math.min(1, available / required) : 1;
+      const scroller = renderer.scroller;
+      const signature = `${system.index}:${system.top}:${system.bottom}:${available}`;
+      if (signature !== systemSignature || !scroller.style.getPropertyValue('--score-fit')) {
+        scroller.style.setProperty('--score-fit', String(scale));
+        scroller.style.setProperty('--score-fit-height', `${Math.floor(available / scale)}px`);
+      }
       const target = Math.min(top, Math.max(0, renderer.scroller.scrollHeight - renderer.scroller.clientHeight));
       if (signature !== systemSignature || Math.abs(renderer.scroller.scrollTop - target) > 1) {
         renderer.scroller.scrollTop = target;

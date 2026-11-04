@@ -120,6 +120,16 @@ patchPlayer('e.code===`Space`&&!(e.target instanceof HTMLInputElement)',
 patchPlayer('let Q=``,Ft=-1', 'let waterfallView=null,practiceView=null;let Q=``,Ft=-1');
 patchPlayer('We=()=>j.zoom>0?j.zoom:P()', 'We=()=>j.zoom>0?j.zoom:Math.min(1.6,P()*(s.dataset.waterfall===`combined`?1.25:1))');
 patchPlayer('$(`span`,``,t).textContent=`谱面大小`', 't.classList.add(`score-size-row`),$(`span`,``,t).textContent=`谱面大小`');
+const scoreFit = '(Number(this.scroller.style.getPropertyValue(`--score-fit`))||1)';
+for (const target of ['board', 'content']) {
+  patchPlayer('let t=this.' + target + '.getBoundingClientRect(),n=e.clientX-t.left,r=e.clientY-t.top;',
+    'let t=this.' + target + '.getBoundingClientRect(),n=(e.clientX-t.left)/' + scoreFit +
+    ',r=(e.clientY-t.top)/' + scoreFit + ';');
+}
+patchPlayer('a=i.left-r.left,o=i.top-r.top;this.origin',
+  'a=(i.left-r.left)/' + scoreFit + ',o=(i.top-r.top)/' + scoreFit + ';this.origin');
+patchPlayer('let t=e.getBoundingClientRect();return!t.width&&!t.height?null:{x:t.left-a.left,y:t.top-a.top,w:t.width,h:t.height}',
+  'let t=e.getBoundingClientRect(),scale=Number(e.closest(`.score-scroller`)?.style.getPropertyValue(`--score-fit`))||1;return!t.width&&!t.height?null:{x:(t.left-a.left)/scale,y:(t.top-a.top)/scale,w:t.width/scale,h:t.height/scale}');
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update(o);let f=e;');
 patchPlayer('if(E)return Le;be.remove(),q();',
   'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()}});practiceView=mountPractice({root:s,transport:N,timeline:A,keyboard:z,keyboardWrap:Ie,getRenderer:()=>L,getShown:()=>j.show,setKeyboardAuto:()=>{j.keyboard=`auto`;Xe();M()},onRangeChange:()=>{G=N.loop?`on`:`off`;j.loop=N.loop?{...N.loop}:null;M();q()}});D.push(()=>{practiceView.destroy();waterfallView.destroy()})}be.remove(),q();');

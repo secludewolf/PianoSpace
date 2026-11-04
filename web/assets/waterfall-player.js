@@ -52,11 +52,12 @@ export function readScoreSystem(renderer, measure, includeInk = false) {
     }
     if (!layout.bounds.has(index) && layout.rows[index]?.length) {
       const origin = renderer.content.getBoundingClientRect().top;
+      const scale = Number(renderer.scroller?.style.getPropertyValue('--score-fit')) || 1;
       const boxes = layout.rows[index].map(group => group.getBoundingClientRect());
       if (boxes.some(box => box.height > 0)) {
         layout.bounds.set(index, {
-          top: Math.min(...boxes.map(box => box.top - origin)),
-          bottom: Math.max(...boxes.map(box => box.bottom - origin)),
+          top: Math.min(...boxes.map(box => (box.top - origin) / scale)),
+          bottom: Math.max(...boxes.map(box => (box.bottom - origin) / scale)),
         });
       }
     }
