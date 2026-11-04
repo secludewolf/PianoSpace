@@ -202,6 +202,20 @@ try {
   await namedLink.click();
   await desktop.locator('.song-title').getByText('命运石之门主题曲', { exact: true }).waitFor();
   console.log('A02: 四种名称检索、播放器显示名和原谱导出字节一致通过。');
+  await desktop.goto(base + '/#/');
+  await desktop.locator('.managed-library input[type=file]').setInputFiles(
+    Object.entries(entries).map(([name, bytes]) => ({
+      name, mimeType: 'application/octet-stream', buffer: Buffer.from(bytes),
+    })));
+  await desktop.getByRole('status').getByText('已上传 2 首曲谱').waitFor();
+  const imported = (await (await fetch(base + '/api/songs')).json()).songs
+    .filter(song => Object.hasOwn(entries, song.filename));
+  assert.equal(imported.length, 2);
+  for (const song of imported) {
+    const bytes = await (await fetch(base + '/api/songs/' + song.id)).arrayBuffer();
+    assert.deepEqual(Buffer.from(bytes), original);
+  }
+  console.log('A04: ZIP 解包后的两首曲谱可从文件选择入口重新导入。');
 } finally {
   await browser?.close();
   service.kill();
