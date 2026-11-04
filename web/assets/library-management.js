@@ -15,7 +15,7 @@ async function request(path, method = 'GET', data) {
   });
   if (!response.ok) {
     const details = await response.json().catch(() => ({}));
-    throw new Error(details.error || '操作失败');
+    throw Object.assign(new Error(details.error || '操作失败'), { failedIds: details.failedIds });
   }
   return response;
 }
@@ -234,8 +234,20 @@ export function mountLibrary(root, editChord) {
   }
   async function download(ids) {
     const multi = ids.length > 1;
-    const response = multi ? await request('songs/export', 'POST', { ids })
-      : await request(songPath(ids[0]) + '/download');
+    let response;
+    try {
+      response = multi ? await request('songs/export', 'POST', { ids })
+        : await request(songPath(ids[0]) + '/download');
+    } catch (error) {
+      if (!error.failedIds?.length) throw error;
+      const { box, open } = popup('导出失败');
+      for (const id of error.failedIds) {
+        element(box, 'p', (songs.find(song => song.id === id)?.filename || id) + ' · ' + error.message);
+      }
+      button(box, '返回选择', () => box.close());
+      open();
+      return;
+    }
     const encoded = response.headers.get('content-disposition')?.split("filename*=UTF-8''")[1];
     const url = URL.createObjectURL(await response.blob());
     const a = link(page, '', url);
@@ -381,6 +393,17 @@ export function mountLibrary(root, editChord) {
         element(box, 'p', notice.textContent);
         for (const item of failed) {
           element(box, 'p', item.file.name + ' · ' + item.error);
+          const replacement = element(box, 'input');
+          replacement.type = 'file';
+          replacement.accept = input.accept;
+          replacement.hidden = true;
+          replacement.onchange = () => {
+            const file = replacement.files[0];
+            if (!file) return;
+            box.close();
+            uploadFiles([file]).catch(error => showError(error.message));
+          };
+          button(box, '更换文件 ' + item.file.name, () => replacement.click());
           button(box, '重试 ' + item.file.name, () => { box.close(); return uploadFiles([item.file]); });
         }
         button(box, '关闭', () => box.close());

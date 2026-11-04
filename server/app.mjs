@@ -535,5 +535,6 @@ export function createApp() {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve('server/app.mjs')) {
   const host = process.env.PIANO_HOST || '127.0.0.1';
   const port = Number(process.env.PIANO_PORT || 4173);
-  createApp().listen(port, host, () => console.log(`PianoSpace: http://${host}:${port}/`));
+  const server = createApp();
+  server.listen(port, host, () => console.log(`PianoSpace: http://${host}:${server.address().port}/`));
 }
