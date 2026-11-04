@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { once } from 'node:events';
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+
+const workspace = mkdtempSync(path.join(tmpdir(), 'piano-library-upgrade-'));
+const current = path.join(workspace, 'current');
+const backup = path.join(workspace, 'backup');
+const previous = execFileSync('git', ['show', 'v0.3.2:server/app.mjs'], { encoding: 'utf8' });
+const schema = previous.match(/db\.exec\(\x60(PRAGMA foreign_keys[\s\S]*?)\x60\);/)?.[1];
+assert.ok(schema, '无法定位旧版数据库建表定义');
+const text = readFileSync('test/fixtures/simple.musicxml', 'utf8')
+  .replace(/<work-title>[^<]*<\/work-title>/, '<work-title>Original Sonata</work-title>');
+const bytes = Buffer.from(text);
+mkdirSync(path.join(current, 'scores'), { recursive: true });
+writeFileSync(path.join(current, 'scores', 'legacy-key'), bytes);
+const db = new DatabaseSync(path.join(current, 'piano.sqlite'));
+db.exec(schema);
+db.prepare('INSERT INTO folders VALUES (?,?,?)').run('legacy-folder', '旧目录', 1);
+db.prepare('INSERT INTO songs VALUES (?,?,?,?,?,?,?,?)')
+  .run('legacy-song', '我的旧名称', 'original.musicxml', 'musicxml', 2, 'legacy-folder', bytes.length, 'legacy-key');
+db.close();
+cpSync(current, backup, { recursive: true });
+const start = async () => {
+  const child = spawn(process.execPath, ['server/app.mjs'], {
+    env: { ...process.env, PIANO_PORT: '0', PIANO_HOST: '127.0.0.1', PIANO_DATA_DIR: current },
+    stdio: ['ignore', 'pipe', 'inherit'],
+  });
+  const [out] = await Promise.race([
+    once(child.stdout, 'data'),
+    once(child, 'exit').then(([code]) => { throw Error('服务提前退出 ' + code); }),
+  ]);
+  return { child, base: out.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0] };
+};
+const stop = async child => {
+  const ended = once(child, 'exit');
+  child.kill();
+  await ended;
+};
+let builtinId;
+for (let pass = 0; pass < 2; pass++) {
+  const { child, base } = await start();
+  try {
+    const { songs, folders } = await (await fetch(base + '/api/songs')).json();
+    const legacy = songs.find(row => row.id === 'legacy-song');
+    assert.equal(legacy.title, '我的旧名称');
+    assert.equal(legacy.originalTitle, 'Original Sonata');
+    assert.equal(legacy.filename, 'original.musicxml');
+    assert.equal(legacy.folderId, 'legacy-folder');
+    assert.equal(folders.find(row => row.id === legacy.folderId).name, '旧目录');
+    assert.deepEqual(Buffer.from(await (await fetch(base + '/api/songs/legacy-song/download')).arrayBuffer()), bytes);
+    const builtin = await fetch(base + '/api/builtin/hanon-01');
+    if (pass === 0) {
+      assert.equal(builtin.status, 200);
+      builtinId = (await builtin.json()).id;
+      const change = async action => {
+        const response = await fetch(base + '/api/songs/batch', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ids: [builtinId], action }),
+        });
+        assert.equal((await response.json()).results[0].ok, true);
+      };
+      await change('hide');
+      assert.ok((await (await fetch(base + '/api/songs?visibility=hidden')).json()).songs.some(row => row.id === builtinId));
+      await change('restore');
+      assert.ok((await (await fetch(base + '/api/songs')).json()).songs.some(row => row.id === builtinId));
+      await change('delete');
+    } else {
+      assert.equal(builtin.status, 410);
+      assert.ok(!songs.some(row => row.source === 'builtin'));
+      assert.equal((await fetch(base + '/api/songs/' + builtinId)).status, 404);
+    }
+  } finally { await stop(child); }
+}
+const restored = new DatabaseSync(path.join(backup, 'piano.sqlite'), { readOnly: true });
+assert.equal(restored.prepare('PRAGMA user_version').get().user_version, 0);
+assert.equal(restored.prepare('SELECT title FROM songs WHERE id = ?').get('legacy-song').title, '我的旧名称');
+restored.close();
+assert.deepEqual(readFileSync(path.join(backup, 'scores', 'legacy-key')), bytes);
+console.log('旧库迁移、原谱字节、二次启动、内置谱隐藏恢复删除和旧备份校验通过。');

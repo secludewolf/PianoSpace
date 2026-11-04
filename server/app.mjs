@@ -41,9 +41,7 @@ if (schemaVersion === 0) db.exec(`BEGIN;
   CREATE TABLE builtin_registry (
     builtin_key TEXT PRIMARY KEY,
     song_id TEXT UNIQUE REFERENCES songs(id) ON DELETE SET NULL
-  );
-  PRAGMA user_version = 1;
-COMMIT;`);
+  );`);
 
 const statements = {
   songs: db.prepare('SELECT * FROM songs WHERE hidden = ? ORDER BY added_at DESC, id'),
@@ -226,12 +224,16 @@ const songInfo = row => ({
 if (schemaVersion === 0) {
   const updateTitle = db.prepare('UPDATE songs SET original_title = ? WHERE id = ?');
   for (const row of db.prepare('SELECT id,format,storage_key FROM songs').all()) {
+    let originalTitle;
     try {
-      updateTitle.run(validateBytes(readFileSync(pathFor(row.storage_key)), row.format), row.id);
+      originalTitle = validateBytes(readFileSync(pathFor(row.storage_key)), row.format);
     } catch {
       console.warn('无法提取原曲名', row.id);
+      continue;
     }
+    updateTitle.run(originalTitle, row.id);
   }
+  db.exec('PRAGMA user_version = 1; COMMIT;');
 }
 
 const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css',
