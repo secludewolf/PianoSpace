@@ -256,6 +256,45 @@ try {
   assert.equal(chord.originalTitle, '新原曲名');
   assert.match(await (await fetch(base + '/api/songs/' + chord.id)).text(), /\[G\]第二行/);
   console.log('新建及编辑和弦谱通过，替换文件后原曲名同步更新。');
+  await desktop.getByRole('searchbox').fill('不存在的搜索条件');
+  for (const [surface, suffix] of [['.managed-library', '空白处'], ['.song-list', '搜索结果']]) {
+    if (suffix === '空白处') await desktop.getByRole('searchbox').fill('');
+    else await desktop.getByRole('searchbox').fill('和弦谱验收');
+    await desktop.locator(surface).evaluate((node, { source, suffix }) => {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(new File([source], suffix + '.musicxml'));
+      dataTransfer.items.add(new File(['bad'], suffix + '.txt'));
+      node.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer }));
+    }, { source: original.toString(), suffix });
+    const failure = desktop.getByRole('dialog', { name: '部分文件上传失败' });
+    await failure.getByText(new RegExp(suffix + '\\.txt.*不支持')).waitFor();
+    await click('关闭', failure);
+    const state = await (await fetch(base + '/api/songs')).json();
+    const found = state.songs.filter(song => song.filename === suffix + '.musicxml');
+    assert.equal(found.length, 1);
+    assert.equal(found[0].folderId, null);
+  }
+  await p.goto(base + '/#/');
+  const longName = '长文件名'.repeat(36) + '.musicxml';
+  await p.locator('.managed-library input[type=file]').setInputFiles({
+    name: longName, mimeType: 'application/octet-stream', buffer: original,
+  });
+  const metadata = p.locator('.song-meta').filter({ hasText: longName });
+  await metadata.waitFor();
+  assert.ok(await metadata.evaluate(node => node.scrollWidth <= node.clientWidth &&
+    node.getBoundingClientRect().height > parseFloat(getComputedStyle(node).fontSize) * 2));
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const longSong = (await (await fetch(base + '/api/songs')).json()).songs.find(song => song.filename === longName);
+  await post('songs/batch', { ids: [longSong.id], action: 'hide' });
+  await click('已隐藏／曲库', p);
+  await p.getByRole('link', { name: '同名', exact: true }).waitFor();
+  await click('选择', p);
+  await p.getByRole('checkbox', { name: '选择 同名', exact: true }).check();
+  await p.getByRole('checkbox', { name: '选择 ' + longName.replace('.musicxml', ''), exact: true }).check();
+  const hiddenDownload = p.waitForEvent('download');
+  await click('导出', p);
+  assert.equal(Object.keys(unzipSync(readFileSync(await (await hiddenDownload).path()))).length, 2);
+  console.log('A01 空白处与搜索结果拖入、A04 多选隐藏谱导出、A06 长文件名换行通过。');
 } finally {
   await browser?.close();
   service.kill();
