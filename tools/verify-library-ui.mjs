@@ -50,6 +50,59 @@ try {
   for (const bytes of Object.values(entries)) assert.deepEqual(Buffer.from(bytes), original);
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log('A01: 混合拖入、失败项更换、根目录和无重复通过。A04: 同名 ZIP 及字节一致通过。');
+  const other = await browser.newPage();
+  await other.goto(base);
+  await other.getByRole('link', { name: '同名', exact: true }).first().waitFor();
+  const click = (label, scope = p) => scope.getByRole('button', { name: label, exact: true }).click();
+  await click('取消选择');
+  await click('管理标签');
+  await p.getByLabel('新标签').fill('练习中');
+  await click('添加标签');
+  await click('选择');
+  await p.getByRole('checkbox', { name: '选择 同名' }).first().check();
+  await click('打标签');
+  await p.getByRole('dialog').getByRole('checkbox', { name: '练习中' }).check();
+  await click('应用');
+  await p.getByText('已处理 1 首曲谱', { exact: true }).waitFor();
+  await click('筛选');
+  const filters = p.getByRole('dialog', { name: '筛选曲谱' });
+  await filters.getByLabel('来源').selectOption('imported');
+  await filters.getByLabel('格式').selectOption('musicxml');
+  await filters.getByRole('checkbox', { name: '练习中' }).check();
+  await click('应用', filters);
+  await filters.waitFor({ state: 'hidden' });
+  assert.equal(await p.getByRole('link', { name: '同名', exact: true }).count(), 1);
+  await p.getByRole('checkbox', { name: '选择 同名' }).check();
+  await click('移动到…');
+  const folder = (await (await fetch(base + '/api/songs')).json()).folders[0];
+  await p.getByLabel('目标文件夹').selectOption(folder.id);
+  await click('移动');
+  await p.getByRole('dialog').waitFor({ state: 'hidden' });
+  await other.reload();
+  await other.getByRole('button', { name: /哈农.*2 首/ }).click();
+  await other.locator('.manage-child').getByRole('button', { name: '练习中' }).waitFor();
+  await p.getByRole('checkbox', { name: '选择 同名' }).check();
+  await click('隐藏');
+  await p.getByText('没有找到曲谱').waitFor();
+  await other.reload();
+  await other.getByRole('button', { name: /哈农.*1 首/ }).waitFor();
+  await click('已隐藏／曲库', other);
+  await other.getByRole('link', { name: '同名', exact: true }).waitFor();
+  const visible = (await (await fetch(base + '/api/songs')).json()).songs
+    .find(item => item.source === 'imported');
+  assert.ok(visible);
+  const response = await fetch(base + '/api/songs/batch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids: [visible.id, 'missing-song'], action: 'hide' }),
+  });
+  assert.equal(response.status, 200);
+  const { results } = await response.json();
+  assert.deepEqual(results.map(item => [item.id, item.ok]), [[visible.id, true], ['missing-song', false]]);
+  assert.equal(results[1].code, 'NOT_FOUND');
+  console.log('批量接口：有效曲目与失效 ID 混合时，逐项返回结果。');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  console.log('组合筛选、390px 标签与移动操作、两个独立浏览器刷新后的标签和隐藏一致性通过。');
 } finally {
   await browser?.close();
   service.kill();
