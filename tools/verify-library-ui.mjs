@@ -81,6 +81,13 @@ try {
   const untagged = (await (await fetch(base + '/api/songs')).json()).songs
     .find(song => song.source === 'imported' && !song.tagIds.length);
   const allTags = (await (await fetch(base + '/api/songs')).json()).tags;
+  const comparisonFolder = await (await fetch(base + '/api/folders', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: '对照目录' }),
+  })).json();
+  await fetch(base + '/api/songs/move', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids: [untagged.id], folderId: comparisonFolder.id }),
+  });
   await fetch(base + '/api/songs/batch', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ids: [untagged.id], action: 'addTags',
@@ -184,7 +191,7 @@ try {
   await desktop.getByRole('link', { name: '同名', exact: true }).first().waitFor();
   await click('选择', desktop);
   for (const check of await desktop.getByRole('checkbox', { name: '选择 同名' }).all()) await check.check();
-  await desktop.locator('.manage-song').first().dragTo(desktop.locator('.manage-folder'));
+  await desktop.locator('.manage-song').first().dragTo(desktop.locator('.manage-folder').filter({ hasText: '哈农' }));
   await desktop.getByRole('button', { name: /哈农.*2 首/ }).click();
   const children = desktop.locator('.manage-child');
   assert.equal(await children.count(), 2);

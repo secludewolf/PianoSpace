@@ -25,8 +25,15 @@ db.prepare('INSERT INTO songs VALUES (?,?,?,?,?,?,?,?)')
   .run('legacy-song', '我的旧名称', 'original.musicxml', 'musicxml', 2, 'legacy-folder', bytes.length, 'legacy-key');
 db.close();
 cpSync(current, backup, { recursive: true });
-const start = async () => {
-  const child = spawn(process.execPath, ['server/app.mjs'], {
+mkdirSync('.local', { recursive: true });
+const rollbackDir = mkdtempSync(path.join(path.resolve('.local'), 'library-rollback-'));
+const firstManaged = path.join(rollbackDir, 'first-managed.mjs');
+writeFileSync(firstManaged, execFileSync('git', ['show', 'e5db60f:server/app.mjs']));
+const start = async module => {
+  const args = module ? ['--input-type=module', '-e',
+    'const {createApp}=await import(process.argv[1]);const server=createApp();server.listen(0,"127.0.0.1",()=>console.log("http://127.0.0.1:"+server.address().port));',
+    pathToFileURL(module).href] : ['server/app.mjs'];
+  const child = spawn(process.execPath, args, {
     env: { ...process.env, PIANO_PORT: '0', PIANO_HOST: '127.0.0.1', PIANO_DATA_DIR: current },
     stdio: ['ignore', 'pipe', 'inherit'],
   });
@@ -42,8 +49,8 @@ const stop = async child => {
   await ended;
 };
 let builtinId;
-for (let pass = 0; pass < 2; pass++) {
-  const { child, base } = await start();
+for (let pass = 0; pass < 4; pass++) {
+  const { child, base } = await start(pass === 1 ? firstManaged : undefined);
   try {
     const { songs, folders } = await (await fetch(base + '/api/songs')).json();
     const legacy = songs.find(row => row.id === 'legacy-song');
@@ -57,6 +64,9 @@ for (let pass = 0; pass < 2; pass++) {
     if (pass === 0) {
       assert.equal(builtin.status, 200);
       builtinId = (await builtin.json()).id;
+    } else if (pass === 1) {
+      assert.equal(builtin.status, 200);
+      assert.equal((await builtin.json()).id, builtinId);
       const change = async action => {
         const response = await fetch(base + '/api/songs/batch', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -81,8 +91,6 @@ assert.equal(restored.prepare('PRAGMA user_version').get().user_version, 0);
 assert.equal(restored.prepare('SELECT title FROM songs WHERE id = ?').get('legacy-song').title, '我的旧名称');
 restored.close();
 assert.deepEqual(readFileSync(path.join(backup, 'scores', 'legacy-key')), bytes);
-mkdirSync('.local', { recursive: true });
-const rollbackDir = mkdtempSync(path.join(path.resolve('.local'), 'library-rollback-'));
 const oldModule = path.join(rollbackDir, 'app.mjs');
 writeFileSync(oldModule, previous);
 const old = spawn(process.execPath, ['--input-type=module', '-e',
@@ -100,4 +108,4 @@ try {
 } finally {
   if (old.exitCode === null && old.signalCode === null) await stop(old);
 }
-console.log('旧库迁移、原谱字节、二次启动、内置谱隐藏恢复删除及 v0.3.2 使用旧备份启动通过。');
+console.log('旧库迁移、原谱字节、早期曲库版本删除后升级及重启、v0.3.2 使用旧备份启动通过。');
