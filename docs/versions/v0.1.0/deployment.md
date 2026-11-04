@@ -22,7 +22,7 @@ npm.cmd start
 
 ### Docker 镜像 0.1.0
 
-本节保留首版说明。当前 main 的 `compose.release.yaml` 已指向 0.2.0，新版升级见[发布说明](../v0.2.0/release.md)；需要严格按下方 0.1.0 示例操作时，请使用 v0.1.0 标签的 Compose 文件。
+本节保留首版说明。当前 `compose.release.yaml` 默认跟随 `latest`，新版升级见[v0.4.0 发布说明](../v0.4.0/release.md)。复现下方 0.1.0 示例时请使用 v0.1.0 标签的 Compose 文件。
 
 镜像 `secludewolf/pianospace:0.1.0` 使用 Node.js 24 Linux 基础镜像，包含 `v0.1.0` 标签的 `server/`、`web/`、运行依赖及资源来源/许可声明。镜像不包含 `data/`、用户曲谱、备份和原站原始快照。镜像已公开发布；原站应用和部分素材的再分发许可仍待核实，见[资源声明](../../resource-use.md)。
 
