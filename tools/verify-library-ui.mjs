@@ -23,6 +23,14 @@ try {
   assert.ok(base && !base.endsWith(':0'), output);
   browser = await chromium.launch({ channel: 'chrome' });
   const p = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  await p.addInitScript(() => {
+    window.pianoSampleStarts = 0;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.buffer) window.pianoSampleStarts++;
+      return start.apply(this, args);
+    };
+  });
   const original = readFileSync('test/fixtures/simple.musicxml');
   await p.goto(base);
   await p.getByRole('button', { name: /哈农.*1 首/ }).waitFor();
@@ -133,10 +141,18 @@ try {
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await p.reload();
   await p.waitForFunction(() => navigator.serviceWorker.controller);
+  const playSamples = async () => {
+    await p.getByRole('button', { name: '播放', exact: true }).click();
+    await p.waitForFunction(() => window.pianoSampleStarts > 0, null, { timeout: 20000 });
+    await p.getByRole('button', { name: '暂停', exact: true }).click();
+  };
+  await playSamples();
   await p.context().setOffline(true);
   await p.reload();
   await p.locator('.player[data-waterfall=combined]').waitFor();
+  await playSamples();
   await p.context().setOffline(false);
+  console.log('旧内置谱链接离线重载后，缓存音色启动原生音频采样并可暂停。');
   await p.goto(base + '/#/');
   await p.getByRole('button', { name: /哈农.*1 首/ }).click();
   await p.getByRole('link', { name: '哈农 第 1 条', exact: true }).click();
