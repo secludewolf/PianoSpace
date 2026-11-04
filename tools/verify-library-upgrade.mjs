@@ -5,6 +5,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { pathToFileURL } from 'node:url';
 
 const workspace = mkdtempSync(path.join(tmpdir(), 'piano-library-upgrade-'));
 const current = path.join(workspace, 'current');
@@ -80,4 +81,23 @@ assert.equal(restored.prepare('PRAGMA user_version').get().user_version, 0);
 assert.equal(restored.prepare('SELECT title FROM songs WHERE id = ?').get('legacy-song').title, '我的旧名称');
 restored.close();
 assert.deepEqual(readFileSync(path.join(backup, 'scores', 'legacy-key')), bytes);
-console.log('旧库迁移、原谱字节、二次启动、内置谱隐藏恢复删除和旧备份校验通过。');
+mkdirSync('.local', { recursive: true });
+const rollbackDir = mkdtempSync(path.join(path.resolve('.local'), 'library-rollback-'));
+const oldModule = path.join(rollbackDir, 'app.mjs');
+writeFileSync(oldModule, previous);
+const old = spawn(process.execPath, ['--input-type=module', '-e',
+  'const {createApp}=await import(process.argv[1]);const server=createApp();server.listen(0,"127.0.0.1",()=>console.log(server.address().port));',
+  pathToFileURL(oldModule).href], { env: { ...process.env, PIANO_DATA_DIR: backup } });
+try {
+  const [output] = await Promise.race([
+    once(old.stdout, 'data'),
+    once(old, 'exit').then(([code]) => { throw Error('旧版服务提前退出 ' + code); }),
+  ]);
+  const base = 'http://127.0.0.1:' + Number(output.toString().trim());
+  const { songs } = await (await fetch(base + '/api/songs')).json();
+  assert.deepEqual(songs.map(row => [row.id, row.title]), [['legacy-song', '我的旧名称']]);
+  assert.deepEqual(Buffer.from(await (await fetch(base + '/api/songs/legacy-song')).arrayBuffer()), bytes);
+} finally {
+  if (old.exitCode === null && old.signalCode === null) await stop(old);
+}
+console.log('旧库迁移、原谱字节、二次启动、内置谱隐藏恢复删除及 v0.3.2 使用旧备份启动通过。');

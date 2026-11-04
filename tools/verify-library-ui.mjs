@@ -103,6 +103,31 @@ try {
   console.log('批量接口：有效曲目与失效 ID 混合时，逐项返回结果。');
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log('组合筛选、390px 标签与移动操作、两个独立浏览器刷新后的标签和隐藏一致性通过。');
+  const legacyUrl = base + '/#/play/builtin/hanon-01';
+  await p.goto(legacyUrl);
+  const layout = p.getByRole('button', { name: '三段同屏', exact: true });
+  await layout.waitFor();
+  await p.evaluate(() => {
+    for (let i = 0; i < 4; i++) document.querySelector('.tip-next')?.click();
+  });
+  await layout.click();
+  await p.locator('.player[data-waterfall=combined]').waitFor();
+  await p.goto(base + '/#/');
+  await p.getByRole('button', { name: /哈农.*1 首/ }).click();
+  await p.getByRole('link', { name: '哈农 第 1 条', exact: true }).click();
+  await p.locator('.player[data-waterfall=combined]').waitFor();
+  const download = p.waitForEvent('download');
+  await p.goto(base + '/#/');
+  await p.getByRole('button', { name: /哈农.*1 首/ }).click();
+  await click('更多 · 哈农 第 1 条');
+  await click('导出');
+  assert.deepEqual(readFileSync(await (await download).path()), readFileSync('web/builtin/hanon-01.musicxml'));
+  await click('永久删除');
+  await click('永久删除', p.getByRole('dialog', { name: '永久删除 1 首曲谱？' }));
+  await p.getByRole('dialog').waitFor({ state: 'hidden' });
+  await p.goto(legacyUrl);
+  await p.getByText('曲谱已删除', { exact: true }).waitFor();
+  console.log('A08: 浏览器新旧内置谱入口共享布局偏好，删除后旧链接显示已删除。内置谱导出字节一致。');
 } finally {
   await browser?.close();
   service.kill();
