@@ -70,7 +70,7 @@ function patchPlayer(before, after) {
   if (player.split(before).length !== 2) throw new Error(`瀑布流适配点不存在或不唯一：${before}`);
   player = player.replace(before, after);
 }
-patchPlayer('let n=ne.find(e=>e.id===o);if(!n)throw Error(`找不到这首曲子`);let r=await fetch(n.url);if(!r.ok)throw Error(`乐谱加载失败，请检查网络`);e=await r.arrayBuffer(),O=n.filename,t=n.format,y.textContent=n.title,He={speed:n.speed}', 'let response=await fetch(`/api/builtin/${encodeURIComponent(o)}`);if(!response.ok)throw Error(response.status===410?`曲谱已删除`:`找不到这首曲子`);let n=await response.json();e=await te(n.id),O=n.filename,t=n.format,y.textContent=n.title,He={speed:ne.find(item=>item.id===o)?.speed??1}');
+patchPlayer('let n=ne.find(e=>e.id===o);if(!n)throw Error(`找不到这首曲子`);let r=await fetch(n.url);if(!r.ok)throw Error(`乐谱加载失败，请检查网络`);e=await r.arrayBuffer(),O=n.filename,t=n.format,y.textContent=n.title,He={speed:n.speed}', 'let bundled=ne.find(item=>item.id===o),response=await fetch(`/api/builtin/${encodeURIComponent(o)}`).catch(()=>null);if(!response){if(!bundled||localStorage.getItem(`pianospace.builtin.deleted:${o}`))throw Error(`无法连接服务器`);let cached=await fetch(bundled.url);if(!cached.ok)throw Error(`离线曲谱不可用`);e=await cached.arrayBuffer(),O=bundled.filename,t=bundled.format,y.textContent=bundled.title}else{if(response.status===410){localStorage.setItem(`pianospace.builtin.deleted:${o}`,`1`);throw Error(`曲谱已删除`)}if(!response.ok)throw Error(`找不到这首曲子`);localStorage.removeItem(`pianospace.builtin.deleted:${o}`);let n=await response.json();e=await te(n.id),O=n.filename,t=n.format,y.textContent=n.title}He={speed:bundled?.speed??1}');
 patchPlayer('let[n,r]=await Promise.all([te(o),ee.list()]);e=n;let i=r.songs.find(e=>e.id===o);O=i?.filename??`song.musicxml`,t=i?.format??``,y.textContent=i?.title??``','let[n,response]=await Promise.all([te(o),fetch(`/api/songs/${encodeURIComponent(o)}/meta`)]);if(!response.ok)throw Error(`无法加载曲目信息`);let i=await response.json();e=n;O=i.filename,t=i.format,y.textContent=i.title;if(i.builtinKey){r=`builtin`;o=i.builtinKey;He={speed:ne.find(item=>item.id===o)?.speed??1}}');
 patchPlayer('waiting:t>n}', 'waiting:t>n,displayPhase:`countIn`,entryBeat:e}');
 patchPlayer('return;await c();let e=this.pos;', 'return;let allowed=this.practiceStartAllowed;await c();if(allowed&&!allowed())return;let e=this.pos;');
@@ -136,6 +136,7 @@ manifest.name = '琴间 PianoSpace';
 manifest.short_name = 'PianoSpace';
 await writeFile('web/manifest.webmanifest', JSON.stringify(manifest, null, 2) + '\n');
 let worker = await readFile('web/upstream/sw.js', 'utf8');
+worker = worker.replace("'/icons/icon-192.png', ...ASSETS", "'/icons/icon-192.png', '/builtin/hanon-01.musicxml', ...ASSETS");
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
@@ -155,7 +156,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
   'web/assets/practice-feedback.js', 'web/assets/practice-controls.js', 'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/library-management.js', 'web/assets/library-management.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
-  'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png'];
+  'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png', 'web/builtin/hanon-01.musicxml'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));
 shellHash.update(worker.replace(/const BUILD = '[^']+';/, ''));

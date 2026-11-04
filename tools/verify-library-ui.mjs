@@ -130,6 +130,13 @@ try {
   });
   await layout.click();
   await p.locator('.player[data-waterfall=combined]').waitFor();
+  await p.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await p.reload();
+  await p.waitForFunction(() => navigator.serviceWorker.controller);
+  await p.context().setOffline(true);
+  await p.reload();
+  await p.locator('.player[data-waterfall=combined]').waitFor();
+  await p.context().setOffline(false);
   await p.goto(base + '/#/');
   await p.getByRole('button', { name: /哈农.*1 首/ }).click();
   await p.getByRole('link', { name: '哈农 第 1 条', exact: true }).click();
@@ -145,6 +152,10 @@ try {
   await p.getByRole('dialog').waitFor({ state: 'hidden' });
   await p.goto(legacyUrl);
   await p.getByText('曲谱已删除', { exact: true }).waitFor();
+  await p.context().setOffline(true);
+  await p.reload();
+  await p.getByText('无法连接服务器', { exact: true }).waitFor();
+  await p.context().setOffline(false);
   console.log('A08: 浏览器新旧内置谱入口共享布局偏好，删除后旧链接显示已删除。内置谱导出字节一致。');
   const post = (route, data) => fetch(base + '/api/' + route, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
