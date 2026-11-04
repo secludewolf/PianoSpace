@@ -60,17 +60,33 @@ try {
   await click('管理标签');
   await p.getByLabel('新标签').fill('练习中');
   await click('添加标签');
+  await click('管理标签');
+  await p.getByLabel('新标签').fill('动漫');
+  await click('添加标签');
   await click('选择');
   await p.getByRole('checkbox', { name: '选择 同名' }).first().check();
   await click('打标签');
   await p.getByRole('dialog').getByRole('checkbox', { name: '练习中' }).check();
+  await p.getByRole('dialog').getByRole('checkbox', { name: '动漫' }).check();
   await click('应用');
   await p.getByText('已处理 1 首曲谱', { exact: true }).waitFor();
+  const untagged = (await (await fetch(base + '/api/songs')).json()).songs
+    .find(song => song.source === 'imported' && !song.tagIds.length);
+  const allTags = (await (await fetch(base + '/api/songs')).json()).tags;
+  await fetch(base + '/api/songs/batch', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ids: [untagged.id], action: 'addTags',
+      tagIds: [allTags.find(tag => tag.name === '动漫').id] }),
+  });
+  await p.reload();
+  await p.getByRole('link', { name: '同名', exact: true }).first().waitFor();
+  await click('选择');
   await click('筛选');
   const filters = p.getByRole('dialog', { name: '筛选曲谱' });
   await filters.getByLabel('来源').selectOption('imported');
   await filters.getByLabel('格式').selectOption('musicxml');
   await filters.getByRole('checkbox', { name: '练习中' }).check();
+  await filters.getByRole('checkbox', { name: '动漫' }).check();
   await click('应用', filters);
   await filters.waitFor({ state: 'hidden' });
   assert.equal(await p.getByRole('link', { name: '同名', exact: true }).count(), 1);
@@ -160,6 +176,32 @@ try {
   assert.deepEqual(payloads.map(data => data.ids.length), [2, 1]);
   assert.deepEqual(payloads[1].ids, [ids[0]]);
   console.log('桌面多选拖动和批量失败仅重试失效曲目通过。' + (lan ? '第二个浏览器通过网卡地址读取共享状态。' : ''));
+  await desktop.goto(base + '/#/help');
+  await desktop.goto(base + '/#/');
+  const namedScore = Buffer.from(original.toString().replace('双手测试曲', 'Gate of Steiner'));
+  await desktop.locator('.managed-library input[type=file]').setInputFiles({
+    name: 'fingerings.musicxml', mimeType: 'application/octet-stream', buffer: namedScore,
+  });
+  await click('更多 · fingerings', desktop);
+  await click('编辑曲目信息', desktop);
+  await desktop.getByLabel('显示名', { exact: true }).fill('命运石之门主题曲');
+  await desktop.getByLabel('别名（用逗号分隔）').fill('石头门');
+  await click('保存', desktop);
+  const namedLink = desktop.getByRole('link', { name: '命运石之门主题曲', exact: true });
+  await namedLink.waitFor();
+  for (const query of ['命运石之门', 'gate OF steiner', '石头门', 'fingerings.musicxml']) {
+    await desktop.getByRole('searchbox').fill(query);
+    await namedLink.waitFor();
+    assert.equal(await desktop.locator('.manage-song').count(), 1);
+  }
+  await click('更多 · 命运石之门主题曲', desktop);
+  const scoreDownload = desktop.waitForEvent('download');
+  await click('导出', desktop);
+  assert.deepEqual(readFileSync(await (await scoreDownload).path()), namedScore);
+  await click('关闭', desktop.getByRole('dialog'));
+  await namedLink.click();
+  await desktop.locator('.song-title').getByText('命运石之门主题曲', { exact: true }).waitFor();
+  console.log('A02: 四种名称检索、播放器显示名和原谱导出字节一致通过。');
 } finally {
   await browser?.close();
   service.kill();
