@@ -8,8 +8,9 @@ import assert from 'node:assert/strict';
 import { unzipSync } from 'fflate';
 
 const dir = mkdtempSync(path.join(tmpdir(), 'pianospace-library-ui-'));
+const lan = process.env.PIANO_VERIFY_LAN;
 const service = spawn(process.execPath, ['server/app.mjs'], {
-  env: { ...process.env, PIANO_DATA_DIR: dir, PIANO_HOST: '127.0.0.1', PIANO_PORT: '0' },
+  env: { ...process.env, PIANO_DATA_DIR: dir, PIANO_HOST: lan ? '0.0.0.0' : '127.0.0.1', PIANO_PORT: '0' },
 });
 let browser;
 try {
@@ -17,7 +18,8 @@ try {
     once(service.stdout, 'data').then(([bytes]) => bytes.toString()),
     once(service, 'exit').then(([code]) => { throw Error('测试服务退出 ' + code); }),
   ]);
-  const base = output.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  const port = output.match(/http:\/\/[\d.]+:(\d+)/)?.[1];
+  const base = port && 'http://127.0.0.1:' + port;
   assert.ok(base && !base.endsWith(':0'), output);
   browser = await chromium.launch({ channel: 'chrome' });
   const p = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -51,7 +53,7 @@ try {
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   console.log('A01: 混合拖入、失败项更换、根目录和无重复通过。A04: 同名 ZIP 及字节一致通过。');
   const other = await browser.newPage();
-  await other.goto(base);
+  await other.goto(lan ? 'http://' + lan + ':' + port : base);
   await other.getByRole('link', { name: '同名', exact: true }).first().waitFor();
   const click = (label, scope = p) => scope.getByRole('button', { name: label, exact: true }).click();
   await click('取消选择');
@@ -128,6 +130,36 @@ try {
   await p.goto(legacyUrl);
   await p.getByText('曲谱已删除', { exact: true }).waitFor();
   console.log('A08: 浏览器新旧内置谱入口共享布局偏好，删除后旧链接显示已删除。内置谱导出字节一致。');
+  const post = (route, data) => fetch(base + '/api/' + route, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+  });
+  const ids = items.map(item => item.id);
+  await post('songs/batch', { ids, action: 'restore' });
+  await post('songs/batch', { ids, action: 'move', folderId: null });
+  const desktop = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await desktop.goto(base);
+  await desktop.getByRole('link', { name: '同名', exact: true }).first().waitFor();
+  await click('选择', desktop);
+  for (const check of await desktop.getByRole('checkbox', { name: '选择 同名' }).all()) await check.check();
+  await desktop.locator('.manage-song').first().dragTo(desktop.locator('.manage-folder'));
+  await desktop.getByRole('button', { name: /哈农.*2 首/ }).click();
+  const children = desktop.locator('.manage-child');
+  assert.equal(await children.count(), 2);
+  for (const check of await children.getByRole('checkbox').all()) await check.check();
+  await fetch(base + '/api/songs/' + ids[0], { method: 'DELETE' });
+  const payloads = [];
+  desktop.on('request', request => {
+    if (request.url().endsWith('/api/songs/batch')) payloads.push(request.postDataJSON());
+  });
+  await click('隐藏', desktop);
+  await desktop.getByRole('dialog', { name: '部分曲目未处理' }).waitFor();
+  await Promise.all([
+    desktop.waitForResponse(response => response.url().endsWith('/api/songs/batch')),
+    click('仅重试失败项', desktop),
+  ]);
+  assert.deepEqual(payloads.map(data => data.ids.length), [2, 1]);
+  assert.deepEqual(payloads[1].ids, [ids[0]]);
+  console.log('桌面多选拖动和批量失败仅重试失效曲目通过。' + (lan ? '第二个浏览器通过网卡地址读取共享状态。' : ''));
 } finally {
   await browser?.close();
   service.kill();
