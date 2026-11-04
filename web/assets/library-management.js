@@ -253,11 +253,57 @@ export function mountLibrary(root, editChord) {
       select(box, '目标文件夹', [['', '根目录'], ...folders.map(f => [f.id, f.name])]),
     node => batch(ids, 'move', { folderId: node.value || null }));
   }
+  function tagPicker(parent, ids) {
+    const current = songs.filter(song => ids.includes(song.id));
+    const initial = new Map(tags.map(tag => {
+      const count = current.filter(song => song.tagIds.includes(tag.id)).length;
+      return [tag.id, count === 0 ? 'none' : count === current.length ? 'all' : 'some'];
+    }));
+    const desired = new Map(initial);
+    const sections = ['候选区', '保留区'].map(title => {
+      const group = element(parent, 'fieldset', '', 'manage-tag-fields');
+      element(group, 'legend', title);
+      return element(group, 'div', '', 'manage-tag-options');
+    });
+    if (ids.length > 1) element(parent, 'p', '标有「部分曲目」的标签会保留原有归属。移出后再加入，会添加到全部所选曲目。', 'song-meta');
+    function renderTags(focusId) {
+      for (const section of sections) section.replaceChildren();
+      for (const tag of tags) {
+        const state = desired.get(tag.id);
+        const candidate = state === 'none';
+        const label = tag.name + (state === 'some' ? ' · 部分曲目' : '');
+        const node = button(sections[candidate ? 0 : 1], label, () => {
+          desired.set(tag.id, candidate ? 'all' : 'none');
+          renderTags(tag.id);
+        }, 'btn manage-tag');
+        node.setAttribute('aria-label', (candidate ? '添加 ' : '移除 ') + label);
+        if (focusId === tag.id) node.focus();
+      }
+      for (const section of sections) {
+        if (!section.children.length) element(section, 'span', '暂无标签', 'song-meta');
+      }
+    }
+    renderTags();
+    return { initial, desired };
+  }
+  async function saveTags(ids, { initial, desired }) {
+    const failures = [];
+    for (const [state, action] of [['all', 'addTags'], ['none', 'removeTags']]) {
+      const tagIds = [...desired.keys()].filter(id => desired.get(id) === state && initial.get(id) !== state);
+      if (!tagIds.length) continue;
+      const { results } = await json('songs/batch', 'POST', { ids, action, tagIds });
+      for (const item of results.filter(item => !item.ok)) {
+        failures.push((songs.find(song => song.id === item.id)?.title || item.id) + ' · ' + item.error);
+      }
+    }
+    if (failures.length) throw new Error(failures.join('；'));
+  }
   function tagAction(ids) {
-    form('编辑标签', '应用', box => ({
-      action: select(box, '操作', [['addTags', '添加标签'], ['removeTags', '移除标签']], 'addTags'),
-      tags: checkTags(box),
-    }), value => batch(ids, value.action.value, { tagIds: checked(value.tags) }));
+    form('编辑标签', '应用', box => tagPicker(box, ids), async value => {
+      await saveTags(ids, value);
+      await refresh();
+      notice.textContent = '已处理 ' + ids.length + ' 首曲谱';
+    });
   }
   function edit(song) {
     form('编辑曲目信息', '保存', box => {
@@ -266,30 +312,21 @@ export function mountLibrary(root, editChord) {
       const aliases = field(box, '别名（用逗号分隔）', song.aliases.join('，'));
       const group = element(box, 'fieldset', '', 'manage-tag-fields');
       element(group, 'legend', '标签');
-      const tagChecks = checkTags(group, song.tagIds);
+      const picker = tagPicker(group, [song.id]);
       const newTag = field(group, '添加标签');
       field(box, '原始文件名', song.filename).readOnly = true;
-      return { name, aliases, tags: tagChecks, newTag };
+      return { name, aliases, picker, newTag };
     }, async value => {
-      const desired = checked(value.tags);
       const tagName = value.newTag.value.trim();
       if (tagName) {
         const existing = tags.find(tag => tag.name === tagName);
         const tag = existing || await json('tags', 'POST', { name: tagName });
-        if (!desired.includes(tag.id)) desired.push(tag.id);
+        value.picker.desired.set(tag.id, 'all');
         if (!existing) tags.push(tag);
       }
       await json(songPath(song.id), 'PATCH', { displayName: value.name.value,
         aliases: value.aliases.value.split(/[,，]/).map(s => s.trim()).filter(Boolean) });
-      for (const [action, tagIds] of [
-        ['addTags', desired.filter(id => !song.tagIds.includes(id))],
-        ['removeTags', song.tagIds.filter(id => !desired.includes(id))],
-      ]) {
-        if (tagIds.length) {
-          const { results } = await json('songs/batch', 'POST', { ids: [song.id], action, tagIds });
-          if (!results[0].ok) throw new Error(results[0].error);
-        }
-      }
+      await saveTags([song.id], value.picker);
       await refresh();
     });
   }

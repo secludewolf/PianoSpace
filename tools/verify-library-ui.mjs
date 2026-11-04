@@ -74,10 +74,26 @@ try {
   await click('选择');
   await p.getByRole('checkbox', { name: '选择 同名' }).first().check();
   await click('打标签');
-  await p.getByRole('dialog').getByRole('checkbox', { name: '练习中' }).check();
-  await p.getByRole('dialog').getByRole('checkbox', { name: '动漫' }).check();
+  const tagEditor = p.getByRole('dialog', { name: '编辑标签' });
+  await click('添加 练习中', tagEditor);
+  await click('添加 动漫', tagEditor);
   await click('应用');
   await p.getByText('已处理 1 首曲谱', { exact: true }).waitFor();
+  await p.getByRole('checkbox', { name: '选择 同名' }).last().check();
+  await click('打标签');
+  await click('移除 动漫 · 部分曲目', tagEditor);
+  await click('应用', tagEditor);
+  await tagEditor.waitFor({ state: 'hidden' });
+  const tagState = await (await fetch(base + '/api/songs')).json();
+  const animeTag = tagState.tags.find(tag => tag.name === '动漫').id;
+  const practiceTag = tagState.tags.find(tag => tag.name === '练习中').id;
+  assert.equal(tagState.songs.filter(song => song.tagIds.includes(animeTag)).length, 0);
+  assert.equal(tagState.songs.filter(song => song.tagIds.includes(practiceTag)).length, 1);
+  await p.getByRole('checkbox', { name: '选择 同名' }).last().uncheck();
+  await click('打标签');
+  await click('添加 动漫', tagEditor);
+  await click('应用', tagEditor);
+  await tagEditor.waitFor({ state: 'hidden' });
   const untagged = (await (await fetch(base + '/api/songs')).json()).songs
     .find(song => song.source === 'imported' && !song.tagIds.length);
   const allTags = (await (await fetch(base + '/api/songs')).json()).tags;
