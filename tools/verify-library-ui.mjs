@@ -243,6 +243,19 @@ try {
     assert.deepEqual(Buffer.from(bytes), original);
   }
   console.log('A04: ZIP 解包后的两首曲谱可从文件选择入口重新导入。');
+  await click('新建和弦谱', desktop);
+  await desktop.getByLabel('曲名', { exact: true }).fill('和弦谱验收');
+  await desktop.locator('.chordpro-src').fill('{title: 原标题}\n[C]第一行');
+  await click('保存', desktop);
+  await click('更多 · 和弦谱验收', desktop);
+  await click('编辑和弦谱', desktop);
+  await desktop.locator('.chordpro-src').fill('{title: 新原曲名}\n[G]第二行');
+  await click('保存', desktop);
+  await desktop.locator('.chordpro-dlg').waitFor({ state: 'hidden' });
+  const chord = (await (await fetch(base + '/api/songs')).json()).songs.find(row => row.title === '和弦谱验收');
+  assert.equal(chord.originalTitle, '新原曲名');
+  assert.match(await (await fetch(base + '/api/songs/' + chord.id)).text(), /\[G\]第二行/);
+  console.log('新建及编辑和弦谱通过，替换文件后原曲名同步更新。');
 } finally {
   await browser?.close();
   service.kill();

@@ -33,7 +33,7 @@ replace('`在曲库页点击「上传」，选择 MusicXML（.musicxml .xml .mxl
 replace('w=()=>{g.textContent=``,n?(g.href=`#/account`,g.innerHTML=J.user,X(`span`,``,g,n.nickname||n.email.split(`@`)[0])):(g.href=`#/login`,X(`span`,``,g,`登录`))}',
   'w=()=>{g.remove()}');
 replace('a&&A(f,Vf,Hf,null,[]);','');
-replace('else Ep=bp(Tp)', 'else Ep=mountLibrary(Tp,async(song,refresh)=>{let source=song?await fetch(`/api/songs/${encodeURIComponent(song.id)}`):null;if(source&&!source.ok)throw Error(`无法读取曲谱`);Wf(song?{title:song.title,text:await source.text()}:null,async({title,text})=>{let data=new TextEncoder().encode(text).buffer;if(song){await Kf.replace(song.id,data);await Kf.rename(song.id,title)}else await Kf.add({title,filename:Date.now()+`.cho`,format:`chordpro`,data});await refresh()})})');
+replace('else Ep=bp(Tp)', 'else Ep=mountLibrary(Tp,async(song,refresh)=>{let source=song?await fetch(`/api/songs/${encodeURIComponent(song.id)}`):null;if(source&&!source.ok)throw Error(`无法读取曲谱`);Wf(song?{title:song.title,text:await source.text()}:null,async({title,text})=>{let data=new TextEncoder().encode(text).buffer;if(song){await Kf.replaceFile(song.id,data);await Kf.rename(song.id,title)}else await Kf.add({title,filename:Date.now()+`.cho`,format:`chordpro`,data});await refresh()})})');
 source = 'import{mountLibrary}from"./library-management.js";' + source;
 replace('if(n.source===`cloud`){let e=Y(`button`,`icon-btn row-btn ${t.shareToken?`sharing`:``}`,o,J.share);e.setAttribute(`aria-label`,`分享`),e.addEventListener(`click`,e=>{e.preventDefault(),dp(t,()=>void j())})}', '');
 replace('v.hidden=!0,n){if(a.songs.length&&!c){', 'v.hidden=!0,!0){if(!1&&a.songs.length&&!c){');

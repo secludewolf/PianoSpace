@@ -463,12 +463,15 @@ async function api(req, res, url) {
     if (req.headers['content-type'] !== 'application/octet-stream') throw fail(415, '需要二进制曲谱');
     const bytes = await content(req, MAX_FILE);
     const row = song(route[1]);
-    validateBytes(bytes, row.format);
+    const originalTitle = validateBytes(bytes, row.format);
     const usage = statements.usage.get();
     if (usage.bytes - row.size + bytes.length > LIMIT_BYTES) throw fail(413, '曲库容量已满');
     const key = randomUUID();
     save(bytes, key);
-    try { db.prepare('UPDATE songs SET storage_key = ?, size = ? WHERE id = ?').run(key, bytes.length, row.id); }
+    try {
+      db.prepare('UPDATE songs SET storage_key = ?, size = ?, original_title = ? WHERE id = ?')
+        .run(key, bytes.length, originalTitle, row.id);
+    }
     catch (error) { remove(key); throw error; }
     remove(row.storage_key);
     return json(res, 200, { ok: true });
