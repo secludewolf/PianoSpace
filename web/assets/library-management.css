@@ -88,3 +88,10 @@
   .manage-selection { position: sticky; bottom: 0; z-index: 1; padding: .6rem; background: #f8f7f3; border: 1px solid var(--line); border-radius: 12px; }
   .manage-dialog .field { grid-template-columns: 1fr; }
 }
+.managed-library .manage-title .manage-tag {
+  height: auto;
+  min-height: 0;
+  padding: .12rem .4rem;
+  font-size: .8125rem;
+  line-height: 1.25;
+}
