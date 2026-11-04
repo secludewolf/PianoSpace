@@ -3,6 +3,7 @@ const icons = {
   folder: 'M3 6h6l2 2h10v12H3z',
   music: 'M9 18V6l12-3v12M9 18a3 2 0 1 1-6 0 3 2 0 1 1 6 0Zm12-3a3 2 0 1 1-6 0 3 2 0 1 1 6 0Z',
   search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
+  chevron: 'M9 5l7 7-7 7',
 };
 function icon(parent, name, css) {
   const holder = element(parent, 'span', '', css);
@@ -54,6 +55,33 @@ export function mountLibrary(root, editChord) {
     node.type = 'button';
     node.onclick = () => Promise.resolve().then(fn).catch(error => showError(error.message));
     return node;
+  }
+  function dropdown(parent, label, build) {
+    const trigger = element(parent, 'button', '⋯', 'btn manage-more');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', label);
+    const menu = element(parent, 'div', '', 'manage-dropdown');
+    menu.id = 'library-menu-' + list.children.length;
+    menu.setAttribute('popover', 'auto');
+    trigger.setAttribute('popovertarget', menu.id);
+    build(menu);
+    menu.addEventListener('toggle', event => {
+      if (event.newState !== 'open') return;
+      const anchor = trigger.getBoundingClientRect();
+      const below = window.innerHeight - anchor.bottom - 12;
+      const above = anchor.top - 12;
+      const flip = menu.scrollHeight > below && above > below;
+      menu.style.maxHeight = Math.max(0, flip ? above : below) + 'px';
+      const bounds = menu.getBoundingClientRect();
+      menu.style.left = Math.max(8, anchor.right - bounds.width) + 'px';
+      menu.style.top = (flip ? anchor.top - bounds.height - 4 : anchor.bottom + 4) + 'px';
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('button')) {
+        menu.hidePopover();
+        trigger.focus({ preventScroll: true });
+      }
+    });
   }
   link(tools, '符号表', '#/symbols', 'btn');
   button(tools, '新建和弦谱', () => editChord(null, refresh));
@@ -323,15 +351,11 @@ export function mountLibrary(root, editChord) {
       button(titleLine, tag.name, () => { filters.tags = [...new Set([...(filters.tags || []), tag.id])]; reset(); }, 'btn manage-tag');
     }
     if (!choosing) {
-      const more = button(item, '⋯', () => {
-        const { box, open } = popup(song.title);
+      dropdown(item, '更多 · ' + song.title, box => {
         button(box, '编辑曲目信息', () => edit(song));
-        if (song.format === 'chordpro') button(box, '编辑和弦谱', () => { box.close(); editChord(song, refresh); });
+        if (song.format === 'chordpro') button(box, '编辑和弦谱', () => editChord(song, refresh));
         actions(box, [song.id]);
-        button(box, '关闭', () => box.close());
-        open();
-      }, 'btn manage-more');
-      more.setAttribute('aria-label', '更多 · ' + song.title);
+      });
     }
     item.draggable = true;
     item.ondragstart = event => {
@@ -352,23 +376,20 @@ export function mountLibrary(root, editChord) {
       if (open) expanded.delete(folder.id); else expanded.add(folder.id);
       render();
     }, 'manage-folder-toggle');
-    element(arrow, 'span', open ? '⌄' : '›', 'manage-chevron').setAttribute('aria-hidden', 'true');
+    icon(arrow, 'chevron', 'manage-chevron');
     icon(arrow, 'folder', 'manage-folder-icon');
     const info = element(arrow, 'span', '', 'manage-folder-info');
     element(info, 'strong', folder.name);
     element(info, 'span', contents.length + ' 首' +
       (contents.length && contents.every(song => song.source === 'builtin') ? ' · 自带' : ''), 'song-meta');
     arrow.setAttribute('aria-expanded', String(open));
-    button(line, '⋯', () => {
-      const { box, open } = popup(folder.name);
+    dropdown(line, '文件夹操作', box => {
       button(box, '重命名', () => form('重命名文件夹', '保存', body => field(body, '文件夹名称', folder.name),
         async node => { await json('folders/' + folder.id, 'PATCH', { name: node.value }); await refresh(); }));
       button(box, '移除文件夹', () => form('移除文件夹「' + folder.name + '」？', '移除',
         body => element(body, 'p', '曲谱将移至根目录。'),
         async () => { await json('folders/' + folder.id, 'DELETE'); await refresh(); }));
-      button(box, '关闭', () => box.close());
-      open();
-    }, 'btn manage-more').setAttribute('aria-label', '文件夹操作');
+    });
     line.ondragover = event => {
       if (!dragging.length) return;
       event.preventDefault();

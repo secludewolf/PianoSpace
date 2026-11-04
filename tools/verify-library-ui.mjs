@@ -168,8 +168,15 @@ try {
   await p.goto(base + '/#/');
   await p.getByRole('button', { name: /哈农.*1 首/ }).click();
   await click('更多 · 哈农 第 1 条');
+  const menu = p.locator('.manage-dropdown:popover-open');
+  await menu.getByRole('button', { name: '导出' }).waitFor();
+  assert.equal(await p.getByRole('dialog').count(), 0);
+  await p.keyboard.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  await click('更多 · 哈农 第 1 条');
   await click('导出');
   assert.deepEqual(readFileSync(await (await download).path()), readFileSync('web/builtin/hanon-01.musicxml'));
+  await click('更多 · 哈农 第 1 条');
   await click('永久删除');
   await click('永久删除', p.getByRole('dialog', { name: '永久删除 1 首曲谱？' }));
   await p.getByRole('dialog').waitFor({ state: 'hidden' });
@@ -246,7 +253,7 @@ try {
   const scoreDownload = desktop.waitForEvent('download');
   await click('导出', desktop);
   assert.deepEqual(readFileSync(await (await scoreDownload).path()), namedScore);
-  await click('关闭', desktop.getByRole('dialog'));
+  assert.equal(await desktop.locator('.manage-dropdown:popover-open').count(), 0);
   await namedLink.click();
   await desktop.locator('.song-title').getByText('命运石之门主题曲', { exact: true }).waitFor();
   console.log('A02: 四种名称检索、播放器显示名和原谱导出字节一致通过。');
