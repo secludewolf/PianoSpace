@@ -4,13 +4,13 @@
 
 以 [此瞬练琴](https://piano.cishoon.top/#/) 为参考，先实现可在本地部署的功能复刻，再进行独立调整与迭代。
 
-当前版本为 v0.4.0，新增曲库搜索筛选、标签、批量管理、拖入上传和原谱导出。共享曲库由本地 Node.js＋SQLite 服务保存。版本内容与升级步骤见[发布说明](docs/versions/v0.4.0/release.md)。
+当前版本为 v0.4.1，修复三段同屏复杂谱面上下裁切和页面溢出。共享曲库由本地 Node.js＋SQLite 服务保存。版本内容与升级步骤见[发布说明](docs/versions/v0.4.1/release.md)。
 
 首版范围：Windows 本机＋局域网，个人共享曲库和完整播放器；账号与分享未纳入本版。
 
 ## Docker 镜像
 
-镜像仓库在 [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)。Compose 默认使用 `secludewolf/pianospace:latest`，需要锁定版本时在 `.env` 设置 `PIANOSPACE_TAG=0.4.0`。启动或升级：
+镜像仓库在 [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace)。Compose 默认使用 `secludewolf/pianospace:latest`，需要锁定版本时在 `.env` 设置 `PIANOSPACE_TAG=0.4.1`。启动或升级：
 
 ```powershell
 docker compose -f compose.release.yaml pull
@@ -65,6 +65,7 @@ npm.cmd run docs:check
 - [MIDI 跟弹前置验证与模拟工具](docs/design/midi-preparation.md)
 - [v0.3.2 发布说明与升级](docs/versions/v0.3.2/release.md)
 - [v0.4.0 发布说明与升级](docs/versions/v0.4.0/release.md)
+- [v0.4.1 发布说明与升级](docs/versions/v0.4.1/release.md)
 - [瀑布流功能与 UI 设计](docs/design/waterfall-view.md)
 - [瀑布流使用说明](docs/design/waterfall-usage.md)
 - [瀑布流开发计划、技术与验收准备](docs/design/waterfall-development.md)
