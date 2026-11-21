@@ -1,5 +1,7 @@
 # 参考站分析
 
+> 公开资源的历史调查记录，未重新抓取参考站。接手构建使用仓库固定基线，见[架构](architecture.md)，来源与许可见[第三方台账](third-party.md)。
+
 核验日期：2026-10-24（Asia/Shanghai）。参考地址：https://piano.cishoon.top/#/ 。
 
 ## 证据与限制

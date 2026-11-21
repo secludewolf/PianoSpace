@@ -17,7 +17,7 @@ docker compose -f compose.release.yaml pull
 docker compose -f compose.release.yaml up -d
 ```
 
-本机访问 `http://127.0.0.1:4173/`。容器监听所有容器网卡，端口映射同时在主机网卡开放；仅在受信任局域网使用，并由 Windows 防火墙限制访问。曲库保存在 Docker 卷 `pianospace-data`，不会随容器重建丢失；它与原生启动的 `data/` 是两份独立曲库。停止服务运行 `docker compose -f compose.release.yaml down`。镜像内容和发布、更新方式见[部署文档](docs/versions/v0.1.0/deployment.md)。
+本机访问 `http://127.0.0.1:4173/`。容器监听所有容器网卡，端口映射同时在主机网卡开放；仅在受信任局域网使用，并由 Windows 防火墙限制访问。曲库保存在具名卷，逻辑名为 `pianospace-data`，实际名称通常带 Compose 项目前缀；它与原生启动的 `data/` 是两份独立曲库。升级沿用原部署目录及项目身份，先备份再拉取重建。备份、恢复与发布见[维护指南](docs/operations.md)。
 
 ## 启动
 
@@ -45,21 +45,31 @@ npm.cmd start
 
 ```powershell
 npm.cmd run doctor
-npm.cmd run reference:snapshot
+npm.cmd run frontend:build
+npm.cmd test
+npm.cmd run assets:check
 npm.cmd run docs:check
 ```
 
-准备工具本身使用 Node.js 内置模块。快照命令读取公开静态资源并保存到被 Git 忽略的 `.reference/`；不调用业务 API，不执行下载的代码。
+本地开发无需重新抓取参考站。`reference:snapshot` 仅在资源调查时运行，把公开资源保存到被 Git 忽略的 `.reference/`。
 
 项目验证：`npm.cmd test`、`npm.cmd run assets:check`、`npm.cmd run frontend:build`。从参考站重新抓取资源的 `scripts/sync-reference.mjs` 仅在明确需要升级基线时运行，随后重建前端、复核差异和许可。
 
 ## 文档入口
 
+开发人员从[接手指南](docs/handoff.md)开始，按[文档目录](docs/README.md)查阅现行规则和历史证据。当前事实、复跑结果、待办与权限边界集中在[项目状态](docs/project-status.md)。
+
+- [本地开发操作](docs/development.md)
+- [架构、源码所有权与数据流](docs/architecture.md)
+- [测试与故障定位](docs/testing.md)
+- [维护、备份恢复与发布](docs/operations.md)
+
 - [曲谱管理开发设计与验收](docs/design/library-management-development.md) · [API 契约](docs/design/library-management-api.md) · [UI 图册](docs/design/library-management-ui.md)
 
 曲库管理页支持树形文件夹、列表上方搜索与排序、快捷标签和「已隐藏」视图。从曲目右侧菜单打开编辑弹窗，可修改显示名、别名与标签。将曲谱拖到曲库页面任意位置即可上传到根目录，失败项可在站内弹窗中重试。
+
 - [MIDI 跟弹使用与自动回归](docs/design/midi-practice-usage.md)
-- [MIDI 跟弹交付审计与实琴待验项](docs/design/midi-practice-delivery.md)
+- [MIDI 跟弹交付审计与实琴证据边界](docs/design/midi-practice-delivery.md)
 - [MIDI 跟弹功能与 UI 设计](docs/design/midi-practice-design.md)
 - [MIDI 跟弹开发计划与验收入口](docs/design/midi-practice-development.md)
 - [MIDI 跟弹前置验证与模拟工具](docs/design/midi-preparation.md)

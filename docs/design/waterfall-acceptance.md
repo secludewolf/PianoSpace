@@ -1,5 +1,7 @@
 # 瀑布流测试与验收准备
 
+> 资料定位（2026-11-21）。本文保留对应设计／实施／验收阶段的规则和证据。文中的待办与未发布表述按当时阶段理解，当前功能和复跑结果见[项目状态](../project-status.md)，开发入口见[接手指南](../handoff.md)。
+
 状态更新：2026-10-29，代表场景开发验收完成。下表为用例定义，实际结果与限制见后面的执行结果及[验证记录](waterfall-verification.md)。依据：[产品设计](waterfall-view.md)、[技术约定](waterfall-technical.md)、[工作包](waterfall-development.md)。
 
 ## 用例矩阵

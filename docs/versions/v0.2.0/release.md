@@ -1,5 +1,7 @@
 # PianoSpace v0.2.0
 
+> 版本发行快照。此处保留该版本的内容和历史发布证据。后续版本、当前权限与验证状态见[项目状态](../../project-status.md)，现行升级流程见[维护指南](../../operations.md)。
+
 日期：2026-10-30。状态：已发布。用户已验收通过并允许发布；功能提交 `1abcb23`，应用标签 `v0.2.0` 对应提交 `34473b5`，本次发布不改音乐调度与数据库结构。
 
 [GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.2.0) · [Docker Hub](https://hub.docker.com/r/secludewolf/pianospace/tags) · [发布验证工作流](https://github.com/secludewolf/PianoSpace/actions/runs/40914820858) · [结构化证据](publish-evidence.json)

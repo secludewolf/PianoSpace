@@ -1,5 +1,7 @@
 # MIDI 跟弹设计评审与未来验收场景
 
+> 资料定位（2026-11-21）。本文保留对应设计／实施／验收阶段的规则和证据。文中的待办与未发布表述按当时阶段理解，当前功能和复跑结果见[项目状态](../project-status.md)，开发入口见[接手指南](../handoff.md)。
+
 状态：设计场景，均未作为跟弹功能运行验收通过。对应 [功能规则](midi-practice-design.md) 与 [静态 UI 图册](assets/midi-practice/index.html)。已有数据来源为 `tools/midi/cases.json`，不修改已有验证基线。
 
 开发阶段按 [正式验收矩阵](midi-practice-acceptance.md) 的 A01–A19／H01 登记结果；本表保留设计走查及样例来源，不重复维护执行状态。

@@ -1,5 +1,7 @@
 # PianoSpace 曲谱管理功能需求
 
+> 现行产品基线，已随 v0.4.0 实现。运行结果见[曲库验收](library-management-verification.md)，当前复跑状态见[项目状态](../project-status.md)。
+
 状态：需求已确认，待开发。适用于本机和局域网共享曲库。
 
 ## 目标与现状

@@ -1,6 +1,6 @@
 # 瀑布流技术方案与内部接口
 
-状态：开发目标约定，未实现。配套：[开发计划](waterfall-development.md)、[验收矩阵](waterfall-acceptance.md)。
+本文保留 2026-10-28 开发前的调查与拟定接口，所述待实现／待验证属于当时状态。功能已自 v0.2.0 交付，现行模块与缩放边界见[架构](../architecture.md)，实际结果见[验证记录](waterfall-verification.md)。配套[计划](waterfall-development.md)和[验收矩阵](waterfall-acceptance.md)用于需求追溯。
 
 ## 当前代码证据
 

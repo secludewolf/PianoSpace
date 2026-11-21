@@ -1,5 +1,7 @@
 # 技术设计准备
 
+> 历史版本资料。本文的范围、计划、测试数字与部署地址对应当时版本；当前开发请先读[接手指南](../../handoff.md)，现行数据与接口见[架构](../../architecture.md)和[曲库 API](../../design/library-management-api.md)。
+
 ## 当前事实
 
 项目已有 Node.js 24 本地 HTTP＋SQLite 服务，公开前端资源与个人模式适配脚本在 `web/`、`scripts/build-frontend.mjs`。原站服务端未知，本地服务独立实现。运行数据在 `data/`，不进入 Git。

@@ -1,5 +1,7 @@
 # v0.1.0 验收记录
 
+> 历史版本资料。本文的范围、计划、测试数字与部署地址对应当时版本；当前开发请先读[接手指南](../../handoff.md)，现行数据与接口见[架构](../../architecture.md)和[曲库 API](../../design/library-management-api.md)。
+
 日期：2026-10-24—27（Asia/Shanghai）。本地 Windows、Node.js v24.18.0、Edge。服务和测试数据分别放在 `data/`、`.local/`，未提交。下述“通过”限于明确描述的步骤，不代表整个 A 项已全覆盖。
 
 | 验收项 | 当前证据 | 结果 |

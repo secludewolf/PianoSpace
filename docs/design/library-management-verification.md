@@ -1,5 +1,7 @@
 # 曲谱管理开发验收
 
+> 历史交付验收记录。2026-11-21 重跑结果见[项目状态](../project-status.md)，工具前置条件和运行方式见[验证指南](../testing.md)。
+
 [开发计划与验收定义](library-management-development.md)
 
 | 项目 | 运行证据 |
