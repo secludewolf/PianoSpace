@@ -42,7 +42,7 @@
 
 仓库内保留的 v0.4.1 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)和[发布任务 41853849118](https://github.com/secludewolf/PianoSpace/actions/runs/41853849118)。当时两个镜像标签 0.4.1／latest 摘要均为 `sha256:0221f313c1aeabb7e22c71db909e4feaf796ca34abda926fe3332a247be8f7c7`。
 
-2026-11-21 当前 gh release 请求返回 401，Actions 请求返回 404，本次未能在线确认 Release／运行记录状态。该结果是权限核验受限，不能据此判定远端对象不存在。Docker Engine 未运行，本次未重拉容器。维护者后续用自己的 GitHub 身份、Actions 与 Docker Hub 推送授权按[发布流程](operations.md)核验，不依赖本机旧会话。
+2026-11-21 受限环境中的 gh release 请求返回 401、Actions 请求返回 404。切换到普通 Windows 环境后，只读复核确认 v0.4.1 Release 为非草稿、41853849118 发布任务 completed／success。Git 远端 main 与本地提交一致。两种环境的凭据访问能力不同，排障时不要把受限环境返回的 404 当成远端对象不存在。Docker Engine 未运行，本次未重拉容器。接手者使用自己的 GitHub 身份及发布权限按[发布流程](operations.md)执行。
 
 ## 后续工作入口
 
@@ -51,7 +51,7 @@
 | 复杂谱面适配回归可复现 | 将有上下和弦文字、加线、指法的自制谱及三尺寸几何、点击定位验证固化到浏览器工具；原 Gate of Steiner 用户谱不随仓库分发 | 后续验证改进 |
 | 新硬件接入 | 新琴或驱动更换时记录型号／浏览器版本，重做识别、和弦、重复、踏板、断线及输入声音 | 条件触发的人工补验 |
 | 第二台实体设备曲库管理 | 两台真实设备刷新核对标签、移动、隐藏；已有双地址测试只覆盖同机上下文 | 补充验收 |
-| 发布权限 | 确认维护者 GitHub 账号和仓库 Secret 的管理权限，实际查询 Release／workflow 并按需验证镜像 | 下一次发布前 |
+| 发布权限 | 本次已只读确认现有 Release／workflow，下一次发布前仍需核对接手者的 Actions 触发与仓库 Secret 管理权限 | 下一次发布前 |
 | 资源授权 | 向原作者核实未确认资源许可，或明确替换资源后重新验收 | 已知待核实项 |
 | XML 依赖低危公告 | npm audit 检出 fast-xml-parser 5.11.2 的 GHSA-474x-hrwr-fgx4。公告要求启用非默认 stopNodes，当前 server/app.mjs 两处 XMLParser 配置未启用该选项。公告修复版为 5.12.0，npm 建议升级候选为 5.12.1，升级后仍需验证 MusicXML／MXL 标题与上传校验 | 依赖维护待办 |
 | 曲库增强 | 重复导入提醒、最近打开、带标签别名目录的完整备份恢复 UI | 需求候选，未安排开发 |
