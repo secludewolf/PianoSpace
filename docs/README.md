@@ -16,6 +16,8 @@
 
 ## 规划中的功能
 
+- [教学平台与课程分离方案](proposals/teaching-learning/platform-course-workflow.md)：测试课程先行、作者工具包及内容迭代的提案。
+
 - [章节学习设计资料包](proposals/teaching-learning/README.md)：软件设计、教材与练习衔接、课程文件方案、8 张 UI 概念图及待确认事项。
 - [教学能力想法与决策记录](proposals/teaching-learning/ideas-and-decisions.md)：集中打磨 idea，未进入开发。
 - [软件功能与工作包](proposals/teaching-learning/engineering-work-packages.md)：软件模块和 W0—W5 候选拆分。

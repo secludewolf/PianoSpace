@@ -12,6 +12,7 @@
 
 | 文档 | 讨论内容 |
 | --- | --- |
+| [平台与课程分离的迭代方案](platform-course-workflow.md) | 本轮重点：平台与测试课程先行，作者工具包交付后再制作正式课程 |
 | [软件功能设计](software-design.md) | 产品目标、学习循环、进度与能力、判定边界 |
 | [UI 设计与图册](ui-design.md) | 学习首页、课程详情、练习、结果与教材衔接，8 张 PNG |
 | [课程文件结构与 MusicXML 边界](course-format-design.md) | Markdown、MusicXML、JSON、ZIP 的分工与候选目录 |
@@ -26,6 +27,7 @@
 ```text
 teaching-learning/
   README.md
+  platform-course-workflow.md
   software-design.md
   ui-design.md
   course-format-design.md
@@ -45,7 +47,7 @@ teaching-learning/
 - 本目录由原 docs/design/chapter-learning 集中整理而来，已有文档、8 张图与原大纲均保留。
 - UI 为 imagegen 内置工具生成的视觉示意，06/07 使用修订版。不能作为精确乐谱、键盘几何或程序验收依据。
 - 原大纲来自 C:/Users/18638/Documents/Codex/2026-11-25/new-chat/outputs/钢琴学练一体课程流程大纲.md，source 中保留副本。
-- 当前方案倾向以 U00—U03 作为小范围首版，采用 Markdown + MusicXML + JSON/ZIP；这些仍是待评审建议。
+- 本轮方向改为平台功能与测试课程先行，正式 U00—U03 不再作为平台首版交付前置；可作为后续课程试点候选。文件格式与精确范围仍待评审。
 
 ## 后续如何更新
 
