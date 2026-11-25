@@ -16,8 +16,10 @@
 
 ## 规划中的功能
 
-- [章节学习设计资料包](design/chapter-learning/README.md)：软件设计、教材与练习衔接、课程文件方案、8 张 UI 概念图及待确认事项。
-- [章节学习开发路线](design/chapter-learning/development-roadmap.md)：2026-11-26 分阶段建议与验收条件，尚未开发、未冻结需求。
+- [章节学习设计资料包](proposals/teaching-learning/README.md)：软件设计、教材与练习衔接、课程文件方案、8 张 UI 概念图及待确认事项。
+- [教学能力想法与决策记录](proposals/teaching-learning/ideas-and-decisions.md)：集中打磨 idea，未进入开发。
+- [软件功能与工作包](proposals/teaching-learning/engineering-work-packages.md)：软件模块和 W0—W5 候选拆分。
+- [章节学习开发路线](proposals/teaching-learning/development-roadmap.md)：2026-11-26 分阶段建议与验收条件，尚未开发、未冻结需求。
 
 ## 功能资料
 
