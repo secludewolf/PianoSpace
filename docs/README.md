@@ -14,6 +14,11 @@
 | [维护与发布](operations.md) | Node／Docker、备份恢复、升级回退、发行步骤 |
 | [协作规则](../AGENTS.md) | 最小修改、证据、阶段交付和安全边界 |
 
+## 规划中的功能
+
+- [章节学习设计资料包](design/chapter-learning/README.md)：软件设计、教材与练习衔接、课程文件方案、8 张 UI 概念图及待确认事项。
+- [章节学习开发路线](design/chapter-learning/development-roadmap.md)：2026-11-26 分阶段建议与验收条件，尚未开发、未冻结需求。
+
 ## 功能资料
 
 | 文档 | 定位与读取方式 |
