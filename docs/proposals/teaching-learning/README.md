@@ -1,6 +1,6 @@
 # 琴间新增教学能力提案
 
-更新：2026-11-26｜状态：**构思与讨论中，未冻结需求，未进入开发阶段。**
+更新：2026-11-28｜状态：**构思与讨论中，未冻结需求，未进入开发阶段。**
 
 ## 本目录的用途
 
@@ -13,6 +13,7 @@
 | 文档 | 讨论内容 |
 | --- | --- |
 | [平台与课程分离的迭代方案](platform-course-workflow.md) | 本轮重点：平台与测试课程先行，作者工具包交付后再制作正式课程 |
+| [功能设计稿 v0.2](functional-specification.md) | 四项已确认规则、学习与制课流程、状态及验收场景 |
 | [软件功能设计](software-design.md) | 产品目标、学习循环、进度与能力、判定边界 |
 | [UI 设计与图册](ui-design.md) | 学习首页、课程详情、练习、结果与教材衔接，8 张 PNG |
 | [课程文件结构与 MusicXML 边界](course-format-design.md) | Markdown、MusicXML、JSON、ZIP 的分工与候选目录 |
@@ -28,6 +29,7 @@
 teaching-learning/
   README.md
   platform-course-workflow.md
+  functional-specification.md
   software-design.md
   ui-design.md
   course-format-design.md
