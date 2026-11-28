@@ -15,6 +15,9 @@ const destination = path.join(root, stamp);
 mkdirSync(destination, { recursive: false });
 cpSync(path.join(source, 'piano.sqlite'), path.join(destination, 'piano.sqlite'));
 cpSync(path.join(source, 'scores'), path.join(destination, 'scores'), { recursive: true });
+if (existsSync(path.join(source, 'courses'))) {
+  cpSync(path.join(source, 'courses'), path.join(destination, 'courses'), { recursive: true });
+}
 const db = new DatabaseSync(path.join(destination, 'piano.sqlite'), { readOnly: true });
 try {
   const check = db.prepare('PRAGMA quick_check').get()?.quick_check;
@@ -22,6 +25,12 @@ try {
   const missing = db.prepare('SELECT id, storage_key FROM songs').all()
     .filter(row => !existsSync(path.join(destination, 'scores', row.storage_key)));
   if (missing.length) console.warn(`警告：备份中缺失 ${missing.length} 个曲谱文件（首项：${missing[0].id}）`);
+  const hasCoursesTable = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='courses'").get();
+  if (hasCoursesTable) {
+    const missingCourses = db.prepare('SELECT id, storage_dir FROM courses').all()
+      .filter(row => !existsSync(path.join(destination, 'courses', row.storage_dir)));
+    if (missingCourses.length) console.warn(`警告：备份中缺失 ${missingCourses.length} 个课程目录（首项：${missingCourses[0].id}）`);
+  }
 } finally {
   db.close();
 }

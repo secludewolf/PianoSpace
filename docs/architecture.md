@@ -21,6 +21,8 @@ flowchart LR
 | 位置 | 编辑方式与职责 |
 |---|---|
 | `server/app.mjs` | 直接编辑，校验、迁移、CRUD、下载与静态文件 |
+| `server/courses.mjs` | 直接编辑，SQLite v2 迁移、课程包存储与 `/api/learn/*` 接口 |
+| `lib/course-package.mjs` | 直接编辑，课程包 ZIP/目录校验、Markdown 块解析与打包核心（服务端与作者 CLI 共用） |
 | `lib/midi-input.js` | 直接编辑，实时 MIDI 唯一解析源码 |
 | `scripts/build-frontend.mjs` | 直接编辑，用唯一匹配断言适配固定上游构建，连接独立功能模块 |
 | `web/upstream/`、`web/upstream-manifest.json` | 固定参考输入与来源校验。升级基线时单独调查，不作为常规改动点 |
@@ -69,7 +71,7 @@ flowchart LR
 | `song_tags` | `song_id`／`tag_id` 联合主键，删除曲目或标签时级联解除关联 |
 | `builtin_registry` | `builtin_key` 和可空 `song_id`。删除曲目后保留登记，用空引用表示已处理且删除 |
 
-`PRAGMA user_version` 当前为 1。启动先创建初始表，若版本为 0，则在事务内补字段、表和旧曲原标题，再提交版本 1。旧文件读取失败只跳过标题提取并打印警告。首次没有 `hanon-01` 登记时，复制包内哈农至曲库，新增目录和曲目。内置原文件仍随软件包存在，播放旧路由必须经登记表解析，避免绕过删除状态。
+`PRAGMA user_version` 当前为 2（v0 → v1 补齐曲库管理表，v1 → v2 新增 `courses`、`learning_state`、`learning_attempts`、`learning_self_checks` 教学表，课程资源存放在独立的 `PIANO_DATA_DIR/courses/`）。启动先创建初始表，若版本为 0，则在事务内补字段、表和旧曲原标题，再提交版本 1，随后升级至版本 2。旧文件读取失败只跳过标题提取并打印警告。首次没有 `hanon-01` 登记时，复制包内哈农至曲库，新增目录和曲目。内置原文件仍随软件包存在，播放旧路由必须经登记表解析，避免绕过删除状态。
 
 API `title` 按显示名、原曲名、去扩展名文件名回退。`displayName` 返回数据库的自定义名，`originalTitle` 从谱内读取。文件替换按现有格式校验并更新原标题，不改原文件名或自定义显示名。
 

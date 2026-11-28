@@ -11,4 +11,7 @@ if (existsSync(destination)) throw new Error('目标目录已存在，拒绝覆�
 mkdirSync(destination);
 cpSync(path.join(source, 'piano.sqlite'), path.join(destination, 'piano.sqlite'));
 cpSync(path.join(source, 'scores'), path.join(destination, 'scores'), { recursive: true });
+if (existsSync(path.join(source, 'courses'))) {
+  cpSync(path.join(source, 'courses'), path.join(destination, 'courses'), { recursive: true });
+}
 console.log(`恢复到：${destination}。设置 PIANO_DATA_DIR 为此目录，再启动服务验证。`);

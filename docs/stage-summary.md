@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-28：教学平台 W1 课程服务端、SQLite v2 迁移与作者工具交付
+
+依据已冻结的 W0 合同完成 W1 开发：新增共享课程包校验与打包核心 `lib/course-package.mjs`、服务端课程存储与 `/api/learn/*` 全部 8 个接口 `server/courses.mjs`（含 SQLite `user_version = 2` 事务迁移、临时目录原子切换、同版本 409、客户端 UUID 幂等提交、`default`/`preview` 空间隔离、课程升级 `needsRepractice` 标记及卸载级联删除）、备份恢复脚本 `courses/` 同步扩展、`Dockerfile` 复制 `lib/`、作者 CLI 工具 `tools/course/validate.mjs` 与 `pack.mjs`，以及最小真实测试课程样例 `test/fixtures/courses/test-basic/`。
+
+验证通过：92 项 Node 测试（新增 4 组 W1 课程包/CLI/服务端/备份恢复测试）、v0.3.2 旧库 `0 → 1 → 2` 跨版本升级与旧备份回退回归、48 项资源校验与 65 份文档检查。前端阅读器与学习页入口（W2）、播放器桥接（W3）尚未实施，本次未发布新镜像。
+
 ## 2026-11-28：存储层与全栈缺陷修复及依赖安全升级
 
 按优先级完成全仓库审计发现的高／中优问题修复：服务端允许删除原谱磁盘文件缺失的幽灵曲目、为删除文件夹／替换原谱的旧文件清理补齐异常保护、启动时清理 `.tmp` 崩溃残留、防御 `null` JSON 与非法 URL 编码 500、区分 16 KiB JSON 与 2 MB 文件超限提示、为 `HEAD` 静态响应补 `Content-Length` 与空体、设置 SQLite `busy_timeout = 5000` 并为 `scripts/backup.mjs` 增加 WAL 伴随文件告警与 `PRAGMA quick_check`／文件引用对账。前端修复编辑曲目新增标签按 `NFKC+lowercase` 查重（避免 409）、批量失败重试关闭旧弹窗、特殊文件名上传标题兜底、编辑和弦谱不误覆盖空 `displayName`、曲库删内置谱同步写离线删除标记、MIDI 断线重连后“开始练习”与空格键一致走 `resume()`、三段同屏缩放下 `reconcileCrossStaffDim` 坐标换算、MIDI `select()` 并发关闭竞态与空缓冲安全句柄。升级 `fast-xml-parser` 至 `5.12.1` 清零 `npm audit` 低危告警，并同步修正 API 与架构文档细节。

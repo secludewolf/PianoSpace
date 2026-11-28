@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 COPY server/ ./server/
+COPY lib/ ./lib/
 COPY web/ ./web/
 COPY docs/resource-use.md docs/third-party.md ./docs/
 COPY docs/licenses/ ./docs/licenses/

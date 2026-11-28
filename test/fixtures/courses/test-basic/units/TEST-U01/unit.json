@@ -1,0 +1,82 @@
+{
+  "unitId": "TEST-U01",
+  "stage": "基础测试",
+  "title": "音高识别与节奏入门",
+  "goals": [
+    "能在正文试听示范",
+    "完成一次等我弹与一次节奏跟弹",
+    "完成一次动作自查"
+  ],
+  "prerequisites": [],
+  "scores": {
+    "S01": {
+      "file": "scores/c4-scale.musicxml",
+      "title": "右手五音练习"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "TEST-L01",
+      "title": "第 1 课：认音与跟拍",
+      "file": "TEST-L01.md",
+      "requiredSteps": ["EX-WAIT-01", "EX-RHYTHM-01", "CHK-POSTURE-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-01": {
+      "score": "S01",
+      "title": "示范：右手上行五音",
+      "speed": 0.8
+    }
+  },
+  "exercises": {
+    "EX-WAIT-01": {
+      "score": "S01",
+      "title": "练习 1：等我弹找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.8,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      },
+      "remediationRef": null
+    },
+    "EX-RHYTHM-01": {
+      "score": "S01",
+      "title": "练习 2：节奏跟弹",
+      "mode": "rhythm",
+      "hand": "R",
+      "difficulty": "relaxed",
+      "speed": 0.8,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": {
+        "requireComplete": true,
+        "minMatched": 5,
+        "minAccurate": 4,
+        "maxMissed": 0
+      },
+      "remediationRef": "EX-WAIT-01"
+    }
+  },
+  "selfChecks": {
+    "CHK-POSTURE-01": {
+      "title": "手型与放松自查",
+      "prompt": "弹奏时手腕是否保持放松，没有耸肩或折指？"
+    }
+  }
+}

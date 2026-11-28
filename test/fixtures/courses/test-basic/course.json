@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "courseId": "test-basic",
+  "contentVersion": "1.0.0",
+  "title": "琴间功能测试课程",
+  "summary": "用于验证阅读、试听、等我弹、节奏跟弹、自查与进度恢复的最小测试课。",
+  "isTestCourse": true,
+  "requiredCapabilities": ["reading", "demo.synth", "practice.wait", "practice.rhythm", "self-check"],
+  "units": ["TEST-U01"]
+}

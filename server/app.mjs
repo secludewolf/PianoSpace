@@ -6,6 +6,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { unzipSync, zipSync } from 'fflate';
 import midiFile from 'midi-file';
+import { initCourses } from './courses.mjs';
 
 const MAX_FILE = 2 * 1024 * 1024;
 const LIMIT_SONGS = 10000;
@@ -66,7 +67,7 @@ const content = async (req, max = 16384) => {
   const chunks = []; let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > max) throw fail(413, max === MAX_FILE ? '文件超过 2MB' : '请求体过大');
+    if (size > max) throw fail(413, max === MAX_FILE ? '文件超过 2MB' : max > 16384 ? `请求体超过 ${Math.round(max / 1048576)}MB` : '请求体过大');
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
@@ -317,9 +318,17 @@ if (!registeredBuiltin.get('hanon-01')) {
   }
 }
 
+const { handleLearnApi } = initCourses({
+  db,
+  dataRoot,
+  validateScoreBytes: validateBytes,
+  helpers: { json, fail, content, body, transaction },
+});
+
 async function api(req, res, url) {
   const route = url.pathname.slice(5).split('/').filter(Boolean);
   const method = req.method;
+  if (route[0] === 'learn') return handleLearnApi(req, res, url, route.slice(1));
   if (route[0] === 'builtin' && route.length === 2 && method === 'GET') {
     const entry = registeredBuiltin.get(route[1]);
     if (!entry) throw fail(404, '找不到内置曲谱');
