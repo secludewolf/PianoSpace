@@ -38,9 +38,9 @@
 
 ## 发布证据与当前权限
 
-仓库内保留的 v0.4.1 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)和[发布任务 41853849118](https://github.com/secludewolf/PianoSpace/actions/runs/41853849118)。当时两个镜像标签 0.4.1／latest 摘要均为 `sha256:0221f313c1aeabb7e22c71db909e4feaf796ca34abda926fe3332a247be8f7c7`。
+仓库内保留的最新 v0.4.2 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.2)和[发布任务 46125299218](https://github.com/secludewolf/PianoSpace/actions/runs/46125299218)（标签基线 `46aeff0`）。两个镜像标签 `0.4.2`／`latest` 摘要均为 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`，均已通过匿名拉取与容器运行验证。2026-11-28 发布完成后已清理此前的 7 条历史 Actions 运行记录，当前 Actions 历史仅保留 `46125299218`。
 
-2026-11-21 受限环境中的 gh release 请求返回 401、Actions 请求返回 404。切换到普通 Windows 环境后，只读复核确认 v0.4.1 Release 为非草稿、41853849118 发布任务 completed／success。Git 远端 main 与本地提交一致。两种环境的凭据访问能力不同，排障时不要把受限环境返回的 404 当成远端对象不存在。Docker Engine 未运行，本次未重拉容器。接手者使用自己的 GitHub 身份及发布权限按[发布流程](operations.md)执行。
+（此前 v0.4.1 发布记录见 [GitHub Release v0.4.1](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)，镜像摘要为 `sha256:0221f313c1aeabb7e22c71db909e4feaf796ca34abda926fe3332a247be8f7c7`；其对应历史 Actions 记录已于本次清理。）
 
 ## 后续工作入口
 
@@ -57,4 +57,4 @@
 
 当前没有据本次测试确认的功能阻塞缺陷。候选功能不作为本轮已授权的开发任务。每次接续先记录目标、源码基线和验证条件，再更新对应设计、实现与结果。
 
-2026-11-28 已将 `fast-xml-parser` 升级至 5.12.1，[GHSA-474x-hrwr-fgx4](https://github.com/advisories/GHSA-474x-hrwr-fgx4) 对应告警已清零；本轮代码修复尚未发布新版本标签或更新 Docker 镜像。
+2026-11-28 已将 `fast-xml-parser` 升级至 5.12.1，[GHSA-474x-hrwr-fgx4](https://github.com/advisories/GHSA-474x-hrwr-fgx4) 对应告警已清零，并已完成 v0.4.2 标签、GitHub Release 与 Docker 镜像（`0.4.2`／`latest`）发布。

@@ -4,7 +4,7 @@
 
 按优先级完成全仓库审计发现的高／中优问题修复：服务端允许删除原谱磁盘文件缺失的幽灵曲目、为删除文件夹／替换原谱的旧文件清理补齐异常保护、启动时清理 `.tmp` 崩溃残留、防御 `null` JSON 与非法 URL 编码 500、区分 16 KiB JSON 与 2 MB 文件超限提示、为 `HEAD` 静态响应补 `Content-Length` 与空体、设置 SQLite `busy_timeout = 5000` 并为 `scripts/backup.mjs` 增加 WAL 伴随文件告警与 `PRAGMA quick_check`／文件引用对账。前端修复编辑曲目新增标签按 `NFKC+lowercase` 查重（避免 409）、批量失败重试关闭旧弹窗、特殊文件名上传标题兜底、编辑和弦谱不误覆盖空 `displayName`、曲库删内置谱同步写离线删除标记、MIDI 断线重连后“开始练习”与空格键一致走 `resume()`、三段同屏缩放下 `reconcileCrossStaffDim` 坐标换算、MIDI `select()` 并发关闭竞态与空缓冲安全句柄。升级 `fast-xml-parser` 至 `5.12.1` 清零 `npm audit` 低危告警，并同步修正 API 与架构文档细节。
 
-重建前端并完成全套隔离验证：88 项 Node 测试、48 项资源校验、62 份文档检查、`npm audit`（0 漏洞）、`verify-library-upgrade`／`cache`／`ui`、Chrome 158／Edge 158 的 `midi:verify` 与 `practice:verify` 全部通过。本次未发布新版本标签或更新 Docker 镜像。
+重建前端并完成全套隔离验证：88 项 Node 测试、48 项资源校验、63 份文档检查、`npm audit`（0 漏洞）、`verify-library-upgrade`／`cache`／`ui`、Chrome 158／Edge 158 的 `midi:verify` 与 `practice:verify` 全部通过。以 `46aeff0` 建立 `v0.4.2` 标签并触发 Actions `46125299218` 完成 `secludewolf/pianospace:0.4.2` 与 `latest`（摘要 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`）构建、推送、匿名拉取与容器检查；创建 GitHub Release `v0.4.2` 并清理此前 7 条历史 Actions 运行记录。
 
 ## 2026-11-21：开发接手文档统一
 
