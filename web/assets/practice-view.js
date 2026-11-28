@@ -2,20 +2,28 @@ import { createPracticeController } from './practice-controller.js';
 import { MidiInput } from './midi-input.js';
 import { bindPracticeControls } from './practice-controls.js';
 import { createScorePracticeFeedback } from './practice-feedback.js';
+import { mountCoursePracticeBridge } from './learn-practice.js';
 import { createPracticeAudioBank, j as audioNow } from './index-CP54DnDJ.js';
 
 const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
 const note=n=>`${names[n%12]}${Math.floor(n/12)-1}`;
-export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,setKeyboardAuto,getRenderer,getShown,onRangeChange}){
+export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,setKeyboardAuto,getRenderer,getShown,onRangeChange,courseSession=null,getLayout=null}){
   const host=document.createElement('section');host.className='practice-bar';host.setAttribute('aria-label','MIDI 跟弹');
   host.innerHTML=`<div class="practice-actions"><label>模式 <select data-mode><option value="demo">示范播放</option><option value="wait">等我弹</option><option value="rhythm">节奏跟弹</option></select></label><button data-device>MIDI · 未连接</button><label>练习 <select data-hand><option value="R">右手</option><option value="L">左手</option><option value="both">双手</option></select></label><label>难度 <select data-difficulty><option value="relaxed">宽松</option><option value="standard">标准</option></select></label><button data-start>开始练习</button><button data-pause>暂停</button><button data-skip>跳过当前组</button><button data-end>结束本轮</button></div><div class="practice-device" hidden><button data-scan>授权并扫描</button><select data-ports aria-label="MIDI 输入设备"></select><button data-connect>连接所选设备</button><button data-close>断开</button><label><input type="checkbox" data-sound>网页钢琴声</label><p>默认由琴自身发声；单手练习请只弹选定的手。</p></div><div class="practice-feedback" role="status">选择练习模式，然后连接 MIDI 键盘。</div><div class="practice-summary" hidden></div>`;
   const sounds=document.createElement('div');sounds.className='practice-sounds';
   sounds.innerHTML='<label><input type="checkbox" data-other-sound checked>另一手伴奏</label><label><input type="checkbox" data-demo-sound>练习手示范声</label><span data-pedal>踏板 ○ 松开</span>';
   host.querySelector('.practice-device').append(sounds);
   root.insertBefore(host,root.querySelector('.score-wrap'));
-  let enabled=false;host.hidden=true;
-  const toggleRow=document.createElement('label');toggleRow.className='row practice-toggle-row';const toggleLabel=document.createElement('span');toggleLabel.textContent='MIDI 跟弹';const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='switch';toggle.dataset.practiceEnabled='';toggleRow.append(toggleLabel,toggle);root.querySelector('.panel .panel-title').after(toggleRow);
+  let enabled=Boolean(courseSession);host.hidden=!enabled;
+  const toggleRow=document.createElement('label');toggleRow.className='row practice-toggle-row';const toggleLabel=document.createElement('span');toggleLabel.textContent='MIDI 跟弹';const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='switch';toggle.dataset.practiceEnabled='';toggle.checked=enabled;toggleRow.append(toggleLabel,toggle);root.querySelector('.panel .panel-title').after(toggleRow);
   const $=selector=>host.querySelector(selector),mode=$('[data-mode]'),hand=$('[data-hand]'),difficulty=$('[data-difficulty]'),feedback=$('.practice-feedback'),summary=$('.practice-summary');
+  if(courseSession){
+    mode.value=courseSession.mode||'wait';
+    hand.value=courseSession.hand||'R';
+    difficulty.value=courseSession.difficulty||'relaxed';
+    $('[data-other-sound]').checked=courseSession.sounds?.otherHand!==false;
+    $('[data-demo-sound]').checked=Boolean(courseSession.sounds?.demo);
+  }
   const secondary=document.createElement('div');secondary.className='practice-secondary';secondary.append(difficulty.closest('label'),$('[data-end]'));
   const more=document.createElement('button');more.dataset.more='';more.className='practice-more';more.textContent='更多';more.setAttribute('aria-expanded','false');$('.practice-actions').append(more,secondary);
   function setPanel(open){$('.practice-device').hidden=!open;host.classList.toggle('more-open',open);more.setAttribute('aria-expanded',String(open));}
@@ -26,7 +34,8 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   const overlay=document.createElement('canvas');overlay.className='practice-key-overlay';keyboardWrap.append(overlay);
   const notation=createScorePracticeFeedback(getRenderer,timeline,getShown);
   const fallMark=document.createElement('span');fallMark.className='practice-fall-mark';root.querySelector('.waterfall-region')?.append(fallMark);
-  let controller=null,loading=null,binding=null,disposed=false,summaryKey='',summaryDismissed=false,lastConfig={mode:'demo',hand:'R',difficulty:'relaxed'};
+  let controller=null,loading=null,binding=null,disposed=false,summaryKey='',summaryDismissed=false,lastConfig={mode:mode.value,hand:hand.value,difficulty:difficulty.value};
+  const courseBridge=courseSession?mountCoursePracticeBridge({root,courseSession,pausePractice:()=>controller?.pause(),onRestart:()=>$('[data-start]').click(),getLayout}):null;
   const dialog=document.createElement('dialog');dialog.className='practice-confirm';dialog.setAttribute('aria-label','确认练习操作');dialog.innerHTML='<h3>确认操作</h3><p></p><div><button data-cancel>取消</button><button data-confirm>确认</button></div>';root.append(dialog);
   let finishConfirmation=null;
   function isBackdrop(event) {
@@ -77,6 +86,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
       summary.append(button);
     }
     const back=document.createElement('button');back.textContent='返回乐谱';back.onclick=()=>{summaryDismissed=true;summary.hidden=true;};summary.append(back);
+    courseBridge?.recordRound(controller);
   }
   action('[data-device]',()=>{controller?.pause();setPanel($('.practice-device').hidden);});
   action('[data-more]',()=>{controller?.pause();setPanel($('.practice-device').hidden);});
@@ -160,5 +170,5 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   }
   binding=bindPracticeControls(transport,()=>controller,{confirmChange,changed:change=>{if(change?.method==='setLoop')onRangeChange();summaryDismissed=false;showSummary();},failed:showError,isPractice:()=>enabled&&mode.value!=='demo',startNew:()=>$('[data-start]').click()});
   render();
-  return {update(){controller?.update();render();},destroy(){disposed=true;finishConfirmation?.(false);dialog.remove();toggleRow.remove();delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
+  return {update(){controller?.update();render();},destroy(){disposed=true;finishConfirmation?.(false);courseBridge?.destroy();dialog.remove();toggleRow.remove();delete root.dataset.practice;gear?.removeEventListener('click',pauseForSettings,true);controller?.dispose();binding?.destroy();notation.destroy();fallMark.remove();host.remove();overlay.remove();}};
 }

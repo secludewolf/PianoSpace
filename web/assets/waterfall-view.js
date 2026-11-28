@@ -6,10 +6,14 @@ const colors = { L: '#2dd4a8', R: '#f5a623' };
 const modes = [['sheet', '谱面'], ['combined', '三段同屏'], ['waterfall', '瀑布流']];
 
 export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timeline, songKey,
-  transport, keyboard, getRenderer, getShown, restoreRange, onLayout, setMetronome }) {
+  transport, keyboard, getRenderer, getShown, restoreRange, onLayout, setMetronome, courseSession = null }) {
   const key = `pianospace.waterfall.view.v1:${songKey}`;
   let mode = 'sheet';
-  try { const saved = localStorage.getItem(key); if (modes.some(([id]) => id === saved)) mode = saved; } catch {}
+  if (courseSession && modes.some(([id]) => id === courseSession.layout)) {
+    mode = courseSession.layout;
+  } else {
+    try { const saved = localStorage.getItem(key); if (modes.some(([id]) => id === saved)) mode = saved; } catch {}
+  }
   const switcher = document.createElement('div');
   switcher.className = 'waterfall-switch'; switcher.setAttribute('aria-label', '观看布局');
   const buttons = modes.map(([id, label]) => {
@@ -51,7 +55,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     }
     keyboard.waterfallLabels = mode !== 'sheet';
     restoreRange();
-    try { localStorage.setItem(key, mode); } catch {}
+    if (!courseSession) try { localStorage.setItem(key, mode); } catch {}
     systemSignature = ''; w = 0; onLayout();
   }
 

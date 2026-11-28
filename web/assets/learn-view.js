@@ -469,24 +469,22 @@ export function mountLearn(root, hash = location.hash) {
           el(slot, 'p', `${handLabel} · 默认速度 ${ex.speed}× · 布局 ${ex.layout}${ex.mode === 'rhythm' ? ' · ' + (ex.difficulty === 'standard' ? '标准' : '宽松') : ''}`, 'learn-meta');
           el(slot, 'p', `达标条件：${formatPassRules(ex)}`, 'learn-muted');
 
+          if (stepState?.latest?.reasons?.length) {
+            el(slot, 'p', `最近反馈：${stepState.latest.reasons.join('；')}`, 'learn-muted');
+          }
+
           if (ex.unsupportedCapabilities?.length) {
             el(slot, 'p', `当前平台暂不支持自动判定：${ex.unsupportedCapabilities.join('、')}，无法启动自动评估。`, 'form-error');
           } else {
             const actions = el(slot, 'div', '', 'learn-card-actions');
-            const startBtn = el(actions, 'button', '开始练习', 'btn primary');
-            startBtn.type = 'button';
-            startBtn.onclick = () => {
-              stopActiveDemo();
-              openDialog(`练习准备 · ${ex.title}`, box => {
-                el(box, 'p', `模式：${ex.mode === 'wait' ? '等我弹' : '节奏跟弹'} · ${handLabel} · 速度 ${ex.speed}×`);
-                el(box, 'p', `达标条件：${formatPassRules(ex)}`, 'learn-muted');
-                el(box, 'p', '课内播放器桥接将在 W3 工作包接入，届时点击此处将直接进入带讲解侧栏的跟弹练习并在完成后返回本练习块。', 'learn-muted');
-                const bar = el(box, 'div', '', 'manage-controls manage-dialog-actions');
-                const ok = el(bar, 'button', '返回教材', 'btn primary');
-                ok.type = 'button';
-                ok.onclick = () => box.close();
-              });
-            };
+            const startLink = el(actions, 'a', '开始练习', 'btn primary');
+            startLink.href = `#/learn/practice/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/${encodeURIComponent(ex.id)}`;
+            startLink.onclick = () => stopActiveDemo();
+            if (stepState?.latest?.outcome === 'retry' && ex.remediationRef) {
+              const remLink = el(actions, 'a', '去补练', 'btn');
+              remLink.href = `#/learn/practice/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/${encodeURIComponent(ex.remediationRef)}`;
+              remLink.onclick = () => stopActiveDemo();
+            }
           }
         } else if (node.blockType === 'self-check') {
           const chk = currentUnit.selfChecks[node.ref];
@@ -576,13 +574,102 @@ export function mountLearn(root, hash = location.hash) {
     }
   }
 
+  async function renderPractice(courseId, lessonId, exerciseId) {
+    clearBody();
+    const loading = el(body, 'p', '正在准备课内练习…', 'learn-muted');
+    const data = await apiJson(`courses/${encodeURIComponent(courseId)}?scope=${encodeURIComponent(scope)}`);
+    if (disposed) return;
+
+    const { course, manifest } = data;
+    let currentUnit = null, currentLesson = null;
+    for (const unit of manifest.units) {
+      for (const lesson of unit.lessons) {
+        if (lesson.lessonId === lessonId) {
+          currentUnit = unit;
+          currentLesson = lesson;
+        }
+      }
+    }
+    const ex = currentUnit?.exercises?.[exerciseId];
+    const score = ex && currentUnit.scores?.[ex.score];
+    if (!currentUnit || !currentLesson || !ex || !score) {
+      loading.remove();
+      el(body, 'p', `找不到练习任务：${exerciseId}`, 'form-error');
+      return;
+    }
+
+    const mdUrl = `/api/learn/courses/${encodeURIComponent(courseId)}/assets/${currentLesson.file.split('/').map(encodeURIComponent).join('/')}`;
+    const explanationMarkdown = await fetch(mdUrl, { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')).catch(() => '');
+    if (disposed) return;
+    loading.remove();
+
+    const baseDir = currentLesson.file.split('/').slice(0, -1).join('/');
+    const resolveImage = src => {
+      if (!src || /^https?:|^data:|^javascript:/i.test(src)) return null;
+      const joined = (baseDir ? baseDir + '/' : '') + src.replace(/^\.\//, '');
+      const clean = joined.split('/').filter(Boolean);
+      if (clean.some(p => p === '..')) return null;
+      return `/api/learn/courses/${encodeURIComponent(courseId)}/assets/${clean.map(encodeURIComponent).join('/')}`;
+    };
+
+    const scoreUrl = `/api/learn/courses/${encodeURIComponent(courseId)}/assets/${score.file.split('/').map(encodeURIComponent).join('/')}`;
+    const returnHash = `#/learn/lesson/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}?anchor=${encodeURIComponent(exerciseId)}`;
+    const remediationHash = ex.remediationRef
+      ? `#/learn/practice/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/${encodeURIComponent(ex.remediationRef)}`
+      : null;
+
+    const courseSession = {
+      scope,
+      courseId,
+      courseTitle: course.title,
+      contentVersion: course.contentVersion,
+      lessonId,
+      lessonTitle: currentLesson.title,
+      exerciseId,
+      title: ex.title,
+      scoreUrl,
+      format: score.format,
+      mode: ex.mode,
+      hand: ex.hand,
+      difficulty: ex.difficulty,
+      speed: ex.speed,
+      layout: ex.layout,
+      sounds: ex.sounds,
+      passRules: ex.passRules,
+      returnHash,
+      remediationHash,
+      explanationMarkdown,
+      resolveImage,
+    };
+
+    header.hidden = true;
+    page.classList.add('is-practice-host');
+    const playerHost = el(body, 'div', '', 'learn-player-host');
+    const { mountPlayer } = await import('./page-Do55fU4S.js');
+    if (disposed) return;
+    const disposePlayer = await mountPlayer(playerHost, 'course', exerciseId, courseSession);
+    if (disposed) {
+      disposePlayer?.();
+      return;
+    }
+    disposers.push(() => {
+      disposePlayer?.();
+      header.hidden = false;
+      page.classList.remove('is-practice-host');
+    });
+  }
+
   async function renderRoute() {
     const { parts, query } = parseLearnHash(hash || location.hash);
+    header.hidden = false;
+    page.classList.remove('is-practice-host');
     try {
       if (parts[0] === 'learn' && parts[1] === 'course' && parts[2]) {
         await renderCourseDetail(parts[2]);
       } else if (parts[0] === 'learn' && parts[1] === 'lesson' && parts[2] && parts[3]) {
         await renderLesson(parts[2], parts[3], query.get('anchor'));
+      } else if (parts[0] === 'learn' && parts[1] === 'practice' && parts[2] && parts[3] && parts[4]) {
+        await renderPractice(parts[2], parts[3], parts[4]);
       } else {
         await renderHome();
       }

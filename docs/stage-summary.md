@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-28：教学平台 W3 课内练习播放器桥接、讲解侧栏与结果回写交付
+
+依据 W0 合同完成 W3 开发：新增 `web/assets/learn-practice.js`（纯函数达标评估器 `evaluatePracticePass`、课内任务条、暂停联动的讲解抽屉、无 MIDI 自主练记录、结构化 `PUT /api/learn/attempts/:attemptId` 幂等保存与保存失败重试按钮）；通过 `scripts/build-frontend.mjs`、`waterfall-view.js`、`practice-view.js` 接入 `source === 'course'` 播放器桥接与 `localStorage` 偏好隔离；`learn-view.js` 接入 `#/learn/practice/<courseId>/<lessonId>/<exerciseId>` 路由，教材练习块直连开练并在返回锚点后展示最新达标与补练入口。
+
+验证通过：96 项 Node 测试（新增 2 组达标评估单测）、48 项资源与 SW 缓存校验、65 份文档检查、`tools/verify-learn-w3.mjs`（含模拟 MIDI 等我弹达标、讲解抽屉、偏好隔离、返回锚点与保存失败幂等重试）、`tools/verify-learn-w2.mjs` 及双浏览器 `practice:verify` 原有跟弹全套非回归。下一步为 W4/W5（补齐 `TEST-01~09` 测试课程集、作者工具包文档与整体验收）。
+
 ## 2026-11-28：教学平台 W2 前端学习首页、课程详情、教材阅读与内嵌试听交付
 
 依据已冻结的 W0 合同完成 W2 前端交付：在 `#/` 曲库头部新增「学习」导航入口并在 `scripts/build-frontend.mjs` 接入 `#/learn*` 路由；新增独立模块 `web/assets/learn-markdown.js`（零依赖纯 DOM 安全解析渲染，支持 `pianospace` 交互块与稳定锚点）、`web/assets/learn-demo.js`（按需懒加载乐谱解析与原生钢琴采样，严格同页音频互斥）及 `web/assets/learn-view.js` / `learn.css`（学习首页、继续学习、作者预览空间切换、ZIP 导入与结构化报错弹窗、卸载级联确认、课程详情、待巩固汇总、390px 可折叠目录教材阅读与三态自查实时持久化）；同步更新 `index.html`、`sw.js` 预缓存清单与 `scripts/verify-assets.mjs`。
