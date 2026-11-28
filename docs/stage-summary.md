@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-28：教学平台 W2 前端学习首页、课程详情、教材阅读与内嵌试听交付
+
+依据已冻结的 W0 合同完成 W2 前端交付：在 `#/` 曲库头部新增「学习」导航入口并在 `scripts/build-frontend.mjs` 接入 `#/learn*` 路由；新增独立模块 `web/assets/learn-markdown.js`（零依赖纯 DOM 安全解析渲染，支持 `pianospace` 交互块与稳定锚点）、`web/assets/learn-demo.js`（按需懒加载乐谱解析与原生钢琴采样，严格同页音频互斥）及 `web/assets/learn-view.js` / `learn.css`（学习首页、继续学习、作者预览空间切换、ZIP 导入与结构化报错弹窗、卸载级联确认、课程详情、待巩固汇总、390px 可折叠目录教材阅读与三态自查实时持久化）；同步更新 `index.html`、`sw.js` 预缓存清单与 `scripts/verify-assets.mjs`。
+
+验证通过：94 项 Node 测试（新增 2 项安全 Markdown 解析测试）、48 项资源与新缓存哈希校验、65 份文档检查、`tools/verify-learn-w2.mjs` 全链路 Chrome 验证及 `tools/verify-library-ui.mjs` 非回归验证。下一步为 W3（课内练习播放器桥接、讲解侧栏与结构化结果回写）。
+
 ## 2026-11-28：教学平台 W1 课程服务端、SQLite v2 迁移与作者工具交付
 
 依据已冻结的 W0 合同完成 W1 开发：新增共享课程包校验与打包核心 `lib/course-package.mjs`、服务端课程存储与 `/api/learn/*` 全部 8 个接口 `server/courses.mjs`（含 SQLite `user_version = 2` 事务迁移、临时目录原子切换、同版本 409、客户端 UUID 幂等提交、`default`/`preview` 空间隔离、课程升级 `needsRepractice` 标记及卸载级联删除）、备份恢复脚本 `courses/` 同步扩展、`Dockerfile` 复制 `lib/`、作者 CLI 工具 `tools/course/validate.mjs` 与 `pack.mjs`，以及最小真实测试课程样例 `test/fixtures/courses/test-basic/`。

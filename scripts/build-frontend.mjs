@@ -33,8 +33,8 @@ replace('`在曲库页点击「上传」，选择 MusicXML（.musicxml .xml .mxl
 replace('w=()=>{g.textContent=``,n?(g.href=`#/account`,g.innerHTML=J.user,X(`span`,``,g,n.nickname||n.email.split(`@`)[0])):(g.href=`#/login`,X(`span`,``,g,`登录`))}',
   'w=()=>{g.remove()}');
 replace('a&&A(f,Vf,Hf,null,[]);','');
-replace('else Ep=bp(Tp)', 'else Ep=mountLibrary(Tp,async(song,refresh)=>{let source=song?await fetch(`/api/songs/${encodeURIComponent(song.id)}`):null;if(source&&!source.ok)throw Error(`无法读取曲谱`);Wf(song?{title:song.title,text:await source.text()}:null,async({title,text})=>{let data=new TextEncoder().encode(text).buffer;if(song){await Kf.replaceFile(song.id,data);if(title!==song.title)await Kf.rename(song.id,title)}else await Kf.add({title,filename:Date.now()+`.cho`,format:`chordpro`,data});await refresh()})})');
-source = 'import{mountLibrary}from"./library-management.js";' + source;
+replace('else Ep=bp(Tp)', 'else if(t.startsWith(`#/learn`))Ep=mountLearn(Tp,t);else Ep=mountLibrary(Tp,async(song,refresh)=>{let source=song?await fetch(`/api/songs/${encodeURIComponent(song.id)}`):null;if(source&&!source.ok)throw Error(`无法读取曲谱`);Wf(song?{title:song.title,text:await source.text()}:null,async({title,text})=>{let data=new TextEncoder().encode(text).buffer;if(song){await Kf.replaceFile(song.id,data);if(title!==song.title)await Kf.rename(song.id,title)}else await Kf.add({title,filename:Date.now()+`.cho`,format:`chordpro`,data});await refresh()})})');
+source = 'import{mountLibrary}from"./library-management.js";import{mountLearn}from"./learn-view.js";' + source;
 replace('if(n.source===`cloud`){let e=Y(`button`,`icon-btn row-btn ${t.shareToken?`sharing`:``}`,o,J.share);e.setAttribute(`aria-label`,`分享`),e.addEventListener(`click`,e=>{e.preventDefault(),dp(t,()=>void j())})}', '');
 replace('v.hidden=!0,n){if(a.songs.length&&!c){', 'v.hidden=!0,!0){if(!1&&a.songs.length&&!c){');
 replace('re(`我的曲库`', 're(`共享曲库`');
@@ -138,7 +138,7 @@ patchPlayer('if(E)return Le;be.remove(),q();',
 player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';
 await writeFile('web/assets/page-Do55fU4S.js', player);
 const html = (await readFile('web/upstream/index.html', 'utf8')).replaceAll('此瞬练琴', '琴间 PianoSpace')
-  .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"><link rel="stylesheet" href="/assets/practice.css"><link rel="stylesheet" href="/assets/library-management.css"></head>');
+  .replace('</head>', '<link rel="stylesheet" href="/assets/waterfall.css"><link rel="stylesheet" href="/assets/practice.css"><link rel="stylesheet" href="/assets/library-management.css"><link rel="stylesheet" href="/assets/learn.css"></head>');
 await writeFile('web/assets/midi-input.js',(await readFile('lib/midi-input.js','utf8')).replaceAll('\r\n','\n'));
 await writeFile('web/index.html', html);
 const manifest = JSON.parse(await readFile('web/upstream/manifest.webmanifest', 'utf8'));
@@ -150,7 +150,7 @@ worker = worker.replace("'/icons/icon-192.png', ...ASSETS", "'/icons/icon-192.pn
 const oldAssets = "'/assets/table-CqKatb6L.js'];";
 if (!worker.includes(oldAssets)) throw new Error('播放模块预缓存适配点不存在');
 worker = worker.replace(oldAssets,
-  "'/assets/table-CqKatb6L.js', '/assets/practice-feedback.js', '/assets/practice-controls.js', '/assets/practice-view.js', '/assets/practice-controller.js', '/assets/practice-model.js', '/assets/practice-wait.js', '/assets/practice-rhythm.js', '/assets/midi-input.js', '/assets/practice.css', '/assets/practice-audio.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css', '/assets/library-management.js', '/assets/library-management.css'];");
+  "'/assets/table-CqKatb6L.js', '/assets/practice-feedback.js', '/assets/practice-controls.js', '/assets/practice-view.js', '/assets/practice-controller.js', '/assets/practice-model.js', '/assets/practice-wait.js', '/assets/practice-rhythm.js', '/assets/midi-input.js', '/assets/practice.css', '/assets/practice-audio.js', '/assets/score-hands.js', '/assets/waterfall-player.js', '/assets/waterfall-model.js', '/assets/waterfall-view.js', '/assets/waterfall.css', '/assets/library-management.js', '/assets/library-management.css', '/assets/learn-markdown.js', '/assets/learn-demo.js', '/assets/learn-view.js', '/assets/learn.css'];");
 for (const step of ['.then(() => self.skipWaiting())', '\n      .then(() => self.clients.claim())']) {
   if (!worker.includes(step)) throw new Error(`service worker 适配点不存在：${step}`);
   worker = worker.replace(step, '');
@@ -165,7 +165,7 @@ worker = worker.replace('// - /assets/（带哈希的构建产物）：cache-fir
   '// - /assets/（本地构建产物）：cache-first，随 SHELL 版本更新');
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
-  'web/assets/practice-feedback.js', 'web/assets/practice-controls.js', 'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/library-management.js', 'web/assets/library-management.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
+  'web/assets/practice-feedback.js', 'web/assets/practice-controls.js', 'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/library-management.js', 'web/assets/library-management.css', 'web/assets/learn-markdown.js', 'web/assets/learn-demo.js', 'web/assets/learn-view.js', 'web/assets/learn.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png', 'web/builtin/hanon-01.musicxml'];
 const shellHash = createHash('sha256');
 for (const file of shellFiles) shellHash.update(await readFile(file));

@@ -86,6 +86,7 @@ export function mountLibrary(root, editChord) {
       }
     });
   }
+  link(tools, '学习', '#/learn', 'btn');
   link(tools, '符号表', '#/symbols', 'btn');
   button(tools, '新建和弦谱', () => editChord(null, refresh));
   const input = element(page, 'input');

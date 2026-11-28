@@ -30,6 +30,7 @@ flowchart LR
 | `web/index.html`、`web/manifest.webmanifest`、`web/sw.js` | 生成的页面壳和缓存，随构建更新并提交 |
 | `web/assets/midi-input.js` | 从 `lib/midi-input.js` 复制并规范 LF 换行，不独立维护 |
 | `web/assets/library-management.js`、`.css` | 可读独立源码，曲库管理模块 |
+| `web/assets/learn-view.js`、`learn-markdown.js`、`learn-demo.js`、`learn.css` | 可读独立源码，教学平台前端（学习首页、课程详情、安全 Markdown 阅读与内嵌试听） |
 | `web/assets/waterfall-*.js`、`waterfall.css` | 可读独立源码，同步快照、投影、谱面适配和绘制 |
 | `web/assets/practice-*.js`、`practice.css`、`score-hands.js` | 可读独立源码，跟弹模型、控制、输入音源、反馈、手别修正 |
 | `web/assets/table-CqKatb6L.js` 等其他原站模块、样式与采样 | 固定第三方资源，`assets:check` 对照 manifest 校验，变更需明确基线与许可 |
