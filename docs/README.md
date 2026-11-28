@@ -16,6 +16,8 @@
 
 ## 规划中的功能
 
+- [W0 课程格式与能力合同](proposals/teaching-learning/w0-course-format-contract.md)：ZIP 容器、JSON 字段规范、能力枚举、达标规则与最小测试短课样例（已冻结 · 2026-11-28）。
+- [W0 播放器桥接与存储合同](proposals/teaching-learning/w0-platform-bridge-and-storage.md)：路由导航、播放器输入/结果契约、SQLite v2 表结构、REST API 与异常态矩阵（已冻结 · 2026-11-28）。
 - [教学平台与课程分离方案](proposals/teaching-learning/platform-course-workflow.md)：测试课程先行、作者工具包及内容迭代的提案。
 
 - [章节学习设计资料包](proposals/teaching-learning/README.md)：软件设计、教材与练习衔接、课程文件方案、8 张 UI 概念图及待确认事项。

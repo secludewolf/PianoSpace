@@ -1,6 +1,6 @@
 # 琴间新增教学能力提案
 
-更新：2026-11-28｜状态：**构思与讨论中，未冻结需求，未进入开发阶段。**
+更新：2026-11-28｜状态：**首版产品边界与 W0 技术合同已冻结，待授权后进入 W1 工程实施。**
 
 ## 本目录的用途
 
@@ -13,7 +13,9 @@
 | 文档 | 讨论内容 |
 | --- | --- |
 | [平台与课程分离的迭代方案](platform-course-workflow.md) | 本轮重点：平台与测试课程先行，作者工具包交付后再制作正式课程 |
-| [功能设计稿 v0.2](functional-specification.md) | 四项已确认规则、学习与制课流程、状态及验收场景 |
+| [W0 课程格式与能力合同](w0-course-format-contract.md) | ZIP 安全边界、`course.json`/`unit.json` 规范、能力清单、达标规则与最小样例 |
+| [W0 播放器桥接与存储合同](w0-platform-bridge-and-storage.md) | 路由导航、`CoursePracticeLaunch`/结果契约、SQLite v2 表结构、REST API 与异常态 |
+| [功能设计稿 v0.2](functional-specification.md) | 已确认首版产品规则、学习与制课流程、状态及验收场景 |
 | [软件功能设计](software-design.md) | 产品目标、学习循环、进度与能力、判定边界 |
 | [UI 设计与图册](ui-design.md) | 学习首页、课程详情、练习、结果与教材衔接，8 张 PNG |
 | [课程文件结构与 MusicXML 边界](course-format-design.md) | Markdown、MusicXML、JSON、ZIP 的分工与候选目录 |
