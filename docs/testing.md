@@ -30,6 +30,7 @@ docs:check 检查必要文档、非空内容和本地链接，不证明功能正
 | 跟弹／播放器 | npm.cmd run practice:verify | Chrome＋Edge，自动隔离曲库，失败即停止 |
 | 系统 MIDI | npm.cmd run midi:verify:system | loopMIDI 正在运行，PianoSpace-Test 输入／输出，会实际发送消息 |
 | 跟弹虚拟热插拔 | npm.cmd run practice:verify -- --system | 会停止并重启 loopMIDI，仅测试端口场景，运行前确认无人使用其他通路 |
+| 教学平台与作者工具 | npm.cmd run learn:verify | Chrome，自动隔离曲库；覆盖 CLI 校验、W2 阅读试听、W3 课内跟弹桥接与 W5 完整 TEST-01~08 场景 |
 
 双地址补验示例，将 IP 换成当前电脑实际可用网卡地址。该脚本自启服务，不依赖已有端口。
 

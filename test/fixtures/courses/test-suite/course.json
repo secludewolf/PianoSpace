@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "courseId": "test-suite",
+  "contentVersion": "1.0.0",
+  "title": "琴间平台完整功能测试集",
+  "summary": "覆盖 TEST-01~08：阅读/图片、双示范互斥、等我弹、节奏与补练、能力缺失降级、提前跳课前置建议。",
+  "isTestCourse": true,
+  "requiredCapabilities": ["reading", "demo.synth", "practice.wait", "practice.rhythm", "self-check"],
+  "units": ["TEST-U01", "TEST-U02", "TEST-U03"]
+}

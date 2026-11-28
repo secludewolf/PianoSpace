@@ -142,6 +142,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     isPlaying() { return playing; },
     stop() {
       playing = false;
+      container.dataset.demoPlaying = 'false';
       clearAudio();
       pausedAt = 0;
       playBtn.textContent = '试听示范';
@@ -154,6 +155,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
       const elapsed = (audioNow() - startAudioTime) * currentSpeed;
       pausedAt = Math.min(totalSeconds, startScoreSeconds + Math.max(0, elapsed));
       playing = false;
+      container.dataset.demoPlaying = 'false';
       clearAudio();
       playBtn.textContent = '继续试听';
       stopBtn.disabled = false;
@@ -161,6 +163,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
       if (activeController === controller) activeController = null;
     },
   };
+  container.dataset.demoPlaying = 'false';
 
   async function playFrom(fromScoreSec) {
     if (disposed) return;
@@ -178,6 +181,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
       startScoreSeconds = fromScoreSec >= totalSeconds - 0.05 ? 0 : fromScoreSec;
       startAudioTime = audioNow() + 0.04;
       playing = true;
+      container.dataset.demoPlaying = 'true';
       activeController = controller;
       playBtn.textContent = '暂停试听';
       stopBtn.disabled = false;

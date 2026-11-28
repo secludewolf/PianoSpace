@@ -1,0 +1,24 @@
+{
+  "unitId": "TEST-U03",
+  "stage": "TEST-06",
+  "title": "提前跳课与前置建议",
+  "goals": ["验证前置未完成时仍可直接学习，且不代填前置状态"],
+  "prerequisites": ["TEST-U01", "TEST-U02"],
+  "scores": {},
+  "lessons": [
+    {
+      "lessonId": "TEST-L03",
+      "title": "第 3 课：自由跳课检查",
+      "file": "TEST-L03.md",
+      "requiredSteps": ["CHK-JUMP-01"]
+    }
+  ],
+  "demos": {},
+  "exercises": {},
+  "selfChecks": {
+    "CHK-JUMP-01": {
+      "title": "跳课确认自查",
+      "prompt": "确认在看到前置建议后仍能顺利阅读并完成本课自查。"
+    }
+  }
+}

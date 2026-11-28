@@ -19,7 +19,10 @@
     "midi:diagnose": "node tools/midi/server.mjs",
     "midi:verify": "node tools/midi/verify.mjs",
     "practice:verify": "node tools/midi/verify-practice-all.mjs",
-    "midi:verify:system": "node tools/midi/verify.mjs --system"
+    "midi:verify:system": "node tools/midi/verify.mjs --system",
+    "course:validate": "node tools/course/validate.mjs",
+    "course:pack": "node tools/course/pack.mjs",
+    "learn:verify": "node tools/verify-learn-all.mjs"
   },
   "dependencies": {
     "fast-xml-parser": "5.12.1",

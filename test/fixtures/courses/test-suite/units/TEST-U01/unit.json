@@ -1,0 +1,30 @@
+{
+  "unitId": "TEST-U01",
+  "stage": "TEST-01/02",
+  "title": "阅读、插图与双示范互斥",
+  "goals": ["验证标题、表格、引用与相对路径 SVG 插图渲染", "验证同一页面两个示范块互斥播放"],
+  "prerequisites": [],
+  "scores": {
+    "S01": { "file": "scores/c4-up.musicxml", "title": "上行四音" },
+    "S02": { "file": "scores/g4-down.musicxml", "title": "下行四音" }
+  },
+  "lessons": [
+    {
+      "lessonId": "TEST-L01",
+      "title": "第 1 课：正文与双示范互斥",
+      "file": "TEST-L01.md",
+      "requiredSteps": ["CHK-READ-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-01": { "score": "S01", "title": "示范 A：上行四音", "speed": 0.5 },
+    "DEMO-02": { "score": "S02", "title": "示范 B：下行四音", "speed": 0.5 }
+  },
+  "exercises": {},
+  "selfChecks": {
+    "CHK-READ-01": {
+      "title": "听辨上行与下行方向",
+      "prompt": "是否能分辨示范 A（上行）与示范 B（下行）的音高走向？"
+    }
+  }
+}

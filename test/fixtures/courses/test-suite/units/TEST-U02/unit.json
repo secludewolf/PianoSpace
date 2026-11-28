@@ -1,0 +1,48 @@
+{
+  "unitId": "TEST-U02",
+  "stage": "TEST-03/04/08",
+  "title": "跟弹、补练与能力缺失降级",
+  "goals": ["验证等我弹与节奏跟弹", "验证未支持能力（practice.duration）降级至替代自查"],
+  "prerequisites": ["TEST-U01"],
+  "scores": {
+    "S01": { "file": "scores/triad.musicxml", "title": "三音练习" }
+  },
+  "lessons": [
+    {
+      "lessonId": "TEST-L02",
+      "title": "第 2 课：练习与能力降级",
+      "file": "TEST-L02.md",
+      "requiredSteps": ["EX-WAIT-02", "CHK-HOLD-01"]
+    }
+  ],
+  "demos": {},
+  "exercises": {
+    "EX-WAIT-02": {
+      "score": "S01",
+      "title": "练习：等我弹三音",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 1,
+      "layout": "combined",
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 0 }
+    },
+    "EX-HOLD-01": {
+      "score": "S01",
+      "title": "进阶：长音保持（暂未自动支持）",
+      "mode": "rhythm",
+      "hand": "R",
+      "difficulty": "relaxed",
+      "speed": 1,
+      "layout": "combined",
+      "requiredCapabilities": ["practice.rhythm", "practice.duration"],
+      "fallbackSelfCheckRef": "CHK-HOLD-01"
+    }
+  },
+  "selfChecks": {
+    "CHK-HOLD-01": {
+      "title": "长音保持替代自查",
+      "prompt": "最后一个全音符是否保持按满四拍再松手？"
+    }
+  }
+}

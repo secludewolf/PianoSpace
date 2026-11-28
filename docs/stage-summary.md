@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-28：教学平台 W4/W5 完整测试课程集、作者工具包与首版平台验收完成
+
+完成教学平台首版收尾（W4/W5）：在 `web/assets/learn-view.js` 与 `learn-demo.js` 补全未支持能力降级替代自查跳转（`fallbackSelfCheckRef`）、跨单元未完成前置建议横幅、课程更新快捷入口与示范播放态属性；新增 3 单元完整测试课程集 `test/fixtures/courses/test-suite/`（覆盖 SVG 插图、双示范互斥、等我弹、未支持 `practice.duration` 降级替代自查、提前跳课前置提示）；编写不依赖源码的独立作者手册 `docs/design/course-authoring-guide.md`，并在 `package.json` 开放 `course:validate`、`course:pack`、`learn:verify` 命令；新增 `tools/verify-learn-w5.mjs` 与统一验收脚本 `tools/verify-learn-all.mjs`。
+
+验证通过：前端重建与 48 项资源校验、96 项 Node 测试、66 份文档检查、`npm.cmd run learn:verify`（CLI + W2 + W3 + W5 全套 Chrome 验收）、`verify-library-upgrade` 与 `verify-library-ui` 非回归。教学平台首版与作者工具包已具备独立制课与交付条件；正式课程制作与新版 Docker 镜像发布另行安排。
+
 ## 2026-11-28：教学平台 W3 课内练习播放器桥接、讲解侧栏与结果回写交付
 
 依据 W0 合同完成 W3 开发：新增 `web/assets/learn-practice.js`（纯函数达标评估器 `evaluatePracticePass`、课内任务条、暂停联动的讲解抽屉、无 MIDI 自主练记录、结构化 `PUT /api/learn/attempts/:attemptId` 幂等保存与保存失败重试按钮）；通过 `scripts/build-frontend.mjs`、`waterfall-view.js`、`practice-view.js` 接入 `source === 'course'` 播放器桥接与 `localStorage` 偏好隔离；`learn-view.js` 接入 `#/learn/practice/<courseId>/<lessonId>/<exerciseId>` 路由，教材练习块直连开练并在返回锚点后展示最新达标与补练入口。

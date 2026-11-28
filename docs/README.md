@@ -30,6 +30,7 @@
 | 文档 | 定位与读取方式 |
 |---|---|
 | [曲库需求](design/library-management-requirements.md) | 已实现的产品需求，后续候选单列 |
+| [课程作者工具包指南](design/course-authoring-guide.md) | 独立制课快速入门、格式参考、能力枚举、达标规则、CLI 与审核清单 |
 | [曲库开发设计](design/library-management-development.md) | 已执行工作包与迁移规则，结果查验收记录 |
 | [曲库 API](design/library-management-api.md) | 现行接口、输入限制、部分失败与隔离调用示例 |
 | [曲库 UI 图册](design/library-management-ui.md) | 现行交互说明＋历史概念图，图稿不等于运行证据 |

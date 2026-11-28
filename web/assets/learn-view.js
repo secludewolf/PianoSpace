@@ -252,6 +252,9 @@ export function mountLearn(root, hash = location.hash) {
       const actions = el(card, 'div', '', 'learn-card-actions');
       const enter = el(actions, 'a', '进入课程', 'btn primary');
       enter.href = `#/learn/course/${encodeURIComponent(course.courseId)}`;
+      const updateBtn = el(actions, 'button', '更新课程包', 'btn');
+      updateBtn.type = 'button';
+      updateBtn.onclick = () => zipInput.click();
       const del = el(actions, 'button', '卸载课程', 'btn');
       del.type = 'button';
       del.onclick = () => {
@@ -394,6 +397,16 @@ export function mountLearn(root, hash = location.hash) {
     }
     updateLessonBadge();
 
+    if (currentUnit.prerequisites?.length) {
+      const incompletePre = currentUnit.prerequisites.filter(preId => {
+        const preUnit = manifest.units.find(u => u.unitId === preId);
+        return preUnit && preUnit.lessons.some(l => !progress.lessons[l.lessonId]?.completed);
+      });
+      if (incompletePre.length) {
+        el(body, 'div', `前置建议：单元 ${incompletePre.join('、')} 尚未全部完成，你仍可直接学习本课（前置任务保留实际状态）。`, 'learn-banner learn-banner-preview');
+      }
+    }
+
     const shell = el(body, 'div', '', 'learn-reader-shell');
     const sidebar = el(shell, 'aside', '', 'learn-sidebar');
     sidebar.setAttribute('aria-label', '课程目录');
@@ -475,6 +488,18 @@ export function mountLearn(root, hash = location.hash) {
 
           if (ex.unsupportedCapabilities?.length) {
             el(slot, 'p', `当前平台暂不支持自动判定：${ex.unsupportedCapabilities.join('、')}，无法启动自动评估。`, 'form-error');
+            if (ex.fallbackSelfCheckRef && currentUnit.selfChecks?.[ex.fallbackSelfCheckRef]) {
+              const fbActions = el(slot, 'div', '', 'learn-card-actions');
+              const fbBtn = el(fbActions, 'button', '改为自查（未自动验证）', 'btn');
+              fbBtn.type = 'button';
+              fbBtn.onclick = () => {
+                const target = article.querySelector(`[data-step-anchor="${CSS.escape(ex.fallbackSelfCheckRef)}"]`);
+                if (target) {
+                  target.classList.add('is-anchored');
+                  target.scrollIntoView({ block: 'center' });
+                }
+              };
+            }
           } else {
             const actions = el(slot, 'div', '', 'learn-card-actions');
             const startLink = el(actions, 'a', '开始练习', 'btn primary');

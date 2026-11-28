@@ -1,0 +1,145 @@
+# 琴间课程作者工具包与制作指南
+
+本指南面向独立课程作者，涵盖从零创建课程包、校验打包、网页预览试练到内容迭代的完整流程，无需阅读琴间源码。
+
+---
+
+## 1. 快速入门（5 分钟做出第一节可练课）
+
+1. **复制最小模板**：将仓库内 [test/fixtures/courses/test-basic/](../../test/fixtures/courses/test-basic/course.json) 复制到你的工作目录（例如 `my-course/`）。
+2. **修改课程与单元配置**：编辑 `course.json`（修改 `courseId`、`contentVersion`、`title`、`isTestCourse: false`）与 `units/<unitId>/unit.json`。
+3. **编写正文与乐谱**：用任意文本编辑器编写 `.md` 短课正文，用制谱软件导出标准 `.musicxml` 或 `.mxl` 放入 `units/<unitId>/scores/`。
+4. **校验课程目录**：
+
+```powershell
+npm.cmd run course:validate -- my-course
+```
+
+5. **打包为可分发 ZIP**：
+
+```powershell
+npm.cmd run course:pack -- my-course my-course-1.0.0.zip
+```
+
+6. **网页预览与试练**：打开琴间「学习（`#/learn`）」，勾选顶部 **「作者预览空间」**（进度独立保存，不污染正式学习记录），点击 **「导入课程包」** 选择生成的 ZIP，依次检查阅读、试听、跟弹与自查。
+
+---
+
+## 2. 课程包目录与安全限制
+
+```text
+my-course/
+  course.json
+  SOURCES.md               # 可选，素材来源与版权说明
+  units/
+    U01/
+      unit.json
+      L01.md
+      scores/
+        ex01.musicxml      # 或 .xml / .mxl
+      media/
+        hand.svg           # 或 .png / .jpg / .jpeg / .webp
+```
+
+| 限制项 | 规则 |
+|---|---|
+| 格式版本 | `formatVersion` 必须为 `1` |
+| 体积与数量 | ZIP ≤ 32 MiB；解压总大小 ≤ 64 MiB；单谱 ≤ 2 MiB；单图 ≤ 4 MiB；总文件数 ≤ 500 |
+| 允许扩展名 | `.json`、`.md`、`.musicxml`、`.xml`、`.mxl`、`.png`、`.jpg`、`.jpeg`、`.svg`、`.webp` |
+| 路径安全 | 仅允许 `/` 分隔的相对路径，禁止 `..`、绝对路径、符号链接及大小写冲突重复路径 |
+| 稳定标识 | 所有 ID（`courseId` / `unitId` / `lessonId` / `scoreId` / `demoId` / `exerciseId` / `checkId`）须匹配 `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$` |
+
+---
+
+## 3. 字段参考
+
+### 3.1 `course.json`
+- `formatVersion`（必填）：固定 `1`。
+- `courseId`（必填）：课程全局稳定 ID，更新课程时保持不变。
+- `contentVersion`（必填）：1–32 字符版本号（推荐 `1.0.0`），每次内容变更递增。
+- `title`（必填）：1–100 字符课程标题。
+- `summary`（可选）：≤ 500 字符简介。
+- `isTestCourse`（可选）：默认 `false`；设为 `true` 时页面标注「功能测试课程」。
+- `requiredCapabilities`（可选）：整门课依赖的平台能力数组。
+- `units`（必填）：非空有序 `unitId` 数组，对应 `units/<unitId>/unit.json`。
+
+### 3.2 `units/<unitId>/unit.json`
+- `unitId`（必填）：须与目录名一致。
+- `stage`（可选）、`title`（必填）、`goals`（可选字符串数组）、`prerequisites`（可选前置 `unitId` 数组，系统提示建议先修但不锁死跳课）。
+- `scores`：谱资源字典 `{ "<scoreId>": { "file": "scores/xxx.musicxml", "title": "谱名" } }`。同一份谱可被多个示范与练习复用。
+- `demos`：示范字典 `{ "<demoId>": { "score": "<scoreId>", "title": "示范名", "speed": 0.8 } }`（`speed` 范围 `0.25–1.5`）。
+- `exercises`：练习字典：
+  - `score`（必填）、`title`（可选）、`mode`（`wait` | `rhythm`）、`hand`（`R` | `L` | `both`）；
+  - `difficulty`（仅 `rhythm`，`relaxed` | `standard`，默认 `relaxed`）；
+  - `speed`（`0.25–1.5`，默认 `1`）、`layout`（`sheet` | `combined` | `waterfall`，默认 `combined`）；
+  - `sounds`（可选 `{ otherHand, demo, metronome }`）；
+  - `requiredCapabilities`（可选能力数组）、`passRules`（可选达标条件对象）、`remediationRef`（可选同单元补练 `exerciseId`）、`fallbackSelfCheckRef`（可选能力缺失时的替代 `checkId`）。
+- `selfChecks`：自查字典 `{ "<checkId>": { "title": "标题", "prompt": "自查引导问题" } }`。
+- `lessons`：短课数组 `[{ "lessonId", "title", "file", "requiredSteps": ["EX-01", "CHK-01"] }]`。`requiredSteps` 中的每项必须在正文 `pianospace` 块中出现。
+
+---
+
+## 4. Markdown 写作与交互块
+
+支持标准标题（`#`–`####`）、段落、加粗/斜体/行内代码、列表、引用、表格及指向 `media/` 的相对路径图片。原始 HTML 标签会被当作纯文本转义，不会执行脚本。
+
+在正文需要嵌入示范、练习或自查的位置使用 `pianospace` 围栏块（同一短课内每个 `exercise` / `self-check` 的 `ref` 只能出现一次，用作返回定位锚点）：
+
+````markdown
+```pianospace
+type: demo
+ref: DEMO-01
+```
+````
+
+````markdown
+```pianospace
+type: exercise
+ref: EX-WAIT-01
+```
+````
+
+````markdown
+```pianospace
+type: self-check
+ref: CHK-POSTURE-01
+```
+````
+
+---
+
+## 5. 首版平台能力清单与达标规则
+
+### 5.1 平台能力枚举
+- **首版已支持**：`reading`、`demo.synth`、`practice.wait`、`practice.rhythm`、`self-check`。
+- **已知后置（暂不支持自动判定）**：`practice.duration`（长音保持）、`practice.rest`（休止静音）、`practice.dynamics`（力度对比）、`media.audio`、`media.video`。
+- 若任务声明了未支持能力，平台将禁用自动评估并展示具体限制；若同时配置了 `fallbackSelfCheckRef`，页面会提供「改为自查（未自动验证）」入口。
+
+### 5.2 声明式 `passRules`（全部字段取 AND）
+- **等我弹（`wait`）**：`requireComplete`（boolean，默认 `true`）、`minCompletedGroups`、`maxSkipped`、`maxWrongCount`。
+- **节奏跟弹（`rhythm`）**：`requireComplete`（boolean，默认 `true`）、`minMatched`、`minAccurate`、`maxMissed`、`maxExtra`。
+- 省略 `passRules` 时，完整练习后记录为「已练习」；无 MIDI 自主练习记录为「未自动验证」。
+- **自查与短课完成**：必要自查仅选「已做到」计完成，「仍有困难」归入待巩固，「稍后再看」保持未完成；短课全部 `requiredSteps` 完成后即标记「已完成」。
+
+---
+
+## 6. 谱例规范与常见校验错误码
+
+- **谱例建议**：首版采用**整谱练习**（需要分段练习时请拆为独立短谱）；导出标准 `score-partwise` MusicXML 或 MXL，确保每份谱至少包含 1 个带音高的音符，并明确标记左右手声部/谱表。
+- **常见报错定位**：CLI 与网页导入均返回结构化 `{ code, file, pointer, message }`：
+  - `MISSING_COURSE_JSON` / `MISSING_UNIT_JSON`：根目录缺少 `course.json` 或 `units/<unitId>/unit.json`。
+  - `INVALID_PATH` / `DISALLOWED_EXTENSION` / `DUPLICATE_PATH`：路径含 `..`、存在非法扩展名或大小写重名文件。
+  - `MISSING_SCORE_REF` / `MISSING_ASSET`：引用的谱 ID 或相对文件路径不存在。
+  - `INVALID_SCORE_CONTENT`：MusicXML/MXL 语法无效或无音符。
+  - `DUPLICATE_STEP_ANCHOR` / `UNREFERENCED_REQUIRED_STEP`：短课内重复引用同一练习/自查块，或 `requiredSteps` 未写入正文。
+  - `UNKNOWN_CAPABILITY`：填写了不在平台能力表中的标识。
+
+---
+
+## 7. 版本更新与教学审核清单
+
+- **内容更新**：保持 `courseId` 不变并递增 `contentVersion` 重新打包导入。同版本重复导入返回 `409`；校验失败不会破坏已安装的旧版；升级后历史尝试保留原 `contentVersion`，已变更步骤会提示「内容已更新，可重新练习」。
+- **发布前人工审核清单**：
+  1. 确认 `SOURCES.md` 已注明曲谱与图片权利归属；
+  2. 在「作者预览空间」完整走查每节短课：文字无错别字、图片清晰、双示范试听无重叠、谱面与示范音高一致；
+  3. 用真琴或模拟 MIDI 验证每个练习任务的手别、速度与达标阈值合理，必要时补充 `remediationRef` 补练路径。
