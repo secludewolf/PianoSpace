@@ -59,3 +59,20 @@ test('clock conversion uses explicit anchor; input timestamps survive playback m
   const sample=cases.find(c=>c.id==='transport');
   assert.deepEqual(sample.messages.map(m=>parseMessage(m.data,'p',m.at).timeMs),[50,250,350,450,550,650,750,800]);
 });
+test('concurrent close cancels in-flight port open', async () => {
+  const access = createMockAccess(), port = access.add('slow');
+  let releaseOpen, closed = false;
+  port.open = () => new Promise(resolve => { releaseOpen = resolve; });
+  port.close = async () => { closed = true; };
+  const input = new MidiInput({ requestAccess: async () => access });
+  await input.connect();
+  const selecting = input.select('slow');
+  await new Promise(resolve => setTimeout(resolve, 0));
+  await input.close();
+  releaseOpen();
+  await selecting;
+  assert.equal(input.port, null);
+  assert.equal(port.onmidimessage, null);
+  assert.equal(closed, true);
+  await input.dispose();
+});

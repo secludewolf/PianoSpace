@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { zipSync } from 'fflate';
@@ -263,4 +263,32 @@ test('共享曲库的上传、编辑、文件夹、读取和错误反馈', async
   assert.equal(response.status, 404);
   response = await request('/api/songs');
   assert.equal((await response.json()).usage.songs, 3);
+
+  // 缺失磁盘文件的曲目仍可正常删除，不阻断清理
+  response = await request('/api/songs?filename=ghost.musicxml&title=ghost', {
+    method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: xml,
+  });
+  assert.equal(response.status, 201);
+  const ghost = await response.json();
+  const scoreDir = path.join(process.env.PIANO_DATA_DIR, 'scores');
+  const ghostFile = readdirSync(scoreDir).find(file => readFileSync(path.join(scoreDir, file)).equals(xml));
+  assert.ok(ghostFile);
+  unlinkSync(path.join(scoreDir, ghostFile));
+  response = await request(`/api/songs/${ghost.id}`, { method: 'DELETE' });
+  assert.equal(response.status, 200);
+
+  // null JSON、非法 URL 编码、超限 JSON 报错与 HEAD 静态响应
+  for (const [route, method] of [['/api/songs/move', 'POST'], ['/api/folders', 'POST']]) {
+    response = await json(route, method, null);
+    assert.equal(response.status, 400);
+  }
+  response = await request('/%E0%A4%A');
+  assert.equal(response.status, 400);
+  response = await json('/api/songs/batch', 'POST', { ids: Array.from({ length: 2500 }, (_, i) => `id-${i}`), action: 'hide' });
+  assert.equal(response.status, 413);
+  assert.equal((await response.json()).error, '请求体过大');
+  response = await request('/assets/index-CP54DnDJ.js', { method: 'HEAD' });
+  assert.equal(response.status, 200);
+  assert.ok(Number(response.headers.get('content-length')) > 0);
+  assert.equal((await response.arrayBuffer()).byteLength, 0);
 });

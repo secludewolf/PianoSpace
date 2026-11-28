@@ -19,3 +19,8 @@ test('live input release and accompaniment cancellation have separate ownership'
   assert.equal(input.activeCount,1);assert.equal(bank.activeCount,1);
   held.release(2,.03);assert.equal(held.end,2.03);input.dispose();assert.equal(input.activeCount,0);
 });
+test('empty buffer map returns silent voice without throwing',()=>{
+  const {context}=fixture();const silent=createPracticeVoices(context,new Map());
+  const voice=silent.schedule(60,0,1,.8);assert.equal(voice.midi,60);assert.equal(silent.activeCount,0);
+  voice.release();voice.stop();silent.dispose();
+});

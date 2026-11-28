@@ -7,7 +7,7 @@
 | 项目 | 来源/证据 | 当前许可状态 | 后续处理 |
 |---|---|---|---|
 | 原站应用代码、文案、样式 | https://piano.cishoon.top/ 公开构建产物 | 未找到明确许可证据 | 核查源码仓库或作者授权；不擅自添加 MIT 声明 |
-| fast-xml-parser 5.11.2 | [官方仓库](https://github.com/NaturalIntelligence/fast-xml-parser)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE` | 用于服务端 MusicXML 语法校验，部署时通过 `npm.cmd ci` 安装 |
+| fast-xml-parser 5.12.1 | [官方仓库](https://github.com/NaturalIntelligence/fast-xml-parser)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE` | 用于服务端 MusicXML 语法校验，部署时通过 `npm.cmd ci` 安装 |
 | fflate 0.8.3 | [官方仓库](https://github.com/101arrowz/fflate)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE` | 用于服务端 MXL 解包及检查，部署时通过 `npm.cmd ci` 安装 |
 | midi-file 1.2.4 | [官方仓库](https://github.com/carter-thaxton/midi-file)；锁定于 `package-lock.json` | MIT；本地包内含 `LICENSE.md` | 用于服务端 MIDI 事件解析，部署时通过 `npm.cmd ci` 安装 |
 | Tone.js 15.1.22 | 本地播放器控制台输出版本；[该版本官方 LICENSE](https://github.com/Tonejs/Tone.js/blob/15.1.22/LICENSE.md) | MIT；已从该版本 npm 发行包保留[许可原文](licenses/tone-15.1.22-LICENSE.txt) | 未逐字节比对本地压缩模块与官方发行包 |

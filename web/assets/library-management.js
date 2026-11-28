@@ -297,7 +297,13 @@ export function mountLibrary(root, editChord) {
   });
   async function batch(ids, action, details = {}) {
     const { results } = await json('songs/batch', 'POST', { ids, action, ...details });
-    for (const item of results) if (item.ok) selected.delete(item.id);
+    const byId = new Map(songs.map(song => [song.id, song]));
+    for (const item of results) if (item.ok) {
+      selected.delete(item.id);
+      if (action === 'delete' && byId.get(item.id)?.builtinKey) {
+        try { localStorage.setItem('pianospace.builtin.deleted:' + byId.get(item.id).builtinKey, '1'); } catch {}
+      }
+    }
     const failed = results.filter(item => !item.ok);
     const names = new Map(songs.map(song => [song.id, song.title]));
     await refresh();
@@ -305,7 +311,7 @@ export function mountLibrary(root, editChord) {
     if (failed.length) {
       const { box, open } = popup('部分曲目未处理');
       for (const item of failed) element(box, 'p', (names.get(item.id) || item.id) + ' · ' + item.error);
-      button(box, '仅重试失败项', () => batch(failed.map(item => item.id), action, details));
+      button(box, '仅重试失败项', () => { box.close(); return batch(failed.map(item => item.id), action, details); });
       button(box, '关闭', () => box.close());
       open();
     }
@@ -381,7 +387,7 @@ export function mountLibrary(root, editChord) {
     }, async value => {
       const tagName = value.newTag.value.trim();
       if (tagName) {
-        const existing = tags.find(tag => tag.name === tagName);
+        const existing = tags.find(tag => normalize(tag.name) === normalize(tagName));
         const tag = existing || await json('tags', 'POST', { name: tagName });
         value.picker.desired.set(tag.id, 'all');
         if (!existing) tags.push(tag);
@@ -569,7 +575,7 @@ export function mountLibrary(root, editChord) {
     try {
       for (const file of files) {
         try {
-          const query = new URLSearchParams({ filename: file.name, title: file.name.replace(/\.[^.]+$/, '') });
+          const query = new URLSearchParams({ filename: file.name, title: (file.name.replace(/\.[^.]+$/, '') || file.name).slice(0, 200) });
           await request('songs?' + query, 'POST', file);
         } catch (error) { failed.push({ file, error: error.message }); }
       }

@@ -4,6 +4,7 @@ export function createPracticeVoices(context, buffers, volume = 1) {
   const output = context.createGain(); output.gain.value = volume; output.connect(context.destination);
   const active = new Set();
   function attack(midi, when = context.currentTime, velocity = 1) {
+    if (!buffers.size) return { midi, start: when, end: when, stop() {}, release() {} };
     const pitch = [...buffers.keys()].reduce((best,n) => Math.abs(n-midi)<Math.abs(best-midi)?n:best);
     const source=context.createBufferSource(), gain=context.createGain();
     source.buffer=buffers.get(pitch);source.playbackRate.value=2**((midi-pitch)/12);

@@ -1,6 +1,6 @@
 {
   "name": "piano-space",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "private": true,
   "description": "本地共享曲库与练琴播放器",
   "type": "module",
@@ -22,7 +22,7 @@
     "midi:verify:system": "node tools/midi/verify.mjs --system"
   },
   "dependencies": {
-    "fast-xml-parser": "5.11.2",
+    "fast-xml-parser": "5.12.1",
     "fflate": "0.8.3",
     "midi-file": "1.2.4"
   },

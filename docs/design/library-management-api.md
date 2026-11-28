@@ -7,13 +7,13 @@
 | GET /api/songs | 默认可见，管理页用 ?visibility=hidden 查隐藏 | 保留 songs/folders/usage/limits，增加 tags。Song 增加 displayName、originalTitle、aliases、source、hidden、tagIds、builtinKey，title 返回已解析显示名 |
 | POST /api/songs | ?filename=Gate.musicxml&title=Gate&folder=目录ID，正文为原始字节 | 201，Song。客户端多文件逐个提交，页面拖入与上传按钮默认不带 folder，失败结果交由弹窗呈现 |
 | GET /api/songs/:id/meta | 曲目 ID | 200，Song，含隐藏项 |
-| PATCH /api/songs/:id | {"displayName":"命运石之门主题曲","aliases":["石头门"]}。旧 title 输入仍支持，不与 displayName 同时提交 | 200，更新后的 Song |
+| PATCH /api/songs/:id | {"displayName":"命运石之门主题曲","aliases":["石头门"]}。旧 title 输入仍支持，不与 displayName 同时提交 | 200，更新后的 Song（附带 ok: true） |
 | GET /api/songs/:id | 原谱播放 | 200，原始字节，隐藏曲也可读取 |
 | GET /api/builtin/:key | hanon-01 | 200，Song。永久删除返回 410 |
 | POST /api/tags | {"name":"动漫"} | 201，{"id":"tag-id","name":"动漫"} |
 | PATCH /api/tags/:id | {"name":"游戏音乐"} | 200，更新后的标签 |
 | DELETE /api/tags/:id | 标签 ID | 200，{"ok":true}，解除关联 |
-| POST /api/songs/batch | {"ids":["s1","s2"],"action":"move","folderId":null} | 200，{"results":[{"id":"s1","ok":true},{"id":"s2","ok":false,"code":"NOT_FOUND","error":"曲目不存在"}]} |
+| POST /api/songs/batch | {"ids":["s1","s2"],"action":"move","folderId":null} | 200，{"results":[{"id":"s1","ok":true},{"id":"s2","ok":false,"code":"NOT_FOUND","error":"找不到这首曲子"}]} |
 | GET /api/songs/:id/download | 曲目 ID | 200，原始字节与 attachment 文件名 |
 | POST /api/songs/export | {"ids":["s1","s2"]} | 200，application/zip |
 | PUT /api/songs/:id/file | Content-Type: application/octet-stream，正文原始字节，按曲目现有格式校验 | 200，{"ok":true}。保留 ID／原文件名／显示名，更新文件、大小和原曲名 |

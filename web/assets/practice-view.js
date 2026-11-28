@@ -86,7 +86,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   action('[data-start]',async()=>{
     if(mode.value==='demo')throw new Error('请先选择等我弹或节奏跟弹。');
     const c=await ensure();summaryDismissed=false;summary.hidden=true;
-    if(['paused','releaseKeys'].includes(c.phase)&&c.model){await c.resume();return;}
+    if(['paused','releaseKeys','disconnected'].includes(c.phase)&&c.model){await c.resume();return;}
     if(mode.value==='wait')await c.startWait(hand.value);else await c.startRhythm(hand.value,difficulty.value);
   });
   action('[data-pause]',()=>controller?.pause());action('[data-skip]',()=>controller?.skip());

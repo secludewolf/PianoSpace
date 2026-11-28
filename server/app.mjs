@@ -16,6 +16,7 @@ const scoreRoot = path.join(dataRoot, 'scores');
 mkdirSync(scoreRoot, { recursive: true });
 const db = new DatabaseSync(path.join(dataRoot, 'piano.sqlite'));
 db.exec(`PRAGMA foreign_keys = ON;
+PRAGMA busy_timeout = 5000;
 CREATE TABLE IF NOT EXISTS folders (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, created_at INTEGER NOT NULL
 );
@@ -65,7 +66,7 @@ const content = async (req, max = 16384) => {
   const chunks = []; let size = 0;
   for await (const chunk of req) {
     size += chunk.length;
-    if (size > max) throw fail(413, '文件超过 2MB');
+    if (size > max) throw fail(413, max === MAX_FILE ? '文件超过 2MB' : '请求体过大');
     chunks.push(chunk);
   }
   return Buffer.concat(chunks);
@@ -277,15 +278,18 @@ const transaction = operation => {
 const deleteSong = row => {
   const original = pathFor(row.storage_key);
   const pending = pathFor('.delete-' + row.storage_key);
-  renameSync(original, pending);
+  let staged = false;
+  try { renameSync(original, pending); staged = true; }
+  catch (error) { if (error.code !== 'ENOENT') throw error; console.warn('删除时原谱文件缺失', row.id); }
   try { transaction(() => db.prepare('DELETE FROM songs WHERE id = ?').run(row.id)); }
-  catch (error) { renameSync(pending, original); throw error; }
-  try { unlinkSync(pending); } catch (error) { console.warn('待清理的曲谱', row.id, error.code); }
+  catch (error) { if (staged) renameSync(pending, original); throw error; }
+  if (staged) try { unlinkSync(pending); } catch (error) { console.warn('待清理的曲谱', row.id, error.code); }
 };
 
 const registeredBuiltin = db.prepare('SELECT song_id FROM builtin_registry WHERE builtin_key = ?');
 
 for (const file of readdirSync(scoreRoot)) {
+  if (/^\.[0-9a-f-]+\.tmp$/.test(file)) { remove(file); continue; }
   const match = /^\.delete-([0-9a-f-]+)$/.exec(file);
   if (!match) continue;
   if (db.prepare('SELECT id FROM songs WHERE storage_key = ?').get(match[1])) {
@@ -418,7 +422,7 @@ async function api(req, res, url) {
   }
   if (route[0] === 'songs' && route.length === 2 && route[1] === 'move' && method === 'POST') {
     const data = await body(req);
-    if (!Array.isArray(data.ids) || !data.ids.length || data.ids.some(id => typeof id !== 'string')) throw fail(400, '无效曲目');
+    if (!Array.isArray(data?.ids) || !data.ids.length || data.ids.some(id => typeof id !== 'string')) throw fail(400, '无效曲目');
     const folder = folderId(data.folderId);
     if (data.ids.some(id => !statements.song.get(id))) throw fail(404, '找不到这首曲子');
     const update = db.prepare('UPDATE songs SET folder_id = ? WHERE id = ?');
@@ -473,12 +477,12 @@ async function api(req, res, url) {
         .run(key, bytes.length, originalTitle, row.id);
     }
     catch (error) { remove(key); throw error; }
-    remove(row.storage_key);
+    try { remove(row.storage_key); } catch (error) { console.warn('待清理的旧曲谱', row.id, error.code); }
     return json(res, 200, { ok: true });
   }
   if (route[0] === 'folders' && route.length === 1) {
     if (method === 'POST') {
-      const folder = name((await body(req)).name, '文件夹名', 50);
+      const folder = name((await body(req))?.name, '文件夹名', 50);
       const id = randomUUID();
       db.prepare('INSERT INTO folders VALUES (?,?,?)').run(id, folder, Date.now());
       return json(res, 201, { id, name: folder });
@@ -488,7 +492,7 @@ async function api(req, res, url) {
     const id = route[1];
     if (!statements.folder.get(id)) throw fail(404, '找不到文件夹');
     if (method === 'PATCH') {
-      const folder = name((await body(req)).name, '文件夹名', 50);
+      const folder = name((await body(req))?.name, '文件夹名', 50);
       db.prepare('UPDATE folders SET name = ? WHERE id = ?').run(folder, id);
       return json(res, 200, { ok: true });
     }
@@ -502,23 +506,29 @@ async function api(req, res, url) {
         db.prepare('DELETE FROM folders WHERE id = ?').run(id);
         db.exec('COMMIT');
       } catch (error) { db.exec('ROLLBACK'); throw error; }
-      if (deleting) for (const row of rows) remove(row.storage_key);
+      if (deleting) for (const row of rows) {
+        try { remove(row.storage_key); } catch (error) { console.warn('待清理的曲谱', row.storage_key, error.code); }
+      }
       return json(res, 200, { ok: true });
     }
   }
   throw fail(404, '接口不存在');
 }
 
-function staticFile(res, pathname) {
-  const relative = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).slice(1);
+function staticFile(res, pathname, head = false) {
+  let decoded;
+  try { decoded = decodeURIComponent(pathname); }
+  catch { throw fail(400, '无效路径'); }
+  const relative = pathname === '/' ? 'index.html' : decoded.slice(1);
   const file = path.resolve(webRoot, relative);
   if (!file.startsWith(webRoot + path.sep)) throw fail(403, '禁止访问');
   let bytes;
   try { bytes = readFileSync(file); }
   catch { throw fail(404, '文件不存在'); }
   res.writeHead(200, { 'Content-Type': `${mime[path.extname(file)] || 'application/octet-stream'}${['.html','.js','.css','.json','.xml','.musicxml','.webmanifest'].includes(path.extname(file)) ? '; charset=utf-8' : ''}`,
+    'Content-Length': bytes.length,
     'Cache-Control': pathname === '/' || pathname === '/index.html' || pathname === '/sw.js' || pathname.startsWith('/assets/') ? 'no-cache' : 'public, max-age=86400' });
-  res.end(bytes);
+  res.end(head ? undefined : bytes);
 }
 
 export function createApp() {
@@ -526,7 +536,7 @@ export function createApp() {
     try {
       const url = new URL(req.url, 'http://localhost');
       if (url.pathname.startsWith('/api/')) await api(req, res, url);
-      else if (req.method === 'GET' || req.method === 'HEAD') staticFile(res, url.pathname);
+      else if (req.method === 'GET' || req.method === 'HEAD') staticFile(res, url.pathname, req.method === 'HEAD');
       else throw fail(405, '方法不允许');
     } catch (error) {
       if (req.aborted && error.code === 'ECONNRESET') return;

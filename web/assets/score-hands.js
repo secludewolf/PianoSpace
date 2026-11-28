@@ -59,6 +59,7 @@ export function reconcileCrossStaffDim(renderer, score, visuals, shown) {
   }
   if (!renderer.noteHeads || !renderer.dimLayer) return;
   const overlay = renderer.overlay.getBoundingClientRect();
+  const scale = Number(renderer.scroller?.style?.getPropertyValue('--score-fit')) || 1;
   const windows = [];
   const covers = [];
   score.notes.forEach((note, index) => {
@@ -68,8 +69,8 @@ export function reconcileCrossStaffDim(renderer, score, visuals, shown) {
     const group = path?.closest('g.vf-note');
     if (!group) return;
     const box = group.getBoundingClientRect();
-    const rect = { x: box.left - overlay.left - 2, y: box.top - overlay.top - 2,
-      w: box.width + 4, h: box.height + 4 };
+    const rect = { x: (box.left - overlay.left) / scale - 2, y: (box.top - overlay.top) / scale - 2,
+      w: box.width / scale + 4, h: box.height / scale + 4 };
     if (shown[hand]) windows.push(rect);
     else covers.push(rect);
   });
@@ -86,8 +87,8 @@ export function reconcileCrossStaffDim(renderer, score, visuals, shown) {
   };
   for (const dim of [...renderer.dimLayer.querySelectorAll('.staff-dim')]) {
     const box = dim.getBoundingClientRect();
-    let pieces = [{ x: box.left - overlay.left, y: box.top - overlay.top,
-      w: box.width, h: box.height }];
+    let pieces = [{ x: (box.left - overlay.left) / scale, y: (box.top - overlay.top) / scale,
+      w: box.width / scale, h: box.height / scale }];
     for (const hole of windows) {
       pieces = pieces.flatMap((piece) => {
         const left = Math.max(piece.x, hole.x);
