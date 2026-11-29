@@ -2,6 +2,8 @@
 
 核对日期为 2026-11-29，应用版本为 v0.5.0，包含共享曲库、瀑布流、教学平台（`#/learn`）与全部 5 项 MIDI 跟弹能力。本文与[开发操作](development.md)、[架构与数据流](architecture.md)、[维护与发布](operations.md)、[验证指南](testing.md)、[当前状态](project-status.md)组成现行接手文档。历史需求、设计稿和验收证据通过[文档目录](README.md)查阅。
 
+当前界面的桌面、窄屏和关键交互状态见[实装 UI 图册](design/current-ui.md)。
+
 ## 产品与已交付范围
 
 PianoSpace 是个人自托管练琴网站，供 Windows 本机及受信任局域网使用。服务器保存共享曲库，浏览器负责解析播放和连接 MIDI 琴。所有能访问服务器的设备都能修改曲库。
