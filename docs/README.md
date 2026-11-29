@@ -33,7 +33,15 @@
 |---|---|
 | [曲库需求](design/library-management-requirements.md) | 已实现的产品需求，后续候选单列 |
 | [课程作者工具包指南](design/course-authoring-guide.md) | 独立制课快速入门、格式参考、能力枚举、达标规则、CLI 与审核清单 |
-| [`piano-starter` 零基础入门大纲](design/piano-starter-syllabus.md) | 首套正式课程 U00–U08（22 节短课）逐课规格、SVG/MusicXML 与分批制谱计划 |
+| [技能树课程体系总粗大纲（v2）](design/curriculum-master-syllabus.md) | 6 板块 / 7 门课程包（20 个粗章节 · 87 课 100% 细化完成）、多前置依赖 DAG、3 条推荐学习路线与素材总表 |
+| [`piano-foundations` 通识基础子大纲](design/syllabus-foundations.md) | 完整版（2 单元 8 课）：通识 · 入门（`F01` 4 课）＋ 基础（`F02` 4 课）规格与素材清单 |
+| [`piano-reading` 识谱子大纲](design/syllabus-reading.md) | 完整版（3 单元 13 课，全 `sheet`）：识谱 · 入门（`R01` 4 课）＋ 基础（`R02` 5 课）＋ 进阶（`R03` 4 课） |
+| [`piano-rhythm` 节奏律动子大纲](design/syllabus-rhythm.md) | 完整版（3 单元 13 课）：节奏 · 入门（`B01` 4 课）＋ 基础（`B02` 4 课）＋ 进阶（`B03` 5 课） |
+| [`piano-technique` 技巧子大纲](design/syllabus-technique.md) | 完整版（3 单元 14 课，含踏板支线）：技巧 · 入门（`T01` 4 课）＋ 基础（`T02` 5 课）＋ 进阶（`T03` 5 课） |
+| [`piano-integration` 结合子大纲](design/syllabus-integration.md) | 完整版（3 单元 12 课）：结合 · 初级（`I01` 4 课）＋ 中级（`I02` 4 课）＋ 高级（`I03` 4 课） |
+| [`piano-play-melody` 演奏旋律子大纲](design/syllabus-play-melody.md) | 完整版（3 单元 14 课，14 首完整代表作）：旋律 1（`PM01` 4 课）＋ 旋律 2（`PM02` 5 课）＋ 旋律 3（`PM03` 5 课） |
+| [`piano-play-chords` 演奏和弦子大纲](design/syllabus-play-chords.md) | 完整版（3 单元 13 课，流行编配与即兴）：和弦 1（`PC01` 4 课）＋ 和弦 2（`PC02` 5 课）＋ 和弦 3（`PC03` 4 课） |
+| [`piano-starter` 零基础入门大纲](design/piano-starter-syllabus.md) | Lv.0 综合启蒙体验包 U00–U08（22 节短课）逐课规格、SVG/MusicXML 与分批制谱计划 |
 | [曲库开发设计](design/library-management-development.md) | 已执行工作包与迁移规则，结果查验收记录 |
 | [曲库 API](design/library-management-api.md) | 现行接口、输入限制、部分失败与隔离调用示例 |
 | [曲库 UI 图册](design/library-management-ui.md) | 现行交互说明＋历史概念图，图稿不等于运行证据 |
