@@ -3,7 +3,7 @@
 ## 目标与当前阶段
 
 - 首个产品目标：本地部署并复刻参考站现有功能；完成标准见 `docs/versions/v0.1.0/acceptance.md`。
-- 当前应用版本为 v0.4.2，首版复刻、瀑布流、MIDI 跟弹和曲库管理已交付。当前事实和待办见 `docs/project-status.md`，历史验收不自动等于新环境已通过。
+- 当前应用版本为 v0.5.0，首版复刻、瀑布流、全部 5 项 MIDI 跟弹能力、曲库管理与个人教学平台（`#/learn`）已交付。当前事实和待办见 `docs/project-status.md`，历史验收不自动等于新环境已通过。
 - 用户已确认 Windows 本机＋局域网、个人共享曲库＋完整播放器；不做账号与分享，不以伪造登录用户绕过原站账号分支。
 - 文档使用简体中文，技术标识保持原样。先读 README、`docs/handoff.md`、`docs/project-status.md`，再按 `docs/README.md` 找对应技术与验收文档。`docs/versions/` 的要求和计划按版本作为历史资料。
 - 本地操作见 `docs/development.md`，架构见 `docs/architecture.md`，验证见 `docs/testing.md`，备份与发布见 `docs/operations.md`。不依赖聊天记录、历史临时端口或本机 `work/` 目录接续工作。

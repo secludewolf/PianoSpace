@@ -88,6 +88,7 @@
 | [v0.4.0 发行](versions/v0.4.0/release.md) | 新曲库管理、schema 1 与 latest 标签 |
 | [v0.4.1 发行](versions/v0.4.1/release.md) | 固定画幅的复杂谱面缩放 |
 | [v0.4.2 发行](versions/v0.4.2/release.md) | 存储层与全栈缺陷修复、安全依赖升级 |
+| [v0.5.0 发行](versions/v0.5.0/release.md) | 个人教学平台、全 5 项 MIDI 跟弹能力、手动完成与统一 UI |
 
 ## 如何维护本套文档
 
