@@ -1,5 +1,6 @@
 {
   "unitId": "U01",
+  "level": "Lv.0",
   "stage": "阶段 1 · 第一首右手旋律",
   "title": "模仿并弹完单手短句",
   "goals": [
@@ -48,7 +49,7 @@
       "hand": "R",
       "speed": 0.85,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 0, "maxExtra": 2 }
@@ -71,7 +72,7 @@
       "hand": "R",
       "speed": 0.9,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }

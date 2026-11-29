@@ -1,5 +1,6 @@
 {
   "unitId": "U08",
+  "level": "Lv.0",
   "stage": "阶段 4 · 弹得连贯、有表情",
   "title": "弹出乐句和强弱变化",
   "goals": [
@@ -7,6 +8,7 @@
     "综合读谱、双手合奏、长音、休止与强弱表情，完成结业汇报曲《奇异恩典》"
   ],
   "prerequisites": ["U07"],
+  "nextUnits": ["piano-foundations:F02", "piano-reading:R02", "piano-play-chords:PC01"],
   "scores": {
     "S01": { "file": "scores/valley-echo.musicxml", "title": "山谷回声（f 与 p 强弱对比）" },
     "S02": { "file": "scores/rising-breeze.musicxml", "title": "微风渐起（渐强渐弱与句尾休止）" },
@@ -57,7 +59,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 1, "minDynamicContrast": 15 },
@@ -70,7 +72,7 @@
       "hand": "both",
       "speed": 0.75,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 2, "minDynamicContrast": 12 }
@@ -82,7 +84,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.dynamics", "practice.rest"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxRestViolations": 1, "minDynamicContrast": 12 }
@@ -94,7 +96,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.dynamics"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxShortHold": 2, "minDynamicContrast": 12 },
@@ -107,7 +109,7 @@
       "hand": "both",
       "speed": 0.75,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.dynamics"],
       "passRules": { "requireComplete": true, "maxMissed": 2, "maxShortHold": 2, "minDynamicContrast": 10 }
@@ -119,7 +121,7 @@
       "hand": "both",
       "speed": 0.85,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"]
     }

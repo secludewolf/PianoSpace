@@ -2,8 +2,42 @@
 // lesson reader, inline score demonstration player, and interactive self-checks.
 import { parseLessonMarkdown, renderLessonMarkdown } from './learn-markdown.js';
 import { mountDemoBlock, stopActiveDemo } from './learn-demo.js';
+import { LEARNING_ROUTES, computeRouteView, getRouteDef, shouldShowRouteBar } from './learn-routes.js';
 
 const SCOPE_KEY = 'pianospace.learn.scope';
+const ROUTE_KEY = 'pianospace.learn.route.v1';
+
+function getSavedRoute() {
+  try { return getRouteDef(localStorage.getItem(ROUTE_KEY)).id; }
+  catch { return 'all-round'; }
+}
+
+function saveRoute(routeId) {
+  try { localStorage.setItem(ROUTE_KEY, routeId); } catch {}
+}
+
+function installToolbarRovingFallback(bar, items) {
+  if ('focusGroup' in HTMLElement.prototype || !items.length) return;
+  const activeIdx = Math.max(0, items.findIndex(b => b.getAttribute('aria-pressed') === 'true'));
+  items.forEach((b, i) => { b.tabIndex = i === activeIdx ? 0 : -1; });
+  bar.addEventListener('focusin', ({ target }) => {
+    if (items.includes(target)) items.forEach(b => { b.tabIndex = b === target ? 0 : -1; });
+  });
+  bar.addEventListener('keydown', event => {
+    const idx = items.indexOf(document.activeElement);
+    if (idx < 0) return;
+    const rtl = getComputedStyle(bar).direction === 'rtl';
+    let next = -1;
+    if (event.key === 'ArrowRight') next = (idx + (rtl ? -1 : 1) + items.length) % items.length;
+    else if (event.key === 'ArrowLeft') next = (idx + (rtl ? 1 : -1) + items.length) % items.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = items.length - 1;
+    if (next < 0) return;
+    event.preventDefault();
+    items.forEach((b, i) => { b.tabIndex = i === next ? 0 : -1; });
+    items[next].focus();
+  });
+}
 
 function el(parent, tag, text, className) {
   const node = document.createElement(tag);
@@ -127,6 +161,7 @@ export function mountLearn(root, hash = location.hash) {
   const zipInput = el(page, 'input');
   zipInput.type = 'file';
   zipInput.accept = '.zip';
+  zipInput.multiple = true;
   zipInput.hidden = true;
 
   const body = el(page, 'main', '', 'learn-main');
@@ -196,19 +231,47 @@ export function mountLearn(root, hash = location.hash) {
     body.replaceChildren();
   }
 
-  async function handleZipImport(file) {
-    if (!file) return;
+  async function handleZipImport(fileList) {
+    const files = Array.from(fileList || []).filter(Boolean);
+    if (!files.length) return;
     if (activeImportBtn) {
       activeImportBtn.disabled = true;
-      activeImportBtn.textContent = '导入中…';
+      activeImportBtn.textContent = files.length > 1 ? `导入中（0/${files.length}）…` : '导入中…';
     }
     try {
-      const result = await importCourseZip(file);
+      if (files.length === 1) {
+        const result = await importCourseZip(files[0]);
+        if (disposed) return;
+        notice.textContent = result.updated
+          ? `已更新课程「${result.course.title}」至 ${result.course.contentVersion}`
+          : `已导入课程「${result.course.title}」（${result.course.contentVersion}）`;
+        await renderRoute();
+        return;
+      }
+      const imported = [];
+      const updated = [];
+      const failures = [];
+      for (const [idx, file] of files.entries()) {
+        if (disposed) return;
+        if (activeImportBtn) activeImportBtn.textContent = `导入中（${idx + 1}/${files.length}）…`;
+        try {
+          const result = await importCourseZip(file);
+          if (result.updated) updated.push(result.course.title);
+          else imported.push(result.course.title);
+        } catch (error) {
+          failures.push({ file: file.name, pointer: '', code: String(error.status || 'IMPORT_FAILED'), message: error.message });
+        }
+      }
       if (disposed) return;
-      notice.textContent = result.updated
-        ? `已更新课程「${result.course.title}」至 ${result.course.contentVersion}`
-        : `已导入课程「${result.course.title}」（${result.course.contentVersion}）`;
-      await renderRoute();
+      const summaryParts = [];
+      if (imported.length) summaryParts.push(`新导入 ${imported.length} 门`);
+      if (updated.length) summaryParts.push(`更新 ${updated.length} 门`);
+      if (failures.length) summaryParts.push(`失败 ${failures.length} 门`);
+      notice.textContent = `批量导入完成：${summaryParts.join(' · ') || '无变更'}`;
+      if (imported.length || updated.length) await renderRoute();
+      if (failures.length) {
+        showErrorDialog('部分课程包导入失败', `共处理 ${files.length} 个 ZIP，其中 ${failures.length} 个未导入：`, failures);
+      }
     } catch (error) {
       showErrorDialog('课程包校验失败', error.message, error.errors);
     } finally {
@@ -220,9 +283,9 @@ export function mountLearn(root, hash = location.hash) {
   }
 
   zipInput.onchange = () => {
-    const file = zipInput.files?.[0];
+    const files = Array.from(zipInput.files || []);
     zipInput.value = '';
-    if (file) void handleZipImport(file);
+    if (files.length) void handleZipImport(files);
   };
 
   function anchorPopover(menu, trigger, id) {
@@ -337,103 +400,194 @@ export function mountLearn(root, hash = location.hash) {
     }
 
     const section = el(body, 'section', '', 'learn-section');
-    el(section, 'h2', '已安装课程');
+    const sectionHead = el(section, 'div', '', 'learn-section-head');
+    el(sectionHead, 'h2', '已安装课程');
 
     if (!data.courses.length) {
       const empty = el(section, 'div', '', 'learn-card learn-empty');
       el(empty, 'h3', '尚未安装课程包');
-      el(empty, 'p', '导入符合琴间课程规范的 ZIP 课程包，即可开始章节阅读、谱例试听与跟弹练习。', 'learn-muted');
+      el(empty, 'p', '导入符合琴间课程规范的 ZIP 课程包（支持一次多选批量导入），即可开始章节阅读、谱例试听与跟弹练习。', 'learn-muted');
       const btn = el(empty, 'button', '导入课程包（ZIP）', 'btn primary');
       btn.type = 'button';
       btn.onclick = () => zipInput.click();
       return;
     }
 
-    const grid = el(section, 'div', '', 'learn-course-grid');
-    for (const course of data.courses) {
-      const pct = course.totalLessons > 0 ? Math.round((course.completedLessons / course.totalLessons) * 100) : 0;
-      const card = el(grid, 'article', '', 'learn-card learn-course-card');
+    let activeRouteId = getSavedRoute();
+    const showRoutes = shouldShowRouteBar(data.courses);
+    let routeDescEl = null;
+    let routeNextHost = null;
+    const routeButtons = [];
 
-      const top = el(card, 'div', '', 'learn-course-card-top');
-      noteIcon(top, 'learn-tile-icon learn-tile-green');
-      const mainInfo = el(top, 'div', '', 'learn-course-card-info');
-      const titleWrap = el(mainInfo, 'div', '', 'learn-course-title-wrap');
-      const titleLink = el(titleWrap, 'a', course.title, 'learn-course-title');
-      titleLink.href = `#/learn/course/${encodeURIComponent(course.courseId)}`;
-      if (course.isTestCourse) el(titleWrap, 'span', '功能测试课程', 'learn-badge learn-badge-test');
-      if (course.summary) {
-        const summaryEl = el(mainInfo, 'p', course.summary, 'learn-muted learn-course-summary');
-        summaryEl.title = course.summary;
+    if (showRoutes) {
+      const routePanel = el(section, 'div', '', 'learn-route-panel');
+      const routeBar = el(routePanel, 'div', '', 'learn-route-bar');
+      routeBar.setAttribute('role', 'toolbar');
+      routeBar.setAttribute('focusgroup', 'toolbar wrap');
+      routeBar.setAttribute('aria-label', '学习路线选择');
+
+      for (const routeDef of LEARNING_ROUTES) {
+        const btn = el(routeBar, 'button', '', 'learn-route-chip');
+        btn.type = 'button';
+        btn.dataset.routeId = routeDef.id;
+        btn.setAttribute('aria-pressed', String(routeDef.id === activeRouteId));
+        btn.append(document.createTextNode(routeDef.label));
+        if (routeDef.badge) el(btn, 'span', routeDef.badge, 'learn-route-chip-tag');
+        btn.onclick = () => {
+          if (activeRouteId === routeDef.id) return;
+          activeRouteId = routeDef.id;
+          saveRoute(activeRouteId);
+          for (const b of routeButtons) {
+            b.setAttribute('aria-pressed', String(b.dataset.routeId === activeRouteId));
+          }
+          renderCourseList();
+        };
+        routeButtons.push(btn);
+      }
+      installToolbarRovingFallback(routeBar, routeButtons);
+      routeDescEl = el(routePanel, 'p', '', 'learn-muted learn-route-desc');
+      routeNextHost = el(routePanel, 'div', '', 'learn-route-next-host');
+    }
+
+    const grid = el(section, 'div', '', 'learn-course-grid');
+
+    function renderCourseList() {
+      const view = computeRouteView(activeRouteId, data.courses, data.satisfiedUnits || {});
+      if (routeDescEl) routeDescEl.textContent = view.route.description;
+      if (routeNextHost) {
+        routeNextHost.replaceChildren();
+        const rec = view.nextRecommendation;
+        if (rec?.kind === 'unit' || rec?.kind === 'starter') {
+          const box = el(routeNextHost, 'div', '', 'learn-route-next');
+          const info = el(box, 'div', '', 'learn-route-next-info');
+          const labelPrefix = rec.skippedByStarter ? '启蒙已通关 · 建议直通' : '当前路线推荐下一步';
+          el(info, 'span', labelPrefix, 'learn-badge learn-badge-accent');
+          el(info, 'strong', `${rec.unitId ? rec.unitId + ' · ' : ''}${rec.unitTitle}`);
+          el(info, 'span', `${rec.courseTitle}${rec.level ? ' · ' + rec.level : ''}`, 'learn-meta');
+          const go = el(box, 'a', '进入推荐单元 ›', 'btn primary learn-route-next-cta');
+          go.href = rec.targetHash;
+        } else if (rec?.kind === 'completed') {
+          const box = el(routeNextHost, 'div', '', 'learn-route-next is-done');
+          el(box, 'span', `✓ 已完成「${rec.routeLabel}」全部已安装核心单元！`, 'learn-badge learn-badge-done');
+        } else if (rec?.kind === 'missing_package') {
+          const box = el(routeNextHost, 'div', '', 'learn-route-next is-missing');
+          el(box, 'span', `已安装单元均已达标；「${rec.routeLabel}」下一阶段需导入课程包 ${rec.courseId}（${rec.unitId}）。`, 'learn-meta');
+        }
       }
 
-      // Overflow menu (⋯) for course info, upgrade, uninstall
-      const moreBtn = el(top, 'button', '⋯', 'btn learn-card-more');
-      moreBtn.type = 'button';
-      moreBtn.setAttribute('aria-label', `更多操作 · ${course.title}`);
-      const menu = el(top, 'div', '', 'manage-dropdown learn-course-menu');
-      anchorPopover(menu, moreBtn, 'learn-course-menu-' + (++menuSeq));
+      grid.replaceChildren();
+      for (const entry of view.courses) {
+        const { course, trackMeta, elective, unitStates } = entry;
+        const pct = course.totalLessons > 0 ? Math.round((course.completedLessons / course.totalLessons) * 100) : 0;
+        const card = el(grid, 'article', '', 'learn-card learn-course-card' + (elective ? ' is-elective' : ''));
 
-      const infoBtn = el(menu, 'button', '课程信息', 'btn');
-      infoBtn.type = 'button';
-      infoBtn.onclick = () => {
-        menu.hidePopover();
-        openDialog(course.title, box => {
-          el(box, 'p', course.summary || '暂无课程简介。');
-          el(box, 'p', `课程 ID：${course.courseId} · 版本：v${course.contentVersion} · 共 ${course.totalLessons} 课`, 'learn-meta');
-          const bar = el(box, 'div', '', 'manage-controls manage-dialog-actions');
-          const ok = el(bar, 'button', '关闭', 'btn primary');
-          ok.type = 'button';
-          ok.onclick = () => box.close();
-        });
-      };
+        const top = el(card, 'div', '', 'learn-course-card-top');
+        noteIcon(top, 'learn-tile-icon ' + (trackMeta?.tone === 'amber' ? 'learn-tile-amber' : 'learn-tile-green'));
+        const mainInfo = el(top, 'div', '', 'learn-course-card-info');
+        const titleWrap = el(mainInfo, 'div', '', 'learn-course-title-wrap');
+        const titleLink = el(titleWrap, 'a', course.title, 'learn-course-title');
+        titleLink.href = `#/learn/course/${encodeURIComponent(course.courseId)}`;
+        if (trackMeta) el(titleWrap, 'span', trackMeta.shortLabel, 'learn-badge ' + (trackMeta.tone === 'amber' ? 'learn-badge-accent' : 'learn-badge-done'));
+        if (elective) el(titleWrap, 'span', '本路线选修', 'learn-badge');
+        if (course.isTestCourse) el(titleWrap, 'span', '功能测试课程', 'learn-badge learn-badge-test');
+        if (course.summary) {
+          const summaryEl = el(mainInfo, 'p', course.summary, 'learn-muted learn-course-summary');
+          summaryEl.title = course.summary;
+        }
 
-      const updateBtn = el(menu, 'button', '导入新版本', 'btn');
-      updateBtn.type = 'button';
-      updateBtn.onclick = () => {
-        menu.hidePopover();
-        zipInput.click();
-      };
+        // Overflow menu (⋯) for course info, upgrade, uninstall
+        const moreBtn = el(top, 'button', '⋯', 'btn learn-card-more');
+        moreBtn.type = 'button';
+        moreBtn.setAttribute('aria-label', `更多操作 · ${course.title}`);
+        const menu = el(top, 'div', '', 'manage-dropdown learn-course-menu');
+        anchorPopover(menu, moreBtn, 'learn-course-menu-' + (++menuSeq));
 
-      const delBtn = el(menu, 'button', '卸载课程', 'btn learn-menu-danger');
-      delBtn.type = 'button';
-      delBtn.onclick = () => {
-        menu.hidePopover();
-        openDialog(`卸载课程「${course.title}」？`, box => {
-          el(box, 'p', '卸载后将移除课程包文件，并同时删除该课程的学习进度、练习尝试与自查记录。');
-          const bar = el(box, 'div', '', 'manage-controls manage-dialog-actions');
-          const cancel = el(bar, 'button', '取消', 'btn');
-          cancel.type = 'button';
-          cancel.onclick = () => box.close();
-          const confirm = el(bar, 'button', '确认卸载', 'btn primary');
-          confirm.type = 'button';
-          confirm.onclick = async () => {
-            confirm.disabled = true;
-            try {
-              await apiJson(`courses/${encodeURIComponent(course.courseId)}`, 'DELETE');
-              box.close();
-              notice.textContent = `已卸载课程「${course.title}」`;
-              await renderHome();
-            } catch (error) {
-              confirm.disabled = false;
-              showErrorDialog('卸载失败', error.message);
-            }
-          };
-        });
-      };
+        const infoBtn = el(menu, 'button', '课程信息', 'btn');
+        infoBtn.type = 'button';
+        infoBtn.onclick = () => {
+          menu.hidePopover();
+          openDialog(course.title, box => {
+            el(box, 'p', course.summary || '暂无课程简介。');
+            const metaBits = [`课程 ID：${course.courseId}`, `版本：v${course.contentVersion}`, `共 ${course.totalLessons} 课`];
+            if (trackMeta) metaBits.push(`板块：${trackMeta.label}`);
+            el(box, 'p', metaBits.join(' · '), 'learn-meta');
+            const bar = el(box, 'div', '', 'manage-controls manage-dialog-actions');
+            const ok = el(bar, 'button', '关闭', 'btn primary');
+            ok.type = 'button';
+            ok.onclick = () => box.close();
+          });
+        };
 
-      const bottom = el(card, 'div', '', 'learn-course-card-bottom');
-      const progBox = el(bottom, 'div', '', 'learn-course-progress');
-      const track = el(progBox, 'div', '', 'learn-progress-track');
-      const fill = el(track, 'div', '', 'learn-progress-fill');
-      fill.style.width = `${pct}%`;
-      const stats = el(progBox, 'div', '', 'learn-course-stats');
-      el(stats, 'span', `已完成 ${course.completedLessons} / ${course.totalLessons} 课`);
-      el(stats, 'span', `v${course.contentVersion}`, 'learn-meta');
-      if (course.reviewCount > 0) el(stats, 'span', `待巩固 ${course.reviewCount} 项`, 'learn-badge learn-badge-warn');
+        const updateBtn = el(menu, 'button', '导入新版本', 'btn');
+        updateBtn.type = 'button';
+        updateBtn.onclick = () => {
+          menu.hidePopover();
+          zipInput.click();
+        };
 
-      const enter = el(bottom, 'a', '进入课程 ›', 'btn outline-primary');
-      enter.href = `#/learn/course/${encodeURIComponent(course.courseId)}`;
+        const delBtn = el(menu, 'button', '卸载课程', 'btn learn-menu-danger');
+        delBtn.type = 'button';
+        delBtn.onclick = () => {
+          menu.hidePopover();
+          openDialog(`卸载课程「${course.title}」？`, box => {
+            el(box, 'p', '卸载后将移除课程包文件，并同时删除该课程的学习进度、练习尝试与自查记录。');
+            const bar = el(box, 'div', '', 'manage-controls manage-dialog-actions');
+            const cancel = el(bar, 'button', '取消', 'btn');
+            cancel.type = 'button';
+            cancel.onclick = () => box.close();
+            const confirm = el(bar, 'button', '确认卸载', 'btn primary');
+            confirm.type = 'button';
+            confirm.onclick = async () => {
+              confirm.disabled = true;
+              try {
+                await apiJson(`courses/${encodeURIComponent(course.courseId)}`, 'DELETE');
+                box.close();
+                notice.textContent = `已卸载课程「${course.title}」`;
+                await renderHome();
+              } catch (error) {
+                confirm.disabled = false;
+                showErrorDialog('卸载失败', error.message);
+              }
+            };
+          });
+        };
+
+        // Compact unit progress pills for skill-tree / leveled courses
+        if (unitStates.length > 0 && (trackMeta || unitStates.some(u => u.level))) {
+          const pills = el(card, 'div', '', 'learn-unit-pills');
+          for (const u of unitStates) {
+            const pillLesson = u.nextLessonId || u.firstLessonId;
+            const pillHref = pillLesson
+              ? `#/learn/lesson/${encodeURIComponent(course.courseId)}/${encodeURIComponent(pillLesson)}`
+              : `#/learn/course/${encodeURIComponent(course.courseId)}`;
+            const pillState = u.completed ? 'is-done' : u.satisfied ? 'is-satisfied' : (u.completedLessons > 0 ? 'is-active' : '');
+            const pill = el(pills, 'a', '', 'learn-unit-pill' + (pillState ? ' ' + pillState : '') + (u.elective ? ' is-elective' : ''));
+            pill.href = pillHref;
+            pill.title = `${u.unitId} · ${u.title}${u.satisfied ? '（启蒙包已覆盖）' : `（${u.completedLessons}/${u.totalLessons}）`}`;
+            pill.textContent = u.completed
+              ? `${u.unitId} ✓`
+              : u.satisfied
+                ? `${u.unitId} 启蒙覆盖`
+                : `${u.unitId} ${u.completedLessons}/${u.totalLessons}`;
+          }
+        }
+
+        const bottom = el(card, 'div', '', 'learn-course-card-bottom');
+        const progBox = el(bottom, 'div', '', 'learn-course-progress');
+        const track = el(progBox, 'div', '', 'learn-progress-track');
+        const fill = el(track, 'div', '', 'learn-progress-fill');
+        fill.style.width = `${pct}%`;
+        const stats = el(progBox, 'div', '', 'learn-course-stats');
+        el(stats, 'span', `已完成 ${course.completedLessons} / ${course.totalLessons} 课`);
+        el(stats, 'span', `v${course.contentVersion}`, 'learn-meta');
+        if (course.reviewCount > 0) el(stats, 'span', `待巩固 ${course.reviewCount} 项`, 'learn-badge learn-badge-warn');
+
+        const enter = el(bottom, 'a', '进入课程 ›', 'btn outline-primary');
+        enter.href = `#/learn/course/${encodeURIComponent(course.courseId)}`;
+      }
     }
+
+    renderCourseList();
   }
 
   async function renderCourseDetail(courseId) {
@@ -443,7 +597,7 @@ export function mountLearn(root, hash = location.hash) {
     if (disposed) return;
     loading.remove();
 
-    const { course, manifest, progress } = data;
+    const { course, manifest, progress, unitLinks = {}, satisfiedUnits = {} } = data;
     document.title = `${course.title} · 学习 · 琴间 PianoSpace`;
 
     const crumb = el(body, 'nav', '', 'learn-crumb');
@@ -453,16 +607,20 @@ export function mountLearn(root, hash = location.hash) {
     el(crumb, 'span', '/', 'learn-crumb-sep');
     el(crumb, 'span', course.title, 'learn-crumb-current');
 
-    // Determine current active unit & lesson
+    // Determine current active unit & lesson (skip units already satisfied by e.g. starter first)
     let activeUnit = null;
     let activeLesson = null;
-    for (const unit of manifest.units) {
-      for (const lesson of unit.lessons) {
-        if (!progress.lessons[lesson.lessonId]?.completed) {
-          activeUnit = unit;
-          activeLesson = lesson;
-          break;
+    for (const pass of ['prefer-unsatisfied', 'any']) {
+      for (const unit of manifest.units) {
+        if (pass === 'prefer-unsatisfied' && satisfiedUnits[`${courseId}:${unit.unitId}`]) continue;
+        for (const lesson of unit.lessons) {
+          if (!progress.lessons[lesson.lessonId]?.completed) {
+            activeUnit = unit;
+            activeLesson = lesson;
+            break;
+          }
         }
+        if (activeLesson) break;
       }
       if (activeLesson) break;
     }
@@ -530,16 +688,53 @@ export function mountLearn(root, hash = location.hash) {
       const unitInfo = el(unitSummary, 'div', '', 'learn-path-unit-info');
       const unitTitleLine = el(unitInfo, 'div', '', 'learn-path-unit-title-line');
       el(unitTitleLine, 'strong', `${unit.unitId} · ${unit.title}`, 'learn-path-unit-title');
+      if (unit.level) el(unitTitleLine, 'span', unit.level, 'learn-badge');
+      if (!isUnitDone && satisfiedUnits[`${courseId}:${unit.unitId}`]) {
+        el(unitTitleLine, 'span', '启蒙包已覆盖', 'learn-badge learn-badge-done');
+      }
       el(
         unitTitleLine,
         'span',
         isUnitDone ? `${unitCompleted}/${unitTotal} 已完成` : `${unitCompleted}/${unitTotal}`,
         'learn-meta',
       );
-      if (unit.prerequisites?.length) {
+      const preItems = unitLinks[unit.unitId]?.prerequisites || [];
+      if (preItems.length) {
+        const donePreCount = preItems.filter(p => p.status === 'completed' || p.status === 'satisfied').length;
+        const preSummary = preItems.map(p => (p.crossCourse ? `${p.courseId}:${p.unitId}` : p.unitId)).join('、');
+        el(
+          unitInfo,
+          'span',
+          `建议先修：${preSummary}（${donePreCount}/${preItems.length} 已满足）`,
+          'learn-path-unit-sub',
+        );
+      } else if (unit.prerequisites?.length) {
         el(unitInfo, 'span', `建议先修：${unit.prerequisites.join('、')}`, 'learn-path-unit-sub');
       }
       el(unitSummary, 'span', '⌄', 'learn-unit-chevron').setAttribute('aria-hidden', 'true');
+
+      if (preItems.length) {
+        const prereqBar = el(unitDetails, 'div', '', 'learn-unit-prereq-bar');
+        el(prereqBar, 'span', '建议先修', 'learn-meta');
+        const chipList = el(prereqBar, 'div', '', 'learn-prereq-list');
+        for (const p of preItems) {
+          const displayLabel = p.crossCourse
+            ? `${p.courseTitle ? p.courseTitle + ' · ' : p.courseId + ':'}${p.unitId}`
+            : `${p.unitId}${p.unitTitle && p.unitTitle !== p.unitId ? ' · ' + p.unitTitle : ''}`;
+          if (p.status === 'completed') {
+            const chip = el(chipList, p.targetHash ? 'a' : 'span', `✓ ${displayLabel}`, 'learn-prereq-chip is-done');
+            if (p.targetHash) chip.href = p.targetHash;
+          } else if (p.status === 'satisfied') {
+            const chip = el(chipList, p.targetHash ? 'a' : 'span', `✓ ${displayLabel}（启蒙包已覆盖）`, 'learn-prereq-chip is-done');
+            if (p.targetHash) chip.href = p.targetHash;
+          } else if (p.status === 'incomplete' && p.targetHash) {
+            const chip = el(chipList, 'a', `○ ${displayLabel} ›`, 'learn-prereq-chip is-pending');
+            chip.href = p.targetHash;
+          } else {
+            el(chipList, 'span', `未安装：${p.courseId}:${p.unitId}`, 'learn-prereq-chip is-missing');
+          }
+        }
+      }
 
       const lessonsList = el(unitDetails, 'div', '', 'learn-path-lessons');
       for (const lesson of unit.lessons) {
@@ -601,7 +796,7 @@ export function mountLearn(root, hash = location.hash) {
     const data = await apiJson(`courses/${encodeURIComponent(courseId)}?scope=${encodeURIComponent(scope)}`);
     if (disposed) return;
 
-    const { course, manifest } = data;
+    const { course, manifest, unitLinks = {} } = data;
     let progress = data.progress;
     const flatLessons = [];
     let currentUnit = null, currentLesson = null;
@@ -726,13 +921,25 @@ export function mountLearn(root, hash = location.hash) {
     manualBtnTop.onclick = () => void toggleManualComplete();
     updateLessonBadge();
 
-    if (currentUnit.prerequisites?.length) {
-      const incompletePre = currentUnit.prerequisites.filter(preId => {
-        const preUnit = manifest.units.find(u => u.unitId === preId);
-        return preUnit && preUnit.lessons.some(l => !progress.lessons[l.lessonId]?.completed);
-      });
-      if (incompletePre.length) {
-        el(article, 'div', `前置建议：单元 ${incompletePre.join('、')} 尚未全部完成，你仍可直接学习本课（前置任务保留实际状态）。`, 'learn-banner learn-banner-preview');
+    const preDetails = unitLinks[currentUnit.unitId]?.prerequisites || [];
+    const incompletePre = preDetails.filter(p => p.status === 'incomplete' || p.status === 'not_installed');
+    if (incompletePre.length) {
+      const banner = el(article, 'div', '', 'learn-banner learn-banner-preview');
+      const labels = incompletePre.map(p => (p.crossCourse ? `${p.courseId}:${p.unitId}` : p.unitId));
+      el(banner, 'p', `前置建议：单元 ${labels.join('、')} 尚未全部完成，你仍可直接学习本课（前置任务保留实际状态）。`, 'learn-banner-text');
+      const jumpList = el(banner, 'div', '', 'learn-prereq-list');
+      for (const p of incompletePre) {
+        if (p.targetHash) {
+          const link = el(
+            jumpList,
+            'a',
+            `前往先修：${p.courseTitle && p.crossCourse ? p.courseTitle + ' · ' : ''}${p.unitId}${p.unitTitle && p.unitTitle !== p.unitId ? ' ' + p.unitTitle : ''} ›`,
+            'learn-prereq-chip is-pending',
+          );
+          link.href = p.targetHash;
+        } else {
+          el(jumpList, 'span', `尚未导入课程包：${p.courseId}（${p.unitId}）`, 'learn-prereq-chip is-missing');
+        }
       }
     }
 
@@ -891,6 +1098,33 @@ export function mountLearn(root, hash = location.hash) {
       },
     });
 
+    // Recommended cross-course next units on the last lesson of a unit
+    const isLastLessonInUnit = currentUnit.lessons.at(-1)?.lessonId === lessonId;
+    const nextUnitDetails = unitLinks[currentUnit.unitId]?.nextUnits || [];
+    if (isLastLessonInUnit && nextUnitDetails.length) {
+      const nextBox = el(article, 'section', '', 'learn-next-units');
+      el(nextBox, 'h3', `学完「${currentUnit.unitId} · ${currentUnit.title}」· 推荐下一步`, 'learn-next-units-title');
+      const nextGrid = el(nextBox, 'div', '', 'learn-next-units-grid');
+      for (const item of nextUnitDetails) {
+        if (item.targetHash) {
+          const card = el(nextGrid, 'a', '', 'learn-next-unit-card' + (item.status === 'completed' ? ' is-done' : ''));
+          card.href = item.targetHash;
+          const topLine = el(card, 'div', '', 'learn-next-unit-top');
+          el(topLine, 'strong', `${item.unitId} · ${item.unitTitle}`);
+          if (item.level) el(topLine, 'span', item.level, 'learn-badge');
+          const subText = [
+            item.crossCourse && item.courseTitle ? item.courseTitle : null,
+            item.status === 'completed' ? '已完成 · 回顾 ›' : `${item.completedLessons}/${item.totalLessons} · 前往学习 ›`,
+          ].filter(Boolean).join(' · ');
+          el(card, 'span', subText, 'learn-meta');
+        } else {
+          const card = el(nextGrid, 'div', '', 'learn-next-unit-card is-missing');
+          el(card, 'strong', `${item.courseId}:${item.unitId}`);
+          el(card, 'span', '尚未导入该课程包', 'learn-meta');
+        }
+      }
+    }
+
     // Prev / Next lesson symmetric footer
     const idx = flatLessons.findIndex(item => item.lesson.lessonId === lessonId);
     const footerNav = el(article, 'nav', '', 'learn-lesson-footer');
@@ -965,6 +1199,7 @@ export function mountLearn(root, hash = location.hash) {
       speed: ex.speed,
       layout: ex.layout,
       sounds: ex.sounds,
+      requiredCapabilities: Array.isArray(ex.requiredCapabilities) ? ex.requiredCapabilities : [],
       passRules: ex.passRules,
       returnHash,
       remediationHash,

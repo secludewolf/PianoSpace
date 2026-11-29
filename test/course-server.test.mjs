@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
@@ -32,8 +32,9 @@ function buildZipWithVersion(version) {
   return Buffer.from(zipSync(archive, { level: 6 }));
 }
 
-test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, and uninstall', async t => {
-  t.after(() => app.close());
+after(() => app.close());
+
+test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, and uninstall', async () => {
 
   // 1. Verify SQLite schema upgraded to v3 and builtin library still intact
   const db = new DatabaseSync(path.join(dataDir, 'piano.sqlite'), { readOnly: true });
@@ -180,13 +181,16 @@ test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, an
   assert.equal(res.status, 200);
   assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, false);
 
-  // Self-check 'done' also marks the lesson completed even when other steps are pending; switching to 'later' reverts it
+  // Self-check 'done' is decoupled from manual lesson marks: while MIDI steps remain pending, lesson stays incomplete
   res = await json('/api/learn/self-checks', 'PUT', {
     scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', checkId: 'CHK-POSTURE-01', result: 'done',
   });
   assert.equal(res.status, 200);
   res = await request('/api/learn/courses/test-basic');
-  assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, true);
+  const afterSelfCheckOnly = await res.json();
+  assert.equal(afterSelfCheckOnly.progress.lessons['TEST-L01'].completed, false);
+  assert.equal(afterSelfCheckOnly.progress.lessons['TEST-L01'].steps['CHK-POSTURE-01'].completed, true);
+  assert.equal(afterSelfCheckOnly.progress.lessons['TEST-L01'].completedCount, 1);
   res = await json('/api/learn/self-checks', 'PUT', {
     scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', checkId: 'CHK-POSTURE-01', result: 'later',
   });
@@ -222,4 +226,105 @@ test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, an
   // Builtin song library remains completely untouched
   res = await request('/api/songs');
   assert.equal((await res.json()).songs.length, 1);
+});
+
+test('cross-course prerequisites, satisfies coverage, nextUnits, and deterministic course ordering', async () => {
+  const scoreXml = readCourseDirectory(fixtureDir).files.get('units/TEST-U01/scores/c4-scale.musicxml');
+
+  function makeMiniZip({ courseId, title, track, order, satisfies = [], units }) {
+    const archive = Object.create(null);
+    archive['course.json'] = new Uint8Array(Buffer.from(JSON.stringify({
+      formatVersion: 1,
+      courseId,
+      contentVersion: '1.0.0',
+      title,
+      track,
+      order,
+      satisfies,
+      isTestCourse: false,
+      units: units.map(u => u.unitId),
+    })));
+    for (const u of units) {
+      archive[`units/${u.unitId}/unit.json`] = new Uint8Array(Buffer.from(JSON.stringify({
+        unitId: u.unitId,
+        level: u.level || 'Lv.1',
+        title: u.title,
+        prerequisites: u.prerequisites || [],
+        nextUnits: u.nextUnits || [],
+        scores: { S01: { file: 'scores/s.musicxml', title: 'S' } },
+        selfChecks: { CHK: { title: '自查', prompt: '确认完成' } },
+        lessons: [{ lessonId: u.lessonId, title: u.lessonTitle || u.title, file: 'L.md', requiredSteps: ['CHK'] }],
+      })));
+      archive[`units/${u.unitId}/scores/s.musicxml`] = new Uint8Array(scoreXml);
+      archive[`units/${u.unitId}/L.md`] = new Uint8Array(Buffer.from('# 课\n\n```pianospace\ntype: self-check\nref: CHK\n```\n'));
+    }
+    return Buffer.from(zipSync(archive, { level: 6 }));
+  }
+
+  // Import out of order to verify deterministic order sorting
+  const foundationsZip = makeMiniZip({
+    courseId: 'piano-foundations',
+    title: '通识基础',
+    track: 'foundations',
+    order: 10,
+    units: [
+      { unitId: 'F01', level: 'Lv.1', title: '通识·入门', lessonId: 'F01-L01', nextUnits: ['piano-reading:R01'] },
+      { unitId: 'F02', level: 'Lv.2', title: '通识·基础', lessonId: 'F02-L01', prerequisites: ['F01', 'piano-reading:R01'] },
+    ],
+  });
+  const starterZip = makeMiniZip({
+    courseId: 'piano-starter',
+    title: '零基础启蒙包',
+    track: 'starter',
+    order: 0,
+    satisfies: ['piano-foundations:F01', 'piano-reading:R01'],
+    units: [
+      { unitId: 'U00', level: 'Lv.0', title: '启蒙全集', lessonId: 'U00-L01', nextUnits: ['piano-foundations:F02'] },
+    ],
+  });
+
+  for (const zip of [foundationsZip, starterZip]) {
+    const r = await request('/api/learn/courses/import', {
+      method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: zip,
+    });
+    assert.equal(r.status, 201);
+  }
+
+  // 1. Courses list sorts starter (order 0) before foundations (order 10) and includes unit summaries
+  let list = await (await request('/api/learn/courses')).json();
+  assert.deepEqual(list.courses.map(c => c.courseId), ['piano-starter', 'piano-foundations']);
+  assert.equal(list.courses[1].units.length, 2);
+  assert.deepEqual(list.satisfiedUnits, {});
+
+  // 2. Before completing starter, F02 prerequisites show F01 incomplete & piano-reading:R01 not_installed
+  let detail = await (await request('/api/learn/courses/piano-foundations')).json();
+  assert.equal(detail.unitLinks.F02.prerequisites[0].status, 'incomplete');
+  assert.equal(detail.unitLinks.F02.prerequisites[1].status, 'not_installed');
+  assert.equal(detail.unitLinks.F01.nextUnits[0].status, 'not_installed');
+
+  // 3. Complete starter in default scope -> satisfies covers F01 & uninstalled piano-reading:R01!
+  const chkRes = await json('/api/learn/self-checks', 'PUT', {
+    scope: 'default', courseId: 'piano-starter', lessonId: 'U00-L01', checkId: 'CHK', result: 'done',
+  });
+  assert.equal(chkRes.status, 200);
+
+  list = await (await request('/api/learn/courses')).json();
+  assert.equal(list.satisfiedUnits['piano-foundations:F01'].courseId, 'piano-starter');
+  assert.equal(list.satisfiedUnits['piano-reading:R01'].courseId, 'piano-starter');
+
+  detail = await (await request('/api/learn/courses/piano-foundations')).json();
+  assert.equal(detail.unitLinks.F02.prerequisites[0].status, 'satisfied');
+  assert.equal(detail.unitLinks.F02.prerequisites[1].status, 'satisfied');
+  assert.equal(detail.unitLinks.F02.prerequisites[1].satisfiedBy.courseId, 'piano-starter');
+
+  // Preview scope stays completely isolated (starter is NOT completed in preview)
+  const previewDetail = await (await request('/api/learn/courses/piano-foundations?scope=preview')).json();
+  assert.equal(previewDetail.unitLinks.F02.prerequisites[0].status, 'incomplete');
+  assert.equal(previewDetail.unitLinks.F02.prerequisites[1].status, 'not_installed');
+
+  // Clean up
+  for (const id of ['piano-starter', 'piano-foundations']) {
+    const d = await request(`/api/learn/courses/${id}`, { method: 'DELETE' });
+    assert.equal(d.status, 200);
+  }
 });

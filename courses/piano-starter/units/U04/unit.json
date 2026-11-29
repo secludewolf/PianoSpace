@@ -1,5 +1,6 @@
 {
   "unitId": "U04",
+  "level": "Lv.0",
   "stage": "阶段 2 · 让旋律有节奏",
   "title": "弹出停顿和连接",
   "goals": [
@@ -37,7 +38,7 @@
       "hand": "R",
       "speed": 0.9,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.rest"],
       "passRules": { "requireComplete": true, "maxMissed": 0, "maxRestViolations": 0 },
@@ -50,7 +51,7 @@
       "hand": "R",
       "speed": 0.75,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.rest"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxRestViolations": 0 }
@@ -62,7 +63,7 @@
       "hand": "R",
       "speed": 0.9,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.rest"],
       "passRules": { "requireComplete": true, "maxMissed": 0, "maxShortHold": 1, "maxRestViolations": 1 }

@@ -86,8 +86,14 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     loopBtn.classList.toggle('is-active', looping);
   };
 
-  const SPEED_OPTIONS = [0.5, 0.75, 0.8, 1, 1.25];
-  let currentSpeed = SPEED_OPTIONS.includes(defaultSpeed) ? defaultSpeed : 1;
+  const BASE_SPEEDS = [0.5, 0.75, 0.9, 1, 1.25];
+  const validDefault = typeof defaultSpeed === 'number' && Number.isFinite(defaultSpeed) && defaultSpeed >= 0.25 && defaultSpeed <= 1.5
+    ? Math.round(defaultSpeed * 100) / 100
+    : 1;
+  const SPEED_OPTIONS = BASE_SPEEDS.includes(validDefault)
+    ? BASE_SPEEDS
+    : [...BASE_SPEEDS, validDefault].sort((a, b) => a - b);
+  let currentSpeed = validDefault;
 
   const speedWrap = document.createElement('div');
   speedWrap.className = 'learn-inline-field';

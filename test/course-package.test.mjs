@@ -112,3 +112,55 @@ test('author CLI tools validate and pack fixture course end-to-end', () => {
     rmSync(tempDir, { recursive: true, force: true });
   }
 });
+
+test('v2 skill-tree metadata (track, order, satisfies, level, cross-course refs) and difficulty/rhythmTolerance compatibility', () => {
+  const base = readCourseDirectory(fixtureDir).files;
+
+  // Valid v2 metadata + legacy rhythmTolerance fallback
+  const validFiles = new Map(base);
+  const courseObj = JSON.parse(base.get('course.json').toString('utf8'));
+  courseObj.track = 'starter';
+  courseObj.order = 0;
+  courseObj.satisfies = ['piano-foundations:F01', 'piano-reading:R01'];
+  validFiles.set('course.json', Buffer.from(JSON.stringify(courseObj)));
+
+  const unitObj = JSON.parse(base.get('units/TEST-U01/unit.json').toString('utf8'));
+  unitObj.level = 'Lv.1';
+  unitObj.prerequisites = ['TEST-U00', 'piano-reading:R01'];
+  unitObj.nextUnits = ['piano-rhythm:B01', 'piano-technique:T01'];
+  delete unitObj.exercises['EX-RHYTHM-01'].difficulty;
+  unitObj.exercises['EX-RHYTHM-01'].rhythmTolerance = 'standard';
+  validFiles.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(unitObj)));
+
+  const okRes = validateCourseFiles(validFiles);
+  assert.equal(okRes.ok, true, JSON.stringify(okRes.errors));
+  assert.equal(okRes.manifest.track, 'starter');
+  assert.equal(okRes.manifest.order, 0);
+  assert.deepEqual(okRes.manifest.satisfies, ['piano-foundations:F01', 'piano-reading:R01']);
+  assert.equal(okRes.manifest.units[0].level, 'Lv.1');
+  assert.deepEqual(okRes.manifest.units[0].prerequisites, ['TEST-U00', 'piano-reading:R01']);
+  assert.deepEqual(okRes.manifest.units[0].nextUnits, ['piano-rhythm:B01', 'piano-technique:T01']);
+  assert.equal(okRes.manifest.units[0].exercises['EX-RHYTHM-01'].difficulty, 'standard');
+
+  // Invalid v2 fields & conflicting difficulty/rhythmTolerance
+  const badFiles = new Map(base);
+  const badCourse = JSON.parse(base.get('course.json').toString('utf8'));
+  badCourse.track = 'invalid-track';
+  badCourse.order = -1;
+  badCourse.satisfies = ['F01']; // must include courseId:unitId
+  badFiles.set('course.json', Buffer.from(JSON.stringify(badCourse)));
+
+  const badUnit = JSON.parse(base.get('units/TEST-U01/unit.json').toString('utf8'));
+  badUnit.level = 'Lv.9';
+  badUnit.prerequisites = ['bad:ref:extra'];
+  badUnit.nextUnits = ['bad/ref'];
+  badUnit.exercises['EX-RHYTHM-01'].difficulty = 'relaxed';
+  badUnit.exercises['EX-RHYTHM-01'].rhythmTolerance = 'standard';
+  badFiles.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(badUnit)));
+
+  const badRes = validateCourseFiles(badFiles);
+  assert.equal(badRes.ok, false);
+  for (const code of ['INVALID_TRACK', 'INVALID_ORDER', 'INVALID_SATISFIES', 'INVALID_LEVEL', 'INVALID_PREREQUISITES', 'INVALID_NEXT_UNITS', 'CONFLICTING_DIFFICULTY']) {
+    assert.ok(badRes.errors.some(e => e.code === code), `expected error code ${code}, got ${JSON.stringify(badRes.errors)}`);
+  }
+});

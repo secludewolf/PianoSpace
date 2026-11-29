@@ -1,7 +1,23 @@
 import { randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { rename } from 'node:fs/promises';
 import path from 'node:path';
-import { MAX_COURSE_ZIP_BYTES, normalizeEntryPath, readCourseZip } from '../lib/course-package.mjs';
+import { MAX_COURSE_ZIP_BYTES, normalizeEntryPath, parseUnitRef, readCourseZip } from '../lib/course-package.mjs';
+
+const RETRYABLE_RENAME_CODES = new Set(['EPERM', 'EBUSY', 'EACCES']);
+
+async function renameDirWithRetry(src, dest) {
+  const delays = [40, 80, 120];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await rename(src, dest);
+      return;
+    } catch (error) {
+      if (!RETRYABLE_RENAME_CODES.has(error?.code) || attempt >= delays.length) throw error;
+      await new Promise(resolve => setTimeout(resolve, delays[attempt]));
+    }
+  }
+}
 
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 const ASSET_MIME = {
@@ -134,8 +150,11 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
     let totalLessons = 0, completedLessons = 0;
     const reviewItems = [];
     const lessonProgress = {};
+    const unitSummaries = [];
 
     for (const unit of manifest.units) {
+      let unitCompleted = 0;
+      let nextLessonId = null;
       for (const lesson of unit.lessons) {
         totalLessons++;
         const steps = {};
@@ -201,7 +220,12 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
         const manualCompleted = Boolean(markRec && markRec.marked_done && markRec.content_version === row.content_version);
         const completed = autoCompleted || manualCompleted;
         const completionSource = autoCompleted ? 'auto' : manualCompleted ? 'manual' : null;
-        if (completed) completedLessons++;
+        if (completed) {
+          completedLessons++;
+          unitCompleted++;
+        } else if (!nextLessonId) {
+          nextLessonId = lesson.lessonId;
+        }
         lessonProgress[lesson.lessonId] = {
           completed,
           manualCompleted,
@@ -211,6 +235,19 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
           steps,
         };
       }
+      const unitTotal = unit.lessons.length;
+      unitSummaries.push({
+        unitId: unit.unitId,
+        title: unit.title || unit.unitId,
+        level: unit.level || '',
+        totalLessons: unitTotal,
+        completedLessons: unitCompleted,
+        completed: unitTotal > 0 && unitCompleted >= unitTotal,
+        firstLessonId: unit.lessons[0]?.lessonId || null,
+        nextLessonId: nextLessonId || unit.lessons[0]?.lessonId || null,
+        prerequisites: Array.isArray(unit.prerequisites) ? unit.prerequisites : [],
+        nextUnits: Array.isArray(unit.nextUnits) ? unit.nextUnits : [],
+      });
     }
 
     return {
@@ -221,12 +258,16 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
         title: row.title,
         summary: row.summary,
         isTestCourse: Boolean(row.is_test),
+        track: manifest.track || null,
+        order: Number.isInteger(manifest.order) ? manifest.order : 999,
+        satisfies: Array.isArray(manifest.satisfies) ? manifest.satisfies : [],
         installedAt: row.installed_at,
         updatedAt: row.updated_at,
         totalLessons,
         completedLessons,
         reviewCount: reviewItems.length,
         unsupportedCapabilities: manifest.unsupportedCapabilities || [],
+        units: unitSummaries,
       },
       manifest,
       progress: {
@@ -236,6 +277,121 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
         lessons: lessonProgress,
       },
     };
+  }
+
+  function buildCrossCourseIndex(summaries) {
+    const unitIndex = new Map();
+    const satisfiedUnits = Object.create(null);
+    for (const summary of summaries) {
+      const c = summary.course;
+      const courseComplete = c.totalLessons > 0 && c.completedLessons >= c.totalLessons;
+      for (const u of c.units) {
+        unitIndex.set(`${c.courseId}:${u.unitId}`, {
+          courseId: c.courseId,
+          courseTitle: c.title,
+          unit: u,
+        });
+      }
+      if (courseComplete && Array.isArray(c.satisfies)) {
+        for (const ref of c.satisfies) {
+          if (!satisfiedUnits[ref]) {
+            satisfiedUnits[ref] = { courseId: c.courseId, title: c.title };
+          }
+        }
+      }
+    }
+    return { unitIndex, satisfiedUnits };
+  }
+
+  function resolveUnitRef(rawRef, currentCourseId, index, kind = 'prerequisite') {
+    const parsed = parseUnitRef(rawRef);
+    if (!parsed) {
+      return {
+        ref: rawRef,
+        courseId: currentCourseId,
+        unitId: rawRef,
+        crossCourse: false,
+        status: 'not_installed',
+        courseTitle: null,
+        unitTitle: rawRef,
+        level: '',
+        completedLessons: 0,
+        totalLessons: 0,
+        targetHash: null,
+        satisfiedBy: null,
+      };
+    }
+    const targetCourseId = parsed.crossCourse ? parsed.courseId : currentCourseId;
+    const fullKey = `${targetCourseId}:${parsed.unitId}`;
+    const found = index.unitIndex.get(fullKey);
+    const satisfiedBy = index.satisfiedUnits[fullKey] || null;
+    if (found) {
+      const lessonTarget = found.unit.nextLessonId || found.unit.firstLessonId;
+      const targetHash = lessonTarget
+        ? `#/learn/lesson/${encodeURIComponent(found.courseId)}/${encodeURIComponent(lessonTarget)}`
+        : `#/learn/course/${encodeURIComponent(found.courseId)}`;
+      const status = found.unit.completed
+        ? 'completed'
+        : (kind === 'prerequisite' && satisfiedBy)
+          ? 'satisfied'
+          : (kind === 'next' ? 'available' : 'incomplete');
+      return {
+        ref: rawRef,
+        courseId: found.courseId,
+        unitId: found.unit.unitId,
+        crossCourse: found.courseId !== currentCourseId,
+        status,
+        courseTitle: found.courseTitle,
+        unitTitle: found.unit.title,
+        level: found.unit.level || '',
+        completedLessons: found.unit.completedLessons,
+        totalLessons: found.unit.totalLessons,
+        targetHash,
+        satisfiedBy: status === 'satisfied' ? satisfiedBy : null,
+      };
+    }
+    if (kind === 'prerequisite' && satisfiedBy) {
+      return {
+        ref: rawRef,
+        courseId: targetCourseId,
+        unitId: parsed.unitId,
+        crossCourse: targetCourseId !== currentCourseId,
+        status: 'satisfied',
+        courseTitle: null,
+        unitTitle: parsed.unitId,
+        level: '',
+        completedLessons: 0,
+        totalLessons: 0,
+        targetHash: `#/learn/course/${encodeURIComponent(satisfiedBy.courseId)}`,
+        satisfiedBy,
+      };
+    }
+    return {
+      ref: rawRef,
+      courseId: targetCourseId,
+      unitId: parsed.unitId,
+      crossCourse: targetCourseId !== currentCourseId,
+      status: 'not_installed',
+      courseTitle: null,
+      unitTitle: parsed.unitId,
+      level: '',
+      completedLessons: 0,
+      totalLessons: 0,
+      targetHash: null,
+      satisfiedBy: null,
+    };
+  }
+
+  function buildUnitLinks(summary, allSummaries) {
+    const index = buildCrossCourseIndex(allSummaries);
+    const unitLinks = {};
+    for (const u of summary.course.units) {
+      unitLinks[u.unitId] = {
+        prerequisites: (u.prerequisites || []).map(ref => resolveUnitRef(ref, summary.course.courseId, index, 'prerequisite')),
+        nextUnits: (u.nextUnits || []).map(ref => resolveUnitRef(ref, summary.course.courseId, index, 'next')),
+      };
+    }
+    return { unitLinks, satisfiedUnits: index.satisfiedUnits };
   }
 
   function writeCourseFilesToDisk(files) {
@@ -260,11 +416,21 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
     // route starts after '/api/learn/'
     if (route[0] === 'courses' && route.length === 1 && method === 'GET') {
       const scope = parseScope(url.searchParams.get('scope'));
-      const courses = stmts.listCourses.all().map(row => summarizeCourse(row, scope).course);
+      const allSummaries = stmts.listCourses.all().map(row => summarizeCourse(row, scope));
+      const { satisfiedUnits } = buildCrossCourseIndex(allSummaries);
+      const courses = allSummaries
+        .map(s => s.course)
+        .sort((a, b) =>
+          Number(a.isTestCourse) - Number(b.isTestCourse)
+          || a.order - b.order
+          || b.installedAt - a.installedAt
+          || a.courseId.localeCompare(b.courseId),
+        );
       const stateRow = stmts.getState.get(scope);
       return json(res, 200, {
         scope,
         courses,
+        satisfiedUnits,
         state: stateRow ? {
           courseId: stateRow.course_id,
           lessonId: stateRow.lesson_id,
@@ -292,7 +458,7 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
       const tempName = writeCourseFilesToDisk(files);
       const storageDir = `${manifest.courseId}__${randomUUID()}`;
       const finalPath = path.join(courseRoot, storageDir);
-      renameSync(path.join(courseRoot, tempName), finalPath);
+      await renameDirWithRetry(path.join(courseRoot, tempName), finalPath);
       const now = Date.now();
       try {
         transaction(() => {
@@ -322,14 +488,17 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
       if (!row) throw fail(404, '找不到课程');
       if (method === 'GET') {
         const scope = parseScope(url.searchParams.get('scope'));
-        return json(res, 200, { scope, ...summarizeCourse(row, scope) });
+        const allSummaries = stmts.listCourses.all().map(r => summarizeCourse(r, scope));
+        const target = allSummaries.find(s => s.course.courseId === courseId);
+        const { unitLinks, satisfiedUnits } = buildUnitLinks(target, allSummaries);
+        return json(res, 200, { scope, ...target, unitLinks, satisfiedUnits });
       }
       if (method === 'DELETE') {
         const currentDir = path.join(courseRoot, row.storage_dir);
         const pendingDir = path.join(courseRoot, `.delete-${randomUUID()}`);
         let staged = false;
         if (existsSync(currentDir)) {
-          renameSync(currentDir, pendingDir);
+          await renameDirWithRetry(currentDir, pendingDir);
           staged = true;
         }
         try {
@@ -443,11 +612,6 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
         ? data.contentVersion.trim() : courseRow.content_version;
       const now = Date.now();
       stmts.upsertCheck.run(scope, courseRow.id, contentVersion, data.lessonId, data.checkId, data.result, now);
-      if (data.result === 'done') {
-        stmts.upsertLessonMark.run(scope, courseRow.id, contentVersion, data.lessonId, now);
-      } else {
-        stmts.deleteLessonMark.run(scope, courseRow.id, data.lessonId);
-      }
       return json(res, 200, { ok: true, scope, courseId: courseRow.id, lessonId: data.lessonId, checkId: data.checkId, result: data.result, updatedAt: now });
     }
 

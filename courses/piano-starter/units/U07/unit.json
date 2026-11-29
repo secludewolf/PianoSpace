@@ -1,5 +1,6 @@
 {
   "unitId": "U07",
+  "level": "Lv.0",
   "stage": "阶段 4 · 弹得连贯、有表情",
   "title": "让旋律连起来或轻巧断开",
   "goals": [
@@ -37,7 +38,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 2 }
@@ -60,7 +61,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 },
@@ -73,7 +74,7 @@
       "hand": "both",
       "speed": 0.75,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }

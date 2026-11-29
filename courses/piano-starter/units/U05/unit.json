@@ -1,5 +1,6 @@
 {
   "unitId": "U05",
+  "level": "Lv.0",
   "stage": "阶段 3 · 双手开始合作",
   "title": "双手轮流完成旋律",
   "goals": [
@@ -48,7 +49,7 @@
       "hand": "L",
       "speed": 0.9,
       "layout": "sheet",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
@@ -71,7 +72,7 @@
       "hand": "both",
       "speed": 0.9,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 },
@@ -84,7 +85,7 @@
       "hand": "both",
       "speed": 0.75,
       "layout": "combined",
-      "rhythmTolerance": "relaxed",
+      "difficulty": "relaxed",
       "sounds": { "otherHand": true, "demo": false, "metronome": true },
       "requiredCapabilities": ["practice.rhythm"],
       "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }

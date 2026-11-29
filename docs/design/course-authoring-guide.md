@@ -60,17 +60,22 @@ my-course/
 - `title`（必填）：1–100 字符课程标题。
 - `summary`（可选）：≤ 500 字符简介。
 - `isTestCourse`（可选）：默认 `false`；设为 `true` 时页面标注「功能测试课程」。
+- `track`（可选）：技能树板块归属，取值为 `starter` | `foundations` | `reading` | `rhythm` | `technique` | `integration` | `play-melody` | `play-chords`。
+- `order`（可选）：非负整数排序权重（默认 `999`），用于稳定呈现首页板块顺序。
+- `satisfies`（可选）：跨课程单元引用数组（格式 `"<courseId>:<unitId>"`，如 `"piano-reading:R01"`）；当本门课全部完成后，自动视为满足这些单元的跨包推荐前置，而不伪造目标课程的完成记录。
 - `requiredCapabilities`（可选）：整门课依赖的平台能力数组。
 - `units`（必填）：非空有序 `unitId` 数组，对应 `units/<unitId>/unit.json`。
 
 ### 3.2 `units/<unitId>/unit.json`
 - `unitId`（必填）：须与目录名一致。
-- `stage`（可选）、`title`（必填）、`goals`（可选字符串数组）、`prerequisites`（可选前置 `unitId` 数组，系统提示建议先修但不锁死跳课）。
+- `stage`（可选）、`level`（可选，`Lv.0` | `Lv.1` | `Lv.2` | `Lv.3`）、`title`（必填）、`goals`（可选字符串数组）。
+- `prerequisites`（可选）：前置单元数组，既支持同包 ID（`"U01"`），也支持跨课程单元引用（`"piano-reading:R01"`）；页面展示可点击状态徽章但不阻断跳课。
+- `nextUnits`（可选）：学完本单元后推荐前往的同包或跨包单元数组（格式同 `prerequisites`），在单元最后一课底部呈现跳转引导。
 - `scores`：谱资源字典 `{ "<scoreId>": { "file": "scores/xxx.musicxml", "title": "谱名" } }`。同一份谱可被多个示范与练习复用。
-- `demos`：示范字典 `{ "<demoId>": { "score": "<scoreId>", "title": "示范名", "speed": 0.8 } }`（`speed` 范围 `0.25–1.5`）。
+- `demos`：示范字典 `{ "<demoId>": { "score": "<scoreId>", "title": "示范名", "speed": 0.9 } }`（`speed` 范围 `0.25–1.5`）。
 - `exercises`：练习字典：
   - `score`（必填）、`title`（可选）、`mode`（`wait` | `rhythm`）、`hand`（`R` | `L` | `both`）；
-  - `difficulty`（仅 `rhythm`，`relaxed` | `standard`，默认 `relaxed`）；
+  - `difficulty`（仅 `rhythm`，`relaxed` | `standard`，默认 `relaxed`；校验器亦向后兼容历史别名 `rhythmTolerance`，但作者新制谱请统一使用 `difficulty`）；
   - `speed`（`0.25–1.5`，默认 `1`）、`layout`（`sheet` | `combined` | `waterfall`，默认 `combined`）；
   - `sounds`（可选 `{ otherHand, demo, metronome }`）；
   - `requiredCapabilities`（可选能力数组）、`passRules`（可选达标条件对象）、`remediationRef`（可选同单元补练 `exerciseId`）、`fallbackSelfCheckRef`（可选能力缺失时的替代 `checkId`）。
@@ -119,7 +124,7 @@ ref: CHK-POSTURE-01
 - **等我弹（`wait`）**：`requireComplete`（boolean，默认 `true`）、`minCompletedGroups`、`maxSkipped`、`maxWrongCount`、`maxDynamicErrors`、`minDynamicContrast`（`0–100`）。
 - **节奏跟弹（`rhythm`）**：`requireComplete`（boolean，默认 `true`）、`minMatched`、`minAccurate`、`maxMissed`、`maxExtra`、`maxShortHold`（最多允许早放次数，配合 `practice.duration`）、`minHoldRatio`（`0.5–0.95`，可选覆盖默认保持比例）、`maxRestViolations`（最多允许休止未静音次数，配合 `practice.rest`）、`maxDynamicErrors`、`minDynamicContrast`（`0–100`）。
 - 省略 `passRules` 时，完整练习后记录为「已练习」；无 MIDI 自主练习记录为「未自动验证」。
-- **自查与短课完成**：必要自查仅选「已做到」计完成，「仍有困难」归入待巩固，「稍后再看」保持未完成；短课全部 `requiredSteps` 完成后即标记「已完成」。
+- **自查与短课完成**：必要自查仅选「已做到」计入该步骤完成，「仍有困难」归入待巩固，「稍后再看」保持未完成；短课全部 `requiredSteps` 完成后即自动标记「已完成」，若无 MIDI 琴想直接完成整课可使用短课顶部的「手动标记已完成」按钮（与自查解耦）。
 
 ---
 

@@ -1,9 +1,19 @@
 {
   "formatVersion": 1,
   "courseId": "piano-starter",
-  "contentVersion": "1.0.0",
+  "contentVersion": "1.0.1",
   "title": "琴间零基础钢琴入门：从找键到双手演奏",
   "summary": "面向 61 键力度电子琴（兼容 76/88 键）零基础成人的学练一体入门课程。完整覆盖阶段 0–4（U00–U08，共 9 个单元 22 节微课）：从找键与轻重触键出发，循序掌握参考音读谱、稳拍长音休止、低音谱号、双手合奏、连断奏、八分音符与强弱表情，最终双手演奏《奇异恩典》。",
   "isTestCourse": false,
+  "track": "starter",
+  "order": 0,
+  "satisfies": [
+    "piano-foundations:F01",
+    "piano-reading:R01",
+    "piano-rhythm:B01",
+    "piano-technique:T01",
+    "piano-integration:I01",
+    "piano-play-melody:PM01"
+  ],
   "units": ["U00", "U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08"]
 }

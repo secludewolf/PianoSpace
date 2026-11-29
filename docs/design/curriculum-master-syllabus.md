@@ -191,13 +191,13 @@ flowchart TB
 
 ---
 
-## 6. 平台轻量配套演进说明（供后续单独排期）
+## 6. 平台轻量配套演进说明（已落地）
 
-当前 PianoSpace v0.5.0 已支持包内多前置单元提示；为完整发挥 7 包技能树体验，后续可安排一次小改动（完全向后兼容 `formatVersion: 1`）：
-1. **`course.json` 可选扩展字段**：
-   - `track`（如 `"foundations" | "reading" | "rhythm" | "technique" | "integration" | "play-melody" | "play-chords"`）
-   - `recommendedPrerequisites`（支持跨课程／跨单元声明，如 `["piano-reading:R01", "piano-rhythm:B01", "piano-technique:T01"]`）
-2. **学习中心 UI 轻量增强**：按板块分组筛选课程卡片，在课程详情页与章节顶部读取已安装课程进度，展示跨课程多前置推荐提示（同样不强锁）。
+平台已按以下向后兼容方式完成对 7 包技能树与跨课程多前置的原生支持（保持 `formatVersion: 1` 与零数据库表迁移）：
+1. **`course.json` / `unit.json` 可选扩展字段**：
+   - `course.json` 支持 `track`（`"starter" | "foundations" | "reading" | "rhythm" | "technique" | "integration" | "play-melody" | "play-chords"`）、`order` 与 `satisfies`（如 `piano-starter` v1.0.1 声明等效覆盖 Lv.1 六单元推荐前置）。
+   - `unit.json` 支持 `level`（`Lv.0–Lv.3`）、跨课程 `prerequisites`（如 `["piano-reading:R01", "piano-rhythm:B01", "piano-technique:T01"]`）与单元结业推荐去向 `nextUnits`。
+2. **学习中心 `#/learn` 技能树体验**：首页支持 4 条预设路线切换与推荐下一步引导、板块稳定排序、卡片内单元进度胶囊、多 ZIP 批量导入，以及详情页／短课页的可点击跨课程前置状态与单元末课跨包去向跳转（全程非阻塞）。
 
 ---
 
