@@ -1,6 +1,6 @@
 # 文档目录与维护约定
 
-目录核对日期为 2026-11-21。开发人员先读[接手指南](handoff.md)，使用者先读[项目 README](../README.md)。当前实现以源码、现行使用文档和实际验证为准，历史设计中未实现或待验的表述只描述对应阶段。
+目录核对日期为 2026-11-29。开发人员先读[接手指南](handoff.md)，使用者先读[项目 README](../README.md)。当前实现以源码、现行使用文档和实际验证为准，历史设计中未实现或待验的表述只描述对应阶段。
 
 ## 现行接手资料
 
@@ -14,7 +14,9 @@
 | [维护与发布](operations.md) | Node／Docker、备份恢复、升级回退、发行步骤 |
 | [协作规则](../AGENTS.md) | 最小修改、证据、阶段交付和安全边界 |
 
-## 规划中的功能
+## 教学平台历史设计与课程规划
+
+教学平台 W1–W5 已随 v0.5.0 交付；以下提案保留设计时状态，不作为当前未完成任务清单。正式课程内容仍在规划，当前交付与待办以[项目状态](project-status.md)为准。
 
 - [W0 课程格式与能力合同](proposals/teaching-learning/w0-course-format-contract.md)：ZIP 容器、JSON 字段规范、能力枚举、达标规则与最小测试短课样例（已冻结 · 2026-11-28）。
 - [W0 播放器桥接与存储合同](proposals/teaching-learning/w0-platform-bridge-and-storage.md)：路由导航、播放器输入/结果契约、SQLite v2 表结构、REST API 与异常态矩阵（已冻结 · 2026-11-28）。
@@ -31,9 +33,11 @@
 |---|---|
 | [曲库需求](design/library-management-requirements.md) | 已实现的产品需求，后续候选单列 |
 | [课程作者工具包指南](design/course-authoring-guide.md) | 独立制课快速入门、格式参考、能力枚举、达标规则、CLI 与审核清单 |
+| [`piano-starter` 零基础入门大纲](design/piano-starter-syllabus.md) | 首套正式课程 U00–U08（22 节短课）逐课规格、SVG/MusicXML 与分批制谱计划 |
 | [曲库开发设计](design/library-management-development.md) | 已执行工作包与迁移规则，结果查验收记录 |
 | [曲库 API](design/library-management-api.md) | 现行接口、输入限制、部分失败与隔离调用示例 |
 | [曲库 UI 图册](design/library-management-ui.md) | 现行交互说明＋历史概念图，图稿不等于运行证据 |
+| [UI 更新规格与实施计划](design/ui-update-plan.md) | 设计图册与 v0.5.0 现状逐页差异、视觉 Token、新增建议与分阶段实施验收 |
 | [曲库验收](design/library-management-verification.md) | A01–A10 与运行工具，跨设备边界 |
 | [瀑布流使用](design/waterfall-usage.md) | 当前布局、音域、缩放与缓存行为 |
 | [瀑布流设计](design/waterfall-view.md) | 原始功能基线，后续调整见使用和验证 |

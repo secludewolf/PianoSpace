@@ -24,6 +24,7 @@
 | [想法与决策记录](ideas-and-decisions.md) | 已明确边界、待讨论问题、变更记录与维护方式 |
 | [接续说明](continuation.md) | 图稿已知问题、待确认点和将来转入正式设计的条件 |
 | [课程大纲原文](source/钢琴学练一体课程流程大纲.md) | 用户提供的 U00—U18、K01—K40 基线，保留原样 |
+| [教程与交互软件调研及课程大纲蓝图](curriculum-research-and-syllabus-draft.md) | Simply Piano 等 5 款软件与 Faber/Alfred 教材调研、6 大卡点破局与 U00–U08 试点蓝图 |
 
 ## 目录结构
 

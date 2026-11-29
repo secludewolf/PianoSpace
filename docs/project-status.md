@@ -11,12 +11,19 @@
 | MIDI 输入与跟弹 | v0.3.0 起交付，v0.3.1 将开关收进设置。输入模拟、虚拟通路、历史用户实琴证据分列 |
 | 曲库管理 | v0.4.0 交付搜索筛选、别名、标签、隐藏删除、拖放多选、原谱导出及 schema 1 迁移 |
 | 教学平台（W1–W5 及进阶判定） | v0.5.0 已正式发布：SQLite schema 3 迁移（含 `learning_lesson_marks`）、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内联实时谱例试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、子章节手动/自查联动完成、`practice.duration` / `practice.dynamics` / `practice.rest` 全部 5 项 MIDI 能力支持（外部音视频 `media.audio` / `media.video` 暂缓并保留能力降级）、完整 `test-suite` 与独立作者工具包指南 |
-| UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏与暖米白底色；学习路线双栏卡片、胶囊速度切换、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
+| 官方零基础课程（`piano-starter` v1.0.0） | 已交付并通过校验与真浏览器验收：`courses/piano-starter/` 含阶段 0–4（`U00–U08`，9 单元 22 课）、15 张原创 SVG、23 份原创／公版自编 MusicXML 与 `SOURCES.md`，按需 `npm.cmd run course:pack` 打包导入，不捆绑进默认镜像或曲库 |
+| UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏、主题令牌（`theme-tokens.css`）与暖米白底色；学习路线双栏卡片、胶囊速度切换、内联示范谱自适应高度与 `390px` 窄屏无溢出、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
 | 数据与部署 | Node.js 24＋SQLite，原谱文件保存；同 LAN 共享。Compose 使用 latest，可锁版本 |
 | 离线 | 代表页面、谱例和采样缓存已验，不等于可离线修改共享曲库 |
 | 许可 | 原站应用与部分素材授权待核实，具体来源与已确认许可证见[资源声明](resource-use.md) |
 
-## 本次直接验证
+## 本轮状态梳理（2026-11-29）
+
+- 应用版本 `package.json` 仍为 `0.5.0`（上次正式镜像发布标签 `v0.5.0` 指向 `29bb6b9`）。本轮在 `main` 上完成了 UI v2 视觉统一（含 `.learn-demo-score` 渲染塌陷与 `390px` 窄屏溢出修复）以及首门正式零基础入门课程 `courses/piano-starter/` `v1.0.0`（`U00–U08` 共 9 单元 22 课）制作、打包与真浏览器验收。
+- 本轮实际执行并通过：`npm.cmd run frontend:build`、`npm.cmd run assets:check`（48 项）、`npm.cmd run course:validate -- courses/piano-starter`（9 单元 22 课，0 项未支持能力）、`npm.cmd run course:pack`（`79,408` 字节）、全 22 课 Playwright Edge 渲染与示范试听验收、`npm.cmd run learn:verify`（W1/W2/W3/W5 全通过）、`npm.cmd run docs:check`（73 份 Markdown）与 `npm.cmd test`（101 项通过）。
+- 下一步建议：用 61 键实体电钢琴抽验 `piano-starter` 关键课（`L02`/`L09`/`L11`/`L16`/`L22`）以按手感微调 `passRules`；为 Windows 下 `server/courses.mjs` 升级导入 `renameSync` 偶发 `EPERM` 补短退避重试；按需规划进阶课程 `piano-intermediate`（阶段 5–7）或新版镜像／Release 发布。未跟踪的本地 `work/` 保持不入库。
+
+## 已有功能验证基线（本轮未复跑）
 
 环境为 Windows、Node.js 24.18.0、Git 2.54.0.windows.1、Docker CLI 29.5.3。浏览器回归使用本机 Chrome 158.0.8127.88 和 Edge 158.0.4370.45。运行结果适用于此次环境，不保证其他驱动和浏览器版本。
 

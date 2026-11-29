@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="四分休止符、二分休止符与全休止符识别示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .name { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .beats { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .desc { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .tip { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="260" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">休止符是音乐的呼吸：看到休止符就果断松键静音，内心继续数拍</text>
+
+  <!-- Card 1: Quarter rest -->
+  <rect x="28" y="52" width="222" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="78" x2="222" y2="78" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="92" x2="222" y2="92" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="106" x2="222" y2="106" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="120" x2="222" y2="120" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="56" y1="134" x2="222" y2="134" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Stylized quarter rest -->
+  <path d="M136 80 L146 95 L134 108 L146 122 C137 120 132 126 138 134" fill="none" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="139" y="162" class="name">四分休止符</text>
+  <text x="139" y="182" class="beats" fill="#2563eb">安静停顿 1 拍</text>
+  <text x="139" y="202" class="desc">像一道小闪电</text>
+
+  <!-- Card 2: Half rest -->
+  <rect x="269" y="52" width="222" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="297" y1="78" x2="463" y2="78" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="297" y1="92" x2="463" y2="92" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="297" y1="106" x2="463" y2="106" stroke="#0f766e" stroke-width="1.8"/>
+  <line x1="297" y1="120" x2="463" y2="120" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="297" y1="134" x2="463" y2="134" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Half rest sitting ON line 3 (hat) -->
+  <rect x="366" y="98" width="28" height="8" rx="1" fill="#0f766e"/>
+  <text x="380" y="162" class="name">二分休止符</text>
+  <text x="380" y="182" class="beats" fill="#0f766e">安静停顿 2 拍</text>
+  <text x="380" y="202" class="desc">坐在第 3 线上（像小礼帽）</text>
+
+  <!-- Card 3: Whole rest -->
+  <rect x="510" y="52" width="222" height="168" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="538" y1="78" x2="704" y2="78" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="538" y1="92" x2="704" y2="92" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="538" y1="106" x2="704" y2="106" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="538" y1="120" x2="704" y2="120" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="538" y1="134" x2="704" y2="134" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Whole rest hanging BELOW line 4 -->
+  <rect x="607" y="92" width="28" height="8" rx="1" fill="#d97706"/>
+  <text x="621" y="162" class="name">全休止符</text>
+  <text x="621" y="182" class="beats" fill="#d97706">整小节静音</text>
+  <text x="621" y="202" class="desc">挂在第 4 线下（像倒扣帽子）</text>
+
+  <text x="28" y="242" class="tip">技巧：休止符到来瞬间手指立刻离键，但不要停止数拍，准时在下一拍落下下一个音。</text>
+</svg>

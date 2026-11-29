@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img" aria-label="右手 C 手位 1 到 5 指对应 C4 到 G4 示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .key { font: 700 15px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .num { font: 700 16px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .sub { font: 600 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="260" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">右手 C 手位：一个手指对应一颗白键，手掌不用左右挪动</text>
+
+  <!-- 8 White Keys: C4..C5 (each 78px wide, start x=68) -->
+  <!-- C4 -->
+  <rect x="68" y="58" width="78" height="162" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="107" cy="158" r="17" fill="#f59e0b"/>
+  <text x="107" y="158" class="num">1</text>
+  <text x="107" y="196" class="key" style="fill:#1d4ed8;">C4</text>
+  <text x="107" y="212" class="sub" style="fill:#1d4ed8;">Do</text>
+
+  <!-- D4 -->
+  <rect x="146" y="58" width="78" height="162" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="185" cy="158" r="17" fill="#2563eb"/>
+  <text x="185" y="158" class="num">2</text>
+  <text x="185" y="196" class="key">D4</text>
+  <text x="185" y="212" class="sub">Re</text>
+
+  <!-- E4 -->
+  <rect x="224" y="58" width="78" height="162" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="263" cy="158" r="17" fill="#2563eb"/>
+  <text x="263" y="158" class="num">3</text>
+  <text x="263" y="196" class="key">E4</text>
+  <text x="263" y="212" class="sub">Mi</text>
+
+  <!-- F4 -->
+  <rect x="302" y="58" width="78" height="162" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="341" cy="158" r="17" fill="#2563eb"/>
+  <text x="341" y="158" class="num">4</text>
+  <text x="341" y="196" class="key">F4</text>
+  <text x="341" y="212" class="sub">Fa</text>
+
+  <!-- G4 -->
+  <rect x="380" y="58" width="78" height="162" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <circle cx="419" cy="158" r="17" fill="#2563eb"/>
+  <text x="419" y="158" class="num">5</text>
+  <text x="419" y="196" class="key" style="fill:#1d4ed8;">G4</text>
+  <text x="419" y="212" class="sub" style="fill:#1d4ed8;">Sol</text>
+
+  <!-- A4, B4, C5 inactive -->
+  <rect x="458" y="58" width="78" height="162" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="497" y="196" class="key" style="fill:#94a3b8;">A4</text>
+  <rect x="536" y="58" width="78" height="162" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="575" y="196" class="key" style="fill:#94a3b8;">B4</text>
+  <rect x="614" y="58" width="78" height="162" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="653" y="196" class="key" style="fill:#94a3b8;">C5</text>
+
+  <!-- Black Keys -->
+  <rect x="122" y="58" width="46" height="82" rx="4" fill="#1e293b"/>
+  <rect x="200" y="58" width="46" height="82" rx="4" fill="#1e293b"/>
+  <rect x="356" y="58" width="46" height="82" rx="4" fill="#1e293b"/>
+  <rect x="434" y="58" width="46" height="82" rx="4" fill="#1e293b"/>
+  <rect x="512" y="58" width="46" height="82" rx="4" fill="#1e293b"/>
+
+  <text x="68" y="244" class="note">口诀：右手 1 指放在中央 C（C4），其余四指自然依次落键，就能覆盖 C4–G4 五个音。</text>
+</svg>

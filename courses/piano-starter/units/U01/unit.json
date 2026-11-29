@@ -1,0 +1,86 @@
+{
+  "unitId": "U01",
+  "stage": "阶段 1 · 第一首右手旋律",
+  "title": "模仿并弹完单手短句",
+  "goals": [
+    "建立右手 C 手位（1–5 指对应 C4–G4），顺畅弹出五指上行与下行",
+    "掌握同音重复时的轻巧回弹，独立弹完第一首完整短旋律《玛丽有只小羊羔》"
+  ],
+  "prerequisites": ["U00"],
+  "scores": {
+    "S01": { "file": "scores/five-finger-walk.musicxml", "title": "五指漫步（C4–G4）" },
+    "S02": { "file": "scores/mary-lamb.musicxml", "title": "玛丽有只小羊羔（入门版）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：右手五指上行与下行（C4–G4）",
+      "file": "L03.md",
+      "requiredSteps": ["EX-L03-01", "EX-L03-02"]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：重复音与第一首短旋律",
+      "file": "L04.md",
+      "requiredSteps": ["EX-L04-01", "EX-L04-02", "CHK-L04-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L03-01": { "score": "S01", "title": "示范：五指漫步（C4–G4）", "speed": 0.85 },
+    "DEMO-L04-01": { "score": "S02", "title": "示范：玛丽有只小羊羔", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L03-01": {
+      "score": "S01",
+      "title": "等我弹：右手五指上行与下行",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L03-02": {
+      "score": "S01",
+      "title": "跟拍弹：稳速完成五指漫步（0.85×）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxExtra": 2 }
+    },
+    "EX-L04-01": {
+      "score": "S02",
+      "title": "等我弹：熟悉《玛丽有只小羊羔》指法",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L04-02": {
+      "score": "S02",
+      "title": "跟拍弹：完整演奏《玛丽有只小羊羔》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L04-01": {
+      "title": "重复音与不抬臂自查",
+      "prompt": "弹奏连续重复音（如 E-E-E）时，手指是否轻巧抬起再落下，没有僵硬地用整条小臂上下砸键？"
+    }
+  }
+}

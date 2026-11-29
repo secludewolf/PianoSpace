@@ -1,0 +1,88 @@
+{
+  "unitId": "U07",
+  "stage": "阶段 4 · 弹得连贯、有表情",
+  "title": "让旋律连起来或轻巧断开",
+  "goals": [
+    "听辨并弹出连奏（Legato）的歌唱连贯感与断奏（Staccato）的轻巧跳跃感",
+    "掌握成对八分音符的一拍两音均匀细分（1 & 2 &），双手稳拍演奏《轻快小步》"
+  ],
+  "prerequisites": ["U06"],
+  "scores": {
+    "S01": { "file": "scores/surprise-symphony.musicxml", "title": "惊愕交响曲主题（断奏与强弱惊喜）" },
+    "S02": { "file": "scores/brisk-steps.musicxml", "title": "轻快小步（成对八分音符）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L18",
+      "title": "第 18 课：连奏（Legato）与断奏（Staccato）",
+      "file": "L18.md",
+      "requiredSteps": ["EX-L18-01", "CHK-L18-01"]
+    },
+    {
+      "lessonId": "L19",
+      "title": "第 19 课：八分音符细分拍（1 & 2 &）",
+      "file": "L19.md",
+      "requiredSteps": ["EX-L19-01", "EX-L19-02"]
+    }
+  ],
+  "demos": {
+    "DEMO-L18-01": { "score": "S01", "title": "示范：惊愕交响曲主题（p 断奏 → f 惊喜）", "speed": 0.9 },
+    "DEMO-L19-01": { "score": "S02", "title": "示范：轻快小步（八分音符）", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L18-01": {
+      "score": "S01",
+      "title": "纯谱面跟拍：《惊愕交响曲》主题（断奏与强弱对比）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 2 }
+    },
+    "EX-L19-01": {
+      "score": "S02",
+      "title": "等我弹：右手熟悉八分音符跑动",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L19-02": {
+      "score": "S02",
+      "title": "纯谱面跟拍：双手稳速《轻快小步》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 },
+      "remediationRef": "REM-L19-01"
+    },
+    "REM-L19-01": {
+      "score": "S02",
+      "title": "慢速补练：《轻快小步》（0.75×）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L18-01": {
+      "title": "连奏与断奏手腕弹性自查",
+      "prompt": "弹奏前四小节轻巧断奏（Staccato）时，手腕是否像拍小皮球一样轻盈回弹、不僵硬发紧？"
+    }
+  }
+}

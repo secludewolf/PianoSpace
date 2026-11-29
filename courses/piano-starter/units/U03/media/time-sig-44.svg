@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="4/4 拍号含义与小节内四拍强弱规律示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .big { font: 700 42px Georgia, serif; fill: #2563eb; text-anchor: middle; }
+      .sub { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; }
+      .beat { font: 700 18px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .lbl { font: 600 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; text-anchor: middle; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="250" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">看懂 4/4 拍号：每小节 4 拍，像心跳一样均匀前进</text>
+
+  <!-- Left: Time signature explanation -->
+  <rect x="28" y="54" width="286" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="52" y="74" width="64" height="118" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="84" y="122" class="big">4</text>
+  <line x1="64" y1="133" x2="104" y2="133" stroke="#93c5fd" stroke-width="2"/>
+  <text x="84" y="176" class="big">4</text>
+
+  <text x="134" y="106" class="sub" style="fill:#1d4ed8;">上面 4：每小节有 4 拍</text>
+  <text x="134" y="126" class="note">数「1 - 2 - 3 - 4」后画小节线</text>
+  <text x="134" y="164" class="sub" style="fill:#0f766e;">下面 4：四分音符 = 1 拍</text>
+  <text x="134" y="184" class="note">节拍器响一声就是一拍</text>
+
+  <!-- Right: Beat pulse visualization -->
+  <rect x="334" y="54" width="398" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="354" y="80" class="sub">一个小节的强弱律动（强 · 弱 · 次强 · 弱）</text>
+
+  <!-- Barlines -->
+  <line x1="358" y1="98" x2="358" y2="178" stroke="#334155" stroke-width="2.5"/>
+  <line x1="708" y1="98" x2="708" y2="178" stroke="#334155" stroke-width="2.5"/>
+
+  <!-- Beat 1 (Strong) -->
+  <circle cx="406" cy="134" r="24" fill="#2563eb"/>
+  <text x="406" y="134" class="beat">1</text>
+  <text x="406" y="174" class="lbl" style="fill:#1d4ed8;">强拍</text>
+  <text x="406" y="196" class="note" style="text-anchor:middle;">叮（高音）</text>
+
+  <!-- Beat 2 (Weak) -->
+  <circle cx="490" cy="134" r="18" fill="#94a3b8"/>
+  <text x="490" y="134" class="beat">2</text>
+  <text x="490" y="174" class="lbl">弱拍</text>
+  <text x="490" y="196" class="note" style="text-anchor:middle;">哒</text>
+
+  <!-- Beat 3 (Medium-strong) -->
+  <circle cx="574" cy="134" r="21" fill="#0ea5e9"/>
+  <text x="574" y="134" class="beat">3</text>
+  <text x="574" y="174" class="lbl" style="fill:#0369a1;">次强拍</text>
+  <text x="574" y="196" class="note" style="text-anchor:middle;">哒</text>
+
+  <!-- Beat 4 (Weak) -->
+  <circle cx="658" cy="134" r="18" fill="#94a3b8"/>
+  <text x="658" y="134" class="beat">4</text>
+  <text x="658" y="174" class="lbl">弱拍</text>
+  <text x="658" y="196" class="note" style="text-anchor:middle;">哒</text>
+
+  <text x="28" y="236" class="note">稳拍秘诀：宁可把速度放慢，也要让每两拍之间的间隔完全均匀，不越弹越快。</text>
+</svg>

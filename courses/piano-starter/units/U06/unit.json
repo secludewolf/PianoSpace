@@ -1,0 +1,132 @@
+{
+  "unitId": "U06",
+  "stage": "阶段 3 · 双手开始合作",
+  "title": "旋律配简单低音",
+  "goals": [
+    "掌握“左手全音符托底 + 右手旋律”的入门合手形态，做到双手整齐落键、左手按满",
+    "用双手完整演奏《欢乐颂》双手入门版与《自新大陆》Largo 主题，迈出双手合奏里程碑"
+  ],
+  "prerequisites": ["U05"],
+  "scores": {
+    "S01": { "file": "scores/starlight-duet.musicxml", "title": "星光伴奏（左手长音托底）" },
+    "S02": { "file": "scores/ode-to-joy-both.musicxml", "title": "欢乐颂（双手入门版）" },
+    "S03": { "file": "scores/new-world-largo.musicxml", "title": "自新大陆 Largo 主题（双手简版）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L15",
+      "title": "第 15 课：左手长音托底 + 右手旋律",
+      "file": "L15.md",
+      "requiredSteps": ["EX-L15-01", "EX-L15-02"]
+    },
+    {
+      "lessonId": "L16",
+      "title": "第 16 课：双手同步落键：《欢乐颂》双手版",
+      "file": "L16.md",
+      "requiredSteps": ["EX-L16-01", "EX-L16-02"]
+    },
+    {
+      "lessonId": "L17",
+      "title": "第 17 课：阶段综合：《新世界交响曲》主题",
+      "file": "L17.md",
+      "requiredSteps": ["EX-L17-01", "CHK-L17-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L15-01": { "score": "S01", "title": "示范：星光伴奏（双手合奏）", "speed": 0.9 },
+    "DEMO-L16-01": { "score": "S02", "title": "示范：欢乐颂（双手入门版）", "speed": 0.9 },
+    "DEMO-L17-01": { "score": "S03", "title": "示范：自新大陆 Largo 主题", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L15-01": {
+      "score": "S01",
+      "title": "等我弹：双手合奏《星光伴奏》",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L15-02": {
+      "score": "S01",
+      "title": "跟拍长音：左手稳托《星光伴奏》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxShortHold": 1 },
+      "remediationRef": "REM-L15-01"
+    },
+    "REM-L15-01": {
+      "score": "S01",
+      "title": "慢速补练：《星光伴奏》（0.75×）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxShortHold": 1 }
+    },
+    "EX-L16-01": {
+      "score": "S02",
+      "title": "等我弹：双手同步《欢乐颂》",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L16-02": {
+      "score": "S02",
+      "title": "跟拍演奏：《欢乐颂》双手入门版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 },
+      "remediationRef": "REM-L16-01"
+    },
+    "REM-L16-01": {
+      "score": "S02",
+      "title": "慢速补练：《欢乐颂》双手版（0.75×）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
+    },
+    "EX-L17-01": {
+      "score": "S03",
+      "title": "跟拍抒情：《自新大陆》Largo 主题（双手）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxShortHold": 1 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L17-01": {
+      "title": "双手音量平衡与乐句呼吸自查",
+      "prompt": "双手合奏时，右手旋律是否比左手低音稍明亮、没有被左手压住，且乐句末尾自然柔和收尾？"
+    }
+  }
+}

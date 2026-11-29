@@ -1,0 +1,66 @@
+{
+  "unitId": "U00",
+  "stage": "阶段 0 · 开始弹琴",
+  "title": "准备好并弹出有控制的声音",
+  "goals": [
+    "通过 2/3 黑键分组准确找到中央 C（C4）并建立自然坐姿与手型",
+    "认识左右手 1–5 指编号，体会轻弹（p）与强弹（f）的触键控制"
+  ],
+  "prerequisites": [],
+  "scores": {
+    "S01": { "file": "scores/c4-knock.musicxml", "title": "中央 C 敲门声" },
+    "S02": { "file": "scores/soft-loud-qa.musicxml", "title": "轻重问答" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：认识键盘与找到中央 C",
+      "file": "L01.md",
+      "requiredSteps": ["EX-L01-01", "CHK-L01-01"]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：手指编号 1–5 与轻重触键",
+      "file": "L02.md",
+      "requiredSteps": ["EX-L02-01", "CHK-L02-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L01-01": { "score": "S01", "title": "示范：中央 C 敲门声", "speed": 0.8 },
+    "DEMO-L02-01": { "score": "S02", "title": "示范：轻重问答（p → f）", "speed": 0.85 }
+  },
+  "exercises": {
+    "EX-L01-01": {
+      "score": "S01",
+      "title": "等我弹：找准中央 C（C4）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 1 }
+    },
+    "EX-L02-01": {
+      "score": "S02",
+      "title": "等我弹：轻弹与强弹对比（p → f）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxWrongCount": 1, "maxDynamicErrors": 1, "minDynamicContrast": 12 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L01-01": {
+      "title": "坐姿与手腕放松自查",
+      "prompt": "坐姿是否对准键盘正中、双肩下沉、手腕与前臂基本平齐而不紧绷？"
+    },
+    "CHK-L02-01": {
+      "title": "手型站立自查",
+      "prompt": "轻弹和强弹时，手指第一关节是否保持自然站立、没有塌陷折指？"
+    }
+  }
+}

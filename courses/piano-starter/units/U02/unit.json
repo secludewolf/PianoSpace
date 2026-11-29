@@ -1,0 +1,107 @@
+{
+  "unitId": "U02",
+  "stage": "阶段 1 · 第一首右手旋律",
+  "title": "看五线谱弹少量音符",
+  "goals": [
+    "借助下加一线 C4 与高音谱号第二线 G4 两个参考音，直接看五线谱定位音高",
+    "分清线间交替（级进）与线到线/间到间（三度跳进），独立演奏《欢乐颂》右手入门版"
+  ],
+  "prerequisites": ["U01"],
+  "scores": {
+    "S01": { "file": "scores/treble-landmarks.musicxml", "title": "参考音定位（C4 / E4 / G4）" },
+    "S02": { "file": "scores/steps-skips.musicxml", "title": "台阶与小跳（级进与三度）" },
+    "S03": { "file": "scores/ode-to-joy-rh.musicxml", "title": "欢乐颂（右手入门版）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：高音谱号与参考音 C4 / G4",
+      "file": "L05.md",
+      "requiredSteps": ["EX-L05-01"]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：线间交替（级进）与三度跳进",
+      "file": "L06.md",
+      "requiredSteps": ["EX-L06-01", "EX-L06-02"]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：阶段小结：《欢乐颂》右手版",
+      "file": "L07.md",
+      "requiredSteps": ["EX-L07-01", "CHK-L07-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L05-01": { "score": "S01", "title": "示范：参考音定位（C4 / E4 / G4）", "speed": 0.85 },
+    "DEMO-L06-01": { "score": "S02", "title": "示范：台阶与小跳", "speed": 0.85 },
+    "DEMO-L07-01": { "score": "S03", "title": "示范：欢乐颂（右手入门版）", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L05-01": {
+      "score": "S01",
+      "title": "纯谱面等我弹：认准 C4、E4、G4",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 1 }
+    },
+    "EX-L06-01": {
+      "score": "S02",
+      "title": "纯谱面等我弹：分辨级进与三度跳进",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait"],
+      "passRules": { "requireComplete": true, "maxSkipped": 0, "maxWrongCount": 2 }
+    },
+    "EX-L06-02": {
+      "score": "S02",
+      "title": "纯谱面跟拍弹：流畅弹完《台阶与小跳》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
+    },
+    "EX-L07-01": {
+      "score": "S03",
+      "title": "跟拍演奏：《欢乐颂》右手入门版",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxExtra": 2 },
+      "remediationRef": "REM-L07-01"
+    },
+    "REM-L07-01": {
+      "score": "S03",
+      "title": "慢速补练：《欢乐颂》右手入门版（0.75×）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxExtra": 2 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L07-01": {
+      "title": "阶段 1 读谱与手型复盘",
+      "prompt": "弹完《欢乐颂》时，眼睛是否大部分时间看乐谱（只偶尔瞄键盘），且手腕保持松软自然？"
+    }
+  }
+}

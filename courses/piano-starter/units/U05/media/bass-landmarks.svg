@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="低音谱号参考音 F3 与 C3 及左手 C 手位示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl { font: 700 13px "Segoe UI", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+      .desc { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .line-num { font: 600 11px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .clef { font: 400 72px "Segoe UI Symbol", "Apple Symbols", Georgia, serif; fill: #1e293b; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">低音谱号（F 谱号）的两个参考音：第 4 线 F3 与第 2 间 C3</text>
+
+  <!-- Staff card -->
+  <rect x="28" y="52" width="704" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- 5 Staff lines (y: 88, 108, 128, 148, 168) -->
+  <line x1="76" y1="88" x2="684" y2="88" stroke="#64748b" stroke-width="1.6"/>
+  <!-- Line 4 highlighted (F3) -->
+  <line x1="76" y1="108" x2="684" y2="108" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="76" y1="128" x2="684" y2="128" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="76" y1="148" x2="684" y2="148" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="76" y1="168" x2="684" y2="168" stroke="#64748b" stroke-width="1.6"/>
+
+  <text x="692" y="92" class="line-num">第5线</text>
+  <text x="692" y="112" class="line-num" style="fill:#2563eb;font-weight:700;">第4线(F)</text>
+  <text x="692" y="132" class="line-num">第3线</text>
+  <text x="692" y="152" class="line-num">第2线</text>
+  <text x="692" y="172" class="line-num">第1线</text>
+
+  <!-- Bass clef -->
+  <text x="84" y="146" class="clef">𝄢</text>
+  <circle cx="136" cy="98" r="3.5" fill="#2563eb"/>
+  <circle cx="136" cy="118" r="3.5" fill="#2563eb"/>
+
+  <!-- C3 (Space 2, y=138) -->
+  <ellipse cx="242" cy="138" rx="11" ry="8" fill="#f59e0b"/>
+  <line x1="252" y1="138" x2="252" y2="84" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="242" y="198" class="lbl" fill="#b45309">C3（第 2 间）</text>
+  <text x="242" y="216" class="desc" style="fill:#b45309;">左手 5 指（小指）</text>
+
+  <!-- E3 (Space 3, y=118) -->
+  <ellipse cx="386" cy="118" rx="10" ry="7.5" fill="#10b981"/>
+  <line x1="376" y1="118" x2="376" y2="172" stroke="#10b981" stroke-width="2.2"/>
+  <text x="386" y="198" class="lbl" fill="#047857">E3（第 3 间）</text>
+  <text x="386" y="216" class="desc" style="fill:#047857;">左手 3 指（中指）</text>
+
+  <!-- F3 (Line 4, y=108) -->
+  <ellipse cx="506" cy="108" rx="11" ry="8" fill="#2563eb"/>
+  <line x1="496" y1="108" x2="496" y2="162" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="506" y="198" class="lbl" fill="#1d4ed8">F3（第 4 线）</text>
+  <text x="506" y="216" class="desc" style="fill:#1d4ed8;">两点夹住的线 · 2 指</text>
+
+  <!-- G3 (Space 4, y=98) -->
+  <ellipse cx="622" cy="98" rx="10" ry="7.5" fill="#0ea5e9"/>
+  <line x1="612" y1="98" x2="612" y2="152" stroke="#0ea5e9" stroke-width="2.2"/>
+  <text x="622" y="198" class="lbl" fill="#0369a1">G3（第 4 间）</text>
+  <text x="622" y="216" class="desc" style="fill:#0369a1;">左手 1 指（大拇指）</text>
+
+  <text x="380" y="250" class="desc">记法：低音谱号右边两点正中间夹住的是第 4 线 F3；左手 5-4-3-2-1 指依次对应 C3-D3-E3-F3-G3。</text>
+</svg>

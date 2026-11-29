@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-29：首门零基础入门课程 `piano-starter` v1.0.0 交付与 UI v2 回归收尾
+
+完成面向 61 键力度电子琴（兼容 76/88 键）零基础成人的首门官方入门课程 `courses/piano-starter/`（`contentVersion: "1.0.0"`）与课程调研／大纲文档（`docs/proposals/teaching-learning/curriculum-research-and-syllabus-draft.md`、`docs/design/piano-starter-syllabus.md`）。课程覆盖阶段 0–4（`U00–U08`，共 9 个单元 22 节微课），包含 15 张原创教学 SVG 插图、23 份原创／公版自编 MusicXML 练习谱与完整版权登记 `courses/piano-starter/SOURCES.md`，全面串联等我弹、节奏跟弹、长音保持、休止静音、强弱对比、大谱表双手合奏与 `0.75×` 慢速补练。同步完成全站 UI v2 主题令牌升级，并修复 `.learn-demo-score .score-scroller` 高度塌陷与 `.learn-article` 在 `390px` 窄屏下的横向溢出问题。
+
+全量验收通过：`course:validate`（9 单元 22 课，0 未支持能力）、`course:pack`（`79,408` 字节）、全 22 课 Playwright 真浏览器 SVG／OSMD 音符／示范试听及播放器验收、`npm.cmd run learn:verify`（W1/W2/W3/W5）、`npm.cmd run frontend:build`、`npm.cmd run assets:check`（48 项）、`npm.cmd run docs:check`（73 份 Markdown）与 `npm.cmd test`（101 项通过）；用户人工验收通过。本次尚未发布新 Docker 镜像，后续按计划推进实琴手感抽验、Windows 导入 `renameSync` 重试加固及进阶课程规划。
+
 ## 2026-11-29：v0.5.0 正式发布（个人教学平台、全 5 项 MIDI 跟弹能力与统一 UI）
 
 在 W1–W5 基础上继续完成实测体验打磨与 3 项进阶 MIDI 跟弹判定能力：`practice.duration`（节奏跟弹长音保持与防早放）、`practice.dynamics`（等我弹与节奏跟弹三档强弱区间、强弱对比差与恒定力度键盘提示）以及 `practice.rest`（节奏跟弹 ≥ 1 拍休止核心静默窗口判定）；新增 SQLite `user_version = 3` 表 `learning_lesson_marks` 与 `PUT /api/learn/lesson-marks`，支持任意子章节手动标记完成及自查「已做到」联动完成；统一曲库首页、学习中心、课程详情页与内联实时乐谱示范 UI，并支持键盘音域范围全局继承（`pianospace.keyboard.range.v1`）。外部音视频示范（`media.audio` / `media.video`）明确暂缓并保留能力降级与替代自查。
@@ -443,3 +449,7 @@ v0.4.0 已发布。源码标签对应提交 `8b5e2dc`，GitHub Release 附新版
 ## 2026-11-26 教学平台与课程独立迭代方案
 
 依据用户本轮方向调整候选交付：平台与功能测试课程先行，同步制作作者规范和工具，正式教材后续依据文档制作并通过使用反馈迭代。新增 [分离与迭代方案](proposals/teaching-learning/platform-course-workflow.md)，同步修改提案入口、P5/W5 与相关待讨论项，避免旧文档仍把正式 U00—U03 当平台交付前提。仍未进入开发，未生成实际课程或执行功能验收。
+
+## 2026-11-29 当前项目状态梳理
+
+核对 v0.5.0 本地版本与标签，整理平台 W1–W5、5 项 MIDI 能力交付记录和正式课程草案边界，修正文档目录中过时的开发状态引导。本轮资源检查通过，文档检查通过（68 份），未复跑功能回归。远端核对受 Git 凭据助手执行失败阻碍，发布证据沿用既有记录。已有课程草案修改与 work/ 保留，不纳入本次提交。下一步评审试点课程范围，按作者指南制课和试学。

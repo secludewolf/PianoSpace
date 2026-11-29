@@ -1,0 +1,137 @@
+{
+  "unitId": "U08",
+  "stage": "阶段 4 · 弹得连贯、有表情",
+  "title": "弹出乐句和强弱变化",
+  "goals": [
+    "主动控制下键速度，清晰弹出 p / mf / f 强弱层次对比与渐强渐弱起伏",
+    "综合读谱、双手合奏、长音、休止与强弱表情，完成结业汇报曲《奇异恩典》"
+  ],
+  "prerequisites": ["U07"],
+  "scores": {
+    "S01": { "file": "scores/valley-echo.musicxml", "title": "山谷回声（f 与 p 强弱对比）" },
+    "S02": { "file": "scores/rising-breeze.musicxml", "title": "微风渐起（渐强渐弱与句尾休止）" },
+    "S03": { "file": "scores/amazing-grace.musicxml", "title": "奇异恩典（3/4 拍双手表情版）" },
+    "S04": { "file": "scores/minuet-c-bonus.musicxml", "title": "选练：小步舞曲（C 调双手简版）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L20",
+      "title": "第 20 课：强弱层次对比（p / mf / f）",
+      "file": "L20.md",
+      "requiredSteps": ["EX-L20-01", "EX-L20-02"]
+    },
+    {
+      "lessonId": "L21",
+      "title": "第 21 课：渐强渐弱与乐句呼吸",
+      "file": "L21.md",
+      "requiredSteps": ["EX-L21-01", "CHK-L21-01"]
+    },
+    {
+      "lessonId": "L22",
+      "title": "第 22 课：结业汇报：《奇异恩典》双手表情版",
+      "file": "L22.md",
+      "requiredSteps": ["EX-L22-01", "CHK-L22-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L20-01": { "score": "S01", "title": "示范：山谷回声（f → p 对比）", "speed": 0.9 },
+    "DEMO-L21-01": { "score": "S02", "title": "示范：微风渐起（渐强渐弱）", "speed": 0.9 },
+    "DEMO-L22-01": { "score": "S03", "title": "示范：奇异恩典（双手表情版）", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L20-01": {
+      "score": "S01",
+      "title": "纯谱面等我弹：找准《山谷回声》f 与 p 触键力度",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": { "otherHand": true, "demo": false, "metronome": false },
+      "requiredCapabilities": ["practice.wait", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxWrongCount": 2, "maxDynamicErrors": 1, "minDynamicContrast": 15 }
+    },
+    "EX-L20-02": {
+      "score": "S01",
+      "title": "纯谱面跟拍：弹出《山谷回声》强弱层次",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 1, "minDynamicContrast": 15 },
+      "remediationRef": "REM-L20-01"
+    },
+    "REM-L20-01": {
+      "score": "S01",
+      "title": "慢速补练：《山谷回声》（0.75×）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxDynamicErrors": 2, "minDynamicContrast": 12 }
+    },
+    "EX-L21-01": {
+      "score": "S02",
+      "title": "纯谱面跟拍：《微风渐起》（强弱起伏与句尾休止）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.dynamics", "practice.rest"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxRestViolations": 1, "minDynamicContrast": 12 }
+    },
+    "EX-L22-01": {
+      "score": "S03",
+      "title": "结业演奏：《奇异恩典》双手表情版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxShortHold": 2, "minDynamicContrast": 12 },
+      "remediationRef": "REM-L22-01"
+    },
+    "REM-L22-01": {
+      "score": "S03",
+      "title": "慢速补练：《奇异恩典》（0.75×）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxMissed": 2, "maxShortHold": 2, "minDynamicContrast": 10 }
+    },
+    "EX-L22-02": {
+      "score": "S04",
+      "title": "结业选练：巴赫/佩措尔德《小步舞曲》（C 调双手简版）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm"]
+    }
+  },
+  "selfChecks": {
+    "CHK-L21-01": {
+      "title": "乐句收尾轻落自查",
+      "prompt": "每个 4 小节乐句最后一个音落键时，是否像说话句号一样柔和轻收，而不是突然砸重？"
+    },
+    "CHK-L22-01": {
+      "title": "零基础入门结业复盘",
+      "prompt": "回顾从第 1 课找中央 C 到今天双手有表情弹完《奇异恩典》，坐姿、读谱、稳拍与强弱控制是否都已建立信心？"
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "unitId": "U04",
+  "stage": "阶段 2 · 让旋律有节奏",
+  "title": "弹出停顿和连接",
+  "goals": [
+    "识别四分休止符与二分休止符，在休止处果断松键静音并内心继续数拍",
+    "读懂跨小节延音线（不重弹、持续按住）与反复记号，流畅完成《湖面波纹》"
+  ],
+  "prerequisites": ["U03"],
+  "scores": {
+    "S01": { "file": "scores/breath-and-rest.musicxml", "title": "呼吸与停顿（四分与二分休止）" },
+    "S02": { "file": "scores/lake-ripples.musicxml", "title": "湖面波纹（延音线、休止与反复）" }
+  },
+  "lessons": [
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：四分休止与二分休止：及时抬手",
+      "file": "L11.md",
+      "requiredSteps": ["EX-L11-01"]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：延音线与反复记号",
+      "file": "L12.md",
+      "requiredSteps": ["EX-L12-01", "CHK-L12-01"]
+    }
+  ],
+  "demos": {
+    "DEMO-L11-01": { "score": "S01", "title": "示范：呼吸与停顿", "speed": 0.9 },
+    "DEMO-L12-01": { "score": "S02", "title": "示范：湖面波纹（含反复）", "speed": 0.9 }
+  },
+  "exercises": {
+    "EX-L11-01": {
+      "score": "S01",
+      "title": "跟拍静音：《呼吸与停顿》（休止处及时松键）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.rest"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxRestViolations": 0 },
+      "remediationRef": "REM-L11-01"
+    },
+    "REM-L11-01": {
+      "score": "S01",
+      "title": "慢速补练：《呼吸与停顿》（0.75×）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.rest"],
+      "passRules": { "requireComplete": true, "maxMissed": 1, "maxRestViolations": 0 }
+    },
+    "EX-L12-01": {
+      "score": "S02",
+      "title": "综合跟拍：《湖面波纹》（延音线不重弹 + 休止静音）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "combined",
+      "rhythmTolerance": "relaxed",
+      "sounds": { "otherHand": true, "demo": false, "metronome": true },
+      "requiredCapabilities": ["practice.rhythm", "practice.duration", "practice.rest"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxShortHold": 1, "maxRestViolations": 1 }
+    }
+  },
+  "selfChecks": {
+    "CHK-L12-01": {
+      "title": "延音线与反复衔接自查",
+      "prompt": "跨小节延音线处是否稳稳按住不重弹？第一遍结束跳回反复开头时，拍点是否连贯不断档？"
+    }
+  }
+}
