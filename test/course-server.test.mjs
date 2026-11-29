@@ -180,6 +180,20 @@ test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, an
   assert.equal(res.status, 200);
   assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, false);
 
+  // Self-check 'done' also marks the lesson completed even when other steps are pending; switching to 'later' reverts it
+  res = await json('/api/learn/self-checks', 'PUT', {
+    scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', checkId: 'CHK-POSTURE-01', result: 'done',
+  });
+  assert.equal(res.status, 200);
+  res = await request('/api/learn/courses/test-basic');
+  assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, true);
+  res = await json('/api/learn/self-checks', 'PUT', {
+    scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', checkId: 'CHK-POSTURE-01', result: 'later',
+  });
+  assert.equal(res.status, 200);
+  res = await request('/api/learn/courses/test-basic');
+  assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, false);
+
   // 9. Backup and restore preserves courses directory
   const restoreTarget = path.join(mkdtempSync(path.join(tmpdir(), 'pianospace-restore-')), 'restored');
   const backupOut = execFileSync(process.execPath, ['scripts/backup.mjs'], {

@@ -1,6 +1,6 @@
 # 当前状态、验证基线与后续工作
 
-核对日期为 2026-11-28。应用版本为 v0.4.2，完成存储层、前后端边界缺陷修复与 `fast-xml-parser@5.12.1` 安全升级。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
+核对日期为 2026-11-29。应用版本为 v0.4.2（已发布基线 `46aeff0`），主分支 `main` 已继续交付教学平台 W1–W5、5 项 MIDI 跟弹能力（含长音保持、强弱力度、休止静音）、子章节手动/自查联动完成及统一 UI（尚未发布新镜像标签）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
 
 ## 已交付与已知边界
 
@@ -10,8 +10,8 @@
 | 瀑布流 | v0.2.0 起交付。v0.3.2 补指法和下一组预览，v0.4.1 修复复杂谱面裁切并固定画幅缩小 |
 | MIDI 输入与跟弹 | v0.3.0 起交付，v0.3.1 将开关收进设置。输入模拟、虚拟通路、历史用户实琴证据分列 |
 | 曲库管理 | v0.4.0 交付搜索筛选、别名、标签、隐藏删除、拖放多选、原谱导出及 schema 1 迁移 |
-| 教学平台（首版 W1–W5） | 已完成 SQLite schema 2 迁移、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内嵌试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、完整 `test-suite` 与独立作者工具包指南（未发布新版镜像） |
-| UI | 暖白单栏树形列表；操作用下拉菜单，表单用站内弹窗，点击外部关闭；标签候选／保留区、管理标签及悬浮删除确认 |
+| 教学平台（W1–W5 及进阶判定） | 已完成 SQLite schema 3 迁移（含 `learning_lesson_marks`）、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内联实时谱例试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、子章节手动/自查联动完成、`practice.duration` / `practice.dynamics` / `practice.rest` 全部 5 项 MIDI 能力支持（外部音视频 `media.audio` / `media.video` 暂缓并保留能力降级）、完整 `test-suite` 与独立作者工具包指南（未发布新版镜像） |
+| UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏与暖米白底色；学习路线双栏卡片、胶囊速度切换、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
 | 数据与部署 | Node.js 24＋SQLite，原谱文件保存；同 LAN 共享。Compose 使用 latest，可锁版本 |
 | 离线 | 代表页面、谱例和采样缓存已验，不等于可离线修改共享曲库 |
 | 许可 | 原站应用与部分素材授权待核实，具体来源与已确认许可证见[资源声明](resource-use.md) |
@@ -20,18 +20,19 @@
 
 环境为 Windows、Node.js 24.18.0、Git 2.54.0.windows.1、Docker CLI 29.5.3。浏览器回归使用本机 Chrome 158.0.8127.88 和 Edge 158.0.4370.45。运行结果适用于此次环境，不保证其他驱动和浏览器版本。
 
-| 检查 | 2026-11-28 实际结果 |
+| 检查 | 2026-11-29 实际结果 |
 |---|---|
 | doctor | Node／Git／Docker CLI 通过 |
-| frontend:build 与 assets:check | 通过，48 项来源资源、适配模块与新缓存哈希 `pianospace-c7b00c8915a5` 校验通过 |
-| npm.cmd test | 88 项通过（含幽灵曲目删除、畸形输入 400、超限 JSON 文案、HEAD、MIDI 并发取消、空采样安全、跨谱表缩放换算） |
-| npm.cmd audit | 0 vulnerabilities（`fast-xml-parser` 已由 5.11.2 升至 5.12.1） |
-| verify-library-ui.mjs | Chrome 桌面／390px、拖放、标签候选／保留、悬浮确认、空白关闭、导出、旧链接、离线通过 |
-| verify-library-upgrade.mjs | v0.3.2 旧库迁移、二次启动、早期内置删除记录、旧备份回退通过 |
-| verify-library-cache.mjs | 旧缓存隔离、新曲库接管及清理通过 |
-| midi:verify | Chrome、Edge 模拟及真实 API 能力探测通过，system=not-run，physicalHardware=not-tested |
-| practice:verify | 双浏览器八组页面检查、原生音源、目标解析和 88 项 Node 测试通过，system=not-run，hardware=not-tested |
-| docs:check／差异检查 | 62 份 Markdown 必要入口与本地链接有效，git diff --check 通过 |
+| frontend:build 与 assets:check | 通过，48 项来源资源与本地适配产物校验通过 |
+| npm.cmd test | 101 项通过（含曲库、课程包校验、SQLite v3 迁移与 `lesson-marks` / 自查联动、MIDI 输入、`practice.duration` / `practice.dynamics` / `practice.rest` 状态机与跨谱表缩放换算） |
+| learn:verify | W1 CLI 校验打包、W2 阅读试听自查、W3 课内跟弹桥接与幂等重试、W5 全链路（SVG、双示范互斥、能力降级、手动标记、预览隔离、升级卸载）全部通过 |
+| npm.cmd audit | 0 vulnerabilities（`fast-xml-parser` 已升至 5.12.1） |
+| verify-library-ui.mjs | 2026-11-28 基线通过（Chrome 桌面／390px、拖放、标签、导出、旧链接、离线） |
+| verify-library-upgrade.mjs | 2026-11-28 基线通过（v0.3.2 旧库迁移、二次启动、内置删除记录、旧备份回退） |
+| verify-library-cache.mjs | 2026-11-28 基线通过（旧缓存隔离、新曲库接管及清理） |
+| midi:verify | 2026-11-28 基线通过（Chrome、Edge 模拟及真实 API 探测，system=not-run，physicalHardware=not-tested） |
+| practice:verify | 2026-11-28 基线通过（双浏览器八组页面检查，system=not-run，hardware=not-tested） |
+| docs:check／差异检查 | 66 份 Markdown 必要入口与本地链接有效 |
 
 本次跟弹统一回归报告保存在本机 `.local/practice-suite-2026-11-28T08-10-08-574Z/report.json`。这些目录不进仓库，接手者按[验证指南](testing.md)重建证据。
 

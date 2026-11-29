@@ -1,6 +1,6 @@
 # 开发接手指南
 
-核对日期为 2026-11-21，应用版本为 v0.4.1，接手前代码基线为 `8263c96`。本文与[开发操作](development.md)、[架构与数据流](architecture.md)、[维护与发布](operations.md)、[验证指南](testing.md)、[当前状态](project-status.md)组成现行接手文档。历史需求、设计稿和验收证据通过[文档目录](README.md)查阅。
+核对日期为 2026-11-29，当前已发布版本为 v0.4.2，主分支已合并教学平台（`#/learn`）与全部 5 项 MIDI 跟弹能力。本文与[开发操作](development.md)、[架构与数据流](architecture.md)、[维护与发布](operations.md)、[验证指南](testing.md)、[当前状态](project-status.md)组成现行接手文档。历史需求、设计稿和验收证据通过[文档目录](README.md)查阅。
 
 ## 产品与已交付范围
 
@@ -13,9 +13,10 @@ PianoSpace 是个人自托管练琴网站，供 Windows 本机及受信任局域
 | 导出 | 单首原谱与多首 ZIP，保留字节与格式。文件夹、标签、别名由整库备份保存 |
 | 内置谱 | 首次启动导入哈农到受管曲库。删除登记保留，重启不补回，旧播放链接显示已删除 |
 | 播放器 | 五线谱／简谱、双手声音和提示独立控制、预备拍、节拍器、速度、A–B、谱面反复、解释模式 |
-| 观看布局 | 谱面、三段同屏、瀑布流。按曲子音域或 61／76／88 键，布局和偏好按浏览器逐曲保存 |
+| 观看布局 | 谱面、三段同屏、瀑布流。按曲子音域或 61／76／88 键（键盘范围全局继承上次手动选择，默认按曲子音域），布局偏好逐曲保存 |
 | v0.4.1 谱面适配 | 当前行实际上下内容参与测量，固定三段画幅内等比缩小，切回纯谱面恢复显示比例 |
-| MIDI 跟弹 | 齿轮菜单开启，等我弹／节奏跟弹、选手、网页音源、单次总结。Windows 本机 Chrome／Edge 为主要验证环境 |
+| MIDI 跟弹 | 齿轮菜单开启，支持等我弹、节奏跟弹、长音保持（`practice.duration`）、强弱力度（`practice.dynamics`）、休止静音（`practice.rest`）及网页音源。Windows 本机 Chrome／Edge 为主要验证环境 |
+| 教学平台（`#/learn`） | ZIP 课程包导入／升级／卸载、安全 Markdown 阅读、内联实时谱例试听、课内练习桥接与讲解侧栏、自查与手动标记章节完成、作者预览空间隔离；作者规范见[课程制作指南](design/course-authoring-guide.md) |
 | ChordPro | 歌词、和弦伴奏、新建／编辑。跟弹与瀑布流用于有确定音高和时值的谱型 |
 | 离线 | 安全上下文中的页面、已读曲谱与音色缓存。离线时共享曲库写操作仍需服务器 |
 
@@ -39,7 +40,8 @@ PianoSpace 是个人自托管练琴网站，供 Windows 本机及受信任局域
 | 谱面、播放器原有功能 | `scripts/build-frontend.mjs`、`web/upstream/` 对应固定输入 | 补丁唯一性、构建无漂移、纯谱面和两种渲染器 |
 | 三段同屏／瀑布流 | `waterfall-player.js`、`waterfall-model.js`、`waterfall-view.js`、`waterfall.css` | 单一时钟、布局切换、缩放坐标、下一组指法 |
 | 实时 MIDI 输入 | `lib/midi-input.js` | 原始消息、设备切换、踏板、断线、构建副本一致 |
-| 跟弹规则／声音 | `practice-*.js`、`practice.css` | 等待屏障、独立输入音色、重复音、节奏窗、取消操作 |
+| 跟弹规则／声音 | `practice-*.js`、`practice.css` | 等待屏障、独立输入音色、重复音、节奏窗、时值／力度／休止判定 |
+| 教学平台／课程包 | `lib/course-package.mjs`、`server/courses.mjs`、`web/assets/learn-*.js`、`learn.css` | ZIP 安全校验、SQLite v3 迁移、预览空间隔离、`npm.cmd run learn:verify` |
 | 离线／资源 | 构建脚本与 `scripts/verify-assets.mjs` | 预缓存清单、哈希、旧页面升级及实际断网行为 |
 | Docker／发布 | `Dockerfile`、`compose.release.yaml`、`.github/workflows/publish-image.yml` | 标签固定检出、容器持久化、匿名拉取与摘要一致 |
 
@@ -49,7 +51,7 @@ PianoSpace 是个人自托管练琴网站，供 Windows 本机及受信任局域
 
 - 应用以 Node 内置 HTTP／SQLite 和原生 ES modules 构成。前端包含固定的参考站构建资源，没有可运行的原站 Vue/React 源码工程。
 - 应用路径相对当前工作目录解析。`PIANO_DATA_DIR` 选错会得到另一份曲库，原生数据目录与 Docker 卷互相独立。
-- SQLite schema `user_version=1` 与应用 v0.4.1 是两种版本号。迁移在服务模块导入时执行，测试必须在导入前设置数据目录。
+- SQLite schema `user_version=3`（1=曲库管理，2=教学平台课程与记录，3=章节手动完成标记）与应用版本是两种版本号。迁移在服务模块导入时执行，测试必须在导入前设置数据目录。
 - `latest` 已由发布流程维护。拉取镜像、重建容器和浏览器启用新缓存是三个独立步骤。
 - 浏览器 MIDI 授权由浏览器处理。设备连接在运行浏览器的 Windows 电脑上，不经过服务端或 Docker USB 转发。
 - 原站应用和部分素材的再分发授权尚未核实。沿用[资源声明](resource-use.md)和[第三方台账](third-party.md)，新增资源先登记来源。

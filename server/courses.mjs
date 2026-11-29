@@ -443,6 +443,11 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
         ? data.contentVersion.trim() : courseRow.content_version;
       const now = Date.now();
       stmts.upsertCheck.run(scope, courseRow.id, contentVersion, data.lessonId, data.checkId, data.result, now);
+      if (data.result === 'done') {
+        stmts.upsertLessonMark.run(scope, courseRow.id, contentVersion, data.lessonId, now);
+      } else {
+        stmts.deleteLessonMark.run(scope, courseRow.id, data.lessonId);
+      }
       return json(res, 200, { ok: true, scope, courseId: courseRow.id, lessonId: data.lessonId, checkId: data.checkId, result: data.result, updatedAt: now });
     }
 
