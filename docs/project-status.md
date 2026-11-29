@@ -10,7 +10,7 @@
 | 瀑布流 | v0.2.0 起交付。v0.3.2 补指法和下一组预览，v0.4.1 修复复杂谱面裁切并固定画幅缩小 |
 | MIDI 输入与跟弹 | v0.3.0 起交付，v0.3.1 将开关收进设置。输入模拟、虚拟通路、历史用户实琴证据分列 |
 | 曲库管理 | v0.4.0 交付搜索筛选、别名、标签、隐藏删除、拖放多选、原谱导出及 schema 1 迁移 |
-| 教学平台（W1–W5 及进阶判定） | 已完成 SQLite schema 3 迁移（含 `learning_lesson_marks`）、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内联实时谱例试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、子章节手动/自查联动完成、`practice.duration` / `practice.dynamics` / `practice.rest` 全部 5 项 MIDI 能力支持（外部音视频 `media.audio` / `media.video` 暂缓并保留能力降级）、完整 `test-suite` 与独立作者工具包指南（未发布新版镜像） |
+| 教学平台（W1–W5 及进阶判定） | v0.5.0 已正式发布：SQLite schema 3 迁移（含 `learning_lesson_marks`）、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内联实时谱例试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、子章节手动/自查联动完成、`practice.duration` / `practice.dynamics` / `practice.rest` 全部 5 项 MIDI 能力支持（外部音视频 `media.audio` / `media.video` 暂缓并保留能力降级）、完整 `test-suite` 与独立作者工具包指南 |
 | UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏与暖米白底色；学习路线双栏卡片、胶囊速度切换、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
 | 数据与部署 | Node.js 24＋SQLite，原谱文件保存；同 LAN 共享。Compose 使用 latest，可锁版本 |
 | 离线 | 代表页面、谱例和采样缓存已验，不等于可离线修改共享曲库 |
@@ -40,9 +40,9 @@
 
 ## 发布证据与当前权限
 
-仓库内保留的最新 v0.4.2 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.2)和[发布任务 46125299218](https://github.com/secludewolf/PianoSpace/actions/runs/46125299218)（标签基线 `46aeff0`）。两个镜像标签 `0.4.2`／`latest` 摘要均为 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`，均已通过匿名拉取与容器运行验证。2026-11-28 发布完成后已清理此前的 7 条历史 Actions 运行记录，当前 Actions 历史仅保留 `46125299218`。
+仓库内保留的最新 v0.5.0 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.5.0)和[发布任务 46226249432](https://github.com/secludewolf/PianoSpace/actions/runs/46226249432)（标签基线 `29bb6b9`）。两个镜像标签 `0.5.0`／`latest` 摘要均为 `sha256:235d1ff06a097bc62b3c0d7f7aae7bfeb7057fbf50a4cde6622e5941f0789d89`，均已通过匿名拉取与容器运行验证（含 `/api/learn/courses` 与教学静态资源检查）。
 
-（此前 v0.4.1 发布记录见 [GitHub Release v0.4.1](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)，镜像摘要为 `sha256:0221f313c1aeabb7e22c71db909e4feaf796ca34abda926fe3332a247be8f7c7`；其对应历史 Actions 记录已于本次清理。）
+（此前 v0.4.2 发布记录见 [GitHub Release v0.4.2](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.2)，镜像摘要为 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`；v0.4.1 发布记录见 [GitHub Release v0.4.1](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)。）
 
 ## 后续工作入口
 

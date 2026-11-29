@@ -1,5 +1,11 @@
 # 阶段记录
 
+## 2026-11-29：v0.5.0 正式发布（个人教学平台、全 5 项 MIDI 跟弹能力与统一 UI）
+
+在 W1–W5 基础上继续完成实测体验打磨与 3 项进阶 MIDI 跟弹判定能力：`practice.duration`（节奏跟弹长音保持与防早放）、`practice.dynamics`（等我弹与节奏跟弹三档强弱区间、强弱对比差与恒定力度键盘提示）以及 `practice.rest`（节奏跟弹 ≥ 1 拍休止核心静默窗口判定）；新增 SQLite `user_version = 3` 表 `learning_lesson_marks` 与 `PUT /api/learn/lesson-marks`，支持任意子章节手动标记完成及自查「已做到」联动完成；统一曲库首页、学习中心、课程详情页与内联实时乐谱示范 UI，并支持键盘音域范围全局继承（`pianospace.keyboard.range.v1`）。外部音视频示范（`media.audio` / `media.video`）明确暂缓并保留能力降级与替代自查。
+
+全量回归通过：101 项 Node 单元测试、48 项资源校验、67 份文档检查、`npm.cmd run learn:verify`（W1/W2/W3/W5 全链路）。以 `29bb6b9` 建立 `v0.5.0` 标签并触发 Actions `46226249432` 完成 `secludewolf/pianospace:0.5.0` 与 `latest`（摘要 `sha256:235d1ff06a097bc62b3c0d7f7aae7bfeb7057fbf50a4cde6622e5941f0789d89`）构建、推送、匿名拉取与容器检查（含 `/api/learn/courses` 与教学静态资源）；创建 GitHub Release `v0.5.0` 并附带 `compose.release.yaml`。
+
 ## 2026-11-28：教学平台 W4/W5 完整测试课程集、作者工具包与首版平台验收完成
 
 完成教学平台首版收尾（W4/W5）：在 `web/assets/learn-view.js` 与 `learn-demo.js` 补全未支持能力降级替代自查跳转（`fallbackSelfCheckRef`）、跨单元未完成前置建议横幅、课程更新快捷入口与示范播放态属性；新增 3 单元完整测试课程集 `test/fixtures/courses/test-suite/`（覆盖 SVG 插图、双示范互斥、等我弹、未支持 `practice.duration` 降级替代自查、提前跳课前置提示）；编写不依赖源码的独立作者手册 `docs/design/course-authoring-guide.md`，并在 `package.json` 开放 `course:validate`、`course:pack`、`learn:verify` 命令；新增 `tools/verify-learn-w5.mjs` 与统一验收脚本 `tools/verify-learn-all.mjs`。
