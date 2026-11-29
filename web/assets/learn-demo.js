@@ -74,6 +74,18 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   stopBtn.textContent = '停止';
   stopBtn.disabled = true;
 
+  let looping = false;
+  const loopBtn = document.createElement('button');
+  loopBtn.type = 'button';
+  loopBtn.className = 'btn learn-demo-loop-btn';
+  loopBtn.textContent = '循环';
+  loopBtn.setAttribute('aria-pressed', 'false');
+  loopBtn.onclick = () => {
+    looping = !looping;
+    loopBtn.setAttribute('aria-pressed', String(looping));
+    loopBtn.classList.toggle('is-active', looping);
+  };
+
   const SPEED_OPTIONS = [0.5, 0.75, 0.8, 1, 1.25];
   let currentSpeed = SPEED_OPTIONS.includes(defaultSpeed) ? defaultSpeed : 1;
 
@@ -120,7 +132,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   progressBar.className = 'learn-demo-progress-bar';
   progressTrack.append(progressBar);
 
-  controls.append(playBtn, stopBtn, speedWrap, clock);
+  controls.append(playBtn, stopBtn, loopBtn, speedWrap, clock);
   container.append(head, scoreBox, controls, progressTrack, status);
 
   let timeline = null;
@@ -268,6 +280,10 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
         updateUi(pos);
         highlightAt(pos);
         if (pos >= totalSeconds) {
+          if (looping && !disposed) {
+            void playFrom(0);
+            return;
+          }
           controller.stop();
           return;
         }

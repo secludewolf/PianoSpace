@@ -1,7 +1,6 @@
-// W3 course practice bridge: declarative pass-rule evaluation, lesson task bar,
-// collapsible explanation drawer (pauses practice cleanly), and idempotent
-// attempt persistence with failure retry.
-import { parseLessonMarkdown, renderLessonMarkdown } from './learn-markdown.js';
+// Course practice bridge: declarative pass-rule evaluation, compact full-width
+// lesson task bar (no side explanation drawer), focus-mode toggle, and centered
+// result overlay modal with idempotent attempt persistence & failure retry.
 
 export function evaluatePracticePass(exercise, { status, verifiedByMidi, metrics }) {
   if (!verifiedByMidi) {
@@ -117,6 +116,33 @@ async function saveAttempt(payload) {
   return body;
 }
 
+function buildResultMetrics(payload) {
+  const m = payload.metrics || {};
+  if (!payload.verifiedByMidi) return [];
+  const items = [];
+  if (payload.actualSettings?.mode === 'wait') {
+    items.push(['完成音组', `${m.completed ?? 0}/${m.totalGroups ?? 0}`]);
+    items.push(['错音', String(m.wrongCount ?? 0)]);
+    items.push(['跳过', String(m.skipped ?? 0)]);
+  } else {
+    items.push(['匹配音符', `${m.matched ?? 0}/${m.total ?? 0}`]);
+    items.push(['准确', String(m.accurate ?? 0)]);
+    items.push(['漏音', String(m.missed ?? 0)]);
+    items.push(['多弹', String(m.extra ?? 0)]);
+  }
+  if (m.durationChecked > 0) {
+    items.push(['时值达标', `${m.durationHeld ?? 0}/${m.durationChecked}`]);
+    if (m.shortHold > 0) items.push(['早放', String(m.shortHold)]);
+  }
+  if (m.dynamicsChecked > 0) {
+    items.push(['力度达标', `${m.dynamicsMatched ?? 0}/${m.dynamicsChecked}`]);
+  }
+  if (m.restsChecked > 0) {
+    items.push(['休止静音', `${m.restsClean ?? 0}/${m.restsChecked}`]);
+  }
+  return items;
+}
+
 export function mountCoursePracticeBridge({
   root,
   courseSession,
@@ -131,8 +157,9 @@ export function mountCoursePracticeBridge({
   const meta = document.createElement('div');
   meta.className = 'course-practice-meta';
   const badge = document.createElement('span');
-  badge.className = 'learn-badge learn-badge-accent';
-  badge.textContent = courseSession.mode === 'wait' ? '课内等我弹' : '课内节奏跟弹';
+  badge.className = 'learn-badge learn-badge-done';
+  const handLabel = { R: '右手', L: '左手', both: '双手' }[courseSession.hand] || courseSession.hand;
+  badge.textContent = `${courseSession.mode === 'wait' ? '等我弹' : '节奏跟弹'} · ${handLabel}`;
   const title = document.createElement('strong');
   title.textContent = `${courseSession.courseTitle || courseSession.courseId} · ${courseSession.title}`;
   meta.append(badge, title);
@@ -140,11 +167,16 @@ export function mountCoursePracticeBridge({
   const actions = document.createElement('div');
   actions.className = 'course-practice-actions';
 
-  const explainBtn = document.createElement('button');
-  explainBtn.type = 'button';
-  explainBtn.className = 'btn';
-  explainBtn.textContent = '查看讲解';
-  explainBtn.setAttribute('aria-expanded', 'false');
+  const focusBtn = document.createElement('button');
+  focusBtn.type = 'button';
+  focusBtn.className = 'btn';
+  focusBtn.textContent = '收起播控';
+  focusBtn.setAttribute('aria-pressed', 'false');
+  focusBtn.onclick = () => {
+    const active = root.classList.toggle('is-focus-mode');
+    focusBtn.setAttribute('aria-pressed', String(active));
+    focusBtn.textContent = active ? '展开播控' : '收起播控';
+  };
 
   const selfLogBtn = document.createElement('button');
   selfLogBtn.type = 'button';
@@ -154,61 +186,34 @@ export function mountCoursePracticeBridge({
   const backLink = document.createElement('a');
   backLink.className = 'btn';
   backLink.href = courseSession.returnHash;
-  backLink.textContent = '返回教材';
+  backLink.textContent = '← 返回教材';
 
-  actions.append(explainBtn, selfLogBtn, backLink);
+  actions.append(focusBtn, selfLogBtn, backLink);
   bar.append(meta, actions);
 
-  // Result & idempotent save banner
+  // Centered Result Overlay Modal (Fig 6)
   const resultBox = document.createElement('div');
   resultBox.className = 'course-practice-result';
   resultBox.hidden = true;
-  resultBox.setAttribute('role', 'status');
-
-  // Explanation side drawer
-  const drawer = document.createElement('aside');
-  drawer.className = 'course-explain-drawer';
-  drawer.hidden = true;
-  drawer.setAttribute('aria-label', '本课讲解');
-  const drawerHead = document.createElement('div');
-  drawerHead.className = 'course-explain-head';
-  const drawerTitle = document.createElement('strong');
-  drawerTitle.textContent = `讲解 · ${courseSession.lessonTitle || courseSession.lessonId}`;
-  const closeDrawerBtn = document.createElement('button');
-  closeDrawerBtn.type = 'button';
-  closeDrawerBtn.className = 'btn';
-  closeDrawerBtn.textContent = '收起讲解';
-  drawerHead.append(drawerTitle, closeDrawerBtn);
-
-  const drawerBody = document.createElement('div');
-  drawerBody.className = 'course-explain-body';
-  const parsed = parseLessonMarkdown(courseSession.explanationMarkdown || '');
-  renderLessonMarkdown(drawerBody, parsed, {
-    resolveImage: courseSession.resolveImage,
-    renderBlock(slot, node) {
-      slot.className = 'learn-meta';
-      slot.textContent = node.ref === courseSession.exerciseId ? '（当前练习位置）' : '';
-    },
-  });
-  drawer.append(drawerHead, drawerBody);
+  resultBox.setAttribute('role', 'dialog');
+  resultBox.setAttribute('aria-modal', 'true');
+  resultBox.setAttribute('aria-label', '本轮练习结果');
 
   const scoreWrap = root.querySelector('.score-wrap');
   root.insertBefore(bar, scoreWrap);
-  root.insertBefore(resultBox, scoreWrap);
-  root.append(drawer);
+  root.append(resultBox);
+
   const dismissTip = () => root.querySelector('.tip-layer')?.remove();
   dismissTip();
   queueMicrotask(dismissTip);
   const tipTimer = setTimeout(dismissTip, 80);
 
-  function setDrawer(open) {
-    if (open) pausePractice?.();
-    drawer.hidden = !open;
-    explainBtn.setAttribute('aria-expanded', String(open));
-    explainBtn.textContent = open ? '收起讲解' : '查看讲解';
-  }
-  explainBtn.onclick = () => setDrawer(drawer.hidden);
-  closeDrawerBtn.onclick = () => setDrawer(false);
+  const onKeyDown = event => {
+    if (event.key === 'Escape' && !resultBox.hidden) {
+      resultBox.hidden = true;
+    }
+  };
+  window.addEventListener('keydown', onKeyDown);
 
   let lastSubmittedKey = '';
   let pendingPayload = null;
@@ -219,12 +224,23 @@ export function mountCoursePracticeBridge({
     resultBox.hidden = false;
     resultBox.replaceChildren();
 
-    const labels = {
+    const card = document.createElement('div');
+    card.className = 'course-result-card';
+    resultBox.append(card);
+
+    const badgeLabels = {
       passed: '已达标',
       retry: '建议补练',
       practiced: '已练习',
       unverified: '未自动验证（自主练习）',
     };
+    const titleLabels = {
+      passed: '本轮已达标',
+      retry: '本轮尚未达标',
+      practiced: '本轮已完成',
+      unverified: '已完成自主练习',
+    };
+
     const head = document.createElement('div');
     head.className = 'course-result-head';
     const outcomeBadge = document.createElement('span');
@@ -232,23 +248,60 @@ export function mountCoursePracticeBridge({
       payload.evaluation.outcome === 'passed' ? 'learn-badge-done'
       : payload.evaluation.outcome === 'retry' ? 'learn-badge-warn' : 'learn-badge-accent'
     );
-    outcomeBadge.textContent = labels[payload.evaluation.outcome] || payload.evaluation.outcome;
+    outcomeBadge.textContent = badgeLabels[payload.evaluation.outcome] || payload.evaluation.outcome;
 
-    const saveStatus = document.createElement('span');
-    saveStatus.className = 'learn-meta';
-    saveStatus.textContent = '正在保存结果…';
-    head.append(outcomeBadge, saveStatus);
-    resultBox.append(head);
+    const heading = document.createElement('h2');
+    heading.className = 'course-result-title';
+    heading.textContent = titleLabels[payload.evaluation.outcome] || '本轮练习结果';
 
-    if (payload.evaluation.reasons.length) {
-      const reasons = document.createElement('p');
-      reasons.className = 'learn-muted';
-      reasons.textContent = '说明：' + payload.evaluation.reasons.join('；');
-      resultBox.append(reasons);
+    const modeName = payload.actualSettings?.mode === 'wait' ? '等我弹' : '节奏跟弹';
+    const handName = { R: '右手', L: '左手', both: '双手' }[payload.actualSettings?.hand] || handLabel;
+    const speedVal = payload.actualSettings?.speedMin ?? courseSession.speed ?? 1;
+    const sub = document.createElement('p');
+    sub.className = 'course-result-sub';
+    sub.textContent = `${modeName} · ${handName} · ${speedVal}×`;
+
+    head.append(outcomeBadge, heading, sub);
+    card.append(head);
+
+    const metricsList = buildResultMetrics(payload);
+    if (metricsList.length) {
+      const grid = document.createElement('div');
+      grid.className = 'course-result-metrics';
+      for (const [label, val] of metricsList) {
+        const cell = document.createElement('div');
+        cell.className = 'course-result-metric';
+        const l = document.createElement('span');
+        l.className = 'course-result-metric-label';
+        l.textContent = label;
+        const v = document.createElement('strong');
+        v.className = 'course-result-metric-val';
+        v.textContent = val;
+        cell.append(l, v);
+        grid.append(cell);
+      }
+      card.append(grid);
     }
 
+    const note = document.createElement('p');
+    note.className = 'learn-muted';
+    if (payload.evaluation.reasons.length) {
+      note.textContent = '说明：' + payload.evaluation.reasons.join('；');
+    } else if (payload.evaluation.outcome === 'passed') {
+      note.textContent = '满足本课练习要求';
+    } else {
+      note.textContent = '本次练习已记录（未使用 MIDI 自动验证）';
+    }
+    card.append(note);
+
+    const saveStatus = document.createElement('div');
+    saveStatus.className = 'course-result-save';
+    saveStatus.setAttribute('role', 'status');
+    saveStatus.textContent = '正在保存结果…';
+    card.append(saveStatus);
+
     const row = document.createElement('div');
-    row.className = 'course-practice-actions';
+    row.className = 'course-result-actions';
 
     const retrySaveBtn = document.createElement('button');
     retrySaveBtn.type = 'button';
@@ -256,6 +309,11 @@ export function mountCoursePracticeBridge({
     retrySaveBtn.textContent = '重试保存';
     retrySaveBtn.hidden = true;
     retrySaveBtn.onclick = () => void attemptSave();
+
+    const returnBtn = document.createElement('a');
+    returnBtn.className = 'btn primary';
+    returnBtn.href = courseSession.returnHash;
+    returnBtn.textContent = '返回教材';
 
     const againBtn = document.createElement('button');
     againBtn.type = 'button';
@@ -267,32 +325,33 @@ export function mountCoursePracticeBridge({
       onRestart?.();
     };
 
-    const returnBtn = document.createElement('a');
-    returnBtn.className = 'btn primary';
-    returnBtn.href = courseSession.returnHash;
-    returnBtn.textContent = '返回原教材块';
-
-    row.append(retrySaveBtn, againBtn);
+    row.append(retrySaveBtn, returnBtn, againBtn);
     if (payload.evaluation.outcome === 'retry' && courseSession.remediationHash) {
       const rem = document.createElement('a');
-      rem.className = 'btn';
+      rem.className = 'btn outline-primary';
       rem.href = courseSession.remediationHash;
       rem.textContent = '去补练';
       row.append(rem);
     }
-    row.append(returnBtn);
-    resultBox.append(row);
+    card.append(row);
+
+    const hint = document.createElement('p');
+    hint.className = 'learn-meta';
+    hint.textContent = '返回后将自动定位到本次练习块。';
+    card.append(hint);
 
     async function attemptSave() {
       retrySaveBtn.disabled = true;
+      saveStatus.classList.remove('is-error');
       saveStatus.textContent = '正在保存结果…';
       try {
         await saveAttempt(pendingPayload);
         if (disposed) return;
-        saveStatus.textContent = '已保存到服务器';
+        saveStatus.textContent = '✓ 已保存到服务器';
         retrySaveBtn.hidden = true;
       } catch (error) {
         if (disposed) return;
+        saveStatus.classList.add('is-error');
         saveStatus.textContent = `尚未保存：${error.message}`;
         retrySaveBtn.hidden = false;
         retrySaveBtn.disabled = false;
@@ -381,9 +440,10 @@ export function mountCoursePracticeBridge({
     destroy() {
       disposed = true;
       clearTimeout(tipTimer);
+      window.removeEventListener('keydown', onKeyDown);
+      root.classList.remove('is-focus-mode');
       bar.remove();
       resultBox.remove();
-      drawer.remove();
     },
   };
 }

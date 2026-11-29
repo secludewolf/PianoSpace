@@ -1,0 +1,275 @@
+:root {
+  --ps-bg: #f6f4ee;
+  --ps-surface: #ffffff;
+  --ps-surface-subtle: #f4f1e8;
+  --ps-surface-hover: #efeae0;
+  --ps-border: #e2ded3;
+  --ps-border-strong: #c8c2b4;
+  --ps-ink: #202a27;
+  --ps-ink-muted: #55635d;
+  --ps-primary: #285646;
+  --ps-primary-hover: #1f4538;
+  --ps-primary-soft: #e4efea;
+  --ps-primary-soft-border: #bfd6cc;
+  --ps-amber-bg: #fdf2dc;
+  --ps-amber-border: #e8c47c;
+  --ps-amber-ink: #8f560c;
+  --ps-danger: #b83b38;
+  --ps-danger-soft: #fdecec;
+  --ps-danger-border: #efc6c5;
+  --ps-radius-sm: 8px;
+  --ps-radius-md: 12px;
+  --ps-radius-lg: 14px;
+  --ps-shadow-sm: 0 2px 8px rgba(32, 42, 39, 0.05);
+  --ps-shadow-md: 0 10px 28px rgba(32, 42, 39, 0.12);
+  --ps-shadow-lg: 0 20px 56px rgba(21, 35, 29, 0.22);
+  --ps-focus-ring: 0 0 0 3px rgba(40, 86, 70, 0.32);
+  --ps-font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid rgba(40, 86, 70, 0.48);
+  outline-offset: 2px;
+}
+
+/* Shared Top Header (Library + Learn) */
+.learn-head {
+  display: block;
+  background: var(--ps-surface);
+  border-bottom: 1px solid var(--ps-border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.learn-head-inner {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.learn-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ps-ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+
+.learn-brand-icon {
+  color: var(--ps-ink);
+  flex: none;
+}
+
+.learn-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ps-border);
+}
+
+.learn-nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ps-ink-muted);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.learn-nav-link:hover {
+  background: var(--ps-surface-subtle);
+  color: var(--ps-ink);
+}
+
+.learn-nav-link.is-active {
+  background: var(--ps-primary);
+  color: #ffffff;
+}
+
+.learn-nav-link.is-active:hover {
+  background: var(--ps-primary-hover);
+  color: #ffffff;
+}
+
+.learn-head-actions,
+.managed-library-shell .lib-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Unified Button Primitives */
+:is(.managed-library-shell, .learn-page) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ps-border);
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+:is(.managed-library-shell, .learn-page) .btn:hover:not(:disabled) {
+  background: var(--ps-surface-subtle);
+  border-color: var(--ps-border-strong);
+}
+
+:is(.managed-library-shell, .learn-page) .btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+:is(.managed-library-shell, .learn-page) .btn.primary {
+  background: var(--ps-primary);
+  border-color: var(--ps-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+:is(.managed-library-shell, .learn-page) .btn.primary:hover:not(:disabled) {
+  background: var(--ps-primary-hover);
+  border-color: var(--ps-primary-hover);
+}
+
+:is(.managed-library-shell, .learn-page) .btn.outline-primary {
+  background: var(--ps-surface);
+  border-color: var(--ps-primary);
+  color: var(--ps-primary);
+  font-weight: 600;
+}
+
+:is(.managed-library-shell, .learn-page) .btn.outline-primary:hover:not(:disabled) {
+  background: var(--ps-primary-soft);
+}
+
+/* Unified Select Dropdowns (Library, Dialogs, Practice Bar, Player) */
+:is(.managed-library-shell, .learn-page, .player) select {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 34px 0 13px;
+  border: 1px solid var(--ps-border);
+  border-radius: 10px;
+  background-color: var(--ps-surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2355635d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px 16px;
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.25;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+:is(.managed-library-shell, .learn-page, .player) select:hover:not(:disabled) {
+  background-color: var(--ps-surface-subtle);
+  border-color: var(--ps-border-strong);
+}
+
+:is(.managed-library-shell, .learn-page, .player) select:focus-visible {
+  border-color: var(--ps-primary);
+  box-shadow: var(--ps-focus-ring);
+  outline: none;
+}
+
+:is(.managed-library-shell, .learn-page, .player) select:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+:is(.managed-library-shell, .learn-page, .player) select option {
+  background-color: var(--ps-surface);
+  color: var(--ps-ink);
+  font-weight: 400;
+}
+
+/* Upstream Help, Symbols & ChordPro Modal Theme Harmonization */
+.help-page,
+.symbols-page,
+.page-shell {
+  background: var(--ps-bg);
+  color: var(--ps-ink);
+  font-family: var(--ps-font);
+}
+
+:is(.help-page, .symbols-page) .btn.primary,
+.modal-box .btn.primary {
+  background: var(--ps-primary);
+  border-color: var(--ps-primary);
+  color: #ffffff;
+}
+
+:is(.help-page, .symbols-page) .btn.primary:hover,
+.modal-box .btn.primary:hover {
+  background: var(--ps-primary-hover);
+  border-color: var(--ps-primary-hover);
+}
+
+.modal-box {
+  background: var(--ps-surface);
+  border: 1px solid var(--ps-border);
+  border-radius: 16px;
+  color: var(--ps-ink);
+  box-shadow: var(--ps-shadow-lg);
+}
+
+@media (max-width: 767px) {
+  .learn-head-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .learn-nav {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--ps-surface-subtle);
+  }
+
+  .learn-nav-link {
+    width: 100%;
+    height: 38px;
+    border-radius: 9px;
+  }
+}

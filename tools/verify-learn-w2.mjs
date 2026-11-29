@@ -81,6 +81,7 @@ try {
   await page.setViewportSize({ width: 1280, height: 860 });
   await page.getByRole('link', { name: '学习', exact: true }).click();
   await page.locator('.learn-continue-card').waitFor();
+  await page.getByRole('button', { name: '更多操作 · 琴间功能测试课程' }).click();
   await page.getByRole('button', { name: '卸载课程' }).click();
   await page.locator('.learn-dialog').getByRole('button', { name: '确认卸载' }).click();
   await page.getByText('尚未安装课程包').waitFor();

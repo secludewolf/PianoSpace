@@ -106,18 +106,21 @@ try {
 
   // 5. Author preview scope isolation: switching to preview shows 0/3 completed
   await page.getByRole('link', { name: '学习', exact: true }).click();
-  await page.getByText('已完成 2 / 3 课').waitFor();
+  await page.locator('.learn-course-card').getByText('已完成 2 / 3 课').waitFor();
+  await page.getByRole('button', { name: '学习中心更多选项' }).click();
   await page.getByLabel('作者预览空间').check();
-  await page.getByText('已完成 0 / 3 课').waitFor();
+  await page.locator('.learn-course-card').getByText('已完成 0 / 3 课').waitFor();
+  await page.getByRole('button', { name: '学习中心更多选项' }).click();
   await page.getByLabel('作者预览空间').uncheck();
-  await page.getByText('已完成 2 / 3 课').waitFor();
+  await page.locator('.learn-course-card').getByText('已完成 2 / 3 课').waitFor();
 
   // 6. TEST-07: Upgrade course to 1.1.0 retains history & resets current-version completion cleanly
   await page.locator('input[type="file"][accept=".zip"]').setInputFiles(v2ZipPath);
-  await page.getByText('v1.1.0').waitFor();
-  await page.getByText('已完成 0 / 3 课').waitFor();
+  await page.locator('.learn-course-card').getByText('v1.1.0').waitFor();
+  await page.locator('.learn-course-card').getByText('已完成 0 / 3 课').waitFor();
 
   // 7. Uninstall removes course cleanly
+  await page.getByRole('button', { name: '更多操作 · 琴间平台完整功能测试集' }).click();
   await page.getByRole('button', { name: '卸载课程' }).click();
   await page.locator('.learn-dialog').getByRole('button', { name: '确认卸载' }).click();
   await page.getByText('尚未安装课程包').waitFor();

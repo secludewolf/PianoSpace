@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>琴间 PianoSpace · 改进版 UI 静态原型与新旧对比</title>
+<style>
+:root {
+  --bg: #f6f4ee;
+  --surface: #ffffff;
+  --subtle: #f4f1e8;
+  --border: #e2ded3;
+  --border-strong: #c8c2b4;
+  --ink: #202a27;
+  --muted: #55635d;
+  --primary: #285646;
+  --primary-hover: #1f4538;
+  --primary-soft: #e4efea;
+  --primary-soft-border: #bfd6cc;
+  --amber-bg: #fdf2dc;
+  --amber-border: #e8c47c;
+  --amber-ink: #8f560c;
+  --mint: #2dd4a8;
+  --orange: #f5a623;
+  --font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #ece9e0;
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+/* Prototype Control Shell */
+.proto-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1a2420;
+  color: #f3f6f4;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+}
+.proto-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.proto-tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(45,212,168,0.18); color: #7ef0cf; font-weight: 600; }
+.proto-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.proto-tab {
+  border: 1px solid rgba(255,255,255,0.18);
+  background: transparent;
+  color: #cfd9d4;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.proto-tab.is-active { background: var(--primary); border-color: #3f7d67; color: #fff; }
+.proto-compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.08);
+  padding: 3px;
+  border-radius: 999px;
+}
+.proto-mode-btn {
+  border: 0;
+  background: transparent;
+  color: #cfd9d4;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.proto-mode-btn.is-active { background: #fff; color: var(--ink); }
+
+.proto-stage {
+  max-width: 1420px;
+  margin: 24px auto 56px;
+  padding: 0 20px;
+}
+.proto-summary {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.proto-summary h2 { margin: 0 0 4px; font-size: 18px; }
+.proto-summary p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.proto-diff-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.diff-pill {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Comparison Grid */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+.compare-grid.is-split {
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+@media (max-width: 1120px) {
+  .compare-grid.is-split { grid-template-columns: 1fr; }
+}
+.frame-card {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(32,42,39,0.08);
+}
+.frame-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: #e9e5da;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.frame-label.is-new {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.frame-old-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+/* Shared Mock App UI */
+.app-head {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.app-brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; color: var(--ink); }
+.app-nav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--subtle);
+}
+.app-nav span {
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.app-nav span.on { background: var(--primary); color: #fff; }
+.app-head-right { margin-left: auto; display: flex; gap: 8px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.btn.outline-primary { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; }
+
+.select-mock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* 1. Improved Library */
+.lib-body {
+  padding: 20px 24px 28px;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 20px;
+}
+.lib-side {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.side-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.side-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.side-row.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.side-row.drop-hint {
+  border: 1.5px dashed var(--primary);
+  background: #edf6f2;
+  color: var(--primary);
+  font-weight: 600;
+}
+.side-recent {
+  display: grid;
+  gap: 4px;
+}
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--subtle);
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.recent-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--primary); flex: none; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+}
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.prog-track { height: 7px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+.prog-fill { height: 100%; background: var(--primary); border-radius: inherit; }
+
+.lib-main { display: grid; gap: 12px; align-content: start; }
+.lib-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.lib-title-row h3 { margin: 0; font-size: 24px; }
+.lib-toolbar { display: flex; gap: 8px; align-items: center; }
+.search-mock {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.song-table {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.song-th, .song-tr {
+  display: grid;
+  grid-template-columns: 32px 38px minmax(0, 1.8fr) 88px 92px 86px 74px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.song-th { background: var(--subtle); font-size: 12px; font-weight: 600; color: var(--muted); }
+.song-tr { border-top: 1px solid var(--border); font-size: 13.5px; }
+.song-tr.sel { background: var(--primary-soft); }
+.song-tr input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
+.icon-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 15px;
+}
+.fmt-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.amber-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.green-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.play-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+}
+.batch-bar {
+  background: var(--primary);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.batch-bar .btn {
+  height: 32px;
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.28);
+  color: #fff;
+  font-size: 12.5px;
+}
+
+/* 2. Improved Learn Home */
+.learn-body { padding: 22px 26px 32px; display: grid; gap: 18px; }
+.hero-card {
+  background: linear-gradient(135deg, #fffdf9 0%, #fff 100%);
+  border: 1.5px solid var(--amber-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+.hero-logo {
+  width: 78px;
+  min-height: 78px;
+  border-radius: 14px;
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  flex: none;
+}
+.review-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.review-pill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+.course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+.course-top { display: flex; align-items: stretch; gap: 14px; }
+.course-logo {
+  width: 72px;
+  border-radius: 13px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  flex: none;
+}
+
+/* 3. Improved Slim Full-Width Player (+ Dark Mode!) */
+.player-shell {
+  --p-bg: #f6f4ee;
+  --p-surface: #ffffff;
+  --p-subtle: #f4f1e8;
+  --p-border: #e2ded3;
+  --p-ink: #202a27;
+  --p-muted: #55635d;
+  --p-status-bg: #e4efea;
+  --p-score-bg: #ffffff;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.player-shell.is-dark {
+  --p-bg: #161b19;
+  --p-surface: #1e2522;
+  --p-subtle: #27312d;
+  --p-border: #33403b;
+  --p-ink: #e8efec;
+  --p-muted: #9eb0a8;
+  --p-status-bg: #1f332b;
+  --p-score-bg: #eceae2;
+}
+.p-row1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+}
+.p-row2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 16px;
+  background: var(--p-surface);
+  border-bottom: 1px solid var(--p-border);
+}
+.p-scrubber {
+  height: 5px;
+  background: var(--p-subtle);
+  position: relative;
+}
+.p-scrubber-fill {
+  width: 34%;
+  height: 100%;
+  background: var(--primary);
+}
+.p-row3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 16px;
+  background: var(--p-status-bg);
+  border-bottom: 1px solid var(--p-border);
+  font-size: 13px;
+}
+.p-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--p-border);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.p-play {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.p-score-area {
+  background: var(--p-score-bg);
+  padding: 20px 28px;
+  display: flex;
+  justify-content: center;
+}
+.p-waterfall {
+  height: 170px;
+  background: #202629;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid #353f44;
+}
+.wf-bar {
+  position: absolute;
+  width: 44px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f8be56, #e8991c);
+  color: #2c1b04;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.wf-bar.mint {
+  background: linear-gradient(180deg, #5be4be, #25b890);
+  color: #082d22;
+}
+.p-kb {
+  height: 82px;
+  display: flex;
+  background: #fff;
+  border-top: 2px solid #96a4a9;
+  position: relative;
+}
+.wk {
+  flex: 1;
+  border-right: 1px solid #d5dad8;
+  position: relative;
+}
+.wk.lit { background: #f9c662; }
+.bk {
+  position: absolute;
+  top: 0;
+  right: -11px;
+  width: 22px;
+  height: 50px;
+  background: #1f2428;
+  border-radius: 0 0 4px 4px;
+  z-index: 2;
+}
+
+.view-panel[hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="proto-brand">
+    <span>🎹 琴间 PianoSpace · 改进版 UI 静态原型</span>
+    <span class="proto-tag">可直接与老版 v0.5.0 对比</span>
+  </div>
+  <div class="proto-tabs" role="tablist">
+    <button class="proto-tab is-active" data-tab="player">1. 极简全宽播放器（含护眼暗色）</button>
+    <button class="proto-tab" data-tab="library">2. 改进版共享曲库</button>
+    <button class="proto-tab" data-tab="learn">3. 改进版学习中心</button>
+  </div>
+  <div class="proto-compare-toggle" role="group" aria-label="对比模式">
+    <button class="proto-mode-btn is-active" data-mode="split">左右对比（老版 vs 新版）</button>
+    <button class="proto-mode-btn" data-mode="new">仅看新版原型</button>
+  </div>
+</div>
+
+<main class="proto-stage">
+
+  <!-- VIEW 1: PLAYER -->
+  <section class="view-panel" id="panel-player">
+    <div class="proto-summary">
+      <div>
+        <h2>改进点 1：播放器顶部瘦身 + 护眼暗色练琴模式</h2>
+        <p>将 8 档平铺速度收为「0.8× ⌄」下拉微调、课内任务条与跟弹反馈二合一，额外释放 ~95px 谱面高度；支持一键切换夜间护眼暗色模式。</p>
+      </div>
+      <div class="proto-diff-pills">
+        <span class="diff-pill">顶部高度 -95px</span>
+        <span class="diff-pill">单行合并状态条</span>
+        <span class="diff-pill">护眼暗色模式</span>
+        <button class="btn primary sm" id="toggle-dark-btn">🌙 切换护眼暗色预览</button>
+      </div>
+    </div>
+
+    <div class="compare-grid is-split">
+      <div class="frame-card old-col">
+        <div class="frame-label"><span>老版 v0.5.0 实装（顶部 5 层堆叠 + 右侧讲解栏）</span><span>对照基线</span></div>
+        <img class="frame-old-img" src="current-ui/40-learn-practice-active.png" alt="老版播放器实装图">
+      </div>
+
+      <div class="frame-card">
+        <div class="frame-label is-new"><span>新版改进静态原型（3 层极简全宽 · 可点击顶部按钮切换暗色）</span><span>可交互预览</span></div>
+        <div class="player-shell" id="player-proto">
+          <div class="p-row1">
+            <div style="display:flex;align-items:center;gap:10px">
+              <button class="p-pill-btn">← 返回教材</button>
+              <strong style="font-size:14.5px">右手五指练习</strong>
+            </div>
+            <div class="app-nav">
+              <span>谱面</span><span class="on">三段同屏</span><span>瀑布流</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="p-pill-btn" id="toggle-dark-inline">🌙 护眼</button>
+              <button class="p-pill-btn">⚙ 设置</button>
+            </div>
+          </div>
+
+          <div class="p-row2">
+            <button class="p-play" aria-label="播放">▶</button>
+            <span class="p-pill-btn">− &nbsp; <strong>0.8× ⌄</strong> &nbsp; +</span>
+            <span class="p-pill-btn">BPM 72</span>
+            <span class="p-pill-btn">🔁 A-B</span>
+            <span class="p-pill-btn">⏱ 节拍器</span>
+            <span class="p-pill-btn"><span style="width:8px;height:8px;border-radius:99px;background:var(--mint);display:inline-block"></span> 左手</span>
+            <span class="p-pill-btn"><span style="width:8px;height:8px;border-radius:99px;background:var(--orange);display:inline-block"></span> 右手</span>
+            <span class="p-pill-btn" style="margin-left:auto"><span style="width:8px;height:8px;border-radius:99px;background:#22c55e;display:inline-block"></span> MIDI 已连接</span>
+          </div>
+          <div class="p-scrubber"><div class="p-scrubber-fill"></div></div>
+
+          <div class="p-row3">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span class="green-pill">等我弹 · 右手</span>
+              <span>等待你弹奏 <strong style="color:#c77d19">C4</strong> · 已按对 0/5</span>
+            </div>
+            <div style="display:flex;gap:6px">
+              <button class="p-pill-btn">收起播控</button>
+              <button class="p-pill-btn">⋯ 更多 ⌄</button>
+            </div>
+          </div>
+
+          <div class="p-score-area">
+            <svg viewBox="0 0 640 110" width="560" height="96" aria-label="示意五线谱">
+              <g stroke="#222" stroke-width="1.2">
+                <line x1="20" y1="30" x2="620" y2="30"/><line x1="20" y1="42" x2="620" y2="42"/>
+                <line x1="20" y1="54" x2="620" y2="54"/><line x1="20" y1="66" x2="620" y2="66"/>
+                <line x1="20" y1="78" x2="620" y2="78"/>
+                <line x1="330" y1="30" x2="330" y2="78"/><line x1="614" y1="30" x2="614" y2="78"/>
+                <line x1="620" y1="30" x2="620" y2="78" stroke-width="3"/>
+              </g>
+              <text x="28" y="72" font-size="48" fill="#111">𝄞</text>
+              <rect x="108" y="20" width="28" height="78" rx="4" fill="#fdf2dc" stroke="#e8c47c"/>
+              <g fill="#111" font-family="system-ui" font-size="13" text-anchor="middle">
+                <ellipse cx="122" cy="90" rx="7" ry="5" fill="#d97706"/><line x1="110" y1="90" x2="134" y2="90" stroke="#111"/><line x1="129" y1="90" x2="129" y2="52" stroke="#d97706" stroke-width="1.6"/><text x="122" y="18" fill="#8f560c" font-weight="700">1</text>
+                <ellipse cx="182" cy="84" rx="7" ry="5"/><line x1="189" y1="84" x2="189" y2="48" stroke="#111" stroke-width="1.5"/><text x="182" y="18">2</text>
+                <ellipse cx="242" cy="78" rx="7" ry="5"/><line x1="249" y1="78" x2="249" y2="42" stroke="#111" stroke-width="1.5"/><text x="242" y="18">3</text>
+                <ellipse cx="302" cy="72" rx="7" ry="5"/><line x1="309" y1="72" x2="309" y2="36" stroke="#111" stroke-width="1.5"/><text x="302" y="18">4</text>
+                <ellipse cx="382" cy="66" rx="7" ry="5"/><line x1="389" y1="66" x2="389" y2="30" stroke="#111" stroke-width="1.5"/><text x="382" y="18">5</text>
+                <ellipse cx="462" cy="72" rx="7" ry="5"/><line x1="469" y1="72" x2="469" y2="36" stroke="#111" stroke-width="1.5"/><text x="462" y="18">4</text>
+                <ellipse cx="542" cy="78" rx="7" ry="5"/><line x1="549" y1="78" x2="549" y2="42" stroke="#111" stroke-width="1.5"/><text x="542" y="18">3</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="p-waterfall">
+            <div class="wf-bar mint" style="left:11%;bottom:18px;height:44px">C3</div>
+            <div class="wf-bar" style="left:36%;bottom:6px;height:52px;box-shadow:0 0 16px #f5a623">C4</div>
+            <div class="wf-bar" style="left:43%;bottom:54px;height:42px">D4</div>
+            <div class="wf-bar" style="left:50%;bottom:92px;height:42px">E4</div>
+            <div class="wf-bar" style="left:57%;bottom:124px;height:38px">F4</div>
+          </div>
+
+          <div class="p-kb">
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk lit"><div class="bk"></div><span style="position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:11px;font-weight:700">C4</span></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"></div>
+            <div class="wk"><div class="bk"></div></div>
+            <div class="wk"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: LIBRARY -->
+  <section class="view-panel" id="panel-library" hidden>
+    <div class="proto-summary">
+      <div>
+        <h2>改进点 2：曲库常驻勾选 + 左侧「最近练过」与拖拽目标态</h2>
+        <p>无需先切「选择模式」，随手勾选即浮出深墨绿批量条；左侧栏增加「最近练过」直达，文件夹支持直接拖入移动。</p>
+      </div>
+      <div class="proto-diff-pills">
+        <span class="diff-pill">常驻行内勾选</span>
+        <span class="diff-pill">最近练过快捷区</span>
+        <span class="diff-pill">侧栏拖放移动</span>
+        <span class="diff-pill">统一自定义下拉框</span>
+      </div>
+    </div>
+
+    <div class="compare-grid is-split">
+      <div class="frame-card old-col">
+        <div class="frame-label"><span>老版 v0.5.0 实装（单栏树形 + 两行按钮 + 需先点选择）</span><span>对照基线</span></div>
+        <img class="frame-old-img" src="current-ui/01-library.png" alt="老版曲库实装图">
+      </div>
+
+      <div class="frame-card">
+        <div class="frame-label is-new"><span>新版改进静态原型（可点击复选框体验批量条联动）</span><span>可交互预览</span></div>
+        <div class="app-head">
+          <div class="app-brand">🎹 琴间 PianoSpace</div>
+          <div class="app-nav"><span class="on">曲库</span><span>学习</span></div>
+          <div class="app-head-right">
+            <button class="btn sm">符号表</button>
+            <button class="btn sm">使用帮助</button>
+          </div>
+        </div>
+        <div class="lib-body">
+          <aside class="lib-side">
+            <div>
+              <div class="side-title"><span>最近练过</span></div>
+              <div class="side-recent">
+                <div class="recent-item"><span class="recent-dot"></span>双手入门练习</div>
+                <div class="recent-item"><span class="recent-dot"></span>哈农 第 1 条</div>
+              </div>
+            </div>
+            <div>
+              <div class="side-title"><span>文件夹</span><button class="btn sm" style="height:24px;padding:0 8px">+ 新建</button></div>
+              <div class="side-row on"><span>📁 全部曲谱</span><span>28</span></div>
+              <div class="side-row drop-hint"><span>📂 每日练习（松开移入）</span><span>8</span></div>
+              <div class="side-row"><span>📁 哈农</span><span>6</span></div>
+            </div>
+            <div>
+              <div class="side-title"><span>快捷筛选与标签</span></div>
+              <div class="chip-row">
+                <span class="chip on">全部</span>
+                <span class="chip">练习中</span>
+                <span class="chip">已掌握</span>
+                <span class="chip">已隐藏</span>
+              </div>
+            </div>
+            <button class="btn" style="width:100%">🏷 管理标签</button>
+            <div style="border-top:1px solid var(--border);padding-top:10px;display:grid;gap:6px">
+              <div style="font-size:12px;color:var(--muted)">本地存储 · 28 / 10000 首 · 12.4 / 2048 MB</div>
+              <div class="prog-track"><div class="prog-fill" style="width:18%"></div></div>
+            </div>
+          </aside>
+
+          <div class="lib-main">
+            <div class="lib-title-row">
+              <h3>共享曲库</h3>
+              <div style="display:flex;gap:8px">
+                <button class="btn">新建和弦谱</button>
+                <button class="btn primary">↑ 上传曲谱</button>
+              </div>
+            </div>
+            <div class="lib-toolbar">
+              <div class="search-mock">🔍 搜索曲名、别名或文件名</div>
+              <button class="btn" style="height:40px">筛选</button>
+              <div class="select-mock"><span>最近导入</span><span>⌄</span></div>
+            </div>
+            <div class="song-table">
+              <div class="song-th"><span></span><span></span><span>曲名</span><span>格式</span><span>标签</span><span>添加时间</span><span></span></div>
+              <div class="song-tr sel">
+                <input type="checkbox" class="proto-chk" checked>
+                <div class="icon-tile">♪</div>
+                <div><strong>双手入门练习</strong><div style="font-size:12px;color:var(--muted)">双手协同 · 基础</div></div>
+                <div><span class="fmt-pill">MusicXML</span></div>
+                <div><span class="amber-pill">练习中</span></div>
+                <div style="font-size:12px;color:var(--muted)">2026/11/29</div>
+                <div style="display:flex;gap:6px;align-items:center"><span class="play-dot">▶</span><span>⋯</span></div>
+              </div>
+              <div class="song-tr sel">
+                <input type="checkbox" class="proto-chk" checked>
+                <div class="icon-tile">♪</div>
+                <div><strong>节奏与反复练习</strong><div style="font-size:12px;color:var(--muted)">反复记号 · 节拍</div></div>
+                <div><span class="fmt-pill">MusicXML</span></div>
+                <div><span class="amber-pill">练习中</span></div>
+                <div style="font-size:12px;color:var(--muted)">2026/11/28</div>
+                <div style="display:flex;gap:6px;align-items:center"><span class="play-dot">▶</span><span>⋯</span></div>
+              </div>
+              <div class="song-tr">
+                <input type="checkbox" class="proto-chk">
+                <div class="icon-tile">♪</div>
+                <div><strong>和弦与歌词示例</strong><div style="font-size:12px;color:var(--muted)">跨行和弦弹唱</div></div>
+                <div><span class="fmt-pill">ChordPro</span></div>
+                <div><span class="green-pill">已掌握</span></div>
+                <div style="font-size:12px;color:var(--muted)">2026/11/25</div>
+                <div style="display:flex;gap:6px;align-items:center"><span class="play-dot">▶</span><span>⋯</span></div>
+              </div>
+            </div>
+            <div class="batch-bar" id="proto-batch">
+              <strong id="proto-batch-count">已选 2 首</strong>
+              <button class="btn">移动到…</button>
+              <button class="btn">打标签</button>
+              <button class="btn">导出</button>
+              <button class="btn">隐藏</button>
+              <button class="btn" style="margin-left:auto" id="proto-clear-chk">取消选择</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: LEARN -->
+  <section class="view-panel" id="panel-learn" hidden>
+    <div class="proto-summary">
+      <div>
+        <h2>改进点 3：学习中心跨课程「待巩固」汇总 + 折叠作者菜单 + 无技术编号</h2>
+        <p>「作者预览空间」收进 `⋯` 菜单；首页在继续学习下方聚合所有课程的待巩固练习，课程卡片左侧图标与文本严格等高。</p>
+      </div>
+      <div class="proto-diff-pills">
+        <span class="diff-pill">折叠作者预览菜单</span>
+        <span class="diff-pill">跨课程待巩固汇总</span>
+        <span class="diff-pill">等高正方课程图标</span>
+        <span class="diff-pill">隐藏技术编号</span>
+      </div>
+    </div>
+
+    <div class="compare-grid is-split">
+      <div class="frame-card old-col">
+        <div class="frame-label"><span>老版 v0.5.0 实装（无继续学习卡、无进度条、三按钮平铺）</span><span>对照基线</span></div>
+        <img class="frame-old-img" src="current-ui/29-learn-home.png" alt="老版学习中心实装图">
+      </div>
+
+      <div class="frame-card">
+        <div class="frame-label is-new"><span>新版改进静态原型</span><span>可交互预览</span></div>
+        <div class="app-head">
+          <div class="app-brand">🎹 琴间 PianoSpace</div>
+          <div class="app-nav"><span>曲库</span><span class="on">学习</span></div>
+        </div>
+        <div class="learn-body">
+          <div class="lib-title-row">
+            <h3>学习中心</h3>
+            <div style="display:flex;gap:8px">
+              <button class="btn outline-primary">导入课程包</button>
+              <button class="btn" title="内含作者预览空间">⋯</button>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-logo">♫</div>
+            <div style="flex:1;display:grid;gap:6px;align-content:center">
+              <div style="display:flex;align-items:center;gap:8px">
+                <strong style="font-size:18px">钢琴入门</strong>
+                <span class="amber-pill">继续学习</span>
+              </div>
+              <div style="font-size:13.5px;color:var(--muted)">第 3 课 · 右手五指</div>
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="prog-track" style="flex:1;max-width:340px"><div class="prog-fill" style="width:28%"></div></div>
+                <span style="font-size:12.5px;color:var(--muted)">已完成 2 / 8 课</span>
+              </div>
+            </div>
+            <button class="btn primary" style="align-self:center;height:40px;padding:0 20px">继续学习 ›</button>
+          </div>
+
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px">待巩固练习（2）</div>
+            <div class="review-strip">
+              <div class="review-pill-card">
+                <div><strong>认识中央 C</strong><div style="font-size:12px;color:var(--amber-ink)">自查待巩固 · 钢琴入门</div></div>
+                <button class="btn outline-primary sm">回看教材 ›</button>
+              </div>
+              <div class="review-pill-card">
+                <div><strong>稳定节拍跟弹</strong><div style="font-size:12px;color:#b83b38">建议补练 · 节奏基础</div></div>
+                <button class="btn outline-primary sm">去补练 ›</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:10px">已安装课程</div>
+            <div class="course-grid">
+              <div class="course-card">
+                <div class="course-top">
+                  <div class="course-logo">🎹</div>
+                  <div style="flex:1">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <strong style="font-size:16px">钢琴入门</strong>
+                      <button class="btn sm" style="width:30px;padding:0">⋯</button>
+                    </div>
+                    <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">从零开始认识琴键与基本手型，循序渐进掌握双手基础指法。</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--border)">
+                  <div style="flex:1;display:grid;gap:5px">
+                    <div class="prog-track"><div class="prog-fill" style="width:25%"></div></div>
+                    <span style="font-size:12px;color:var(--muted)">已完成 2 / 8 课</span>
+                  </div>
+                  <button class="btn outline-primary sm">进入课程 ›</button>
+                </div>
+              </div>
+
+              <div class="course-card">
+                <div class="course-top">
+                  <div class="course-logo">⏱</div>
+                  <div style="flex:1">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <strong style="font-size:16px">节奏基础</strong>
+                      <button class="btn sm" style="width:30px;padding:0">⋯</button>
+                    </div>
+                    <p style="margin:6px 0 0;font-size:13px;color:var(--muted)">建立稳定的节拍感与基础音符时值概念，告别弹奏抢拍与拖拍。</p>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--border)">
+                  <div style="flex:1;display:grid;gap:5px">
+                    <div class="prog-track"><div class="prog-fill" style="width:16%"></div></div>
+                    <span style="font-size:12px;color:var(--muted)">已完成 1 / 6 课</span>
+                  </div>
+                  <button class="btn outline-primary sm">进入课程 ›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const tabs = document.querySelectorAll('.proto-tab');
+const panels = {
+  player: document.getElementById('panel-player'),
+  library: document.getElementById('panel-library'),
+  learn: document.getElementById('panel-learn'),
+};
+tabs.forEach(btn => btn.onclick = () => {
+  tabs.forEach(t => t.classList.toggle('is-active', t === btn));
+  Object.entries(panels).forEach(([k, el]) => { el.hidden = k !== btn.dataset.tab; });
+});
+
+const modeBtns = document.querySelectorAll('.proto-mode-btn');
+modeBtns.forEach(btn => btn.onclick = () => {
+  modeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+  const split = btn.dataset.mode === 'split';
+  document.querySelectorAll('.compare-grid').forEach(g => g.classList.toggle('is-split', split));
+  document.querySelectorAll('.old-col').forEach(el => { el.hidden = !split; });
+});
+
+const playerProto = document.getElementById('player-proto');
+const toggleDark = () => {
+  const dark = playerProto.classList.toggle('is-dark');
+  document.getElementById('toggle-dark-btn').textContent = dark ? '☀️ 切回暖白亮色' : '🌙 切换护眼暗色预览';
+  document.getElementById('toggle-dark-inline').textContent = dark ? '☀️ 亮色' : '🌙 护眼';
+};
+document.getElementById('toggle-dark-btn').onclick = toggleDark;
+document.getElementById('toggle-dark-inline').onclick = toggleDark;
+
+const chks = [...document.querySelectorAll('.proto-chk')];
+const batchBar = document.getElementById('proto-batch');
+const batchCount = document.getElementById('proto-batch-count');
+const syncBatch = () => {
+  const n = chks.filter(c => c.checked).length;
+  chks.forEach(c => c.closest('.song-tr').classList.toggle('sel', c.checked));
+  batchBar.hidden = n === 0;
+  batchCount.textContent = '已选 ' + n + ' 首';
+};
+chks.forEach(c => c.onchange = syncBatch);
+document.getElementById('proto-clear-chk').onclick = () => { chks.forEach(c => { c.checked = false; }); syncBatch(); };
+</script>
+</body>
+</html>

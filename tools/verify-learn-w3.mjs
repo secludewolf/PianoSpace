@@ -65,11 +65,9 @@ try {
   assert.equal(await page.locator('[data-mode]').inputValue(), 'wait');
   assert.equal(await page.locator('[data-hand]').inputValue(), 'R');
 
-  // 4. Open and close explanation drawer
-  await page.getByRole('button', { name: '查看讲解' }).click();
-  await page.locator('.course-explain-drawer:not([hidden])').waitFor();
-  await page.locator('.course-explain-drawer').getByRole('button', { name: '收起讲解' }).click();
-  await page.locator('.course-explain-drawer').waitFor({ state: 'hidden' });
+  // 4. Verify full-width player (no side explanation drawer) and return link
+  assert.equal(await page.locator('.course-explain-drawer').count(), 0);
+  await page.locator('.course-practice-bar').getByRole('link', { name: /返回教材/ }).waitFor();
 
   // 5. Connect mock MIDI, start wait practice, and play C4-D4-E4-F4-G4
   await page.locator('[data-device]').click();
@@ -96,7 +94,7 @@ try {
   );
 
   // 7. Return to lesson block and verify anchored passed badge
-  await page.locator('.course-practice-result').getByRole('link', { name: '返回原教材块' }).click();
+  await page.locator('.course-practice-result').getByRole('link', { name: '返回教材' }).click();
   await page.waitForSelector('.learn-article');
   await page.locator('[data-step-anchor="EX-WAIT-01"].is-anchored').waitFor();
   await page.locator('[data-step-anchor="EX-WAIT-01"]').getByText('已达标', { exact: true }).waitFor();

@@ -4,6 +4,7 @@ import { projectWindow, tempoAt, scoreSeconds } from './waterfall-model.js';
 
 const colors = { L: '#2dd4a8', R: '#f5a623' };
 const modes = [['sheet', '谱面'], ['combined', '三段同屏'], ['waterfall', '瀑布流']];
+const THEME_KEY = 'pianospace.player.theme.v1';
 
 export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timeline, songKey,
   transport, keyboard, getRenderer, getShown, restoreRange, onLayout, setMetronome, courseSession = null }) {
@@ -23,6 +24,24 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
     switcher.append(button); return button;
   });
   toolbar.append(switcher);
+  let darkTheme = false;
+  try { darkTheme = localStorage.getItem(THEME_KEY) === 'dark'; } catch {}
+  const themeBtn = document.createElement('button');
+  themeBtn.type = 'button';
+  themeBtn.className = 'player-theme-btn';
+  themeBtn.setAttribute('aria-label', '切换护眼暗色模式');
+  function syncTheme() {
+    root.classList.toggle('is-dark', darkTheme);
+    themeBtn.setAttribute('aria-pressed', String(darkTheme));
+    themeBtn.textContent = darkTheme ? '☀ 亮色' : '☾ 护眼';
+  }
+  themeBtn.addEventListener('click', () => {
+    darkTheme = !darkTheme;
+    try { localStorage.setItem(THEME_KEY, darkTheme ? 'dark' : 'light'); } catch {}
+    syncTheme();
+  });
+  syncTheme();
+  toolbar.append(themeBtn);
   const extras = document.createElement('div'); extras.className = 'waterfall-extras';
   const progress = document.createElement('span'); progress.title = '谱面时间进度（原速），不计预备拍与循环空拍';
   const bpm = document.createElement('span');
@@ -136,6 +155,7 @@ export function mountWaterfall({ root, toolbar, scoreWrap, keyboardWrap, timelin
   setLayout(mode);
   return { update, get mode() { return mode; }, destroy() {
     keyboard.waterfallLabels = false;
-    observer.disconnect(); region.remove(); switcher.remove(); extras.remove(); delete root.dataset.waterfall;
+    root.classList.remove('is-dark');
+    observer.disconnect(); region.remove(); switcher.remove(); themeBtn.remove(); extras.remove(); delete root.dataset.waterfall;
   } };
 }

@@ -71,23 +71,32 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   }
   function action(selector,fn){$(selector).onclick=async()=>{notice.hidden=true;const button=$(selector);button.disabled=true;try{await fn();}catch(error){if(!disposed)showError(error);}finally{if(!disposed)button.disabled=false;}};}
   function showSummary(){
-    if(!controller?.model||summaryDismissed)return;const result=controller.model.snapshot();summary.hidden=false;
+    if(!controller?.model||summaryDismissed)return;const result=controller.model.snapshot();
+    if(courseBridge){summary.hidden=true;courseBridge.recordRound(controller);return;}
+    summary.hidden=false;
     const key=JSON.stringify([controller.round,controller.lastRound,controller.lastCompleteRound]);if(key===summaryKey)return;summaryKey=key;
     const dynText=result.dynamicsChecked?` · 力度达标 ${result.dynamicsMatched}/${result.dynamicsChecked}（偏差 ${result.dynamicsErrors}）${result.dynamicContrast!==null?` · 强弱差 ${result.dynamicContrast>=0?'+':''}${result.dynamicContrast}`:''}${result.flatVelocityDetected?' · 检测到输入力度恒定（请确认设备支持力度感应）':''}`:'';
     const restText=result.restsChecked?` · 休止静音 ${result.restsClean}/${result.restsChecked}（未静音 ${result.restViolations}）`:'';
-    summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}${dynText}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}${result.durationChecked?` · 时值达标 ${result.durationHeld}/${result.durationChecked} · 早放 ${result.shortHold}`:''}${restText}${dynText}`;
+    let summaryText=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}${dynText}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}${result.durationChecked?` · 时值达标 ${result.durationHeld}/${result.durationChecked} · 早放 ${result.shortHold}`:''}${restText}${dynText}`;
     const config=controller.config,first=timeline.instances.findIndex(i=>i.start+i.length>config.from),last=timeline.instances.findLastIndex(i=>i.start<config.to);
     const range=config.from===0&&config.to===timeline.total?'全曲':`演奏顺序第 ${first+1}–${last+1} 小节（所选片段）`;
-    const r=controller.round;summary.textContent+=` · 第 ${r.iteration} 遍 · 有效用时 ${r.elapsedSeconds.toFixed(1)} 秒 · 速度 ${r.speedMin===r.speedMax?r.speedMin:r.speedMin+'–'+r.speedMax}×`;
-    if(controller.lastRound?.iteration===r.iteration&&!controller.lastRound.complete)summary.textContent+=' · 未完成';
-    if(controller.lastCompleteRound?.iteration<r.iteration){const previous=controller.lastCompleteRound;const count=previous.results.completed??previous.results.matched;summary.textContent+=` · 最近完成第 ${previous.iteration} 遍：${count} ${previous.config.mode==='wait'?'组':'音'}`;}
-    const details=document.createElement('div');details.textContent=`${root.querySelector('.song-title').textContent} · ${range} · ${{R:'右手',L:'左手',both:'双手'}[config.hand]}${config.mode==='rhythm'?' · '+(config.difficulty==='standard'?'标准':'宽松'):''}`;summary.prepend(details);
+    const r=controller.round;summaryText+=` · 第 ${r.iteration} 遍 · 有效用时 ${r.elapsedSeconds.toFixed(1)} 秒 · 速度 ${r.speedMin===r.speedMax?r.speedMin:r.speedMin+'–'+r.speedMax}×`;
+    if(controller.lastRound?.iteration===r.iteration&&!controller.lastRound.complete)summaryText+=' · 未完成';
+    if(controller.lastCompleteRound?.iteration<r.iteration){const previous=controller.lastCompleteRound;const count=previous.results.completed??previous.results.matched;summaryText+=` · 最近完成第 ${previous.iteration} 遍：${count} ${previous.config.mode==='wait'?'组':'音'}`;}
+    summary.replaceChildren();
+    const card=document.createElement('div');card.className='practice-summary-card';
+    const titleEl=document.createElement('h3');titleEl.className='practice-summary-title';titleEl.textContent='本轮练习总结';
+    const details=document.createElement('div');details.className='practice-summary-sub';details.textContent=`${root.querySelector('.song-title').textContent} · ${range} · ${{R:'右手',L:'左手',both:'双手'}[config.hand]}${config.mode==='rhythm'?' · '+(config.difficulty==='standard'?'标准':'宽松'):''}`;
+    const bodyEl=document.createElement('p');bodyEl.className='practice-summary-body';bodyEl.textContent=summaryText;
+    const actionsEl=document.createElement('div');actionsEl.className='practice-summary-actions';
     for(const [label,wait] of [['再练一次',false],...(controller.config.mode==='rhythm'?[['切到等我弹',true]]:[])]){
-      const button=document.createElement('button');button.textContent=label;
+      const button=document.createElement('button');button.textContent=label;if(!wait)button.className='primary';
       button.onclick=async()=>{notice.hidden=true;summaryDismissed=false;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand,settings.practiceOptions);else await controller.startRhythm(settings.hand,settings.difficulty,settings.practiceOptions);}catch(error){showError(error);}};
-      summary.append(button);
+      actionsEl.append(button);
     }
-    const back=document.createElement('button');back.textContent='返回乐谱';back.onclick=()=>{summaryDismissed=true;summary.hidden=true;};summary.append(back);
+    const back=document.createElement('button');back.textContent='返回乐谱';back.onclick=()=>{summaryDismissed=true;summary.hidden=true;};actionsEl.append(back);
+    card.append(titleEl,details,bodyEl,actionsEl);
+    summary.append(card);
     courseBridge?.recordRound(controller);
   }
   action('[data-device]',()=>{controller?.pause();setPanel($('.practice-device').hidden);});

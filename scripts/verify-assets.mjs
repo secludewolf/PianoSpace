@@ -19,6 +19,7 @@ for (const file of ['web/index.html', 'web/manifest.webmanifest', 'web/sw.js',
   await readFile(file);
 }
 const shellFiles = ['web/index.html', 'web/manifest.webmanifest',
+  'web/assets/theme-tokens.css',
   'web/assets/index-CP54DnDJ.js', 'web/assets/page-Do55fU4S.js',
   'web/assets/practice-feedback.js', 'web/assets/practice-controls.js', 'web/assets/practice-view.js', 'web/assets/practice-controller.js', 'web/assets/practice-model.js', 'web/assets/practice-wait.js', 'web/assets/practice-rhythm.js', 'web/assets/midi-input.js', 'web/assets/practice.css', 'web/assets/practice-audio.js', 'web/assets/score-hands.js', 'web/assets/waterfall-player.js', 'web/assets/waterfall-model.js', 'web/assets/waterfall-view.js', 'web/assets/waterfall.css', 'web/assets/library-management.js', 'web/assets/library-management.css', 'web/assets/learn-markdown.js', 'web/assets/learn-demo.js', 'web/assets/learn-practice.js', 'web/assets/learn-view.js', 'web/assets/learn.css', 'web/assets/index-GEgUKeLJ.css', 'web/assets/stats-page-DPUXxWQ1.js',
   'web/assets/table-CqKatb6L.js', 'web/icons/icon-180.png', 'web/icons/icon-192.png', 'web/builtin/hanon-01.musicxml'];
