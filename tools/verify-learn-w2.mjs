@@ -48,7 +48,7 @@ try {
   await page.getByRole('link', { name: '琴间功能测试课程' }).click();
 
   // 4. Course detail & enter lesson
-  await page.getByText('TEST-U01 · 音高识别与节奏入门').waitFor();
+  await page.locator('.learn-path-card').getByText('TEST-U01 · 音高识别与节奏入门').waitFor();
   await page.getByRole('link', { name: /第 1 课：认音与跟拍/ }).click();
   await page.waitForSelector('.learn-article');
   assert.match(await page.locator('.learn-article').innerText(), /先听示范/);

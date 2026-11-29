@@ -35,9 +35,9 @@ function buildZipWithVersion(version) {
 test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, and uninstall', async t => {
   t.after(() => app.close());
 
-  // 1. Verify SQLite schema upgraded to v2 and builtin library still intact
+  // 1. Verify SQLite schema upgraded to v3 and builtin library still intact
   const db = new DatabaseSync(path.join(dataDir, 'piano.sqlite'), { readOnly: true });
-  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 2);
+  assert.equal(db.prepare('PRAGMA user_version').get().user_version, 3);
   db.close();
   const songsRes = await request('/api/songs');
   assert.equal(songsRes.status, 200);
@@ -160,6 +160,25 @@ test('W1 course storage, SQLite v2 migration, REST API, idempotency, upgrade, an
   assert.equal(upgraded.progress.lessons['TEST-L01'].completed, false);
   assert.equal(upgraded.progress.lessons['TEST-L01'].steps['EX-WAIT-01'].needsRepractice, true);
   assert.equal(readdirSync(path.join(dataDir, 'courses')).length, 1);
+
+  // 8b. Manual lesson completion mark, scope isolation, and unmark
+  res = await json('/api/learn/lesson-marks', 'PUT', {
+    scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', completed: true,
+  });
+  assert.equal(res.status, 200);
+  const marked = await res.json();
+  assert.equal(marked.progress.lessons['TEST-L01'].completed, true);
+  assert.equal(marked.progress.lessons['TEST-L01'].manualCompleted, true);
+  assert.equal(marked.progress.lessons['TEST-L01'].completionSource, 'manual');
+  // Preview scope remains isolated
+  res = await request('/api/learn/courses/test-basic?scope=preview');
+  assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, false);
+  // Unmark reverts completion cleanly
+  res = await json('/api/learn/lesson-marks', 'PUT', {
+    scope: 'default', courseId: 'test-basic', lessonId: 'TEST-L01', completed: false,
+  });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).progress.lessons['TEST-L01'].completed, false);
 
   // 9. Backup and restore preserves courses directory
   const restoreTarget = path.join(mkdtempSync(path.join(tmpdir(), 'pianospace-restore-')), 'restored');

@@ -1,22 +1,104 @@
-.managed-library { max-width: 1088px; font-family: system-ui, "Microsoft YaHei UI", sans-serif; }
-.managed-library :is(button, select, input) { font-family: inherit; }
-.managed-library :is(.btn, .manage-toolbar select) { font-size: .9375rem; font-weight: 500; }
-.managed-library .lib-actions .primary, .managed-library .manage-dialog-actions .primary { font-weight: 600; }
+.managed-library-shell {
+  min-height: 100vh;
+  background: #f7f6f2;
+  font-family: system-ui, "Microsoft YaHei UI", sans-serif;
+}
+.managed-library-shell :is(button, select, input) { font-family: inherit; }
+.managed-library-shell .lib-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lib-head-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid #e6e1d6;
+  border-radius: 10px;
+  background: #fff;
+  color: #3f3b37;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.lib-head-btn:hover {
+  background: #f5f2eb;
+  border-color: #d6cbb8;
+  color: #1f2328;
+}
+.managed-library { max-width: 1080px; margin: 0 auto; padding: 20px 20px 48px; }
+.managed-library :is(.btn, .manage-toolbar select) { font-size: .875rem; font-weight: 500; }
+.managed-library .manage-dialog-actions .primary { font-weight: 600; }
 .managed-library :is(.song-name, .manage-folder-info strong, .manage-library-info strong) { font-size: 1.0625rem; font-weight: 600; }
 .managed-library .song-name { text-decoration: none; }
 .managed-library .song-name:hover { text-decoration: underline; }
-.managed-library .lib-head, .managed-library .lib-actions, .manage-controls {
-  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+.manage-controls {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: .25rem 0 .85rem;
 }
-.managed-library .lib-head { justify-content: space-between; margin-bottom: 1.5rem; }
-.managed-library h1 { font-size: clamp(1.55rem, 4vw, 2rem); }
-.manage-controls { margin: .65rem 0; }
-.manage-library-info { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin-right: auto; color: var(--muted); }
-.manage-library-info strong { color: var(--ink); }
-.manage-library-info span, .manage-summary { font-size: .875rem; }
-.manage-toolbar { display: flex; align-items: center; gap: .6rem; margin: .85rem 0 .65rem; }
-.manage-toolbar .field { font-size: 0; }
-.managed-library .manage-toolbar :is(.btn, select, .manage-search) { height: 48px; box-sizing: border-box; }
+.managed-library .manage-controls > .btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1px solid #e6e1d6;
+  background: #fff;
+  color: #3f3b37;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.managed-library .manage-controls > .btn:hover {
+  background: #f5f2eb;
+  border-color: #d6cbb8;
+  color: #1f2328;
+}
+.managed-library .manage-controls > .btn.primary,
+.managed-library .manage-controls > .btn[aria-pressed=true] {
+  background: #282d33;
+  border-color: #282d33;
+  color: #fff;
+}
+.manage-library-info { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; margin-right: auto; color: var(--muted); }
+.manage-library-info strong { color: var(--ink); font-size: 1.2rem; }
+.manage-library-info span, .manage-summary { font-size: .86rem; }
+.manage-toolbar { display: flex; align-items: center; gap: 8px; margin: .75rem 0 .65rem; }
+.manage-toolbar .field {
+  margin: 0;
+  gap: 0;
+  font-size: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.managed-library .manage-toolbar :is(.btn, select, .manage-search) {
+  height: 40px;
+  min-height: 0;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid #e6e1d6;
+  background: #fff;
+  color: #3f3b37;
+  font-size: 0.875rem;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.managed-library .manage-toolbar .btn {
+  padding: 0 14px;
+}
+.managed-library .manage-toolbar .btn:hover,
+.managed-library .manage-toolbar select:hover {
+  background-color: #f5f2eb;
+  border-color: #d6cbb8;
+  color: #1f2328;
+}
+.managed-library .manage-toolbar select {
+  padding: 0 12px;
+  line-height: normal;
+  cursor: pointer;
+}
 .manage-search-field { position: relative; min-width: 0; flex: 1; }
 .manage-search-field .manage-search { width: 100%; box-sizing: border-box; padding-inline-start: 2.4rem; }
 .manage-search-icon { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
@@ -25,7 +107,16 @@
   stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
 }
 .manage-shortcuts { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
-.managed-library .manage-chip { border: 0; border-radius: 999px; background: #eeece7; padding: .4rem .85rem; }
+.managed-library .manage-chip {
+  height: 32px;
+  min-height: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #eeece7;
+  padding: 0 14px;
+  font-size: 0.84rem;
+  color: #44403c;
+}
 .managed-library .manage-chip[aria-pressed=true] { background: var(--ink); color: white; }
 .manage-summary[hidden] { display: none; }
 .manage-song .song-info { min-width: 0; flex: 1; }

@@ -41,15 +41,34 @@ const songPath = id => 'songs/' + encodeURIComponent(id);
 export function mountLibrary(root, editChord) {
   root.replaceChildren();
   document.title = '琴间 PianoSpace';
-  const page = element(root, 'div', '', 'library managed-library');
-  const header = element(page, 'header', '', 'lib-head');
-  element(header, 'h1', '琴间 PianoSpace');
-  const tools = element(header, 'div', '', 'lib-actions');
+  const shell = element(root, 'div', '', 'managed-library-shell');
+  const header = element(shell, 'header', '', 'lib-head learn-head');
+  const headerInner = element(header, 'div', '', 'learn-head-inner');
+  const brand = element(headerInner, 'a', '', 'learn-brand');
+  brand.href = '#/';
+  const brandIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  brandIcon.setAttribute('viewBox', '0 0 24 24');
+  brandIcon.setAttribute('width', '22');
+  brandIcon.setAttribute('height', '22');
+  brandIcon.setAttribute('aria-hidden', 'true');
+  brandIcon.classList.add('learn-brand-icon');
+  brandIcon.innerHTML = '<rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="8.5" y1="3" x2="8.5" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="15.5" y1="3" x2="15.5" y2="21" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="3" width="3.8" height="10.5" rx="1" fill="currentColor"/><rect x="13.7" y="3" width="3.8" height="10.5" rx="1" fill="currentColor"/>';
+  brand.append(brandIcon);
+  element(brand, 'span', '琴间 PianoSpace', 'learn-brand-name');
+
+  const nav = element(headerInner, 'nav', '', 'learn-nav');
+  nav.setAttribute('aria-label', '主导航');
   const link = (parent, label, href, css) => {
     const node = element(parent, 'a', label, css);
     node.href = href;
     return node;
   };
+  link(nav, '学习', '#/learn', 'learn-nav-link');
+  const libNav = link(nav, '曲库', '#/', 'learn-nav-link is-active');
+  libNav.setAttribute('aria-current', 'page');
+
+  const tools = element(headerInner, 'div', '', 'lib-actions');
+  const page = element(shell, 'div', '', 'library managed-library');
   function button(parent, label, fn, css = 'btn') {
     const node = element(parent, 'button', label, css);
     node.type = 'button';
@@ -86,15 +105,14 @@ export function mountLibrary(root, editChord) {
       }
     });
   }
-  link(tools, '学习', '#/learn', 'btn');
-  link(tools, '符号表', '#/symbols', 'btn');
-  button(tools, '新建和弦谱', () => editChord(null, refresh));
+  link(tools, '符号表', '#/symbols', 'lib-head-btn');
+  button(tools, '新建和弦谱', () => editChord(null, refresh), 'lib-head-btn');
   const input = element(page, 'input');
   input.type = 'file';
   input.multiple = true;
   input.accept = '.xml,.musicxml,.mxl,.mid,.midi,.cho,.chopro,.chordpro,.crd';
   input.hidden = true;
-  const upload = button(tools, '上传', () => input.click(), 'btn primary');
+  const upload = button(tools, '上传', () => input.click(), 'btn primary learn-head-cta');
   const controls = element(page, 'div', '', 'manage-controls');
   const libraryInfo = element(controls, 'div', '', 'manage-library-info');
   element(libraryInfo, 'strong', '共享曲库');

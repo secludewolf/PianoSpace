@@ -1,4 +1,4 @@
-import { buildPracticeTargets, targetAudioTime } from './practice-model.js';
+import { buildPracticeTargets, targetAudioTime, targetEndAudioTime, beatAudioTime } from './practice-model.js';
 import { WaitPractice } from './practice-wait.js';
 import { RhythmPractice } from './practice-rhythm.js';
 
@@ -46,7 +46,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
         update();const active=phase==='running'||phase==='waiting';
         const eventAudio=audioNow()+(event.timeMs-performanceNow())/1000;
         if(config.mode==='rhythm'){
-          if(active&&eventAudio>=acceptanceFrom&&(!transport.loop||eventAudio<transport.timeAt(transport.loop.b,transport.segAt(audioNow()))))model.accept(event,eventAudio*1000);
+          if(active&&eventAudio>=acceptanceFrom&&(event.type==='noteOff'||!transport.loop||eventAudio<transport.timeAt(transport.loop.b,transport.segAt(audioNow()))))model.accept(event,eventAudio*1000);
         }else{
           const openedAt=model.group&&transport.segs.length?transport.timeAt(model.group.effectiveBeat,transport.segAt(audioNow())):Infinity;
           if(!active||eventAudio<openedAt)model.open=false;
@@ -60,10 +60,25 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
   });
   function retimeRhythm(all=false){
     if(config?.mode!=='rhythm'||!transport.segs.length)return;
-    const now=audioNow(),segment=transport.segAt(now),times=new Map();
-    for(const target of model.index.targets)if(all||!model.times.has(target.id)||model.times.get(target.id)>=now*1000)
-      times.set(target.id,targetAudioTime(timeline,target,segment)*1000);
+    const now=audioNow(),segment=transport.segAt(now),times=new Map(),endTimes=new Map();
+    for(const target of model.index.targets){
+      if(all||!model.times.has(target.id)||model.times.get(target.id)>=now*1000)
+        times.set(target.id,targetAudioTime(timeline,target,segment)*1000);
+      if(config.practiceOptions?.checkDuration&&(all||!model.endTimes.has(target.id)||model.endTimes.get(target.id)>=now*1000))
+        endTimes.set(target.id,targetEndAudioTime(timeline,target,segment)*1000);
+    }
     model.setTimes(times);
+    if(config.practiceOptions?.checkDuration)model.setEndTimes(endTimes);
+    if(config.practiceOptions?.checkRest&&Array.isArray(model.index.rests)){
+      const restTimes=new Map();
+      for(const rest of model.index.rests){
+        const prev=model.restTimes.get(rest.id);
+        if(all||!prev||prev.endMs>=now*1000){
+          restTimes.set(rest.id,{startMs:beatAudioTime(timeline,rest.startBeat,segment)*1000,endMs:beatAudioTime(timeline,rest.endBeat,segment)*1000});
+        }
+      }
+      model.setRestTimes(restTimes);
+    }
   }
   function update(){
     if(['running','waiting','countIn'].includes(phase)&&inputAudio.contextState&&inputAudio.contextState!=='running'){
@@ -82,7 +97,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
       if(transport.countdown()>0){phase='countIn';return;}
       model.advance(audioNow()*1000);
       if(transport.state==='playing')phase='running';
-      else if(transport.position>=timeline.total){phase=model.snapshot().pending?'running':'ended';if(phase==='ended'){silence();archive(true);}}
+      else if(transport.position>=timeline.total){const snap=model.snapshot();phase=snap.pending||snap.durationHolding?'running':'ended';if(phase==='ended'){silence();archive(true);}}
       else phase='paused';
       return;
     }
@@ -97,21 +112,21 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     transport.pause();transport.setPracticeGate(null);transport.seek(transport.loop.a);
     if(transport.opts.loopAccel&&transport.speed<1)transport.setSpeed(Math.min(1,Math.round((transport.speed+.05)*100)/100));
     transport.opts.countIn=Boolean(transport.opts.loopGap);
-    try{await start(settings.mode,settings.hand,settings.difficulty,true);}finally{transport.opts.countIn=saved;}
+    try{await start(settings.mode,settings.hand,settings.difficulty,true,settings.practiceOptions);}finally{transport.opts.countIn=saved;}
   }
-  async function start(mode,hand='R',difficulty='relaxed',nextIteration=false){
+  async function start(mode,hand='R',difficulty='relaxed',nextIteration=false,practiceOptions=null){
     const operation=++revision;
     if(!input.port)throw new Error('请先连接 MIDI 输入设备');
-    if(!nextIteration&&input.state.snapshot().notes.some(n=>n.held)){pendingStart=[mode,hand,difficulty,nextIteration];phase='releaseKeys';publish();return false;}
+    if(!nextIteration&&input.state.snapshot().notes.some(n=>n.held)){pendingStart=[mode,hand,difficulty,nextIteration,practiceOptions];phase='releaseKeys';publish();return false;}
     pendingStart=null;
-    transport.pause();silence();config={mode,hand,difficulty};
+    transport.pause();silence();config={mode,hand,difficulty,practiceOptions:practiceOptions?{...practiceOptions}:null};
     elapsed=0;lastClock=null;closed=false;speedMin=speedMax=transport.speed;
     if(nextIteration)iteration++;else{iteration=1;lastRound=null;lastCompleteRound=null;}
     if(transport.loop&&(transport.position<transport.loop.a||transport.position>=transport.loop.b))transport.seek(transport.loop.a);
     else if(!transport.loop&&transport.position>=timeline.total)transport.seek(0);
     config.from=transport.position;config.to=transport.loop?.b??timeline.total;
     const index=buildPracticeTargets(timeline,{hand,from:transport.position,to:transport.loop?.b??timeline.total,speed:transport.speed});
-    model=mode==='rhythm'?new RhythmPractice(index,difficulty):new WaitPractice(index);
+    model=mode==='rhythm'?new RhythmPractice(index,difficulty,practiceOptions||{}):new WaitPractice(index,{...practiceOptions,difficulty});
     transport.practiceAudio=accompaniment;
     applySounds();
     transport.setPracticeGate(mode==='wait'?nextGate():transport.loop?.b??null);
@@ -120,7 +135,7 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     transport.practiceStartAllowed=()=>operation===revision;
     phase='countIn';await transport.play();if(operation!==revision){transport.pause();return false;}acceptanceFrom=transport.segs[0].anchorTime;retimeRhythm(true);update();publish();return true;
   }
-  function pause(){revision++;account();transport.pause();if(model&&phase!=='ended'){model.open=false;phase='paused';}publish();}
+  function pause(){revision++;account();model?.settleActive?.(audioNow()*1000);transport.pause();if(model&&phase!=='ended'){model.open=false;phase='paused';}publish();}
   async function resume(){
     if(pendingStart)return start(...pendingStart);
     if(!model||!input.port)throw new Error('请先连接 MIDI 输入设备');
@@ -128,8 +143,8 @@ export function createPracticeController({ transport, timeline, MidiInput, reque
     const operation=++revision;transport.practiceStartAllowed=()=>operation===revision;model.clearKeys();lastClock=null;phase='countIn';await transport.play();if(operation!==revision){transport.pause();return false;}acceptanceFrom=transport.segs[0].anchorTime;retimeRhythm(true);update();publish();return true;
   }
   function skip(){update();if(phase!=='waiting')return;model.skip();transport.releasePracticeGate(nextGate());phase='running';publish();}
-  function end(){revision++;transport.practiceStartAllowed=null;account();pendingStart=null;if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
-  return {input,update,startWait:hand=>start('wait',hand),startRhythm:(hand,difficulty)=>start('rhythm',hand,difficulty),pause,resume,skip,end,
+  function end(){revision++;transport.practiceStartAllowed=null;account();pendingStart=null;model?.settleActive?.(audioNow()*1000);if(model)archive(false);transport.pause();transport.practiceAudio=null;transport.setPracticeGate(null);transport.opts.sound={...originalSound};silence();phase='ended';publish();}
+  return {input,update,startWait:(hand,practiceOptions=null)=>start('wait',hand,'relaxed',false,practiceOptions),startRhythm:(hand,difficulty,practiceOptions=null)=>start('rhythm',hand,difficulty,false,practiceOptions),pause,resume,skip,end,
     get phase(){return phase;},get model(){return model;},get config(){return config;},
     get lastInput(){return lastInput;},
     get round(){return round();},get lastRound(){return lastRound;},

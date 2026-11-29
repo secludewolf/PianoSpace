@@ -74,6 +74,20 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
       PRAGMA user_version = 2;
       COMMIT;`);
   }
+  if (db.prepare('PRAGMA user_version').get().user_version === 2) {
+    db.exec(`BEGIN;
+      CREATE TABLE learning_lesson_marks (
+        scope TEXT NOT NULL,
+        course_id TEXT NOT NULL,
+        content_version TEXT NOT NULL,
+        lesson_id TEXT NOT NULL,
+        marked_done INTEGER NOT NULL DEFAULT 1,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (scope, course_id, lesson_id)
+      );
+      PRAGMA user_version = 3;
+      COMMIT;`);
+  }
 
   // Clean up interrupted temp or delete staging directories from previous runs.
   for (const entry of readdirSync(courseRoot)) {
@@ -92,6 +106,9 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
     attemptsForCourse: db.prepare('SELECT * FROM learning_attempts WHERE scope = ? AND course_id = ? ORDER BY created_at DESC'),
     checksForCourse: db.prepare('SELECT * FROM learning_self_checks WHERE scope = ? AND course_id = ?'),
     upsertCheck: db.prepare('INSERT OR REPLACE INTO learning_self_checks (scope, course_id, content_version, lesson_id, check_id, result, updated_at) VALUES (?,?,?,?,?,?,?)'),
+    marksForCourse: db.prepare('SELECT * FROM learning_lesson_marks WHERE scope = ? AND course_id = ?'),
+    upsertLessonMark: db.prepare('INSERT OR REPLACE INTO learning_lesson_marks (scope, course_id, content_version, lesson_id, marked_done, updated_at) VALUES (?,?,?,?,1,?)'),
+    deleteLessonMark: db.prepare('DELETE FROM learning_lesson_marks WHERE scope = ? AND course_id = ? AND lesson_id = ?'),
   };
 
   function parseScope(value) {
@@ -104,7 +121,9 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
     const manifest = JSON.parse(row.manifest_json);
     const attempts = stmts.attemptsForCourse.all(scope, row.id);
     const checks = stmts.checksForCourse.all(scope, row.id);
+    const marks = stmts.marksForCourse.all(scope, row.id);
     const checkMap = new Map(checks.map(c => [`${c.lesson_id}:${c.check_id}`, c]));
+    const markMap = new Map(marks.map(m => [m.lesson_id, m]));
     const attemptsByStep = new Map();
     for (const attempt of attempts) {
       const key = `${attempt.lesson_id}:${attempt.exercise_id}`;
@@ -177,10 +196,16 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
             };
           }
         }
-        const completed = lesson.requiredSteps.length > 0 && doneCount === lesson.requiredSteps.length;
+        const autoCompleted = lesson.requiredSteps.length > 0 && doneCount === lesson.requiredSteps.length;
+        const markRec = markMap.get(lesson.lessonId) || null;
+        const manualCompleted = Boolean(markRec && markRec.marked_done && markRec.content_version === row.content_version);
+        const completed = autoCompleted || manualCompleted;
+        const completionSource = autoCompleted ? 'auto' : manualCompleted ? 'manual' : null;
         if (completed) completedLessons++;
         lessonProgress[lesson.lessonId] = {
           completed,
+          manualCompleted,
+          completionSource,
           requiredCount: lesson.requiredSteps.length,
           completedCount: doneCount,
           steps,
@@ -311,6 +336,7 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
           transaction(() => {
             db.prepare('DELETE FROM learning_attempts WHERE course_id = ?').run(courseId);
             db.prepare('DELETE FROM learning_self_checks WHERE course_id = ?').run(courseId);
+            db.prepare('DELETE FROM learning_lesson_marks WHERE course_id = ?').run(courseId);
             db.prepare('UPDATE learning_state SET course_id = NULL, lesson_id = NULL, step_id = NULL, updated_at = ? WHERE course_id = ?').run(Date.now(), courseId);
             db.prepare('DELETE FROM courses WHERE id = ?').run(courseId);
           });
@@ -418,6 +444,27 @@ export function initCourses({ db, dataRoot, validateScoreBytes, helpers }) {
       const now = Date.now();
       stmts.upsertCheck.run(scope, courseRow.id, contentVersion, data.lessonId, data.checkId, data.result, now);
       return json(res, 200, { ok: true, scope, courseId: courseRow.id, lessonId: data.lessonId, checkId: data.checkId, result: data.result, updatedAt: now });
+    }
+
+    if (route[0] === 'lesson-marks' && route.length === 1 && method === 'PUT') {
+      const data = await body(req);
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw fail(400, '无效章节标记数据');
+      const scope = parseScope(data.scope);
+      const courseRow = typeof data.courseId === 'string' ? stmts.getCourse.get(data.courseId) : null;
+      if (!courseRow) throw fail(404, '找不到课程');
+      if (typeof data.lessonId !== 'string' || !ID_PATTERN.test(data.lessonId)) throw fail(400, '无效短课 ID');
+      if (typeof data.completed !== 'boolean') throw fail(400, 'completed 必须是布尔值');
+      const manifest = JSON.parse(courseRow.manifest_json);
+      const hasLesson = manifest.units.some(u => u.lessons.some(l => l.lessonId === data.lessonId));
+      if (!hasLesson) throw fail(404, '找不到对应短课');
+      const now = Date.now();
+      if (data.completed) {
+        stmts.upsertLessonMark.run(scope, courseRow.id, courseRow.content_version, data.lessonId, now);
+      } else {
+        stmts.deleteLessonMark.run(scope, courseRow.id, data.lessonId);
+      }
+      const summary = summarizeCourse(courseRow, scope);
+      return json(res, 200, { ok: true, scope, courseId: courseRow.id, lessonId: data.lessonId, completed: data.completed, progress: summary.progress });
     }
 
     throw fail(404, '接口不存在');

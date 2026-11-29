@@ -31,3 +31,20 @@ test('a prior sustained score note is allowed only until its written end',()=>{
   model.advance(0);send('noteOn',60);model.advance(1);assert.equal(send('noteOn',62).completed,2);
   model.advance(5);assert.deepEqual(send('noteOn',64).wrong,[60,62]);send('noteOff',60);assert.equal(send('noteOff',62).completed,3);
 });
+test('wait mode evaluates practice.dynamics without blocking progression',()=>{
+  const index=buildPracticeTargets({total:4,tempo:[{beat:0,bpm:120}],events:[
+    {midi:60,hand:'R',start:0,end:1,velocity:0.35},
+    {midi:64,hand:'R',start:1,end:2,velocity:0.88},
+  ]});
+  const model=new WaitPractice(index,{checkDynamics:true});
+  model.advance(0);
+  model.accept({type:'noteOn',note:60,velocity:42,channel:1,deviceId:'p'});
+  model.accept({type:'noteOff',note:60,velocity:0,channel:1,deviceId:'p'});
+  model.advance(1);
+  const done=model.accept({type:'noteOn',note:64,velocity:96,channel:1,deviceId:'p'});
+  assert.equal(done.completed,2);
+  assert.equal(done.dynamicsChecked,2);
+  assert.equal(done.dynamicsMatched,2);
+  assert.equal(done.dynamicsErrors,0);
+  assert.equal(done.dynamicContrast,54);
+});

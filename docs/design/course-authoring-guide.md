@@ -111,13 +111,13 @@ ref: CHK-POSTURE-01
 ## 5. 首版平台能力清单与达标规则
 
 ### 5.1 平台能力枚举
-- **首版已支持**：`reading`、`demo.synth`、`practice.wait`、`practice.rhythm`、`self-check`。
-- **已知后置（暂不支持自动判定）**：`practice.duration`（长音保持）、`practice.rest`（休止静音）、`practice.dynamics`（力度对比）、`media.audio`、`media.video`。
+- **当前已支持**：`reading`、`demo.synth`、`practice.wait`、`practice.rhythm`、`practice.duration`（节奏跟弹长音保持判定，默认检验 ≥ 1 拍长音，宽松 ≥ 70% / 标准 ≥ 80%，按物理离键结算）、`practice.dynamics`（等我弹与节奏跟弹强弱力度判定，按 `soft / medium / loud` 三档区间与强弱对比差判定）、`practice.rest`（节奏跟弹休止静音判定，检验 ≥ 1 拍休止核心静默窗口内是否存在延音侵入或误触）、`self-check`。
+- **已知后置（暂不支持自动判定）**：`media.audio`、`media.video`。
 - 若任务声明了未支持能力，平台将禁用自动评估并展示具体限制；若同时配置了 `fallbackSelfCheckRef`，页面会提供「改为自查（未自动验证）」入口。
 
 ### 5.2 声明式 `passRules`（全部字段取 AND）
-- **等我弹（`wait`）**：`requireComplete`（boolean，默认 `true`）、`minCompletedGroups`、`maxSkipped`、`maxWrongCount`。
-- **节奏跟弹（`rhythm`）**：`requireComplete`（boolean，默认 `true`）、`minMatched`、`minAccurate`、`maxMissed`、`maxExtra`。
+- **等我弹（`wait`）**：`requireComplete`（boolean，默认 `true`）、`minCompletedGroups`、`maxSkipped`、`maxWrongCount`、`maxDynamicErrors`、`minDynamicContrast`（`0–100`）。
+- **节奏跟弹（`rhythm`）**：`requireComplete`（boolean，默认 `true`）、`minMatched`、`minAccurate`、`maxMissed`、`maxExtra`、`maxShortHold`（最多允许早放次数，配合 `practice.duration`）、`minHoldRatio`（`0.5–0.95`，可选覆盖默认保持比例）、`maxRestViolations`（最多允许休止未静音次数，配合 `practice.rest`）、`maxDynamicErrors`、`minDynamicContrast`（`0–100`）。
 - 省略 `passRules` 时，完整练习后记录为「已练习」；无 MIDI 自主练习记录为「未自动验证」。
 - **自查与短课完成**：必要自查仅选「已做到」计完成，「仍有困难」归入待巩固，「稍后再看」保持未完成；短课全部 `requiredSteps` 完成后即标记「已完成」。
 

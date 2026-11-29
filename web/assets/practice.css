@@ -5,13 +5,14 @@
 .practice-actions,.practice-device{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .practice-secondary{display:contents}.practice-actions>.practice-more{display:none}
 .practice-bar button,.practice-bar select{font:inherit;min-height:44px;max-width:100%;padding:8px 10px;background:white;border:1px solid #d9dddc;border-radius:8px;color:inherit}
+.practice-bar select{height:44px;padding:0 10px;line-height:normal}
 .practice-bar button{cursor:pointer}.practice-bar button:disabled{opacity:.5;cursor:default}.practice-bar label{display:inline-flex;align-items:center;gap:4px}
 .practice-device{padding:12px 0}.practice-device[hidden],.practice-summary[hidden]{display:none}.practice-device p{flex-basis:100%;margin:0;color:#65727a}
 .practice-feedback{padding:9px 0;min-height:34px;overflow-wrap:anywhere}.practice-summary{padding:12px;background:#eaf1ef;border-radius:8px;line-height:1.8;overflow-wrap:anywhere}
 .practice-notice{padding:10px;background:#fff1dc;border-left:3px solid #bc7f2e;margin:6px 0;overflow-wrap:anywhere}.practice-notice[hidden]{display:none}
 .player>.kb-wrap{position:relative}.practice-key-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .practice-score-marks{position:absolute;inset:0;pointer-events:none}.practice-score-badge{position:absolute;font:700 12px system-ui;background:#fff;border:1px solid #b8c9cf;border-radius:4px;padding:0 2px;color:#294451;white-space:nowrap}
-.practice-score-badge.early,.practice-score-badge.late{color:#77551e}.practice-score-badge.missed{color:#68747a;border-style:dashed}
+.practice-score-badge.early,.practice-score-badge.late{color:#77551e}.practice-score-badge.missed{color:#68747a;border-style:dashed}.practice-score-badge.short-hold,.practice-score-badge.dyn-warn{color:#b45309;border-color:#f59e0b;background:#fffbeb}
 .practice-fall-mark{position:absolute;bottom:4px;transform:translateX(-50%);background:#edf5f8;color:#243d4b;border-radius:5px;padding:2px 5px;font-size:12px;pointer-events:none;white-space:nowrap}
 .practice-fall-mark[data-kind=extra]{border:1px solid #cf514e}
 @media(max-width:700px){.practice-bar{padding:6px 10px}.practice-actions{gap:5px}.practice-bar button,.practice-bar select{padding:7px}.practice-device select{width:100%}}

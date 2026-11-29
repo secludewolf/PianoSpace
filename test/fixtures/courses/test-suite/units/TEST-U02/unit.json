@@ -2,10 +2,12 @@
   "unitId": "TEST-U02",
   "stage": "TEST-03/04/08",
   "title": "跟弹、补练与能力缺失降级",
-  "goals": ["验证等我弹与节奏跟弹", "验证未支持能力（practice.duration）降级至替代自查"],
+  "goals": ["验证等我弹、长音保持、强弱力度与休止静音判定", "验证暂未支持的外部音频示范能力降级至替代自查"],
   "prerequisites": ["TEST-U01"],
   "scores": {
-    "S01": { "file": "scores/triad.musicxml", "title": "三音练习" }
+    "S01": { "file": "scores/triad.musicxml", "title": "三音练习" },
+    "S02": { "file": "scores/dynamics.musicxml", "title": "强弱对比练习" },
+    "S03": { "file": "scores/rest.musicxml", "title": "休止静音练习" }
   },
   "lessons": [
     {
@@ -29,20 +31,52 @@
     },
     "EX-HOLD-01": {
       "score": "S01",
-      "title": "进阶：长音保持（暂未自动支持）",
+      "title": "练习：长音保持（时值判定）",
       "mode": "rhythm",
       "hand": "R",
       "difficulty": "relaxed",
       "speed": 1,
       "layout": "combined",
       "requiredCapabilities": ["practice.rhythm", "practice.duration"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxShortHold": 0, "minHoldRatio": 0.75 }
+    },
+    "EX-DYN-01": {
+      "score": "S02",
+      "title": "练习：强弱力度对比（p → f）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 1,
+      "layout": "combined",
+      "requiredCapabilities": ["practice.wait", "practice.dynamics"],
+      "passRules": { "requireComplete": true, "maxWrongCount": 0, "maxDynamicErrors": 0, "minDynamicContrast": 15 }
+    },
+    "EX-REST-01": {
+      "score": "S03",
+      "title": "练习：休止静音控制",
+      "mode": "rhythm",
+      "hand": "R",
+      "difficulty": "relaxed",
+      "speed": 1,
+      "layout": "combined",
+      "requiredCapabilities": ["practice.rhythm", "practice.rest"],
+      "passRules": { "requireComplete": true, "maxMissed": 0, "maxRestViolations": 0 }
+    },
+    "EX-MEDIA-01": {
+      "score": "S01",
+      "title": "进阶：外部示范音频跟练（暂未自动支持）",
+      "mode": "rhythm",
+      "hand": "R",
+      "difficulty": "relaxed",
+      "speed": 1,
+      "layout": "combined",
+      "requiredCapabilities": ["practice.rhythm", "media.audio"],
       "fallbackSelfCheckRef": "CHK-HOLD-01"
     }
   },
   "selfChecks": {
     "CHK-HOLD-01": {
-      "title": "长音保持替代自查",
-      "prompt": "最后一个全音符是否保持按满四拍再松手？"
+      "title": "听辨示范音频替代自查",
+      "prompt": "对照老师示范，是否掌握了本课的呼吸与乐句分句？"
     }
   }
 }

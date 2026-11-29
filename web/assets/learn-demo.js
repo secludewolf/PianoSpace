@@ -1,17 +1,24 @@
 // Inline score demonstration player for lesson pages.
-// Reuses the pinned MusicXML/MXL parser, cross-staff hand correction, timeline
-// builder, and Salamander piano sample bank with strict single-active audio.
+// Renders live sheet music via StaffRenderer and plays synthesized piano audio
+// from the same MusicXML/MXL score with real-time note highlighting and strict
+// single-active audio mutual exclusion.
 import { createPracticeAudioBank, j as audioNow, y as decodeScoreBytes, _ as parseScore } from './index-CP54DnDJ.js';
 import { scoreForPlayback } from './score-hands.js';
-import { scoreSeconds } from './waterfall-model.js';
+import { beatAtSeconds, scoreSeconds } from './waterfall-model.js';
 
 let activeController = null;
 let sharedBankPromise = null;
 let tableModulePromise = null;
+let playerModulePromise = null;
 
 function getTableModule() {
   if (!tableModulePromise) tableModulePromise = import('./table-CqKatb6L.js');
   return tableModulePromise;
+}
+
+function getPlayerModule() {
+  if (!playerModulePromise) playerModulePromise = import('./page-Do55fU4S.js');
+  return playerModulePromise;
 }
 
 export function stopActiveDemo() {
@@ -42,10 +49,17 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   head.className = 'learn-card-head';
   const badge = document.createElement('span');
   badge.className = 'learn-badge learn-badge-demo';
-  badge.textContent = '示范试听';
+  badge.textContent = '谱例实时试听';
   const heading = document.createElement('strong');
   heading.textContent = title || '谱例示范';
   head.append(badge, heading);
+
+  const scoreBox = document.createElement('div');
+  scoreBox.className = 'learn-demo-score';
+  const scorePlaceholder = document.createElement('span');
+  scorePlaceholder.className = 'learn-meta';
+  scorePlaceholder.textContent = '正在渲染乐谱…';
+  scoreBox.append(scorePlaceholder);
 
   const controls = document.createElement('div');
   controls.className = 'learn-demo-controls';
@@ -60,20 +74,37 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   stopBtn.textContent = '停止';
   stopBtn.disabled = true;
 
-  const speedLabel = document.createElement('label');
-  speedLabel.className = 'learn-inline-field';
-  speedLabel.append(document.createTextNode('速度 '));
-  const speedSelect = document.createElement('select');
-  speedSelect.className = 'input learn-speed-select';
-  speedSelect.setAttribute('aria-label', '示范速度');
-  for (const v of [0.5, 0.75, 0.8, 1, 1.25]) {
-    const opt = document.createElement('option');
-    opt.value = String(v);
-    opt.textContent = `${v}×`;
-    speedSelect.append(opt);
+  const SPEED_OPTIONS = [0.5, 0.75, 0.8, 1, 1.25];
+  let currentSpeed = SPEED_OPTIONS.includes(defaultSpeed) ? defaultSpeed : 1;
+
+  const speedWrap = document.createElement('div');
+  speedWrap.className = 'learn-inline-field';
+  const speedText = document.createElement('span');
+  speedText.className = 'learn-speed-label';
+  speedText.textContent = '速度';
+  const speedGroup = document.createElement('div');
+  speedGroup.className = 'learn-speed-group';
+  speedGroup.setAttribute('role', 'group');
+  speedGroup.setAttribute('aria-label', '示范速度');
+  const speedButtons = new Map();
+  const syncSpeedButtons = () => {
+    for (const [val, btn] of speedButtons) {
+      const active = val === currentSpeed;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  };
+  for (const v of SPEED_OPTIONS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'learn-speed-chip';
+    btn.dataset.speed = String(v);
+    btn.textContent = `${v}×`;
+    speedButtons.set(v, btn);
+    speedGroup.append(btn);
   }
-  speedSelect.value = [0.5, 0.75, 0.8, 1, 1.25].includes(defaultSpeed) ? String(defaultSpeed) : '1';
-  speedLabel.append(speedSelect);
+  syncSpeedButtons();
+  speedWrap.append(speedText, speedGroup);
 
   const clock = document.createElement('span');
   clock.className = 'learn-demo-clock';
@@ -89,36 +120,71 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   progressBar.className = 'learn-demo-progress-bar';
   progressTrack.append(progressBar);
 
-  controls.append(playBtn, stopBtn, speedLabel, clock);
-  container.append(head, controls, progressTrack, status);
+  controls.append(playBtn, stopBtn, speedWrap, clock);
+  container.append(head, scoreBox, controls, progressTrack, status);
 
   let timeline = null;
+  let renderer = null;
+  let loadPromise = null;
   let totalSeconds = 0;
   let playing = false;
   let pausedAt = 0; // score seconds at 1x
   let startAudioTime = 0;
   let startScoreSeconds = 0;
-  let currentSpeed = Number(speedSelect.value) || 1;
   let rafId = 0;
   let disposed = false;
   let scheduledVoices = [];
 
-  async function ensureTimeline() {
+  async function ensureLoaded() {
     if (timeline) return timeline;
-    status.textContent = '正在加载谱例…';
-    const res = await fetch(scoreUrl, { cache: 'no-store' });
-    if (!res.ok) throw new Error('无法加载示范谱例');
-    const bytes = await res.arrayBuffer();
-    const filename = scoreUrl.split('/').at(-1) || `demo.${format}`;
-    const decoded = decodeScoreBytes(bytes, filename, format);
-    const parsed = parseScore(decoded);
-    const { o: buildTimeline } = await getTableModule();
-    timeline = buildTimeline(scoreForPlayback(parsed));
-    if (!timeline.events.length) throw new Error('示范谱例中没有可演奏的音符');
-    totalSeconds = scoreSeconds(timeline, timeline.total);
-    clock.textContent = `${formatClock(pausedAt)} / ${formatClock(totalSeconds)}`;
-    status.textContent = '';
-    return timeline;
+    if (!loadPromise) {
+      loadPromise = (async () => {
+        const res = await fetch(scoreUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('无法加载示范谱例');
+        const bytes = await res.arrayBuffer();
+        const filename = scoreUrl.split('/').at(-1) || `demo.${format}`;
+        const decoded = decodeScoreBytes(bytes, filename, format);
+        const parsed = parseScore(decoded);
+        const [{ o: buildTimeline }, { StaffRenderer }] = await Promise.all([getTableModule(), getPlayerModule()]);
+        if (disposed) return null;
+        timeline = buildTimeline(scoreForPlayback(parsed));
+        if (!timeline.events.length) throw new Error('示范谱例中没有可演奏的音符');
+        totalSeconds = scoreSeconds(timeline, timeline.total);
+        clock.textContent = `${formatClock(pausedAt)} / ${formatClock(totalSeconds)}`;
+        scoreBox.replaceChildren();
+        renderer = new StaffRenderer(scoreBox, parsed, () => 0.85);
+        await renderer.load(decoded);
+        return timeline;
+      })().catch(error => {
+        loadPromise = null;
+        if (!disposed) {
+          scoreBox.replaceChildren();
+          const err = document.createElement('span');
+          err.className = 'form-error';
+          err.textContent = error.message || '乐谱渲染失败';
+          scoreBox.append(err);
+        }
+        throw error;
+      });
+    }
+    return loadPromise;
+  }
+
+  function highlightAt(scoreSec) {
+    if (!renderer || !timeline) return;
+    if (!playing) {
+      renderer.highlightNotes(new Map());
+      if (pausedAt <= 0) renderer.setPosition(0, 0, false);
+      return;
+    }
+    const beat = beatAtSeconds(timeline, scoreSec);
+    const inst = timeline.instances.findLast(item => item.start <= beat) || timeline.instances[0];
+    if (inst) renderer.setPosition(inst.measure, Math.max(0, beat - inst.start), true);
+    const active = new Map();
+    for (const v of timeline.visuals) {
+      if (v.start <= beat && v.end > beat) active.set(v.noteIndex, v.hand);
+    }
+    renderer.highlightNotes(active);
   }
 
   function clearAudio() {
@@ -148,6 +214,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
       playBtn.textContent = '试听示范';
       stopBtn.disabled = true;
       updateUi(0);
+      highlightAt(0);
       if (activeController === controller) activeController = null;
     },
     pause() {
@@ -160,6 +227,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
       playBtn.textContent = '继续试听';
       stopBtn.disabled = false;
       updateUi(pausedAt);
+      highlightAt(pausedAt);
       if (activeController === controller) activeController = null;
     },
   };
@@ -173,11 +241,9 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     playBtn.disabled = true;
     status.textContent = '';
     try {
-      const tl = await ensureTimeline();
-      const bank = await getAudioBank();
-      if (disposed) return;
+      const [tl, bank] = await Promise.all([ensureLoaded(), getAudioBank()]);
+      if (disposed || !tl) return;
       clearAudio();
-      currentSpeed = Number(speedSelect.value) || 1;
       startScoreSeconds = fromScoreSec >= totalSeconds - 0.05 ? 0 : fromScoreSec;
       startAudioTime = audioNow() + 0.04;
       playing = true;
@@ -200,6 +266,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
         if (!playing || disposed) return;
         const pos = startScoreSeconds + Math.max(0, (audioNow() - startAudioTime) * currentSpeed);
         updateUi(pos);
+        highlightAt(pos);
         if (pos >= totalSeconds) {
           controller.stop();
           return;
@@ -220,19 +287,29 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     else void playFrom(pausedAt);
   };
   stopBtn.onclick = () => controller.stop();
-  speedSelect.onchange = () => {
-    currentSpeed = Number(speedSelect.value) || 1;
-    if (playing) {
-      const pos = startScoreSeconds + Math.max(0, (audioNow() - startAudioTime) * currentSpeed);
-      void playFrom(pos);
-    }
-  };
+  for (const [val, btn] of speedButtons) {
+    btn.onclick = () => {
+      if (val === currentSpeed) return;
+      const oldSpeed = currentSpeed;
+      currentSpeed = val;
+      syncSpeedButtons();
+      if (playing) {
+        const pos = startScoreSeconds + Math.max(0, (audioNow() - startAudioTime) * oldSpeed);
+        void playFrom(pos);
+      }
+    };
+  }
+
+  // Eagerly render sheet music when the lesson block mounts.
+  void ensureLoaded().catch(() => {});
 
   return {
     stop: () => controller.stop(),
     dispose() {
       disposed = true;
       controller.stop();
+      try { renderer?.destroy(); } catch {}
+      renderer = null;
     },
   };
 }

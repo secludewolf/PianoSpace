@@ -73,7 +73,9 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
   function showSummary(){
     if(!controller?.model||summaryDismissed)return;const result=controller.model.snapshot();summary.hidden=false;
     const key=JSON.stringify([controller.round,controller.lastRound,controller.lastCompleteRound]);if(key===summaryKey)return;summaryKey=key;
-    summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}`;
+    const dynText=result.dynamicsChecked?` · 力度达标 ${result.dynamicsMatched}/${result.dynamicsChecked}（偏差 ${result.dynamicsErrors}）${result.dynamicContrast!==null?` · 强弱差 ${result.dynamicContrast>=0?'+':''}${result.dynamicContrast}`:''}${result.flatVelocityDetected?' · 检测到输入力度恒定（请确认设备支持力度感应）':''}`:'';
+    const restText=result.restsChecked?` · 休止静音 ${result.restsClean}/${result.restsChecked}（未静音 ${result.restViolations}）`:'';
+    summary.textContent=controller.config.mode==='wait'?`本次等我弹：完成 ${result.completed}/${controller.model.index.groups.length} 组 · 跳过 ${result.skipped} · 错音 ${result.wrongCount}${dynText}`:`本次节奏跟弹：匹配 ${result.matched}/${result.total} 音 · 准确 ${result.accurate} · 偏早 ${result.early} · 偏晚 ${result.late} · 漏音 ${result.missed} · 多弹 ${result.extra} · 未练 ${result.pending}${result.durationChecked?` · 时值达标 ${result.durationHeld}/${result.durationChecked} · 早放 ${result.shortHold}`:''}${restText}${dynText}`;
     const config=controller.config,first=timeline.instances.findIndex(i=>i.start+i.length>config.from),last=timeline.instances.findLastIndex(i=>i.start<config.to);
     const range=config.from===0&&config.to===timeline.total?'全曲':`演奏顺序第 ${first+1}–${last+1} 小节（所选片段）`;
     const r=controller.round;summary.textContent+=` · 第 ${r.iteration} 遍 · 有效用时 ${r.elapsedSeconds.toFixed(1)} 秒 · 速度 ${r.speedMin===r.speedMax?r.speedMin:r.speedMin+'–'+r.speedMax}×`;
@@ -82,7 +84,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     const details=document.createElement('div');details.textContent=`${root.querySelector('.song-title').textContent} · ${range} · ${{R:'右手',L:'左手',both:'双手'}[config.hand]}${config.mode==='rhythm'?' · '+(config.difficulty==='standard'?'标准':'宽松'):''}`;summary.prepend(details);
     for(const [label,wait] of [['再练一次',false],...(controller.config.mode==='rhythm'?[['切到等我弹',true]]:[])]){
       const button=document.createElement('button');button.textContent=label;
-      button.onclick=async()=>{notice.hidden=true;summaryDismissed=false;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand);else await controller.startRhythm(settings.hand,settings.difficulty);}catch(error){showError(error);}};
+      button.onclick=async()=>{notice.hidden=true;summaryDismissed=false;try{const settings={...controller.config};controller.end();transport.seek(settings.from);summary.hidden=true;if(wait)mode.value='wait';lastConfig.mode=mode.value;if(mode.value==='wait')await controller.startWait(settings.hand,settings.practiceOptions);else await controller.startRhythm(settings.hand,settings.difficulty,settings.practiceOptions);}catch(error){showError(error);}};
       summary.append(button);
     }
     const back=document.createElement('button');back.textContent='返回乐谱';back.onclick=()=>{summaryDismissed=true;summary.hidden=true;};summary.append(back);
@@ -97,7 +99,14 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
     if(mode.value==='demo')throw new Error('请先选择等我弹或节奏跟弹。');
     const c=await ensure();summaryDismissed=false;summary.hidden=true;
     if(['paused','releaseKeys','disconnected'].includes(c.phase)&&c.model){await c.resume();return;}
-    if(mode.value==='wait')await c.startWait(hand.value);else await c.startRhythm(hand.value,difficulty.value);
+    const caps=courseSession?.requiredCapabilities||[];
+    const practiceOptions=(caps.includes('practice.duration')||caps.includes('practice.dynamics')||caps.includes('practice.rest'))?{
+      checkDuration:caps.includes('practice.duration'),
+      minHoldRatio:courseSession.passRules?.minHoldRatio??null,
+      checkDynamics:caps.includes('practice.dynamics'),
+      checkRest:caps.includes('practice.rest'),
+    }:null;
+    if(mode.value==='wait')await c.startWait(hand.value,practiceOptions);else await c.startRhythm(hand.value,difficulty.value,practiceOptions);
   });
   action('[data-pause]',()=>controller?.pause());action('[data-skip]',()=>controller?.skip());
   action('[data-end]',()=>{summaryDismissed=false;controller?.end();showSummary();});
@@ -152,7 +161,7 @@ export function mountPractice({root,transport,timeline,keyboard,keyboardWrap,set
       else if(c.phase==='paused')feedback.textContent='已暂停 · 松键后点击开始练习继续。';
       else if(c.phase==='countIn')feedback.textContent=`预备拍 · ${transport.countdown()}`;
       else if(c.phase==='ended'){feedback.textContent='本轮已结束';showSummary();}
-      else feedback.textContent=c.config.mode==='rhythm'?`第 ${c.round.iteration} 遍 · 跟着节拍继续 · 准确 ${s.accurate} · 偏早 ${s.early} · 偏晚 ${s.late} · 漏音 ${s.missed}`:`第 ${c.round.iteration} 遍 · 按设定速度前进，到下一目标时等待。`;
+      else feedback.textContent=c.config.mode==='rhythm'?`第 ${c.round.iteration} 遍 · 跟着节拍继续 · 准确 ${s.accurate} · 偏早 ${s.early} · 偏晚 ${s.late} · 漏音 ${s.missed}${s.durationChecked?` · 早放 ${s.shortHold}`:''}`:`第 ${c.round.iteration} 遍 · 按设定速度前进，到下一目标时等待。`;
       if(c.config.mode==='rhythm'&&s.last){const labels={accurate:'✓ 准确',early:'← 偏早',late:'→ 偏晚',extra:'× 错音／多弹'};feedback.textContent+=` · ${note(s.last.note)} ${labels[s.last.kind]}${Number.isFinite(s.last.deltaMs)?' '+Math.round(s.last.deltaMs)+'ms':''}`;}
       const hidden=currentTargets().filter(t=>!keyboard.geom.has(t.midi));
       rangeNotice.hidden=hidden.length===0;

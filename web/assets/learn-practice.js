@@ -54,6 +54,24 @@ export function evaluatePracticePass(exercise, { status, verifiedByMidi, metrics
     if (rules.maxExtra !== undefined && extra > rules.maxExtra) {
       reasons.push(`多弹 ${extra} / 要求 ≤ ${rules.maxExtra}`);
     }
+    const shortHold = metrics?.shortHold ?? 0;
+    if (rules.maxShortHold !== undefined && shortHold > rules.maxShortHold) {
+      reasons.push(`早放 ${shortHold} 音 / 要求 ≤ ${rules.maxShortHold}`);
+    }
+    const restViolations = metrics?.restViolations ?? 0;
+    if (rules.maxRestViolations !== undefined && restViolations > rules.maxRestViolations) {
+      reasons.push(`休止未静音 ${restViolations} 处 / 要求 ≤ ${rules.maxRestViolations}`);
+    }
+  }
+  const dynamicsErrors = metrics?.dynamicsErrors ?? 0;
+  if (rules.maxDynamicErrors !== undefined && dynamicsErrors > rules.maxDynamicErrors) {
+    reasons.push(`力度偏差 ${dynamicsErrors} 音 / 要求 ≤ ${rules.maxDynamicErrors}`);
+  }
+  if (rules.minDynamicContrast !== undefined) {
+    const contrast = metrics?.dynamicContrast;
+    if (typeof contrast !== 'number' || contrast < rules.minDynamicContrast) {
+      reasons.push(`强弱对比差 ${contrast ?? '无'} / 要求 ≥ ${rules.minDynamicContrast}`);
+    }
   }
   return { outcome: reasons.length ? 'retry' : 'passed', reasons };
 }
@@ -318,6 +336,10 @@ export function mountCoursePracticeBridge({
             completed: snapshot.completed ?? 0,
             skipped: snapshot.skipped ?? 0,
             wrongCount: snapshot.wrongCount ?? 0,
+            dynamicsChecked: snapshot.dynamicsChecked ?? 0,
+            dynamicsMatched: snapshot.dynamicsMatched ?? 0,
+            dynamicsErrors: snapshot.dynamicsErrors ?? 0,
+            dynamicContrast: snapshot.dynamicContrast ?? null,
           }
         : {
             total: snapshot.total ?? controller.model.index.targets.length,
@@ -328,6 +350,16 @@ export function mountCoursePracticeBridge({
             missed: snapshot.missed ?? 0,
             extra: snapshot.extra ?? 0,
             pending: snapshot.pending ?? 0,
+            durationChecked: snapshot.durationChecked ?? 0,
+            durationHeld: snapshot.durationHeld ?? 0,
+            shortHold: snapshot.shortHold ?? 0,
+            restsChecked: snapshot.restsChecked ?? 0,
+            restsClean: snapshot.restsClean ?? 0,
+            restViolations: snapshot.restViolations ?? 0,
+            dynamicsChecked: snapshot.dynamicsChecked ?? 0,
+            dynamicsMatched: snapshot.dynamicsMatched ?? 0,
+            dynamicsErrors: snapshot.dynamicsErrors ?? 0,
+            dynamicContrast: snapshot.dynamicContrast ?? null,
           };
       const payload = buildCourseAttemptPayload(courseSession, {
         attemptId: makeAttemptId(),

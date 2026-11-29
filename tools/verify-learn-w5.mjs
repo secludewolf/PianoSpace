@@ -51,8 +51,21 @@ try {
 
   const demo1 = page.locator('[data-step-anchor="DEMO-01"]');
   const demo2 = page.locator('[data-step-anchor="DEMO-02"]');
+  await demo1.locator('.learn-demo-score svg .vf-stavenote').first().waitFor({ timeout: 15000 });
+  const demo1Metrics = await demo1.locator('.learn-demo-score').evaluate(el => ({
+    height: Math.round(el.getBoundingClientRect().height),
+    notes: el.querySelectorAll('.vf-stavenote').length,
+  }));
+  assert.equal(demo1Metrics.notes, 4, `expected 4 rendered notes in demo1, got ${demo1Metrics.notes}`);
+  assert.ok(demo1Metrics.height < 220, `expected compact demo score height < 220px, got ${demo1Metrics.height}px`);
+  await demo1.locator('.learn-speed-group').getByRole('button', { name: '1.25×' }).click();
+  assert.equal(
+    await demo1.locator('.learn-speed-group').getByRole('button', { name: '1.25×' }).getAttribute('aria-pressed'),
+    'true',
+  );
   await demo1.getByRole('button', { name: '试听示范' }).click();
   await page.waitForFunction(() => document.querySelector('[data-step-anchor="DEMO-01"]')?.dataset.demoPlaying === 'true');
+  await page.waitForFunction(() => document.querySelector('[data-step-anchor="DEMO-01"] .play-cursor')?.style.display === 'block');
   await demo2.getByRole('button', { name: '试听示范' }).click();
   await page.waitForFunction(() =>
     document.querySelector('[data-step-anchor="DEMO-02"]')?.dataset.demoPlaying === 'true' &&
@@ -64,13 +77,26 @@ try {
   await page.locator('[data-step-anchor="CHK-READ-01"]').getByRole('button', { name: '已做到' }).click();
   await page.getByText('短课已完成（1/1）').waitFor();
 
-  // 3. TEST-08: Unsupported capability (practice.duration) blocks auto-eval & offers fallback self-check
+  // 3. TEST-08: practice.duration, practice.dynamics & practice.rest are supported, while media.audio blocks auto-eval & offers fallback self-check
   await page.locator('.learn-sidebar').getByRole('link', { name: '第 2 课：练习与能力降级', exact: true }).click();
   const holdCard = page.locator('[data-step-anchor="EX-HOLD-01"]');
-  await holdCard.getByText(/practice\.duration/).waitFor();
-  assert.equal(await holdCard.getByRole('link', { name: '开始练习' }).count(), 0);
-  await holdCard.getByRole('button', { name: '改为自查（未自动验证）' }).click();
+  await holdCard.waitFor();
+  assert.equal(await holdCard.getByRole('link', { name: '开始练习' }).count(), 1);
+  const dynCard = page.locator('[data-step-anchor="EX-DYN-01"]');
+  assert.equal(await dynCard.getByRole('link', { name: '开始练习' }).count(), 1);
+  const restCard = page.locator('[data-step-anchor="EX-REST-01"]');
+  assert.equal(await restCard.getByRole('link', { name: '开始练习' }).count(), 1);
+  const mediaCard = page.locator('[data-step-anchor="EX-MEDIA-01"]');
+  await mediaCard.getByText(/media\.audio/).waitFor();
+  assert.equal(await mediaCard.getByRole('link', { name: '开始练习' }).count(), 0);
+  await mediaCard.getByRole('button', { name: '改为自查（未自动验证）' }).click();
   await page.locator('[data-step-anchor="CHK-HOLD-01"].is-anchored').waitFor();
+
+  // Manual lesson completion toggle & revert
+  await page.locator('.learn-lesson-topbar').getByRole('button', { name: '手动标记已完成' }).click();
+  await page.locator('.learn-lesson-topbar').getByText(/已完成（手动/).waitFor();
+  await page.locator('.learn-lesson-topbar').getByRole('button', { name: '取消手动标记' }).click();
+  await page.locator('.learn-lesson-topbar').getByText(/学习中/).waitFor();
 
   // 4. TEST-06: Jump ahead to TEST-U03 shows prerequisite banner without blocking or faking prior completion
   await page.locator('.learn-sidebar').getByRole('link', { name: '第 3 课：自由跳课检查', exact: true }).click();

@@ -60,14 +60,26 @@ test('course package validation rejects unsafe paths, disallowed files, broken r
   assert.ok(res4.errors.some(e => e.code === 'DUPLICATE_STEP_ANCHOR'));
   assert.ok(res4.errors.some(e => e.code === 'UNREFERENCED_REQUIRED_STEP'));
 
-  // Known unsupported capability is allowed and reported; unknown capability fails
+  // Known unsupported capability is allowed and reported; practice.duration requires rhythm mode; unknown capability fails
   const withUnsupported = new Map(base);
   const unitObj = JSON.parse(base.get('units/TEST-U01/unit.json').toString('utf8'));
-  unitObj.exercises['EX-WAIT-01'].requiredCapabilities = ['practice.wait', 'practice.duration'];
+  unitObj.exercises['EX-WAIT-01'].requiredCapabilities = ['practice.wait', 'media.audio'];
   withUnsupported.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(unitObj)));
   const res5 = validateCourseFiles(withUnsupported);
   assert.equal(res5.ok, true);
-  assert.deepEqual(res5.manifest.units[0].exercises['EX-WAIT-01'].unsupportedCapabilities, ['practice.duration']);
+  assert.deepEqual(res5.manifest.units[0].exercises['EX-WAIT-01'].unsupportedCapabilities, ['media.audio']);
+
+  unitObj.exercises['EX-WAIT-01'].requiredCapabilities = ['practice.wait', 'practice.rest'];
+  withUnsupported.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(unitObj)));
+  const resRestWait = validateCourseFiles(withUnsupported);
+  assert.equal(resRestWait.ok, false);
+  assert.ok(resRestWait.errors.some(e => e.code === 'INVALID_CAPABILITY_MODE'));
+
+  unitObj.exercises['EX-WAIT-01'].requiredCapabilities = ['practice.wait', 'practice.duration'];
+  withUnsupported.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(unitObj)));
+  const resDurWait = validateCourseFiles(withUnsupported);
+  assert.equal(resDurWait.ok, false);
+  assert.ok(resDurWait.errors.some(e => e.code === 'INVALID_CAPABILITY_MODE'));
 
   unitObj.exercises['EX-WAIT-01'].requiredCapabilities = ['practice.unknown'];
   withUnsupported.set('units/TEST-U01/unit.json', Buffer.from(JSON.stringify(unitObj)));

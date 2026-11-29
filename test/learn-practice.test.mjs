@@ -52,4 +52,52 @@ test('evaluatePracticePass handles rhythm mode rules, rule-less practice, and un
   );
   assert.equal(payload.evaluation.outcome, 'unverified');
   assert.equal(payload.verifiedByMidi, false);
+
+  // practice.duration maxShortHold rule
+  const durEx = { mode: 'rhythm', passRules: { requireComplete: true, maxMissed: 0, maxShortHold: 0, minHoldRatio: 0.75 } };
+  assert.equal(
+    evaluatePracticePass(durEx, {
+      status: 'completed', verifiedByMidi: true,
+      metrics: { total: 3, matched: 3, accurate: 3, missed: 0, extra: 0, pending: 0, durationChecked: 3, durationHeld: 3, shortHold: 0 },
+    }).outcome,
+    'passed',
+  );
+  const shortFail = evaluatePracticePass(durEx, {
+    status: 'completed', verifiedByMidi: true,
+    metrics: { total: 3, matched: 3, accurate: 3, missed: 0, extra: 0, pending: 0, durationChecked: 3, durationHeld: 2, shortHold: 1 },
+  });
+  assert.equal(shortFail.outcome, 'retry');
+  assert.match(shortFail.reasons[0], /早放 1 音/);
+
+  // practice.dynamics maxDynamicErrors & minDynamicContrast
+  const dynEx = { mode: 'wait', passRules: { requireComplete: true, maxWrongCount: 0, maxDynamicErrors: 0, minDynamicContrast: 15 } };
+  assert.equal(
+    evaluatePracticePass(dynEx, {
+      status: 'completed', verifiedByMidi: true,
+      metrics: { totalGroups: 4, completed: 4, skipped: 0, wrongCount: 0, dynamicsChecked: 4, dynamicsMatched: 4, dynamicsErrors: 0, dynamicContrast: 35 },
+    }).outcome,
+    'passed',
+  );
+  const dynFail = evaluatePracticePass(dynEx, {
+    status: 'completed', verifiedByMidi: true,
+    metrics: { totalGroups: 4, completed: 4, skipped: 0, wrongCount: 0, dynamicsChecked: 4, dynamicsMatched: 2, dynamicsErrors: 2, dynamicContrast: 8 },
+  });
+  assert.equal(dynFail.outcome, 'retry');
+  assert.equal(dynFail.reasons.length, 2);
+
+  // practice.rest maxRestViolations
+  const restEx = { mode: 'rhythm', passRules: { requireComplete: true, maxMissed: 0, maxRestViolations: 0 } };
+  assert.equal(
+    evaluatePracticePass(restEx, {
+      status: 'completed', verifiedByMidi: true,
+      metrics: { total: 2, matched: 2, accurate: 2, missed: 0, extra: 0, pending: 0, restsChecked: 2, restsClean: 2, restViolations: 0 },
+    }).outcome,
+    'passed',
+  );
+  const restFail = evaluatePracticePass(restEx, {
+    status: 'completed', verifiedByMidi: true,
+    metrics: { total: 2, matched: 2, accurate: 2, missed: 0, extra: 0, pending: 0, restsChecked: 2, restsClean: 1, restViolations: 1 },
+  });
+  assert.equal(restFail.outcome, 'retry');
+  assert.match(restFail.reasons[0], /休止未静音 1 处/);
 });
