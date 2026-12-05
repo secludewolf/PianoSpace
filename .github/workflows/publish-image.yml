@@ -11,11 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: v0.5.0
+          ref: v0.6.0
       - name: Verify release version
         run: |
-          test "$(node -p "require('./package.json').version")" = "0.5.0"
-          test "$(git tag --points-at HEAD)" = "v0.5.0"
+          test "$(node -p "require('./package.json').version")" = "0.6.0"
+          test "$(git tag --points-at HEAD)" = "v0.6.0"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -29,11 +29,11 @@ jobs:
           npm run docs:check
           git diff --exit-code -- web/
       - name: Build image
-        run: docker build -t secludewolf/pianospace:0.5.0 .
+        run: docker build -t secludewolf/pianospace:0.6.0 .
       - name: Verify container
         run: |
           set -e
-          docker run -d --name pianospace-check -p 127.0.0.1:4173:4173 secludewolf/pianospace:0.5.0
+          docker run -d --name pianospace-check -p 127.0.0.1:4173:4173 secludewolf/pianospace:0.6.0
           for i in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4173/api/songs > /dev/null; then break; fi
             sleep 1
@@ -43,7 +43,7 @@ jobs:
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/api/learn/courses
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/builtin/hanon-01.musicxml
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4173/assets/waterfall-view.js
-          for asset in practice-view.js practice-controls.js practice-controller.js midi-input.js practice.css learn-view.js learn-demo.js learn-practice.js learn.css; do
+          for asset in theme-tokens.css practice-view.js practice-controls.js practice-controller.js midi-input.js practice.css learn-routes.js learn-markdown.js learn-view.js learn-demo.js learn-practice.js learn.css; do
             curl --fail --silent --show-error -o /dev/null "http://127.0.0.1:4173/assets/$asset"
           done
           curl --fail --silent --show-error http://127.0.0.1:4173/assets/library-management.js -o /tmp/library.js
@@ -60,7 +60,16 @@ jobs:
           curl --fail --silent --show-error http://127.0.0.1:4173/assets/page-Do55fU4S.js -o /tmp/player.js
           grep -Fq 'score-size-row' /tmp/player.js
           grep -Fq 'normalize(tag.name)' /tmp/library.js
-          test "$(docker exec pianospace-check node -p "require('./package.json').version")" = "0.5.0"
+          curl --fail --silent --show-error http://127.0.0.1:4173/assets/learn-routes.js -o /tmp/learn-routes.js
+          grep -Fq 'LEARNING_ROUTES' /tmp/learn-routes.js
+          curl --fail --silent --show-error http://127.0.0.1:4173/assets/learn-view.js -o /tmp/learn-view.js
+          grep -Fq 'learn-stage-nav' /tmp/learn-view.js
+          grep -Fq 'learn-badge-optional' /tmp/learn-view.js
+          curl --fail --silent --show-error http://127.0.0.1:4173/assets/learn-demo.js -o /tmp/learn-demo.js
+          grep -Fq 'IntersectionObserver' /tmp/learn-demo.js
+          curl --fail --silent --show-error http://127.0.0.1:4173/assets/learn.css -o /tmp/learn.css
+          grep -Fq 'scroll-margin-top' /tmp/learn.css
+          test "$(docker exec pianospace-check node -p "require('./package.json').version")" = "0.6.0"
           curl --fail --silent --show-error -H 'Content-Type: application/octet-stream' -X POST 'http://127.0.0.1:4173/api/songs?filename=simple.musicxml&title=Container-check' --data-binary @test/fixtures/simple.musicxml > /tmp/pianospace-upload.json
           song_id=$(node -p "JSON.parse(require('fs').readFileSync('/tmp/pianospace-upload.json')).id")
           docker restart pianospace-check
@@ -79,21 +88,21 @@ jobs:
         run: |
           test -n "$DOCKERHUB_TOKEN"
           printf '%s' "$DOCKERHUB_TOKEN" | docker login -u secludewolf --password-stdin
-      - name: Publish 0.5.0
+      - name: Publish 0.6.0
         run: |
-          docker push secludewolf/pianospace:0.5.0
-          docker tag secludewolf/pianospace:0.5.0 secludewolf/pianospace:latest
+          docker push secludewolf/pianospace:0.6.0
+          docker tag secludewolf/pianospace:0.6.0 secludewolf/pianospace:latest
           docker push secludewolf/pianospace:latest
       - name: Verify public pull
         run: |
           set -e
           docker logout
-          docker pull secludewolf/pianospace:0.5.0
+          docker pull secludewolf/pianospace:0.6.0
           docker pull secludewolf/pianospace:latest
-          digest=$(docker inspect --format '{{index .RepoDigests 0}}' secludewolf/pianospace:0.5.0)
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' secludewolf/pianospace:0.6.0)
           test "$digest" = "$(docker inspect --format '{{index .RepoDigests 0}}' secludewolf/pianospace:latest)"
           printf '%s\n' "$digest" | tee -a "$GITHUB_STEP_SUMMARY"
-          docker run -d --name pianospace-public-check -p 127.0.0.1:4174:4173 secludewolf/pianospace:0.5.0
+          docker run -d --name pianospace-public-check -p 127.0.0.1:4174:4173 secludewolf/pianospace:0.6.0
           for i in $(seq 1 30); do
             if curl --fail --silent http://127.0.0.1:4174/api/songs > /dev/null; then break; fi
             sleep 1
@@ -103,3 +112,4 @@ jobs:
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4174/api/learn/courses
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4174/assets/waterfall-model.js
           curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4174/assets/learn-view.js
+          curl --fail --silent --show-error -o /dev/null http://127.0.0.1:4174/assets/learn-routes.js

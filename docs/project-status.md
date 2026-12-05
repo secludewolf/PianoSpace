@@ -1,6 +1,6 @@
 # 当前状态、验证基线与后续工作
 
-核对日期为 2026-12-04。应用版本 `package.json` 仍为 v0.5.0（上次正式发布标签 `v0.5.0` 指向 `29bb6b9`），`main`（`4a3b28d`）已在其上继续交付 UI v2 统一、`piano-starter` v1.0.1、v2 技能树全套大纲规格（7 包 20 单元 87 课）以及教学平台 P0 缺陷修复与 P1 跨包技能树配套；当前工作区已完成 **全部 7 门 v2 技能树课程包向 `v2.0.0` 五阶讲练穿插体系的 100% 升级交付**（Batch V2-0 平台配套与大纲 ＋ Batch V2-1 `piano-integration` 83 练／`piano-play-melody` 94 练 ＋ Batch V2-2 `piano-rhythm` 89 练／`piano-technique` 100 练 ＋ Batch V2-3 `piano-play-chords` 94 练 ＋ Batch V2-4 `piano-foundations` 45 练／`piano-reading` 82 练，连同 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
+核对日期为 2026-12-05。应用版本 `package.json` 已升至 v0.6.0（准备发布标签 `v0.6.0`，上次正式发布标签 `v0.5.0` 指向 `29bb6b9`），在 `v0.5.0` 基础上交付 UI v2 统一、`piano-starter` v1.0.1、教学平台 P0 缺陷修复与 P1 跨包技能树 4 路线配套、长课阅读配套（视口懒加载示范／阶段导航条／推荐可选徽章）及**全部 7 门 v2 技能树课程包 `v2.0.0` 五阶讲练穿插体系**（连同 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
 
 ## 已交付与已知边界
 

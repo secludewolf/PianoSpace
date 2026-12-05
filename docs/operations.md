@@ -1,6 +1,6 @@
 # 维护、备份与发布
 
-适用于 v0.5.0。开发启动见[开发操作](development.md)，本次环境和历史发行证据见[当前状态](project-status.md)。
+适用于 v0.6.0。开发启动见[开发操作](development.md)，本次环境和历史发行证据见[当前状态](project-status.md)。
 
 ## 部署与配置
 
@@ -15,7 +15,7 @@ docker compose -f compose.release.yaml logs --tail 80 app
 
 Compose 将主机 4173 映射到容器 4173，容器内监听 0.0.0.0，数据挂在 /app/data。具名卷逻辑名为 pianospace-data，Docker 实际名称通常有 Compose 项目前缀。换部署目录、-p 或 COMPOSE_PROJECT_NAME 可能切换实际卷，升级必须沿用项目身份。用 docker compose config 和 docker inspect 检查实际挂载。
 
-默认镜像为 secludewolf/pianospace:latest。可在部署目录 .env 写 PIANOSPACE_TAG=0.5.0 锁版本。这个 .env 由 Compose 插值读取，Node 直接启动不会读取。latest 更新不自动替换已运行容器，需 pull 再 up -d。
+默认镜像为 secludewolf/pianospace:latest。可在部署目录 .env 写 PIANOSPACE_TAG=0.6.0 锁版本。这个 .env 由 Compose 插值读取，Node 直接启动不会读取。latest 更新不自动替换已运行容器，需 pull 再 up -d。
 
 服务没有账号、鉴权或公网部署保护，只在受信任局域网开放，使用主机防火墙限定来源。浏览器 MIDI 设备位于客户端电脑，容器不需要 USB 映射。安全上下文和浏览器首次授权仍需满足。
 
@@ -83,7 +83,7 @@ docker compose -f compose.release.yaml -f compose.restore.yaml up -d
 
 ## 发布流程
 
-当前 .github/workflows/publish-image.yml 仅支持 workflow_dispatch，固定检出 v0.5.0。点击重新运行不会自动发布 main 的新代码。下一次发行需在准备提交中更新以下位置。
+当前 .github/workflows/publish-image.yml 仅支持 workflow_dispatch，固定检出 v0.6.0。点击重新运行不会自动发布 main 的新代码。下一次发行需在准备提交中更新以下位置。
 
 1. package.json 与 package-lock.json 的应用版本。
 2. 新版本 release.md、README 当前版本、必要的使用与验证文档。

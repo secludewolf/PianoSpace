@@ -1,6 +1,6 @@
 # 开发接手指南
 
-核对日期为 2026-11-29，应用版本为 v0.5.0，包含共享曲库、瀑布流、教学平台（`#/learn`）与全部 5 项 MIDI 跟弹能力。本文与[开发操作](development.md)、[架构与数据流](architecture.md)、[维护与发布](operations.md)、[验证指南](testing.md)、[当前状态](project-status.md)组成现行接手文档。历史需求、设计稿和验收证据通过[文档目录](README.md)查阅。
+核对日期为 2026-12-05，应用版本为 v0.6.0，包含共享曲库、瀑布流、教学平台（`#/learn`、多路线技能树与全 8 门官方课程体系）与全部 5 项 MIDI 跟弹能力。本文与[开发操作](development.md)、[架构与数据流](architecture.md)、[维护与发布](operations.md)、[验证指南](testing.md)、[当前状态](project-status.md)组成现行接手文档。历史需求、设计稿和验收证据通过[文档目录](README.md)查阅。
 
 当前界面的桌面、窄屏和关键交互状态见[实装 UI 图册](design/current-ui.md)。
 
