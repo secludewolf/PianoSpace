@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "courseId": "piano-play-melody",
+  "contentVersion": "2.0.0",
+  "title": "旋律独奏经典曲库：从入门名曲到跨时期独奏会",
+  "summary": "古典与现代旋律独奏终极成果线（v2.0.0 曲目分段切片版）：将 14 首跨时期经典独奏逐课拆解为难句切片热身、左右手独立扫顺、全曲慢速串联、完整音乐会验收与原速挑战，陪伴你从《玛丽有只小羊羔》一路登台演绎巴赫、布格缪勒、克莱门蒂、柴可夫斯基及原创独奏《月光下的信笺》。",
+  "isTestCourse": false,
+  "author": "PianoSpace 官方课程团队",
+  "license": "课程文本、分段切片练习谱与原创毕业曲《月光下的信笺》为 PianoSpace 原创；其余 13 首代表作基于全球公版名曲自主简编，详见 SOURCES.md",
+  "track": "play-melody",
+  "order": 60,
+  "units": [
+    "PM01",
+    "PM02",
+    "PM03"
+  ]
+}

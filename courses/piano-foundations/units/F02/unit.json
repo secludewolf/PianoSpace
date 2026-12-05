@@ -1,0 +1,793 @@
+{
+  "unitId": "F02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 实用乐理",
+  "title": "通识 · 基础：实用乐理与和声地图",
+  "goals": [
+    "用声音先行法直观听懂半音、全音与升降号，自然推导 G / F 大调调号逻辑",
+    "听懂三和弦 I–IV–V–vi 功能色彩与 ABA 曲式分段，学会高效拆解新曲"
+  ],
+  "prerequisites": [
+    "F01",
+    "piano-reading:R01"
+  ],
+  "nextUnits": [
+    "piano-reading:R02",
+    "piano-technique:T02",
+    "piano-play-chords:PC01"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/chromatic-steps.musicxml",
+      "title": "黑白阶梯"
+    },
+    "P05": {
+      "file": "scores/play-bumblebee-motif.musicxml",
+      "title": "野蜂飞舞（半音下行慢速动机）"
+    },
+    "W05A": {
+      "file": "scores/w05a-natural-half-steps.musicxml",
+      "title": "声音探索：天然白键半音 E–F / B–C"
+    },
+    "W05B": {
+      "file": "scores/w05b-chromatic-crawl.musicxml",
+      "title": "声音探索：白黑键半音爬行"
+    },
+    "D05": {
+      "file": "scores/d05-whole-vs-half-ear.musicxml",
+      "title": "听辨巩固：全音 vs 半音对比"
+    },
+    "S06": {
+      "file": "scores/sunny-cloudy.musicxml",
+      "title": "晴天与阴天（C 大调 vs A 小调）"
+    },
+    "P06": {
+      "file": "scores/play-schubert-lullaby-g.musicxml",
+      "title": "摇篮曲（G 大调片段）"
+    },
+    "W06A": {
+      "file": "scores/w06a-major-vs-minor-ear.musicxml",
+      "title": "声音探索：C 大调明亮 vs A 小调柔和"
+    },
+    "D06": {
+      "file": "scores/d06-g-major-fsharp.musicxml",
+      "title": "规律巩固：G 大调 F♯ 音阶体验"
+    },
+    "S07": {
+      "file": "scores/chord-home-road.musicxml",
+      "title": "回家的路（I–IV–V–I 和声进行）"
+    },
+    "P07": {
+      "file": "scores/play-canon-chords.musicxml",
+      "title": "卡农和声进行（C 大调入门版）"
+    },
+    "W07A": {
+      "file": "scores/w07a-c-vs-am-triad.musicxml",
+      "title": "声音探索：大三 C vs 小三 Am 对比"
+    },
+    "D07": {
+      "file": "scores/d07-lh-four-chords-grab.musicxml",
+      "title": "规律巩固：左手 C–G–Am–F 抓握"
+    },
+    "S08": {
+      "file": "scores/three-part-poem.musicxml",
+      "title": "三段小诗（A–B–A）"
+    },
+    "P08": {
+      "file": "scores/play-mozart-aba.musicxml",
+      "title": "古典小步舞（莫扎特风格 A–B–A'）"
+    },
+    "W08A": {
+      "file": "scores/w08a-mozart-aba-a-slice.musicxml",
+      "title": "切片：《古典小步舞》A 与 A' 对比"
+    },
+    "D08": {
+      "file": "scores/d08-mozart-aba-b-slice.musicxml",
+      "title": "切片：《古典小步舞》B 段展开（M3–M6）"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：全音、半音与黑键的秘密",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-F02-L05-D1",
+        "EX-F02-05",
+        "EX-F02-L05-PW",
+        "EX-F02-P05",
+        "CHK-F02-05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：大调与小调的色彩及调号逻辑",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-F02-L06-D1",
+        "EX-F02-L06-D2",
+        "EX-F02-06",
+        "EX-F02-L06-PW",
+        "EX-F02-P06",
+        "CHK-F02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：听懂三和弦与 I–IV–V–vi 和声进行",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-F02-L07-D1",
+        "EX-F02-L07-D2",
+        "EX-F02-07",
+        "EX-F02-L07-PW",
+        "EX-F02-P07",
+        "CHK-F02-07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：看懂曲式分段（AB / ABA）与自主拆曲规划",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-F02-L08-D1",
+        "EX-F02-L08-D2",
+        "EX-F02-08",
+        "EX-F02-P08",
+        "CHK-F02-08"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-F02-05": {
+      "score": "S05",
+      "title": "示范：黑白阶梯（升号上行 / 降号下行）",
+      "speed": 0.9
+    },
+    "DEMO-F02-P05": {
+      "score": "P05",
+      "title": "示范：《野蜂飞舞》极简半音下行片段",
+      "speed": 0.9
+    },
+    "DEMO-F02-06": {
+      "score": "S06",
+      "title": "示范：晴天（C 大调）与阴天（A 小调）对比",
+      "speed": 0.9
+    },
+    "DEMO-F02-P06": {
+      "score": "P06",
+      "title": "示范：舒伯特《摇篮曲》G 大调双手片段",
+      "speed": 0.9
+    },
+    "DEMO-F02-07": {
+      "score": "S07",
+      "title": "示范：回家的路（C–F–G–C 三和弦）",
+      "speed": 0.9
+    },
+    "DEMO-F02-P07": {
+      "score": "P07",
+      "title": "示范：帕赫贝尔《卡农》C 调经典和声 8 小节",
+      "speed": 0.9
+    },
+    "DEMO-F02-08": {
+      "score": "S08",
+      "title": "示范：三段小诗（A–B–A 结构听辨）",
+      "speed": 0.9
+    },
+    "DEMO-F02-P08": {
+      "score": "P08",
+      "title": "示范：莫扎特风格 ABA' 古典小步舞",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-F02-L05-W1": {
+      "score": "W05A",
+      "title": "声音探索：两处天然白键半音（E–F / B–C）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-L05-W2": {
+      "score": "W05B",
+      "title": "声音探索：白黑键紧邻半音爬行",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-L05-D1": {
+      "score": "D05",
+      "title": "听辨巩固：全音（隔键）vs 半音（紧邻）耳朵对比",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-05": {
+      "score": "S05",
+      "title": "等我弹：上下黑白阶梯（♯ 与 ♭ 实操）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L05-PW": {
+      "score": "P05",
+      "title": "慢速定位：《野蜂飞舞》半音下行等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-P05": {
+      "score": "P05",
+      "title": "末尾演奏：《野蜂飞舞》极简半音下行",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F02-L06-W1": {
+      "score": "W06A",
+      "title": "声音探索：C 大调明亮 vs A 小调柔和对比",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-L06-D1": {
+      "score": "D06",
+      "title": "规律巩固：G 大调（1♯）里的 F♯ 音阶体验",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-L06-D2": {
+      "score": "P06",
+      "title": "左手托底：舒伯特《摇篮曲》G 调摇摆低音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F02-06": {
+      "score": "S06",
+      "title": "等我弹：《晴天与阴天》感受大调转小调",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L06-PW": {
+      "score": "P06",
+      "title": "双手慢合：舒伯特《摇篮曲》对齐 F♯ 与低音",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-P06": {
+      "score": "P06",
+      "title": "末尾演奏：G 大调双手弹奏舒伯特《摇篮曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-F02-P06"
+    },
+    "REM-F02-P06": {
+      "score": "P06",
+      "title": "慢速补练（0.75×）：舒伯特《摇篮曲》G 大调",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F02-L07-W1": {
+      "score": "W07A",
+      "title": "声音探索：左手听辨大三 C 与小三 Am 色彩",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F02-L07-D1": {
+      "score": "D07",
+      "title": "规律巩固：左手初试 C → G → Am → F 四和弦",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L07-D2": {
+      "score": "P07",
+      "title": "左手卡农：8 小节经典低音线长音保持",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-F02-07": {
+      "score": "S07",
+      "title": "等我弹：《回家的路》双手听辨 I–IV–V–I",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L07-PW": {
+      "score": "P07",
+      "title": "双手慢合：《卡农》8 小节和声对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-P07": {
+      "score": "P07",
+      "title": "末尾演奏＋长音保持：C 调《卡农》经典和声 8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      },
+      "remediationRef": "REM-F02-P07"
+    },
+    "REM-F02-P07": {
+      "score": "P07",
+      "title": "慢速补练（0.75×）：《卡农》和声进行与长音保持",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-F02-L08-W1": {
+      "score": "W08A",
+      "title": "曲式探索：《古典小步舞》A 与 A' 主题对照切片",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L08-D1": {
+      "score": "D08",
+      "title": "难点攻坚：《古典小步舞》B 段对比展开（M3–M6）",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-L08-D2": {
+      "score": "P08",
+      "title": "左手骨架：《古典小步舞》8 小节低音伴奏跟拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F02-08": {
+      "score": "S08",
+      "title": "等我弹：《三段小诗》体会 A 段直接复用",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F02-P08": {
+      "score": "P08",
+      "title": "末尾演奏：莫扎特风格 ABA' 古典小步舞",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-F02-P08"
+    },
+    "REM-F02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：莫扎特风格 ABA' 小步舞",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F02-L08-C1": {
+      "score": "P08",
+      "title": "原速毕业挑战（1.0×）：莫扎特风格 ABA' 完整演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-F02-05": {
+      "title": "天然白键半音辨识自查",
+      "prompt": "闭眼回想键盘，能否立刻说出哪两对白键之间没有黑键（天然半音 E–F 与 B–C），且弹黑键时手腕放松不僵硬？"
+    },
+    "CHK-F02-06": {
+      "title": "大小调色彩与调号直觉自查",
+      "prompt": "回听《晴天与阴天》前后半段，能否清晰分辨大调的明亮感与小调的柔和忧伤感，并明白 G 大调为何要升 F♯？"
+    },
+    "CHK-F02-07": {
+      "title": "和声期待与回家感听辨自查",
+      "prompt": "弹完《回家的路》与《卡农》时，是否听出了 G 和弦悬在半空的期待感，以及最后回到 C 和弦的稳妥落地感？"
+    },
+    "CHK-F02-08": {
+      "title": "新曲曲式预读与分段规划自查",
+      "prompt": "以后拿到陌生新谱时，是否养成了先花 30 秒圈出重复 A 段、只把精力集中攻坚 B 段难点的习惯？"
+    }
+  }
+}

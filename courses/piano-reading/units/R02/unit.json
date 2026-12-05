@@ -1,0 +1,961 @@
+{
+  "unitId": "R02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 音程与调号",
+  "title": "识谱 · 基础：音域扩展、音程与调号",
+  "goals": [
+    "在 100% 纯五线谱视图下掌握 G2–C6 加线锚点与四/五/八度音程几何形状直觉",
+    "通过双调号穿插熟练驾驭临时升降还原号、G 大调（1♯）、F 大调（1♭）与 1./2. 跳房子反复路线"
+  ],
+  "prerequisites": [
+    "R01",
+    "piano-foundations:F02"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM02",
+    "R03"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/ledger-cruise.musicxml",
+      "title": "高低巡航（G2–C6 参考音）"
+    },
+    "P05": {
+      "file": "scores/play-bluebells-scotland.musicxml",
+      "title": "苏格兰的蓝铃花（高音扩展）"
+    },
+    "W05A": {
+      "file": "scores/w05a-treble-ledger-flash.musicxml",
+      "title": "闪卡：高音上加线 A5 / C6"
+    },
+    "W05B": {
+      "file": "scores/w05b-bass-ledger-flash.musicxml",
+      "title": "闪卡：低音 G2 / C3 定位"
+    },
+    "D05": {
+      "file": "scores/d05-ledger-both-sight.musicxml",
+      "title": "过渡：双行对称加线交替"
+    },
+    "C05": {
+      "file": "scores/c05-blind-ledger.musicxml",
+      "title": "盲测：高音扩展区陌生视奏"
+    },
+    "S06": {
+      "file": "scores/wide-leaps-sight.musicxml",
+      "title": "宽步跳跃（四/五/八度）"
+    },
+    "P06": {
+      "file": "scores/play-bridal-chorus-4th.musicxml",
+      "title": "婚礼进行曲（纯四度开篇）"
+    },
+    "W06A": {
+      "file": "scores/w06a-4th-vs-5th-flash.musicxml",
+      "title": "闪卡：纯四度 vs 纯五度辨认"
+    },
+    "W06B": {
+      "file": "scores/w06b-octave-frame-flash.musicxml",
+      "title": "闪卡：八度跨距直觉"
+    },
+    "D06": {
+      "file": "scores/d06-wide-intervals-mix.musicxml",
+      "title": "过渡：混合宽音程直读"
+    },
+    "C06": {
+      "file": "scores/c06-blind-intervals.musicxml",
+      "title": "盲测：宽音程陌生视奏"
+    },
+    "S07": {
+      "file": "scores/accidental-glint.musicxml",
+      "title": "黑键微光（临时升降与还原）"
+    },
+    "P07": {
+      "file": "scores/play-turkish-march-intro.musicxml",
+      "title": "土耳其进行曲（A 小调开篇）"
+    },
+    "W07A": {
+      "file": "scores/w07a-accidental-same-bar.musicxml",
+      "title": "闪卡：同小节临时变音延续"
+    },
+    "W07B": {
+      "file": "scores/w07b-accidental-barline-cancel.musicxml",
+      "title": "闪卡：过小节线失效与 ♮ 取消"
+    },
+    "D07": {
+      "file": "scores/d07-accidental-traps.musicxml",
+      "title": "过渡：综合临时变音雷达"
+    },
+    "C07": {
+      "file": "scores/c07-blind-accidentals.musicxml",
+      "title": "盲测：临时变音陌生视奏"
+    },
+    "S08": {
+      "file": "scores/key-sig-switch.musicxml",
+      "title": "一升一降切换（G → F）"
+    },
+    "P08": {
+      "file": "scores/play-red-river-valley-f.musicxml",
+      "title": "红河谷（F 大调双手）"
+    },
+    "W08A": {
+      "file": "scores/w08a-g-major-only-wait.musicxml",
+      "title": "双轨 A：纯 G 调 F♯ 微练"
+    },
+    "D08A": {
+      "file": "scores/d08a-g-major-rhythm.musicxml",
+      "title": "双轨 A：G 调视奏短句"
+    },
+    "D08B": {
+      "file": "scores/d08b-f-major-only-wait.musicxml",
+      "title": "双轨 B：纯 F 调 B♭ 微练"
+    },
+    "C08": {
+      "file": "scores/c08-blind-g-major-both.musicxml",
+      "title": "盲测：G 大调双手陌生视奏"
+    },
+    "S09": {
+      "file": "scores/ending-roadmap.musicxml",
+      "title": "路线闯关（1./2. 跳房子）"
+    },
+    "P09": {
+      "file": "scores/play-cancan-endings.musicxml",
+      "title": "康康舞曲（跳房子反复）"
+    },
+    "W09A": {
+      "file": "scores/w09a-simple-repeat-sign.musicxml",
+      "title": "热身：极简反复记号回头"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：高音与低音加线扩展（G2–C6）",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-R02-L05-D1",
+        "EX-R02-05",
+        "EX-R02-P05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：四度、五度与八度音程形状直觉",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-R02-L06-D1",
+        "EX-R02-06",
+        "EX-R02-P06",
+        "CHK-R02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：临时升降还原号（♯ / ♭ / ♮）与小节内生效规则",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-R02-L07-D1",
+        "EX-R02-07",
+        "EX-R02-P07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：常见调号实战：G 大调（1♯）与 F 大调（1♭）",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-R02-L08-D1",
+        "EX-R02-L08-D2",
+        "EX-R02-L08-D3",
+        "EX-R02-08",
+        "EX-R02-P08"
+      ]
+    },
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：反复跳房子（1./2.）与常用表情术语读谱",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-R02-L09-D1",
+        "EX-R02-L09-D2",
+        "EX-R02-09",
+        "EX-R02-P09",
+        "CHK-R02-09"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-R02-05": {
+      "score": "S05",
+      "title": "示范核对：高低巡航（G2–C6）",
+      "speed": 0.9
+    },
+    "DEMO-R02-P05": {
+      "score": "P05",
+      "title": "示范核对：《苏格兰的蓝铃花》",
+      "speed": 0.9
+    },
+    "DEMO-R02-06": {
+      "score": "S06",
+      "title": "示范核对：宽步跳跃（四/五/八度）",
+      "speed": 0.9
+    },
+    "DEMO-R02-P06": {
+      "score": "P06",
+      "title": "示范核对：《婚礼进行曲》纯四度开篇",
+      "speed": 0.9
+    },
+    "DEMO-R02-07": {
+      "score": "S07",
+      "title": "示范核对：黑键微光（临时变音与还原）",
+      "speed": 0.9
+    },
+    "DEMO-R02-P07": {
+      "score": "P07",
+      "title": "示范核对：《土耳其进行曲》开篇",
+      "speed": 0.9
+    },
+    "DEMO-R02-08": {
+      "score": "S08",
+      "title": "示范核对：一升一降切换（G → F）",
+      "speed": 0.9
+    },
+    "DEMO-R02-P08": {
+      "score": "P08",
+      "title": "示范核对：《红河谷》F 大调双手",
+      "speed": 0.9
+    },
+    "DEMO-R02-09": {
+      "score": "S09",
+      "title": "示范核对：路线闯关（1./2. 跳房子）",
+      "speed": 0.9
+    },
+    "DEMO-R02-P09": {
+      "score": "P09",
+      "title": "示范核对：《康康舞曲》跳房子反复",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-R02-L05-W1": {
+      "score": "W05A",
+      "title": "闪卡热身：高音上加线 A5 与 C6 快认",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L05-W2": {
+      "score": "W05B",
+      "title": "闪卡热身：低音第 1 线 G2 与 C3 快认",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L05-D1": {
+      "score": "D05",
+      "title": "过渡扫行：双行对称加线交替定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-05": {
+      "score": "S05",
+      "title": "纯五线谱等我弹：G2–C6 七大参考音定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-P05": {
+      "score": "P05",
+      "title": "视奏实战：《苏格兰的蓝铃花》高音延伸",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L05-C1": {
+      "score": "C05",
+      "title": "盲测彩蛋：高音扩展区陌生直读",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L06-W1": {
+      "score": "W06A",
+      "title": "闪卡热身：四度 vs 五度几何形状辨认",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L06-W2": {
+      "score": "W06B",
+      "title": "闪卡热身：八度宽框跨距直觉",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L06-D1": {
+      "score": "D06",
+      "title": "过渡认形：四/五/八度混合宽音程直读",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-06": {
+      "score": "S06",
+      "title": "纯五线谱等我弹：四度、五度与八度看形定位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-P06": {
+      "score": "P06",
+      "title": "视奏实战：《婚礼进行曲》纯四度开篇",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L06-C1": {
+      "score": "C06",
+      "title": "盲测彩蛋：陌生宽音程直接视奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L07-W1": {
+      "score": "W07A",
+      "title": "闪卡热身：小节内临时 ♯ / ♭ 延续生效",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L07-W2": {
+      "score": "W07B",
+      "title": "闪卡热身：过小节线自动失效与 ♮ 取消",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L07-D1": {
+      "score": "D07",
+      "title": "过渡雷达：综合临时升降与还原陷阱",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-07": {
+      "score": "S07",
+      "title": "纯五线谱等我弹：临时升降与小节内还原",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-P07": {
+      "score": "P07",
+      "title": "视奏实战：《土耳其进行曲》开篇（含 G♯4）",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-R02-P07"
+    },
+    "REM-R02-P07": {
+      "score": "P07",
+      "title": "慢速补练（0.75×）：《土耳其进行曲》开篇",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L07-C1": {
+      "score": "C07",
+      "title": "盲测彩蛋：陌生临时变音直接视奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L08-W1": {
+      "score": "W08A",
+      "title": "双轨 A 热身：纯 G 大调（1♯: F♯）单调找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L08-D1": {
+      "score": "D08A",
+      "title": "双轨 A 视奏：G 大调（1♯）稳拍短句",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L08-D2": {
+      "score": "D08B",
+      "title": "双轨 B 微练：纯 F 大调（1♭: B♭）单调找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R02-L08-D3": {
+      "score": "P08",
+      "title": "左手预扫：《红河谷》F 大调低音（含 B♭2）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-08": {
+      "score": "S08",
+      "title": "纯五线谱等我弹：G 大调（1♯）→ F 大调（1♭）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-P08": {
+      "score": "P08",
+      "title": "视奏实战：《红河谷》F 大调（1♭）双手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-R02-P08"
+    },
+    "REM-R02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：《红河谷》F 大调双手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L08-C1": {
+      "score": "C08",
+      "title": "盲测彩蛋：G 大调（1♯）双手陌生视奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L09-W1": {
+      "score": "W09A",
+      "title": "路线热身：极简双点反复记号不停顿折返",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-09": {
+      "score": "S09",
+      "title": "纯五线谱等我弹：1. / 2. 跳房子反复路线",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R02-L09-D1": {
+      "score": "S09",
+      "title": "稳拍闯关：《路线闯关》跳房子不断拍跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-L09-D2": {
+      "score": "P09",
+      "title": "左手预扫：《康康舞曲》跳房子低音伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-R02-P09": {
+      "score": "P09",
+      "title": "视奏实战：《康康舞曲》跳房子反复双手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-R02-L09-C1": {
+      "score": "P09",
+      "title": "原速挑战（1.0×）：《康康舞曲》欢快不停顿",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-R02-06": {
+      "title": "音程几何形状直觉自查",
+      "prompt": "遇到四度、五度和八度大跳时，是否通过「一线一间 / 同在线间」的形状直接跨指，而非逐线默数音名？"
+    },
+    "CHK-R02-09": {
+      "title": "开弹前口述路线与调号自查",
+      "prompt": "开弹《康康舞曲》前，是否先用眼睛完整划出了「第 1 遍走 1. 折返、第 2 遍跳过 1. 进 2.」的行进路线？"
+    }
+  }
+}

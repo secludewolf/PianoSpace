@@ -58,7 +58,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   scoreBox.className = 'learn-demo-score';
   const scorePlaceholder = document.createElement('span');
   scorePlaceholder.className = 'learn-meta';
-  scorePlaceholder.textContent = '正在渲染乐谱…';
+  scorePlaceholder.textContent = '滚动到此处自动加载乐谱（或点击试听立即加载）';
   scoreBox.append(scorePlaceholder);
 
   const controls = document.createElement('div');
@@ -322,13 +322,33 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     };
   }
 
-  // Eagerly render sheet music when the lesson block mounts.
-  void ensureLoaded().catch(() => {});
+  // Lazily render sheet music when the demo block enters (or nears) the viewport,
+  // keeping 5-10 exercise long lessons snappy on initial open while preserving instant click-to-play.
+  let observer = null;
+  const triggerLoad = () => {
+    if (disposed || loadPromise) return;
+    if (scorePlaceholder.isConnected) scorePlaceholder.textContent = '正在渲染乐谱…';
+    void ensureLoaded().catch(() => {});
+  };
+  if (typeof IntersectionObserver === 'function') {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer?.disconnect();
+        observer = null;
+        triggerLoad();
+      }
+    }, { rootMargin: '240px 0px' });
+    observer.observe(container);
+  } else {
+    triggerLoad();
+  }
 
   return {
     stop: () => controller.stop(),
     dispose() {
       disposed = true;
+      observer?.disconnect();
+      observer = null;
       controller.stop();
       try { renderer?.destroy(); } catch {}
       renderer = null;

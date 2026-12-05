@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="音后切分延音踏板手键动作与右脚抬踩错位时间轴示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">音后切分踏板：手先落新和弦 → 脚立刻抬放洗净旧音再踩下</text>
+  <text x="28" y="54" class="ps-subtitle">核心秘密是“手脚错开一小瞬间”：手落同时脚抬（洗掉上一个和弦），紧接着脚迅速踩下接住新和声</text>
+  <rect x="28" y="66" width="704" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="140" y1="96" x2="140" y2="230" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="284" y="90" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">第 1 小节（C 和弦）</text>
+  <line x1="428" y1="96" x2="428" y2="230" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="572" y="90" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">第 2 小节（Am 和弦）</text>
+  <text x="40" y="132" font-size="12.5" font-weight="700" fill="#b45309">双手按和弦</text>
+  <rect x="142" y="104" width="284" height="48" rx="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+  <text x="284" y="132" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">手稳落 C 和弦</text>
+  <rect x="430" y="104" width="284" height="48" rx="7" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="572" y="132" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">手稳落 Am 和弦</text>
+  <text x="40" y="190" font-size="12.5" font-weight="700" fill="#047857">右脚延音踏板</text>
+  <rect x="170.8" y="162" width="255.2" height="48" rx="7" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+  <text x="298.4" y="190" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">踩下延音（保持共鸣）</text>
+  <rect x="430" y="162" width="53.6" height="48" rx="7" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="456.8" y="190" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">抬!</text>
+  <rect x="487.6" y="162" width="226.4" height="48" rx="7" fill="#10b981" stroke="#047857" stroke-width="1.5"/>
+  <text x="600.8" y="190" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">立刻踩下（干净接住新和声）</text>
+  <line x1="428" y1="100" x2="428" y2="230" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="366.5" y="214" width="123" height="20" rx="10" fill="#fee2e2" stroke="#f87171" stroke-width="1.2"/>
+  <text x="428" y="228" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">手先落 → 脚后抬踩</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">设备说明：若暂未配延音踏板，本课专注用双手连奏按满长音即可顺利达标，不影响毕业！</text>
+</svg>

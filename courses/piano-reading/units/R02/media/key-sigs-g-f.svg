@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 386" width="760" height="386" role="img" aria-label="G 大调 1 升号 F 升与 F 大调 1 降号 B 降在谱表上的标准位置图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="386" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">高频双调号视觉坐标：G 大调（1♯ 挂在 F 线）与 F 大调（1♭ 挂在 B 线）</text>
+  <text x="28" y="54" class="ps-subtitle">开弹前 1 秒先扫谱号右侧：1 个升号就锁死全曲 F♯，1 个降号就锁死全曲 B♭</text>
+  <rect x="28" y="64" width="704" height="284" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="98" x2="72" y2="282" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M66 98 C54 128 64 182 52 190 C64 198 54 252 66 282" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="72" y1="98" x2="706" y2="98" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="114" x2="706" y2="114" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="130" x2="706" y2="130" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="146" x2="706" y2="146" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="162" x2="706" y2="162" stroke="#64748b" stroke-width="1.5"/>
+  <text x="78" y="159.6" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="76" fill="#1e293b">𝄞</text>
+  <line x1="72" y1="218" x2="706" y2="218" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="234" x2="706" y2="234" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="250" x2="706" y2="250" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="266" x2="706" y2="266" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="282" x2="706" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="268.4" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="58" fill="#1e293b">𝄢</text>
+  <line x1="410" y1="98" x2="410" y2="282" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="414" y1="98" x2="414" y2="282" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="226.98" y1="98" x2="226.98" y2="141.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <text x="214.98" y="104" font-size="17" font-weight="700" fill="#b45309" text-anchor="middle">♯</text>
+  <ellipse cx="234.48" cy="98" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <text x="234.48" y="192" fill="#b45309" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="234.48" dy="0">高音第5线</tspan><tspan x="234.48" dy="15">F♯</tspan></text>
+  <line x1="322.02" y1="234" x2="322.02" y2="277.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <text x="310.02" y="240" font-size="17" font-weight="700" fill="#b45309" text-anchor="middle">♯</text>
+  <ellipse cx="329.52" cy="234" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <text x="329.52" y="312" fill="#b45309" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="329.52" dy="0">低音第4线</tspan><tspan x="329.52" dy="15">F♯</tspan></text>
+  <line x1="490.98" y1="130" x2="490.98" y2="173.2" stroke="#2563eb" stroke-width="2.1"/>
+  <text x="478.98" y="136" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">♭</text>
+  <ellipse cx="498.48" cy="130" rx="8.5" ry="6.2" fill="#2563eb"/>
+  <text x="498.48" y="192" fill="#1d4ed8" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="498.48" dy="0">高音第3线</tspan><tspan x="498.48" dy="15">B♭</tspan></text>
+  <line x1="601.02" y1="266" x2="601.02" y2="222.8" stroke="#2563eb" stroke-width="2.1"/>
+  <text x="574.02" y="272" font-size="17" font-weight="700" fill="#1d4ed8" text-anchor="middle">♭</text>
+  <ellipse cx="593.52" cy="266" rx="8.5" ry="6.2" fill="#2563eb"/>
+  <text x="593.52" y="312" fill="#1d4ed8" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="593.52" dy="0">低音第2线</tspan><tspan x="593.52" dy="15">B♭</tspan></text>
+  <path d="M181.68 88 L181.68 74 L382.32 74 L382.32 88" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="189.68" y="86" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">G 大调：1♯（全曲所有 F → F♯）</text>
+  <path d="M445.68 88 L445.68 74 L646.32 74 L646.32 88" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="453.68" y="86" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="start">F 大调：1♭（全曲所有 B → B♭）</text>
+  <text x="380" y="370" class="ps-footer" text-anchor="middle">区别于临时记号：谱头调号对「全曲所有八度」持续生效，直到出现还原号 ♮ 或换调。</text>
+</svg>

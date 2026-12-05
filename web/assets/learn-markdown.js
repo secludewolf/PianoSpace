@@ -141,11 +141,11 @@ function appendInline(parent, text, resolveImage) {
       parent.append(code);
     } else if (match[4] !== undefined) {
       const strong = document.createElement('strong');
-      strong.textContent = match[4];
+      appendInline(strong, match[4], resolveImage);
       parent.append(strong);
     } else if (match[5] !== undefined) {
       const em = document.createElement('em');
-      em.textContent = match[5];
+      appendInline(em, match[5], resolveImage);
       parent.append(em);
     }
     last = match.index + match[0].length;

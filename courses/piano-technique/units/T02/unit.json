@@ -1,0 +1,1147 @@
+{
+  "unitId": "T02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 移位与音阶",
+  "title": "技巧 · 基础：移位、音阶与和弦齐落",
+  "goals": [
+    "通过原子拆解与双轨穿插攻克扩缩指、手位预瞄移位与穿跨指，流畅走通 C / G / F 三大调音阶",
+    "建立双音与三和弦 1-3-5 齐落即卸力手感，为双手高阶合奏与流行伴奏扫清全部手指障碍"
+  ],
+  "prerequisites": [
+    "T01",
+    "piano-reading:R01"
+  ],
+  "nextUnits": [
+    "piano-integration:I02",
+    "piano-play-chords:PC01",
+    "T03"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/wing-stretch.musicxml",
+      "title": "舒展的翅膀（扩指与缩指）"
+    },
+    "P05": {
+      "file": "scores/play-spring-song-ext.musicxml",
+      "title": "门德尔松《春之歌》（扩指片段）"
+    },
+    "W05A": {
+      "file": "scores/rh-ext-1-2.musicxml",
+      "title": "扩指热身 1：1–2 指柔和打开"
+    },
+    "W05B": {
+      "file": "scores/rh-ext-sixth-a4.musicxml",
+      "title": "扩指热身 2：5 指舒展六度 A4"
+    },
+    "D05A": {
+      "file": "scores/rh-contract-shift.musicxml",
+      "title": "缩指强化：缩指换位收拢"
+    },
+    "D05B": {
+      "file": "scores/rh-ext-contract-mix.musicxml",
+      "title": "双轨交替：扩缩指稳拍切换"
+    },
+    "S06": {
+      "file": "scores/air-shift.musicxml",
+      "title": "空中换位（C→G→F→C）"
+    },
+    "P06": {
+      "file": "scores/play-swan-lake-shift.musicxml",
+      "title": "柴可夫斯基《天鹅湖》（移位片段）"
+    },
+    "W06A": {
+      "file": "scores/rh-shift-c-to-g.musicxml",
+      "title": "移位热身 1：C→G 落点预瞄"
+    },
+    "W06B": {
+      "file": "scores/rh-shift-g-f-c.musicxml",
+      "title": "移位热身 2：G→F→C 三位空降"
+    },
+    "D06": {
+      "file": "scores/rh-shift-bridge-rhythm.musicxml",
+      "title": "移位强化：换位前后不断拍"
+    },
+    "S07": {
+      "file": "scores/thumb-thread.musicxml",
+      "title": "穿针引线（C4–C5 穿跨指）"
+    },
+    "P07": {
+      "file": "scores/play-joy-to-the-world-scale.musicxml",
+      "title": "亨德尔《普世欢腾》（下行音阶）"
+    },
+    "W07A": {
+      "file": "scores/rh-thumb-under-ef.musicxml",
+      "title": "穿指热身：E4(3)→F4(1) 下穿"
+    },
+    "W07B": {
+      "file": "scores/rh-cross-over-fe.musicxml",
+      "title": "跨指热身：F4(1)→E4(3) 上跨"
+    },
+    "D07A": {
+      "file": "scores/rh-c-scale-up.musicxml",
+      "title": "穿指强化：C 大调上行稳拍"
+    },
+    "D07B": {
+      "file": "scores/rh-c-scale-down.musicxml",
+      "title": "跨指强化：C 大调下行稳拍"
+    },
+    "S08": {
+      "file": "scores/three-scales-tour.musicxml",
+      "title": "三调漫游（C / G / F 音阶）"
+    },
+    "P08": {
+      "file": "scores/play-mozart-k545-excerpt.musicxml",
+      "title": "莫扎特《K.545》（开篇片段）"
+    },
+    "W08A": {
+      "file": "scores/rh-g-scale-drill.musicxml",
+      "title": "音阶热身：G 大调 123–12345"
+    },
+    "W08B": {
+      "file": "scores/rh-f-scale-drill.musicxml",
+      "title": "音阶热身：F 大调 1234–1234"
+    },
+    "D08": {
+      "file": "scores/lh-c-scale-drill.musicxml",
+      "title": "左手音阶：C 大调 54321–321"
+    },
+    "S09": {
+      "file": "scores/steady-triads.musicxml",
+      "title": "稳健和声柱（双手三和弦齐落）"
+    },
+    "P09": {
+      "file": "scores/play-happy-farmer-chords.musicxml",
+      "title": "舒曼《快乐的农夫》（和弦齐落）"
+    },
+    "W09A": {
+      "file": "scores/rh-thirds-drop.musicxml",
+      "title": "双音热身：右手三度齐落"
+    },
+    "W09B": {
+      "file": "scores/lh-cfg-triads.musicxml",
+      "title": "左手热身：C/F/G 原位三和弦"
+    },
+    "D09": {
+      "file": "scores/both-block-triads-steady.musicxml",
+      "title": "双手强化：同步柱式和弦稳拍"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：扩指与缩指：走出五指舒适区",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-T02-L05-D1",
+        "EX-T02-L05-D2",
+        "EX-T02-05",
+        "EX-T02-L05-PW",
+        "EX-T02-P05",
+        "CHK-T02-05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：手位平稳移位（C → G / F 手位与落点预瞄）",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-T02-L06-D1",
+        "EX-T02-06",
+        "EX-T02-L06-S2",
+        "EX-T02-L06-PW",
+        "EX-T02-P06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：穿指（1 指下穿）与跨指（3 指上跨）",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-T02-L07-D1",
+        "EX-T02-L07-D2",
+        "EX-T02-07",
+        "EX-T02-L07-S2",
+        "EX-T02-P07",
+        "CHK-T02-07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：C / G / F 大调音阶实战",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-T02-L08-D1",
+        "EX-T02-L08-D2",
+        "EX-T02-08",
+        "EX-T02-L08-PW",
+        "EX-T02-P08"
+      ]
+    },
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：双音与三和弦齐落放松",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-T02-L09-D1",
+        "EX-T02-09",
+        "EX-T02-L09-PW",
+        "EX-T02-P09",
+        "CHK-T02-09"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-T02-05": {
+      "score": "S05",
+      "title": "示范：《舒展的翅膀》扩指与缩指",
+      "speed": 0.9
+    },
+    "DEMO-T02-P05": {
+      "score": "P05",
+      "title": "示范：门德尔松《春之歌》扩指片段",
+      "speed": 0.9
+    },
+    "DEMO-T02-06": {
+      "score": "S06",
+      "title": "示范：《空中换位》C → G → F → C",
+      "speed": 0.9
+    },
+    "DEMO-T02-P06": {
+      "score": "P06",
+      "title": "示范：柴可夫斯基《天鹅湖》主题片段",
+      "speed": 0.9
+    },
+    "DEMO-T02-07": {
+      "score": "S07",
+      "title": "示范：《穿针引线》穿指与跨指",
+      "speed": 0.9
+    },
+    "DEMO-T02-P07": {
+      "score": "P07",
+      "title": "示范：亨德尔《普世欢腾》下行音阶",
+      "speed": 0.9
+    },
+    "DEMO-T02-08": {
+      "score": "S08",
+      "title": "示范：《三调漫游》C / G / F 音阶",
+      "speed": 0.9
+    },
+    "DEMO-T02-P08": {
+      "score": "P08",
+      "title": "示范：莫扎特《K.545》开篇片段",
+      "speed": 0.9
+    },
+    "DEMO-T02-09": {
+      "score": "S09",
+      "title": "示范：《稳健和声柱》原位三和弦齐落",
+      "speed": 0.9
+    },
+    "DEMO-T02-P09": {
+      "score": "P09",
+      "title": "示范：舒曼《快乐的农夫》和弦片段",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-T02-L05-W1": {
+      "score": "W05A",
+      "title": "轨道 A 热身：1–2 指柔和打开跨过 D4",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L05-W2": {
+      "score": "W05B",
+      "title": "轨道 A 热身：5 指外伸六度 A4 即刻回松",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L05-D1": {
+      "score": "D05A",
+      "title": "轨道 B 强化：缩指换位轻巧收拢手掌",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L05-D2": {
+      "score": "D05B",
+      "title": "双轨融合：扩指张开 ↔ 缩指回松稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-05": {
+      "score": "S05",
+      "title": "等我弹：右手《舒展的翅膀》六度扩指",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L05-PW": {
+      "score": "P05",
+      "title": "曲前慢速：门德尔松《春之歌》等我弹找位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-P05": {
+      "score": "P05",
+      "title": "跟拍扩指：门德尔松《春之歌》片段",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L06-W1": {
+      "score": "W06A",
+      "title": "预瞄热身 1：C→G 手位眼先锁定落点",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L06-W2": {
+      "score": "W06B",
+      "title": "预瞄热身 2：G→F→C 三手位平稳空降",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L06-D1": {
+      "score": "D06",
+      "title": "不断拍强化：手位平移前后 3 音稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-06": {
+      "score": "S06",
+      "title": "等我弹：右手《空中换位》预瞄落点",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L06-S2": {
+      "score": "S06",
+      "title": "跟拍巩固：《空中换位》匀速不断拍移位",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L06-PW": {
+      "score": "P06",
+      "title": "曲前慢速：柴可夫斯基《天鹅湖》移位等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-P06": {
+      "score": "P06",
+      "title": "跟拍移位：柴可夫斯基《天鹅湖》片段",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-T02-P06"
+    },
+    "REM-T02-P06": {
+      "score": "P06",
+      "title": "慢速补练（0.75×）：《天鹅湖》移位片段",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L07-W1": {
+      "score": "W07A",
+      "title": "穿指原子热身：E4(3)→F4(1) 贴键反复下穿",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L07-W2": {
+      "score": "W07B",
+      "title": "跨指原子热身：F4(1)→E4(3) 平稳反复上跨",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L07-D1": {
+      "score": "D07A",
+      "title": "轨道 A 强化：C 大调上行穿指 123–12345 稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L07-D2": {
+      "score": "D07B",
+      "title": "轨道 B 强化：C 大调下行跨指 54321–321 稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-07": {
+      "score": "S07",
+      "title": "等我弹：右手《穿针引线》穿指与跨指",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L07-S2": {
+      "score": "S07",
+      "title": "跟拍流动：《穿针引线》零顿挫匀速衔接",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-P07": {
+      "score": "P07",
+      "title": "跟拍音阶：亨德尔《普世欢腾》下行主句",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-T02-P07"
+    },
+    "REM-T02-P07": {
+      "score": "P07",
+      "title": "慢速补练（0.75×）：《普世欢腾》下行音阶",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L07-C1": {
+      "score": "P07",
+      "title": "明亮流畅挑战（1.0×）：亨德尔《普世欢腾》原速",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1
+      }
+    },
+    "EX-T02-L08-W1": {
+      "score": "W08A",
+      "title": "音阶热身 1：G 大调（1♯ F♯）123–12345",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L08-W2": {
+      "score": "W08B",
+      "title": "音阶热身 2：F 大调（1♭ B♭）1234–1234",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L08-D1": {
+      "score": "D08",
+      "title": "左手音阶强化：左手 C 大调 54321–321",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L08-D2": {
+      "score": "P08",
+      "title": "左手独立：莫扎特《K.545》低音伴奏稳拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-08": {
+      "score": "S08",
+      "title": "等我弹：右手《三调漫游》C / G / F 音阶",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L08-PW": {
+      "score": "P08",
+      "title": "双手慢合：莫扎特《K.545》等我弹对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-P08": {
+      "score": "P08",
+      "title": "双手跟拍：莫扎特《K.545》开篇片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-T02-P08"
+    },
+    "REM-T02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：莫扎特《K.545》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L08-C1": {
+      "score": "S08",
+      "title": "三调连弹提速挑战：《三调漫游》跟拍八分跑动",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-T02-L09-W1": {
+      "score": "W09A",
+      "title": "双音热身：右手三度双音同步齐落卸力",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L09-W2": {
+      "score": "W09B",
+      "title": "左手热身：C / F / G 原位三和弦 5-3-1 齐按",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L09-D1": {
+      "score": "D09",
+      "title": "双手齐落强化：C / F / G / C 同步柱式稳拍",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-09": {
+      "score": "S09",
+      "title": "等我弹：双手《稳健和声柱》三和弦齐按",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T02-L09-PW": {
+      "score": "P09",
+      "title": "左手旋律预热：舒曼《快乐的农夫》左手主旋律",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-P09": {
+      "score": "P09",
+      "title": "T02 收官演奏：舒曼《快乐的农夫》和弦齐落",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-T02-P09"
+    },
+    "REM-T02-P09": {
+      "score": "P09",
+      "title": "慢速补练（0.75×）：舒曼《快乐的农夫》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-T02-L09-C1": {
+      "score": "P09",
+      "title": "欢快齐落挑战（1.0×）：舒曼《快乐的农夫》原速",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-T02-05": {
+      "title": "扩指后虎口放松回收自查",
+      "prompt": "弹完 C4–A4 六度扩指后，虎口与手掌是否立刻自然回松，没有全程僵硬绷紧？"
+    },
+    "CHK-T02-07": {
+      "title": "穿跨指手腕平稳自查",
+      "prompt": "大拇指下穿到 F4 或 3 指跨过到 E4 时，手腕与手肘是否平稳顺滑，没有拐肘晃动？"
+    },
+    "CHK-T02-09": {
+      "title": "三和弦齐落整齐度与卸力自查",
+      "prompt": "按原位三和弦时三颗音是否同一瞬间整齐发声，且落键瞬间手腕立刻卸力不死压？"
+    }
+  }
+}

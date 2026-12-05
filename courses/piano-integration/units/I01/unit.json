@@ -1,0 +1,810 @@
+{
+  "unitId": "I01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 双手合手四级阶梯",
+  "title": "结合 · 初级：四级合手阶梯与切片练法",
+  "goals": [
+    "沿“左手自动驾驶 → 右手与局部切片 → 融合乐句 → 完整双手曲”五阶节奏平滑打通四级合手",
+    "养成“分手弹顺 → 切 2–4 小节合手 → 逐段拼接”的高效合手习惯，建立右手亮、左手柔意识"
+  ],
+  "prerequisites": [
+    "piano-reading:R01",
+    "piano-rhythm:B01",
+    "piano-technique:T01"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM01",
+    "piano-foundations:F02"
+  ],
+  "scores": {
+    "D01": {
+      "file": "scores/d01-handoff-slice.musicxml",
+      "title": "交棒切片（左右手跨线无缝接力）"
+    },
+    "S01": {
+      "file": "scores/hand-dialogue.musicxml",
+      "title": "左右对话（双手交替接力）"
+    },
+    "P01": {
+      "file": "scores/play-yankee-doodle-alt.musicxml",
+      "title": "扬基歌（左右手接力片段）"
+    },
+    "D02": {
+      "file": "scores/d02-hold-together-slice.musicxml",
+      "title": "第 1 拍齐落切片（全音符托底）"
+    },
+    "S02": {
+      "file": "scores/starlight-duet.musicxml",
+      "title": "星光伴奏（左手全音符托底）"
+    },
+    "P02": {
+      "file": "scores/play-long-long-ago-duet.musicxml",
+      "title": "很久以前（全音符托底）"
+    },
+    "D03": {
+      "file": "scores/d03-sync-beats13-slice.musicxml",
+      "title": "第 1、3 拍齐落切片（纵向对齐）"
+    },
+    "S03": {
+      "file": "scores/sync-duet.musicxml",
+      "title": "同步小步（左手二分伴奏）"
+    },
+    "P03": {
+      "file": "scores/play-auld-lang-syne-duet.musicxml",
+      "title": "友谊地久天长（双手简编）"
+    },
+    "D04A": {
+      "file": "scores/d04a-evening-m1-4.musicxml",
+      "title": "暮色微风（M1–4 切片合手）"
+    },
+    "D04B": {
+      "file": "scores/d04b-evening-m5-8.musicxml",
+      "title": "暮色微风（M5–8 切片合手）"
+    },
+    "S04": {
+      "file": "scores/evening-calm.musicxml",
+      "title": "暮色微风（8 小节完整双手曲）"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：合手第 1 级：左右手交替接力（不重合）",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-I01-L01-D1",
+        "EX-I01-L01-D2",
+        "EX-I01-01",
+        "EX-I01-L01-PW",
+        "EX-I01-P01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：合手第 2 级：左手全音符托底＋右手旋律",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-I01-L02-D1",
+        "EX-I01-L02-D2",
+        "EX-I01-03",
+        "EX-I01-L02-PW",
+        "EX-I01-P02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：合手第 3 级：左手二分音符伴奏与同步落键",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-I01-L03-D1",
+        "EX-I01-L03-D2",
+        "EX-I01-05",
+        "EX-I01-L03-PW",
+        "EX-I01-P03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：合手第 4 级：切片分段合手法与音量平衡",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-I01-L04-D1",
+        "EX-I01-L04-D2",
+        "EX-I01-L04-S1",
+        "EX-I01-07",
+        "CHK-I01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-I01-01": {
+      "score": "S01",
+      "title": "示范：《左右对话》双手交替接力",
+      "speed": 0.9
+    },
+    "DEMO-I01-P01": {
+      "score": "P01",
+      "title": "示范：《扬基歌》左右手接力片段",
+      "speed": 0.9
+    },
+    "DEMO-I01-02": {
+      "score": "S02",
+      "title": "示范：《星光伴奏》左手全音符托底",
+      "speed": 0.9
+    },
+    "DEMO-I01-P02": {
+      "score": "P02",
+      "title": "示范：《很久以前》双手全音符托底",
+      "speed": 0.9
+    },
+    "DEMO-I01-03": {
+      "score": "S03",
+      "title": "示范：《同步小步》左手二分伴奏",
+      "speed": 0.9
+    },
+    "DEMO-I01-P03": {
+      "score": "P03",
+      "title": "示范：《友谊地久天长》双手同步片段",
+      "speed": 0.9
+    },
+    "DEMO-I01-04": {
+      "score": "S04",
+      "title": "示范：《暮色微风》8 小节完整双手曲",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-I01-L01-W1": {
+      "score": "S01",
+      "title": "热身：左手单手走顺《左右对话》低音句",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L01-D1": {
+      "score": "S01",
+      "title": "分手：右手单手走顺《左右对话》高音应答",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L01-D2": {
+      "score": "D01",
+      "title": "切片跟拍：跨小节线无缝交棒 4 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-01": {
+      "score": "S01",
+      "title": "等我弹：《左右对话》双手轮流接力",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L01-PW": {
+      "score": "P01",
+      "title": "慢速对齐：《扬基歌》左右手交替找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-P01": {
+      "score": "P01",
+      "title": "双手接力演奏：《扬基歌》换手不断拍",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-I01-P01"
+    },
+    "REM-I01-P01": {
+      "score": "P01",
+      "title": "慢速补练（0.75×）：《扬基歌》双手接力",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L02-W1": {
+      "score": "S02",
+      "title": "热身：左手单手全音符按满 4 拍托底",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-I01-L02-D1": {
+      "score": "S02",
+      "title": "分手：右手流畅唱出《星光伴奏》旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L02-D2": {
+      "score": "D02",
+      "title": "切片对齐：4 小节第 1 拍齐落不早放",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-03": {
+      "score": "S02",
+      "title": "等我弹：《星光伴奏》第 1 拍双手齐落",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L02-PW": {
+      "score": "P02",
+      "title": "慢速对齐：《很久以前》全音符托底定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-P02": {
+      "score": "P02",
+      "title": "双手托底演奏：《很久以前》长音保持",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      },
+      "remediationRef": "REM-I01-P02"
+    },
+    "REM-I01-P02": {
+      "score": "P02",
+      "title": "慢速补练（0.75×）：《很久以前》全音符托底",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-I01-L03-W1": {
+      "score": "S03",
+      "title": "热身：左手单手二分低音稳拍切换",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L03-D1": {
+      "score": "S03",
+      "title": "分手：右手单手流畅演奏《同步小步》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L03-D2": {
+      "score": "D03",
+      "title": "切片对齐：4 小节第 1、3 拍纵向积木柱齐落",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-05": {
+      "score": "S03",
+      "title": "等我弹：《同步小步》第 1、3 拍齐落",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L03-S2": {
+      "score": "S03",
+      "title": "跟拍巩固：《同步小步》双手匀速合奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L03-PW": {
+      "score": "P03",
+      "title": "慢速对齐：《友谊地久天长》双手同步找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-P03": {
+      "score": "P03",
+      "title": "双手同步演奏：《友谊地久天长》片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-I01-P03"
+    },
+    "REM-I01-P03": {
+      "score": "P03",
+      "title": "慢速补练（0.75×）：《友谊地久天长》双手同步",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I01-L04-W1": {
+      "score": "S04",
+      "title": "热身：左手单手托满《暮色微风》低音骨架",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-I01-L04-D1": {
+      "score": "D04A",
+      "title": "切片 A：M1–4 前半段双手慢速合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L04-D2": {
+      "score": "D04B",
+      "title": "切片 B：M5–8 后半段双手慢速合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-L04-S1": {
+      "score": "S04",
+      "title": "整曲拼接：《暮色微风》8 小节慢速串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I01-07": {
+      "score": "S04",
+      "title": "I01 毕业演奏：《暮色微风》完整 8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      },
+      "remediationRef": "REM-I01-07"
+    },
+    "REM-I01-07": {
+      "score": "S04",
+      "title": "慢速补练（0.75×）：《暮色微风》完整 8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-I01-L04-C1": {
+      "score": "S04",
+      "title": "延伸挑战：《暮色微风》1.0× 原速轻盈演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.78
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-I01-04": {
+      "title": "双手平衡与切片练法自查",
+      "prompt": "双手合奏时右手旋律是否比左手低音更清晰明亮，遇到卡顿小节是否用两小节切片练顺再拼接？"
+    }
+  }
+}

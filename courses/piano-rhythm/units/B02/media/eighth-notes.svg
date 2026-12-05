@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="成对八分音符一拍两音（1 &amp; 2 &amp;）细分拍示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .beat { font: 700 15px "Segoe UI", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+      .sub { font: 600 13px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; text-anchor: middle; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="250" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">八分音符（半拍）：一对连起来的八分音符正好占满 1 拍</text>
+
+  <rect x="28" y="52" width="704" height="162" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- Beat 1: Quarter -->
+  <rect x="64" y="68" width="136" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <ellipse cx="126" cy="134" rx="10" ry="7" fill="#334155"/>
+  <line x1="135" y1="132" x2="135" y2="86" stroke="#334155" stroke-width="2.4"/>
+  <text x="132" y="188" class="beat" fill="#1e293b">1</text>
+  <text x="132" y="206" class="sub">四分（1 拍）</text>
+
+  <!-- Beat 2: Paired eighths -->
+  <rect x="224" y="68" width="144" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <ellipse cx="264" cy="134" rx="10" ry="7" fill="#2563eb"/>
+  <line x1="273" y1="132" x2="273" y2="86" stroke="#2563eb" stroke-width="2.4"/>
+  <ellipse cx="324" cy="134" rx="10" ry="7" fill="#0ea5e9"/>
+  <line x1="333" y1="132" x2="333" y2="86" stroke="#0ea5e9" stroke-width="2.4"/>
+  <rect x="272" y="84" width="62" height="7" rx="2" fill="#2563eb"/>
+  <text x="268" y="188" class="beat" fill="#1d4ed8">2</text>
+  <text x="328" y="188" class="beat" fill="#0284c7">&amp;</text>
+  <text x="296" y="206" class="sub" style="fill:#1d4ed8;">八分×2（均匀两下）</text>
+
+  <!-- Beat 3: Quarter -->
+  <rect x="392" y="68" width="136" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <ellipse cx="454" cy="134" rx="10" ry="7" fill="#334155"/>
+  <line x1="463" y1="132" x2="463" y2="86" stroke="#334155" stroke-width="2.4"/>
+  <text x="460" y="188" class="beat" fill="#1e293b">3</text>
+  <text x="460" y="206" class="sub">四分（1 拍）</text>
+
+  <!-- Beat 4: Paired eighths -->
+  <rect x="552" y="68" width="144" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <ellipse cx="592" cy="134" rx="10" ry="7" fill="#2563eb"/>
+  <line x1="601" y1="132" x2="601" y2="86" stroke="#2563eb" stroke-width="2.4"/>
+  <ellipse cx="652" cy="134" rx="10" ry="7" fill="#0ea5e9"/>
+  <line x1="661" y1="132" x2="661" y2="86" stroke="#0ea5e9" stroke-width="2.4"/>
+  <rect x="600" y="84" width="62" height="7" rx="2" fill="#2563eb"/>
+  <text x="596" y="188" class="beat" fill="#1d4ed8">4</text>
+  <text x="656" y="188" class="beat" fill="#0284c7">&amp;</text>
+  <text x="624" y="206" class="sub" style="fill:#1d4ed8;">八分×2（均匀两下）</text>
+
+  <text x="28" y="236" class="note">口诀：心里默念「1 - 2 和 - 3 - 4 和」（或 1, 2 &amp;, 3, 4 &amp;），把后半拍“&amp;”稳稳放在两声节拍器正中间。</text>
+</svg>

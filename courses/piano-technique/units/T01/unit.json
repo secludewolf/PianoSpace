@@ -1,0 +1,806 @@
+{
+  "unitId": "T01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 单手技巧入门",
+  "title": "技巧 · 入门：五指独立、力度与奏法",
+  "goals": [
+    "按「原子动作热身 → 弱指/回弹强化 → 音乐练习曲 → 经典名曲」打牢左右手五指独立性",
+    "单手精准掌控 p / mf / f 三档下键速度梯度，并双轨清晰切换连奏（Legato）与断奏（Staccato）"
+  ],
+  "prerequisites": [
+    "piano-foundations:F01"
+  ],
+  "nextUnits": [
+    "piano-integration:I01",
+    "T02"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/five-finger-walk.musicxml",
+      "title": "五指漫步（右手 C4–G4）"
+    },
+    "P01": {
+      "file": "scores/play-jingle-bells-rh.musicxml",
+      "title": "铃儿响叮当（副歌右手）"
+    },
+    "W01A": {
+      "file": "scores/rh-five-up-down.musicxml",
+      "title": "右手热身：1-2-3-4-5 顺指上行"
+    },
+    "W01B": {
+      "file": "scores/rh-finger45-lift.musicxml",
+      "title": "右手弱指：4/5 指独立轻提"
+    },
+    "D01": {
+      "file": "scores/rh-same-note-bounce.musicxml",
+      "title": "右手强化：同音轻巧回弹"
+    },
+    "S02": {
+      "file": "scores/lh-five-finger.musicxml",
+      "title": "左手稳步走（C3–G3）"
+    },
+    "P02": {
+      "file": "scores/play-ode-lh-excerpt.musicxml",
+      "title": "欢乐颂（左手低音版）"
+    },
+    "W02A": {
+      "file": "scores/lh-five-mirror.musicxml",
+      "title": "左手热身：5-4-3-2-1 镜像顺指"
+    },
+    "W02B": {
+      "file": "scores/lh-finger45-arch.musicxml",
+      "title": "左手弱指：4/5 指立指支撑"
+    },
+    "D02": {
+      "file": "scores/lh-thumb-balance.musicxml",
+      "title": "左手强化：1 指收敛防闷重"
+    },
+    "S03": {
+      "file": "scores/dynamics-stairs-rh.musicxml",
+      "title": "力度阶梯（p→mf→f→p）"
+    },
+    "P03": {
+      "file": "scores/play-brahms-lullaby-dyn.musicxml",
+      "title": "勃拉姆斯《摇篮曲》（强弱呼吸）"
+    },
+    "W03A": {
+      "file": "scores/rh-piano-feather-touch.musicxml",
+      "title": "力度热身：p 轻抚慢落手感"
+    },
+    "W03B": {
+      "file": "scores/rh-p-f-contrast.musicxml",
+      "title": "力度热身：p → f 两档反差对比"
+    },
+    "D03": {
+      "file": "scores/rh-three-tier-dyn.musicxml",
+      "title": "力度强化：p/mf/f 三档阶梯跟拍"
+    },
+    "S04": {
+      "file": "scores/legato-staccato-rh.musicxml",
+      "title": "水流与雨滴（连奏 vs 断奏）"
+    },
+    "P04": {
+      "file": "scores/play-lightly-row-articulation.musicxml",
+      "title": "划小船（连断奏对比）"
+    },
+    "W04": {
+      "file": "scores/rh-legato-transfer.musicxml",
+      "title": "轨道 A 热身：纯连奏重心交接"
+    },
+    "D04A": {
+      "file": "scores/rh-staccato-bounce.musicxml",
+      "title": "轨道 B 强化：纯断奏手腕轻弹"
+    },
+    "D04B": {
+      "file": "scores/rh-legato-staccato-switch.musicxml",
+      "title": "双轨切换：同音型连断对比"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：右手五指独立与同音回弹（C4–G4）",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-T01-L01-D1",
+        "EX-T01-01",
+        "EX-T01-L01-S2",
+        "EX-T01-P01",
+        "CHK-T01-01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：左手五指站立与小指支撑（C3–G3）",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-T01-L02-D1",
+        "EX-T01-03",
+        "EX-T01-L02-S2",
+        "EX-T01-P02",
+        "CHK-T01-02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：三档力度控制：p / mf / f 触键速度梯度",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-T01-L03-D1",
+        "EX-T01-05",
+        "EX-T01-L03-S2",
+        "EX-T01-L03-PW",
+        "EX-T01-P03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：连奏（Legato）与断奏（Staccato）单手奏法对比",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-T01-L04-D1",
+        "EX-T01-L04-D2",
+        "EX-T01-L04-S1",
+        "EX-T01-07",
+        "EX-T01-P04",
+        "CHK-T01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-T01-01": {
+      "score": "S01",
+      "title": "示范：右手《五指漫步》",
+      "speed": 0.85
+    },
+    "DEMO-T01-P01": {
+      "score": "P01",
+      "title": "示范：《铃儿响叮当》副歌右手",
+      "speed": 0.9
+    },
+    "DEMO-T01-02": {
+      "score": "S02",
+      "title": "示范：左手《左手稳步走》",
+      "speed": 0.85
+    },
+    "DEMO-T01-P02": {
+      "score": "P02",
+      "title": "示范：贝多芬《欢乐颂》左手低音片段",
+      "speed": 0.85
+    },
+    "DEMO-T01-03": {
+      "score": "S03",
+      "title": "示范：《力度阶梯》p → mf → f → p",
+      "speed": 0.85
+    },
+    "DEMO-T01-P03": {
+      "score": "P03",
+      "title": "示范：勃拉姆斯《摇篮曲》力度呼吸",
+      "speed": 0.9
+    },
+    "DEMO-T01-04": {
+      "score": "S04",
+      "title": "示范：《水流与雨滴》连奏与断奏对比",
+      "speed": 0.9
+    },
+    "DEMO-T01-P04": {
+      "score": "P04",
+      "title": "示范：《划小船》断奏切连奏",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-T01-L01-W1": {
+      "score": "W01A",
+      "title": "原子热身：右手 1-2-3-4-5 顺指上行站立",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L01-W2": {
+      "score": "W01B",
+      "title": "弱指唤醒：右手 4/5 指独立轻提不歪掌",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L01-D1": {
+      "score": "D01",
+      "title": "回弹强化：同音轻巧重复不砸键",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-01": {
+      "score": "S01",
+      "title": "等我弹：右手《五指漫步》顺指独立",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L01-S2": {
+      "score": "S01",
+      "title": "跟拍巩固：右手《五指漫步》匀速颗粒",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-P01": {
+      "score": "P01",
+      "title": "跟拍回弹：《铃儿响叮当》右手副歌",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L02-W1": {
+      "score": "W02A",
+      "title": "原子热身：左手 5-4-3-2-1 镜像顺指",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L02-W2": {
+      "score": "W02B",
+      "title": "弱指唤醒：左手 4/5 指立指圆拱支撑",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L02-D1": {
+      "score": "D02",
+      "title": "平衡强化：左手 1 指收敛防闷重跟拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-03": {
+      "score": "S02",
+      "title": "等我弹：左手《左手稳步走》五指站立",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L02-S2": {
+      "score": "S02",
+      "title": "跟拍巩固：左手《左手稳步走》均匀稳拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-P02": {
+      "score": "P02",
+      "title": "左手演奏：贝多芬《欢乐颂》左手低音版",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L03-W1": {
+      "score": "W03A",
+      "title": "轻抚热身：贴键慢落体验 p 轻柔触感",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-L03-W2": {
+      "score": "W03B",
+      "title": "两档反差热身：p 轻柔 → f 饱满速度对比",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-T01-L03-D1": {
+      "score": "D03",
+      "title": "三档阶梯强化：p → mf → f → p 跟拍控制",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-T01-05": {
+      "score": "S03",
+      "title": "力度梯级：等我弹《力度阶梯》p/mf/f 实测",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 15
+      }
+    },
+    "EX-T01-L03-S2": {
+      "score": "S03",
+      "title": "力度稳拍：跟拍《力度阶梯》流畅收放",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-T01-L03-PW": {
+      "score": "P03",
+      "title": "曲前慢速：勃拉姆斯《摇篮曲》力度等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-T01-P03": {
+      "score": "P03",
+      "title": "力度演奏：勃拉姆斯《摇篮曲》强弱呼吸",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-T01-P03"
+    },
+    "REM-T01-P03": {
+      "score": "P03",
+      "title": "慢速补练（0.75×）：勃拉姆斯《摇篮曲》力度",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-T01-L04-W1": {
+      "score": "W04",
+      "title": "轨道 A 热身：纯连奏手指重心交接",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L04-D1": {
+      "score": "D04A",
+      "title": "轨道 B 强化：纯断奏手腕轻巧回弹",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L04-D2": {
+      "score": "D04B",
+      "title": "双轨切换：同音型连奏切断奏即时反差",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L04-S1": {
+      "score": "S04",
+      "title": "慢速分辨：《水流与雨滴》连断奏等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T01-07": {
+      "score": "S04",
+      "title": "奏法对比：《水流与雨滴》连奏切断奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-P04": {
+      "score": "P04",
+      "title": "T01 收官演奏：《划小船》断奏与连奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T01-L04-C1": {
+      "score": "P04",
+      "title": "俏皮原速挑战（1.0×）：《划小船》明朗奏法对比",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxExtra": 1
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-T01-01": {
+      "title": "右手小指立指与手腕放松自查",
+      "prompt": "弹到 5 指（G4）时小指是否自然站立、手掌没有向右歪倒，其余手指保持放松贴键？"
+    },
+    "CHK-T01-02": {
+      "title": "左手 4/5 指独立支撑自查",
+      "prompt": "左手小指与无名指落键时，掌关节是否稳稳撑住圆拱、声音均匀且手腕没有向左塌陷？"
+    },
+    "CHK-T01-04": {
+      "title": "连奏与断奏动作反差自查",
+      "prompt": "连奏句是否做到后指落下前指才抬的平滑交接？断奏句是否轻巧回弹且拍速保持稳定？"
+    }
+  }
+}

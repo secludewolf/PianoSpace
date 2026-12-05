@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="常用七和弦完整四音指法与小手省五音三指法键位对照表">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="300" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">常用七和弦指法：完整四音 vs 小手友好「省五音三指法」</text>
+  <text x="28" y="54" class="ps-subtitle">五音色彩最中性，省略后仅留「根音＋三音＋七音」，左手 5–3–1 轻松驾驭，跨度均小于八度</text>
+  <rect x="28" y="68" width="704" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M38 68 L722 68 Q732 68 732 78 L732 106 L28 106 L28 78 Q28 68 38 68 Z" fill="#dbeafe"/>
+  <text x="81.33" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">和弦</text>
+  <text x="220" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">完整四音（5-3-2-1）</text>
+  <line x1="134.67" y1="68" x2="134.67" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="390.67" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">省五音（5-3-1）</text>
+  <line x1="305.33" y1="68" x2="305.33" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="529.33" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">省略五音</text>
+  <line x1="476" y1="68" x2="476" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="657.33" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">色彩气质</text>
+  <line x1="582.67" y1="68" x2="582.67" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="28" y1="106" x2="732" y2="106" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="59.33" y="113" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="81.33" y="129.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Dm7</text>
+  <text x="220" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">D – F – A – C</text>
+  <text x="390.67" y="129.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">D3 – F3 – C4</text>
+  <text x="529.33" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">省 A</text>
+  <text x="657.33" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">温暖柔和过渡</text>
+  <rect x="29" y="144" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="144" x2="732" y2="144" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="59.33" y="151" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="81.33" y="167.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">G7</text>
+  <text x="220" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G – B – D – F</text>
+  <text x="390.67" y="167.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">G2 – B2 – F3</text>
+  <text x="529.33" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">省 D</text>
+  <text x="657.33" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">强烈回家引力</text>
+  <line x1="28" y1="182" x2="732" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="51.83" y="189" width="59" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="81.33" y="205.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">Cmaj7</text>
+  <text x="220" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">C – E – G – B</text>
+  <text x="390.67" y="205.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">C3 – E3 – B3</text>
+  <text x="529.33" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">省 G</text>
+  <text x="657.33" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">空灵梦幻浪漫</text>
+  <rect x="29" y="220" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="220" x2="732" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="59.33" y="227" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="81.33" y="243.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Am7</text>
+  <text x="220" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">A – C – E – G</text>
+  <text x="390.67" y="243.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">A2 – C3 – G3</text>
+  <text x="529.33" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">省 E</text>
+  <text x="657.33" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">慵懒爵士微醺</text>
+  <text x="28" y="284" class="ps-footer" text-anchor="start">记忆窍门：每个七和弦的 1 指七音，刚好位于高八度同名根音左边 1 个半音（maj7）或 1 个全音（m7/7）</text>
+</svg>

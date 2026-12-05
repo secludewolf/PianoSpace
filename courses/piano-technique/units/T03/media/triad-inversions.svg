@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" width="760" height="262" role="img" aria-label="C 大三和弦原位、第一转位与第二转位音位及左右手标准指法对照表">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="262" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">三和弦的三种排队方式：原位、第一转位与第二转位</text>
+  <text x="28" y="54" class="ps-subtitle">同样是 C、E、G 三颗音，把最底下的音轮流搬到最上方，就能实现“手掌原地不动”的就近换和弦</text>
+  <rect x="28" y="68" width="704" height="152" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M38 68 L722 68 Q732 68 732 78 L732 106 L28 106 L28 78 Q28 68 38 68 Z" fill="#dbeafe"/>
+  <text x="94.32" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">形态与记号</text>
+  <text x="226.96" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">由低到高排列</text>
+  <line x1="160.64" y1="68" x2="160.64" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="359.59" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">左手推荐指法</text>
+  <line x1="293.28" y1="68" x2="293.28" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="492.23" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">右手推荐指法</text>
+  <line x1="425.91" y1="68" x2="425.91" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="645.28" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">手型与听感特点</text>
+  <line x1="558.55" y1="68" x2="558.55" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="28" y1="106" x2="732" y2="106" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="54.32" y="113" width="80" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="94.32" y="129.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">原位（C）</text>
+  <text x="226.96" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">C – E – G</text>
+  <text x="359.59" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">5 – 3 – 1</text>
+  <text x="492.23" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">1 – 3 – 5</text>
+  <text x="645.28" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">两个三度均分 · 稳重扎实</text>
+  <rect x="29" y="144" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="144" x2="732" y2="144" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="46.32" y="151" width="96" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="94.32" y="167.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">一转（C/E）</text>
+  <text x="226.96" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">E – G – C</text>
+  <text x="359.59" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">5 – 3 – 1</text>
+  <text x="492.23" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">1 – 2 – 5</text>
+  <text x="645.28" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">上方跨四度 · 轻盈流动</text>
+  <line x1="28" y1="182" x2="732" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="46.32" y="189" width="96" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="94.32" y="205.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">二转（C/G）</text>
+  <text x="226.96" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G – C – E</text>
+  <text x="359.59" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">5 – 2 – 1</text>
+  <text x="492.23" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">1 – 3 – 5</text>
+  <text x="645.28" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">下方跨四度 · 衔接顺滑</text>
+  <text x="28" y="246" class="ps-footer" text-anchor="start">转位核心价值：在 C → F(二转 C-F-A) → G(一转 B-D-G) → C 连接中，手掌几乎零大跳，丝滑省力</text>
+</svg>

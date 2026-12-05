@@ -1,0 +1,1200 @@
+{
+  "unitId": "PC02",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 伴奏织体进阶",
+  "title": "演奏 · 和弦 2：就近转位与流行伴奏织体",
+  "goals": [
+    "用保留共同音的就近转位顺畅连接 C–G/B–Am–F/A，并补齐 Dm / Em / G7 驾驭流行卡农和声",
+    "熟练切换 1-5-8 抒情流水分解、阿尔贝蒂低音与摇滚切分柱式三大实用伴奏织体，为经典曲目赋予丰富情绪层次"
+  ],
+  "prerequisites": [
+    "PC01",
+    "piano-rhythm:B02",
+    "piano-technique:T03"
+  ],
+  "nextUnits": [
+    "PC03"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/smooth-four-chords.musicxml",
+      "title": "丝滑四和弦转位（C–G/B–Am–F/A）"
+    },
+    "P05": {
+      "file": "scores/play-rainy-street.musicxml",
+      "title": "雨后街道（就近转位流行抒情）"
+    },
+    "W05A": {
+      "file": "scores/w05a-lh-c-gb-slide.musicxml",
+      "title": "热身：C → G/B 留 1 指 G3 顺滑下移"
+    },
+    "W05B": {
+      "file": "scores/w05b-lh-am-fa-common.musicxml",
+      "title": "热身：Am → F/A 双共同音微调"
+    },
+    "S06": {
+      "file": "scores/six-chords-walk.musicxml",
+      "title": "六和弦色彩漫步（含 Dm/Em/G7）"
+    },
+    "P06": {
+      "file": "scores/play-vintage-postcard.musicxml",
+      "title": "旧时光明信片（卡农色彩流行曲）"
+    },
+    "W06A": {
+      "file": "scores/w06a-lh-dm-em-minors.musicxml",
+      "title": "热身：副三和弦 Dm ↔ Em 怀旧切换"
+    },
+    "W06B": {
+      "file": "scores/w06b-lh-g7-resolve.musicxml",
+      "title": "热身：省五音 G7 → C 回家解决"
+    },
+    "S07": {
+      "file": "scores/flowing-moonlight-158.musicxml",
+      "title": "流动的月色（1-5-8 流水分解）"
+    },
+    "P07": {
+      "file": "scores/play-goodnight-town.musicxml",
+      "title": "晚安小城（柱式→1-5-8 抒情独奏）"
+    },
+    "W07A": {
+      "file": "scores/w07a-lh-158-cg.musicxml",
+      "title": "热身：C 与 G 左手 1-5-8 画弧分解"
+    },
+    "W07B": {
+      "file": "scores/w07b-lh-158-amf.musicxml",
+      "title": "热身：Am 与 F 左手 1-5-8 画弧分解"
+    },
+    "S08": {
+      "file": "scores/dual-rhythm-box.musicxml",
+      "title": "双面节奏盒（阿尔贝蒂＋切分）"
+    },
+    "P08": {
+      "file": "scores/play-weekend-bicycle.musicxml",
+      "title": "周末单车（阿尔贝蒂→切分轻摇滚）"
+    },
+    "W08A": {
+      "file": "scores/w08a-lh-alberti-pure.musicxml",
+      "title": "热身：纯阿尔贝蒂低音 1-5-3-5"
+    },
+    "W08B": {
+      "file": "scores/w08b-lh-sync-block-pure.musicxml",
+      "title": "热身：纯流行摇滚切分柱式"
+    },
+    "S09": {
+      "file": "scores/texture-cube-drill.musicxml",
+      "title": "织体魔方（3/4 一曲三变奏）"
+    },
+    "P09": {
+      "file": "scores/play-scarborough-fair-pop.musicxml",
+      "title": "斯卡布罗集市（PC02 毕业现代编配）"
+    },
+    "W09A": {
+      "file": "scores/w09a-lh-block-to-arp-34.musicxml",
+      "title": "热身：3/4 柱式切流水分解"
+    },
+    "C09": {
+      "file": "scores/c09-scarborough-climax-slice.musicxml",
+      "title": "精磨切片：《斯卡布罗集市》高潮分解段"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：就近转位弹 C–G–Am–F：告别左手大跳的丝滑声部",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-PC02-05",
+        "EX-PC02-L05-S2",
+        "EX-PC02-L05-D1",
+        "EX-PC02-L05-PW",
+        "EX-PC02-P05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：扩展顺阶和弦：Dm / Em / G7 解锁丰富流行和声",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-PC02-06",
+        "EX-PC02-L06-S2",
+        "EX-PC02-L06-D1",
+        "EX-PC02-L06-PW",
+        "EX-PC02-P06",
+        "CHK-PC02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：抒情分解伴奏型（1-5-8 流水伴奏织体）",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-PC02-L07-S1",
+        "EX-PC02-07",
+        "EX-PC02-L07-D1",
+        "EX-PC02-L07-PW",
+        "EX-PC02-P07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：阿尔贝蒂低音与摇滚切分柱式（轻快双面织体）",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-PC02-L08-S1",
+        "EX-PC02-08",
+        "EX-PC02-L08-D1",
+        "EX-PC02-L08-PW",
+        "EX-PC02-P08"
+      ]
+    },
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：一曲三变奏与 PC02 毕业编配：《斯卡布罗集市》",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-PC02-09",
+        "EX-PC02-L09-D1",
+        "EX-PC02-L09-D2",
+        "EX-PC02-L09-PW",
+        "EX-PC02-P09",
+        "CHK-PC02-09"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PC02-05": {
+      "score": "S05",
+      "title": "示范：左手 C–G/B–Am–F/A 就近转位循环",
+      "speed": 0.9
+    },
+    "DEMO-PC02-P05": {
+      "score": "P05",
+      "title": "示范：原创流行抒情《雨后街道》",
+      "speed": 0.9
+    },
+    "DEMO-PC02-06": {
+      "score": "S06",
+      "title": "示范：左手六和弦＋G7 卡农级进",
+      "speed": 0.9
+    },
+    "DEMO-PC02-P06": {
+      "score": "P06",
+      "title": "示范：原创卡农变奏《旧时光明信片》",
+      "speed": 0.9
+    },
+    "DEMO-PC02-07": {
+      "score": "S07",
+      "title": "示范：《流动的月色》左手 1-5-8 分解",
+      "speed": 0.9
+    },
+    "DEMO-PC02-P07": {
+      "score": "P07",
+      "title": "示范：原创抒情独奏《晚安小城》",
+      "speed": 0.9
+    },
+    "DEMO-PC02-08": {
+      "score": "S08",
+      "title": "示范：《双面节奏盒》阿尔贝蒂与切分对比",
+      "speed": 0.9
+    },
+    "DEMO-PC02-P08": {
+      "score": "P08",
+      "title": "示范：原创轻摇滚《周末单车》",
+      "speed": 0.9
+    },
+    "DEMO-PC02-09": {
+      "score": "S09",
+      "title": "示范：《织体魔方》三拍三种伴奏织体",
+      "speed": 0.9
+    },
+    "DEMO-PC02-P09": {
+      "score": "P09",
+      "title": "示范：PC02 毕业编配《斯卡布罗集市》",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-PC02-L05-W1": {
+      "score": "W05A",
+      "title": "共同音热身：左手 C → G/B 保留 1 指 G3 下滑",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC02-L05-W2": {
+      "score": "W05B",
+      "title": "共同音热身：左手 Am → F/A 保留 5/3 双音微调",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC02-05": {
+      "score": "S05",
+      "title": "等我弹：左手 C → G/B → Am → F/A 就近转位齐按",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-L05-S2": {
+      "score": "S05",
+      "title": "跟拍循环：左手丝滑转位不断拍（8 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L05-D1": {
+      "score": "P05",
+      "title": "右手独立：《雨后街道》流行抒情主旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L05-PW": {
+      "score": "P05",
+      "title": "双手初合：《雨后街道》等我弹对齐下行低音",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-P05": {
+      "score": "P05",
+      "title": "跟拍长音：双手丝滑转位《雨后街道》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      },
+      "remediationRef": "REM-PC02-P05"
+    },
+    "REM-PC02-P05": {
+      "score": "P05",
+      "title": "慢速补练（0.75×）：《雨后街道》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC02-L06-W1": {
+      "score": "W06A",
+      "title": "副三热身：左手 Dm ↔ Em 柔和怀旧切换",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC02-L06-W2": {
+      "score": "W06B",
+      "title": "属七热身：省五音 G7（G2-B2-F3）→ C 解决",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC02-06": {
+      "score": "S06",
+      "title": "等我弹：左手六顺阶和弦与 G7 齐按漫步",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-L06-S2": {
+      "score": "S06",
+      "title": "跟拍走动：左手卡农和声稳拍漫步（8 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L06-D1": {
+      "score": "P06",
+      "title": "右手独立：《旧时光明信片》卡农主旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L06-PW": {
+      "score": "P06",
+      "title": "双手初合：《旧时光明信片》等我弹对准 Dm→G7→C",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-P06": {
+      "score": "P06",
+      "title": "跟拍长音：双手卡农变奏《旧时光明信片》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC02-L07-W1": {
+      "score": "W07A",
+      "title": "画弧热身：左手 C 与 G 的 1-5-8 跨八度定位",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-L07-W2": {
+      "score": "W07B",
+      "title": "画弧热身：左手 Am 与 F 的 1-5-8 跨八度定位",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-L07-S1": {
+      "score": "S07",
+      "title": "等我弹：左手慢速走顺《流动的月色》四和弦分解",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-07": {
+      "score": "S07",
+      "title": "跟拍流动：左手 1-5-8 流水分解《流动的月色》",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-PC02-07"
+    },
+    "REM-PC02-07": {
+      "score": "S07",
+      "title": "慢速补练（0.75×）：《流动的月色》1-5-8 分解",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L07-D1": {
+      "score": "P07",
+      "title": "右手独立：《晚安小城》12 小节抒情长音主旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC02-L07-PW": {
+      "score": "P07",
+      "title": "双手初合：《晚安小城》等我弹对齐柱式→流水切入",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-P07": {
+      "score": "P07",
+      "title": "跟拍抒情：双手 1-5-8 独奏《晚安小城》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2
+      },
+      "remediationRef": "REM-PC02-P07"
+    },
+    "REM-PC02-P07": {
+      "score": "P07",
+      "title": "慢速补练（0.75×）：《晚安小城》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2
+      }
+    },
+    "EX-PC02-L08-W1": {
+      "score": "W08A",
+      "title": "织体热身：左手纯阿尔贝蒂低音 1-5-3-5（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L08-W2": {
+      "score": "W08B",
+      "title": "织体热身：左手纯流行摇滚切分柱式（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L08-S1": {
+      "score": "S08",
+      "title": "等我弹：左手慢对《双面节奏盒》切换点",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-08": {
+      "score": "S08",
+      "title": "跟拍律动：左手《双面节奏盒》阿尔贝蒂＋切分",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-PC02-08"
+    },
+    "REM-PC02-08": {
+      "score": "S08",
+      "title": "慢速补练（0.75×）：《双面节奏盒》",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PC02-L08-D1": {
+      "score": "P08",
+      "title": "右手独立：《周末单车》轻快切分主旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L08-PW": {
+      "score": "P08",
+      "title": "双手初合：《周末单车》12 小节等我弹对齐副歌",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-P08": {
+      "score": "P08",
+      "title": "跟拍活力：双手轻摇滚《周末单车》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-PC02-P08"
+    },
+    "REM-PC02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：《周末单车》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PC02-L08-C1": {
+      "score": "P08",
+      "title": "原速挑战（1.0×）：《周末单车》活力全速版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L09-W1": {
+      "score": "W09A",
+      "title": "变奏热身：左手 3/4 柱式无缝切流水分解（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-09": {
+      "score": "S09",
+      "title": "跟拍变奏：左手《织体魔方》三拍三种织体",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC02-L09-D1": {
+      "score": "P09",
+      "title": "左手独立：《斯卡布罗集市》12 小节三段织体伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PC02-L09-D2": {
+      "score": "P09",
+      "title": "右手独立：《斯卡布罗集市》多利亚主旋律与强弱层次",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC02-L09-PW": {
+      "score": "P09",
+      "title": "双手初合：《斯卡布罗集市》12 小节慢合定位 F♯",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC02-P09": {
+      "score": "P09",
+      "title": "PC02 毕业验收：《斯卡布罗集市》12 小节完整编配",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PC02-P09"
+    },
+    "REM-PC02-P09": {
+      "score": "P09",
+      "title": "慢速补练（0.75×）：《斯卡布罗集市》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC02-L09-C1": {
+      "score": "P09",
+      "title": "原速挑战（1.0×）：《斯卡布罗集市》完整流行演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.75,
+        "maxShortHold": 1,
+        "minDynamicContrast": 14
+      }
+    },
+    "EX-PC02-L09-C2": {
+      "score": "C09",
+      "title": "高潮精磨切片（M5–M8）：《斯卡布罗集市》流动分解与 F♯",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PC02-06": {
+      "title": "顺阶副三与属七解决听感自查",
+      "prompt": "弹完《旧时光明信片》时，是否清楚感受到 Dm/Em 的细腻怀旧，以及第 7 小节 G7 回到 C 的归属感？"
+    },
+    "CHK-PC02-09": {
+      "title": "PC02 毕业三织体切换与声部平衡自查",
+      "prompt": "弹奏《斯卡布罗集市》时，左手柱式、分解与华尔兹三种织体切换是否自然不断拍，且始终柔和托起右手？"
+    }
+  }
+}

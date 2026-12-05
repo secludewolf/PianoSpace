@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "courseId": "piano-integration",
+  "contentVersion": "2.0.0",
+  "title": "双手结合枢纽：四级合手、声部分层与演出准备",
+  "summary": "跨越“单手会弹、双手崩溃”断崖的核心枢纽（v2.0.0 五阶切片讲练穿插，12 课 83 练）：按“左手独立 → 右手/切片慢合 → 融合乐句 → 完整双手作品 → 演出挑战”平滑进阶，覆盖四级合手、强弱呼吸、70%/30% 分层、复调卡农与安全锚点恢复。",
+  "isTestCourse": false,
+  "track": "integration",
+  "order": 50,
+  "units": [
+    "I01",
+    "I02",
+    "I03"
+  ]
+}

@@ -1,6 +1,6 @@
 # 文档目录与维护约定
 
-目录核对日期为 2026-11-29。开发人员先读[接手指南](handoff.md)，使用者先读[项目 README](../README.md)。当前实现以源码、现行使用文档和实际验证为准，历史设计中未实现或待验的表述只描述对应阶段。
+目录核对日期为 2026-12-04。开发人员先读[接手指南](handoff.md)，使用者先读[项目 README](../README.md)。当前实现以源码、现行使用文档和实际验证为准，历史设计中未实现或待验的表述只描述对应阶段。
 
 ## 现行接手资料
 
@@ -16,7 +16,7 @@
 
 ## 教学平台历史设计与课程规划
 
-教学平台 W1–W5 已随 v0.5.0 交付；以下提案保留设计时状态，不作为当前未完成任务清单。正式课程内容仍在规划，当前交付与待办以[项目状态](project-status.md)为准。
+教学平台 W1–W5 已随 v0.5.0 交付，官方 8 门课程包（`piano-starter` v1.0.1 ＋ 7 门 `v2.0.0` 技能树课程）亦已落地；以下历史提案保留设计时状态，不作为当前未完成任务清单，当前交付与待办以[项目状态](project-status.md)为准。
 
 - [W0 课程格式与能力合同](proposals/teaching-learning/w0-course-format-contract.md)：ZIP 容器、JSON 字段规范、能力枚举、达标规则与最小测试短课样例（已冻结 · 2026-11-28）。
 - [W0 播放器桥接与存储合同](proposals/teaching-learning/w0-platform-bridge-and-storage.md)：路由导航、播放器输入/结果契约、SQLite v2 表结构、REST API 与异常态矩阵（已冻结 · 2026-11-28）。
@@ -33,7 +33,10 @@
 |---|---|
 | [曲库需求](design/library-management-requirements.md) | 已实现的产品需求，后续候选单列 |
 | [课程作者工具包指南](design/course-authoring-guide.md) | 独立制课快速入门、格式参考、能力枚举、达标规则、CLI 与审核清单 |
-| [技能树课程体系总粗大纲（v2）](design/curriculum-master-syllabus.md) | 6 板块 / 7 门课程包（20 个粗章节 · 87 课 100% 细化完成）、多前置依赖 DAG、3 条推荐学习路线与素材总表 |
+| [v2 课程包开发准备与生产指南](design/v2-course-production-guide.md) | 7 门 v2 课程包构成与物料总账、11 类进阶 MusicXML 真机实测红线、47 张 SVG 5 类母版、公版版权核验与工具链排期 |
+| [v2 课程设计标准与滚动细化规范](design/v2-course-design-standard.md) | `v2.0.0` 五阶讲练穿插单课负荷硬标准、7 套板块专属编排范式（A–G）、逐小节编谱 DSL、分级 `passRules` 标定矩阵与命名规范 |
+| [v2 课程包滚动开发总计划](design/v2-course-development-plan.md) | Batch 0 制课工具链、Batch 1–5 初版交付与 Batch V2-0～V2-4 全 7 门课程 `v2.0.0` 升级进度追踪看板（100% 完工） |
+| [技能树课程体系总粗大纲（v2）](design/curriculum-master-syllabus.md) | 6 板块 / 7 门 `v2.0.0` 课程包（20 单元 87 课，含 `piano-starter` 共 8 包 29 单元 109 课）、多前置依赖 DAG、4 条推荐学习路线与素材总表 |
 | [`piano-foundations` 通识基础子大纲](design/syllabus-foundations.md) | 完整版（2 单元 8 课）：通识 · 入门（`F01` 4 课）＋ 基础（`F02` 4 课）规格与素材清单 |
 | [`piano-reading` 识谱子大纲](design/syllabus-reading.md) | 完整版（3 单元 13 课，全 `sheet`）：识谱 · 入门（`R01` 4 课）＋ 基础（`R02` 5 课）＋ 进阶（`R03` 4 课） |
 | [`piano-rhythm` 节奏律动子大纲](design/syllabus-rhythm.md) | 完整版（3 单元 13 课）：节奏 · 入门（`B01` 4 课）＋ 基础（`B02` 4 课）＋ 进阶（`B03` 5 课） |

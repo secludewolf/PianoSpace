@@ -1,0 +1,1057 @@
+{
+  "unitId": "PM02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 移位、调性与表情小品",
+  "title": "演奏 · 旋律 2：全纯谱经典名曲演奏",
+  "goals": [
+    "全单元 100% 启用纯五线谱视图，通过分段切片与分手打磨驾驭海顿《惊愕》与《奇异恩典》动态表达",
+    "逐段攻克 A 小调《绿袖子》、1♯ 原调《G 大调小步舞曲》及贝多芬《致爱丽丝》A 段，圆满毕业 Lv.2 独奏线"
+  ],
+  "prerequisites": [
+    "piano-integration:I02",
+    "piano-reading:R02",
+    "piano-technique:T02"
+  ],
+  "nextUnits": [
+    "piano-reading:R03",
+    "piano-technique:T03",
+    "PM03"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/surprise-symphony.musicxml",
+      "title": "惊愕交响曲主题（海顿 · 连断奏与 p→f 惊喜）"
+    },
+    "D05": {
+      "file": "scores/surprise-m3-6-contrast.musicxml",
+      "title": "惊愕交响曲 · M3–6 p→f 对比切片"
+    },
+    "S06": {
+      "file": "scores/amazing-grace.musicxml",
+      "title": "奇异恩典（3/4 拍强弱拱形与长音歌唱）"
+    },
+    "D06": {
+      "file": "scores/amazing-grace-m7-12-arch.musicxml",
+      "title": "奇异恩典 · M7–12 高潮回落拱形切片"
+    },
+    "S07": {
+      "file": "scores/greensleeves-am.musicxml",
+      "title": "绿袖子（A 小调 · 弱起与临时升号）"
+    },
+    "W07": {
+      "file": "scores/greensleeves-m0-4.musicxml",
+      "title": "绿袖子 · M0–4 弱起进门切片"
+    },
+    "D07": {
+      "file": "scores/greensleeves-b-m9-16.musicxml",
+      "title": "绿袖子 · B 段高音旋律切片（M9–16）"
+    },
+    "S08": {
+      "file": "scores/minuet-g-major.musicxml",
+      "title": "G 大调小步舞曲 BWV Anh.114（16 小节原调 A 段）"
+    },
+    "W08": {
+      "file": "scores/minuet-g-m1-4.musicxml",
+      "title": "G 大调小步舞曲 · M1–4 经典主题切片"
+    },
+    "D08": {
+      "file": "scores/minuet-g-m9-16.musicxml",
+      "title": "G 大调小步舞曲 · M9–16 后乐段切片"
+    },
+    "S09": {
+      "file": "scores/fur-elise-intro.musicxml",
+      "title": "致爱丽丝（贝多芬 · 经典 A 段入门版）"
+    },
+    "W09": {
+      "file": "scores/fur-elise-m0-4.musicxml",
+      "title": "致爱丽丝 · M0–4 半音与接力切片"
+    },
+    "D09": {
+      "file": "scores/fur-elise-m8-12.musicxml",
+      "title": "致爱丽丝 · M8–12 中段推进切片"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：海顿《惊愕交响曲》主题双手版",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-PM02-L05-D1",
+        "EX-PM02-L05-D2",
+        "EX-PM02-L05-PW",
+        "EX-PM02-05",
+        "CHK-PM02-05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：《奇异恩典》3/4 拍双手表情版",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-PM02-L06-D1",
+        "EX-PM02-L06-D2",
+        "EX-PM02-L06-PW",
+        "EX-PM02-06",
+        "CHK-PM02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：英格兰古谣《绿袖子》A 小调简版",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-PM02-L07-D1",
+        "EX-PM02-L07-D2",
+        "EX-PM02-07",
+        "EX-PM02-08"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：巴赫／佩措尔德《G 大调小步舞曲》原调 16 小节",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-PM02-L08-D1",
+        "EX-PM02-L08-D2",
+        "EX-PM02-09",
+        "EX-PM02-10",
+        "CHK-PM02-08"
+      ]
+    },
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：Lv.2 独奏毕业礼：贝多芬《致爱丽丝》A 段",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-PM02-L09-D1",
+        "EX-PM02-L09-D2",
+        "EX-PM02-11",
+        "EX-PM02-12",
+        "CHK-PM02-09"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PM02-05": {
+      "score": "S05",
+      "title": "示范：海顿《惊愕交响曲》p 断奏与 f 突强",
+      "speed": 0.9
+    },
+    "DEMO-PM02-06": {
+      "score": "S06",
+      "title": "示范：《奇异恩典》3/4 拍强弱呼吸拱形",
+      "speed": 0.9
+    },
+    "DEMO-PM02-07": {
+      "score": "S07",
+      "title": "示范：《绿袖子》A 小调悠远旋律",
+      "speed": 0.9
+    },
+    "DEMO-PM02-08": {
+      "score": "S08",
+      "title": "示范：《G 大调小步舞曲》16 小节原调全曲",
+      "speed": 0.9
+    },
+    "DEMO-PM02-09": {
+      "score": "S09",
+      "title": "示范：贝多芬《致爱丽丝》A 段双手接力",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-PM02-L05-W1": {
+      "score": "S05",
+      "title": "左手独立：《惊愕》轻托低音与第 8 小节收束",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM02-L05-D1": {
+      "score": "S05",
+      "title": "右手独立：p 轻巧断奏与 f 连奏强弱对比",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM02-L05-D2": {
+      "score": "D05",
+      "title": "难句对比切片：M3–6 p→f 突强衔接",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-L05-PW": {
+      "score": "S05",
+      "title": "纯谱等我弹：《惊愕》8 小节双手对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-05": {
+      "score": "S05",
+      "title": "纯谱表现：海顿《惊愕交响曲》p→f 对比",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM02-L05-C1": {
+      "score": "S05",
+      "title": "幽默快板挑战（1.0×）：海顿《惊愕》原速演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 14
+      }
+    },
+    "EX-PM02-L06-W1": {
+      "score": "S06",
+      "title": "左手独立：《奇异恩典》三拍附点二分稳托",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM02-L06-D1": {
+      "score": "S06",
+      "title": "右手独立：《奇异恩典》五级拱形强弱歌唱",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-L06-D2": {
+      "score": "D06",
+      "title": "拱形高潮切片：M7–12 f 高潮回落至 p 收束",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-L06-PW": {
+      "score": "S06",
+      "title": "纯谱等我弹：《奇异恩典》12 小节慢速串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-06": {
+      "score": "S06",
+      "title": "纯谱歌唱：《奇异恩典》长音与强弱拱形",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PM02-06"
+    },
+    "REM-PM02-06": {
+      "score": "S06",
+      "title": "慢速补练（0.75×）：《奇异恩典》双手版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-L06-C1": {
+      "score": "S06",
+      "title": "圣咏抒情挑战（1.0×）：《奇异恩典》原速拱形",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.78,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 14
+      }
+    },
+    "EX-PM02-L07-W1": {
+      "score": "W07",
+      "title": "弱起进门切片：M0–4 弱起推门与附点律动",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-L07-D1": {
+      "score": "S07",
+      "title": "左手独立：《绿袖子》三拍二分＋四分摇篮伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.7
+      }
+    },
+    "EX-PM02-L07-D2": {
+      "score": "S07",
+      "title": "右手独立：《绿袖子》G♯4 与 F♯5 旋律扫顺",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-L07-D3": {
+      "score": "D07",
+      "title": "分段切片：B 段 M9–16 高音 G5→F♯5 下行合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-07": {
+      "score": "S07",
+      "title": "纯谱找位：《绿袖子》全曲临时升号等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-08": {
+      "score": "S07",
+      "title": "纯谱演奏：《绿袖子》A 小调完整 16 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.7
+      },
+      "remediationRef": "REM-PM02-08"
+    },
+    "REM-PM02-08": {
+      "score": "S07",
+      "title": "慢速补练（0.75×）：《绿袖子》A 小调",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.7
+      }
+    },
+    "EX-PM02-L07-C1": {
+      "score": "S07",
+      "title": "古谣原速挑战（1.0×）：《绿袖子》悠远独奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.72
+      }
+    },
+    "EX-PM02-L08-W1": {
+      "score": "W08",
+      "title": "经典主题切片：M1–4 宫廷舞步与 F♯5 预瞄",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-L08-D1": {
+      "score": "S08",
+      "title": "左手独立：《G 大调小步舞曲》巴洛克对位低音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM02-L08-D2": {
+      "score": "S08",
+      "title": "右手独立：《G 大调小步舞曲》1♯ 成对八分流畅跑动",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM02-L08-D3": {
+      "score": "D08",
+      "title": "后乐段切片：M9–16 终止式与 F♯3/F♯4 齐收",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-09": {
+      "score": "S08",
+      "title": "纯谱等我弹：《G 大调小步舞曲》16 小节合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM02-10": {
+      "score": "S08",
+      "title": "纯谱演奏：《G 大调小步舞曲》16 小节 A 段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-PM02-10"
+    },
+    "REM-PM02-10": {
+      "score": "S08",
+      "title": "慢速补练（0.75×）：《G 大调小步舞曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM02-L08-C1": {
+      "score": "S08",
+      "title": "宫廷舞步原速挑战（1.0×）：《G 大调小步舞曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM02-L09-W1": {
+      "score": "W09",
+      "title": "招牌半音切片：M0–4 E5–D♯5 摇摆与双手接力",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM02-L09-D1": {
+      "score": "S09",
+      "title": "左手独立：《致爱丽丝》A2–E3–A3 分解琶音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM02-L09-D2": {
+      "score": "S09",
+      "title": "右手独立：《致爱丽丝》E5–D♯5 与柔美动态",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-L09-D3": {
+      "score": "D09",
+      "title": "中段推进切片：M8–12 f 推进至 p 柔和收尾",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM02-11": {
+      "score": "S09",
+      "title": "纯谱等我弹：贝多芬《致爱丽丝》全曲接力",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM02-12": {
+      "score": "S09",
+      "title": "Lv.2 毕业演奏：贝多芬《致爱丽丝》A 段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      },
+      "remediationRef": "REM-PM02-12"
+    },
+    "REM-PM02-12": {
+      "score": "S09",
+      "title": "慢速补练（0.75×）：贝多芬《致爱丽丝》A 段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 8
+      }
+    },
+    "EX-PM02-L09-C1": {
+      "score": "S09",
+      "title": "浪漫原速挑战（1.0×）：贝多芬《致爱丽丝》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PM02-05": {
+      "title": "海顿幽默反差与断奏弹性自查",
+      "prompt": "前四小节断奏是否靠手腕轻弹像脚步般轻快，进入第 5 小节强音时有无真正制造惊喜感？"
+    },
+    "CHK-PM02-06": {
+      "title": "三拍子拱形线条与句尾轻落自查",
+      "prompt": "三拍子强弱起伏是否连绵不生硬，高潮前后渐强渐弱自然过渡、每个乐句末尾柔和收音？"
+    },
+    "CHK-PM02-08": {
+      "title": "G 大调 F♯ 调号记忆与轻盈感自查",
+      "prompt": "全曲 16 小节高音 F♯5 与低音 F♯4/F♯3 是否全程无遗漏，且听感充满宫廷舞步般典雅轻盈？"
+    },
+    "CHK-PM02-09": {
+      "title": "Lv.2 独奏线毕业接力与柔美感自查",
+      "prompt": "左手 A2–E3–A3 与右手分解接力是否流畅无断层，是否收住末尾弱拍成为你的首支拿手独奏？"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="四分、二分、附点二分与全音符时值对比示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .name { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .beats { font: 700 13px "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .bar-txt { font: 700 12px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">认识四种常用音符时值：长音一定要按满对应拍数再抬手</text>
+
+  <!-- Card 1: Quarter note (1 beat) -->
+  <rect x="24" y="52" width="168" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="102" cy="118" rx="12" ry="8.5" transform="rotate(-18 102 118)" fill="#1e293b"/>
+  <line x1="112" y1="115" x2="112" y2="70" stroke="#1e293b" stroke-width="2.6"/>
+  <text x="108" y="152" class="name">四分音符</text>
+  <text x="108" y="172" class="beats" fill="#2563eb">按住 1 拍</text>
+  <rect x="78" y="188" width="60" height="22" rx="6" fill="#2563eb"/>
+  <text x="108" y="199" class="bar-txt">1</text>
+
+  <!-- Card 2: Half note (2 beats) -->
+  <rect x="206" y="52" width="168" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="284" cy="118" rx="12" ry="8.5" transform="rotate(-18 284 118)" fill="#ffffff" stroke="#1e293b" stroke-width="2.6"/>
+  <line x1="294" y1="115" x2="294" y2="70" stroke="#1e293b" stroke-width="2.6"/>
+  <text x="290" y="152" class="name">二分音符</text>
+  <text x="290" y="172" class="beats" fill="#0ea5e9">按满 2 拍</text>
+  <rect x="242" y="188" width="96" height="22" rx="6" fill="#0ea5e9"/>
+  <text x="290" y="199" class="bar-txt">1 — 2</text>
+
+  <!-- Card 3: Dotted half note (3 beats) -->
+  <rect x="388" y="52" width="168" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="462" cy="118" rx="12" ry="8.5" transform="rotate(-18 462 118)" fill="#ffffff" stroke="#1e293b" stroke-width="2.6"/>
+  <line x1="472" y1="115" x2="472" y2="70" stroke="#1e293b" stroke-width="2.6"/>
+  <circle cx="486" cy="118" r="4" fill="#d97706"/>
+  <text x="472" y="152" class="name">附点二分音符</text>
+  <text x="472" y="172" class="beats" fill="#d97706">按满 3 拍</text>
+  <rect x="410" y="188" width="124" height="22" rx="6" fill="#f59e0b"/>
+  <text x="472" y="199" class="bar-txt">1 — 2 — 3</text>
+
+  <!-- Card 4: Whole note (4 beats) -->
+  <rect x="570" y="52" width="166" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <ellipse cx="653" cy="114" rx="14" ry="9" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="653" y="152" class="name">全音符</text>
+  <text x="653" y="172" class="beats" fill="#059669">按满 4 拍</text>
+  <rect x="582" y="188" width="142" height="22" rx="6" fill="#10b981"/>
+  <text x="653" y="199" class="bar-txt">1 — 2 — 3 — 4</text>
+
+  <text x="28" y="250" class="note">小规律：实心符头 = 1 拍；空心带符干 = 2 拍；空心加小圆点 = 3 拍；空心无符干 = 4 拍。</text>
+</svg>

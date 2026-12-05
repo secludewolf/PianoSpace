@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" width="760" height="256" role="img" aria-label="61 键电钢琴 C2 到 C7 五个八度全景与高低音方向示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="256" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">61 键全景（C2–C7）：左低右高，中央 C（C4）就在键盘正中</text>
+  <text x="28" y="54" class="ps-subtitle">共 5 个完整八度（36 颗白键 ＋ 25 颗黑键）；76/88 键琴同样以中央 C4 为原点向外延伸</text>
+  <path d="M32 93 L32 83 L297.78 83 L297.78 93" fill="none" stroke="#10b981" stroke-width="2.2"/>
+  <text x="164.89" y="78" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">← 左手低音区（声音深沉厚实）</text>
+  <path d="M305.78 93 L305.78 83 L728 83 L728 93" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="516.89" y="78" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">右手中高音区（声音清亮歌唱） →</text>
+  <rect x="28" y="98" width="19.56" height="116" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="37.78" y="200" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">C2</text>
+  <rect x="47.56" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="67.11" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="86.67" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="106.22" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="125.78" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="145.33" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="164.89" y="98" width="19.56" height="116" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="174.67" y="200" font-size="9.5" font-weight="700" fill="#047857" text-anchor="middle">C3</text>
+  <rect x="184.44" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="204" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="223.56" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="243.11" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="262.67" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="282.22" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="301.78" y="98" width="19.56" height="116" rx="2" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="311.56" y="200" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">C4</text>
+  <rect x="321.33" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="340.89" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="360.44" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="380" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="399.56" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="419.11" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="438.67" y="98" width="19.56" height="116" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="448.44" y="200" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">C5</text>
+  <rect x="458.22" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="477.78" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="497.33" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="516.89" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="536.44" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="556" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="575.56" y="98" width="19.56" height="116" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="585.33" y="200" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">C6</text>
+  <rect x="595.11" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="614.67" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="634.22" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="653.78" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="673.33" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="692.89" y="98" width="19.56" height="116" rx="2" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="712.44" y="98" width="19.56" height="116" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="722.22" y="200" font-size="9.5" font-weight="700" fill="#b45309" text-anchor="middle">C7</text>
+  <rect x="41.49" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="61.05" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="100.16" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="119.72" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="139.27" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="178.38" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="197.94" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="237.05" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="256.6" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="276.16" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="315.27" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="334.83" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="373.94" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="393.49" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="413.05" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="452.16" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="471.72" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="510.83" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="530.38" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="549.94" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="589.05" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="608.6" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="647.72" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="667.27" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <rect x="686.83" y="98" width="12.12" height="71.92" rx="1.5" fill="#1e293b"/>
+  <text x="28" y="240" class="ps-footer" text-anchor="start">定位口诀：从左往右数第 3 组「2 黑键」紧挨左侧的白键，就是中央 C（C4）。</text>
+</svg>

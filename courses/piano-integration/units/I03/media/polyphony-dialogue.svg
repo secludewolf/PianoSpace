@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370" role="img" aria-label="双声部复调卡农模仿大谱表示意图：第一小节右手高音主题提问，第二小节左手低音同形模仿应答">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="370" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">双声部卡农对话：左右手轮流当主角，像合唱团一唱一和</text>
+  <text x="28" y="54" class="ps-subtitle">第 1 小节右手唱出主题（C–D–E–G），第 2 小节左手低八度精确模仿应答，右手转为柔和陪衬</text>
+  <rect x="28" y="64" width="704" height="268" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="98" x2="72" y2="282" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M66 98 C54 128 64 182 52 190 C64 198 54 252 66 282" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="72" y1="98" x2="706" y2="98" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="114" x2="706" y2="114" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="130" x2="706" y2="130" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="146" x2="706" y2="146" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="162" x2="706" y2="162" stroke="#64748b" stroke-width="1.5"/>
+  <text x="78" y="159.6" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="76" fill="#1e293b">𝄞</text>
+  <line x1="72" y1="218" x2="706" y2="218" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="234" x2="706" y2="234" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="250" x2="706" y2="250" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="266" x2="706" y2="266" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="282" x2="706" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="268.4" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="58" fill="#1e293b">𝄢</text>
+  <text x="136" y="126" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="136" y="158" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="136" y="246" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="136" y="278" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <line x1="420.08" y1="98" x2="420.08" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <text x="221.68" y="86" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">右手主题</text>
+  <line x1="214.18" y1="122" x2="214.18" y2="165.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="221.68" cy="122" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <line x1="273.7" y1="114" x2="273.7" y2="157.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="281.2" cy="114" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <line x1="328.26" y1="106" x2="328.26" y2="149.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="335.76" cy="106" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <line x1="382.82" y1="90" x2="382.82" y2="133.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="390.32" cy="90" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <text x="306" y="260" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="34" fill="#047857" text-anchor="middle">𝄽</text>
+  <text x="306" y="316" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">左手静待</text>
+  <text x="459.76" y="86" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">柔和对位</text>
+  <line x1="452.26" y1="98" x2="452.26" y2="141.2" stroke="#64748b" stroke-width="2.1"/>
+  <ellipse cx="459.76" cy="98" rx="8.5" ry="6.2" fill="#64748b"/>
+  <line x1="511.78" y1="106" x2="511.78" y2="149.2" stroke="#64748b" stroke-width="2.1"/>
+  <ellipse cx="519.28" cy="106" rx="8.5" ry="6.2" fill="#64748b"/>
+  <line x1="571.3" y1="114" x2="571.3" y2="157.2" stroke="#64748b" stroke-width="2.1"/>
+  <ellipse cx="578.8" cy="114" rx="8.5" ry="6.2" fill="#64748b"/>
+  <line x1="630.82" y1="122" x2="630.82" y2="165.2" stroke="#64748b" stroke-width="2.1"/>
+  <ellipse cx="638.32" cy="122" rx="8.5" ry="6.2" fill="#64748b"/>
+  <line x1="467.26" y1="258" x2="467.26" y2="214.8" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="459.76" cy="258" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="459.76" y="312" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700">左手模仿</text>
+  <line x1="511.78" y1="250" x2="511.78" y2="293.2" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="519.28" cy="250" rx="8.5" ry="6.2" fill="#10b981"/>
+  <line x1="571.3" y1="242" x2="571.3" y2="285.2" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="578.8" cy="242" rx="8.5" ry="6.2" fill="#10b981"/>
+  <line x1="630.82" y1="226" x2="630.82" y2="269.2" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="638.32" cy="226" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="380" y="354" class="ps-footer" text-anchor="middle">听觉秘诀：每当左手接唱主题时，主动把左手提亮到主角音量，让耳朵清晰听见两条交错流动的旋律线</text>
+</svg>

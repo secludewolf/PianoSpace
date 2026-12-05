@@ -1,0 +1,1105 @@
+{
+  "unitId": "T03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 进阶钢琴技巧",
+  "title": "技巧 · 进阶：转位、琶音、装饰音与踏板支线",
+  "goals": [
+    "从原子手型起步攻克三和弦转位、手腕画弧短琶音、小手省五音七和弦与显式展开古典装饰音",
+    "根据设备自由选择音后切分延音踏板或手连奏支线，完成肖邦《夜曲 Op.9 No.2》毕业演奏"
+  ],
+  "prerequisites": [
+    "T02",
+    "piano-foundations:F02"
+  ],
+  "nextUnits": [
+    "piano-integration:I03",
+    "piano-play-chords:PC02",
+    "piano-play-melody:PM03"
+  ],
+  "scores": {
+    "S10": {
+      "file": "scores/close-inversions.musicxml",
+      "title": "就近换和弦（C→F/C→G/B→C）"
+    },
+    "P10": {
+      "file": "scores/play-bach-bwv846-block.musicxml",
+      "title": "巴赫《BWV 846》（柱式转位骨架）"
+    },
+    "W10A": {
+      "file": "scores/lh-c-inversions-cycle.musicxml",
+      "title": "转位热身 1：C 原位↔一转↔二转"
+    },
+    "W10B": {
+      "file": "scores/lh-c-fc-common-tone.musicxml",
+      "title": "转位热身 2：C→F/C 保留共同音"
+    },
+    "S11": {
+      "file": "scores/flowing-arpeggio.musicxml",
+      "title": "流水琶音（1–3–5–8 短琶音）"
+    },
+    "P11": {
+      "file": "scores/play-bach-bwv846-arp.musicxml",
+      "title": "巴赫《BWV 846》（原味分解织体）"
+    },
+    "W11A": {
+      "file": "scores/rh-c-arp-arc.musicxml",
+      "title": "琶音热身 1：右手 1-2-3-5 画弧"
+    },
+    "W11B": {
+      "file": "scores/lh-c-arp-arc.musicxml",
+      "title": "琶音热身 2：左手 C3–G3–C4 画弧"
+    },
+    "S12": {
+      "file": "scores/velvet-sevenths.musicxml",
+      "title": "柔和爵士色（七和弦省五音法）"
+    },
+    "P12": {
+      "file": "scores/play-gymnopedie-7th.musicxml",
+      "title": "萨蒂《吉诺佩蒂第 1 号》（大七氛围）"
+    },
+    "W12A": {
+      "file": "scores/lh-cmaj7-am7-shell.musicxml",
+      "title": "七和弦热身 1：Cmaj7/Am7 省五音"
+    },
+    "W12B": {
+      "file": "scores/lh-dm7-g7-shell.musicxml",
+      "title": "七和弦热身 2：Dm7/G7 省五音"
+    },
+    "S13": {
+      "file": "scores/pearl-ornaments.musicxml",
+      "title": "琴键上的珍珠（短倚音与波音展开）"
+    },
+    "P13": {
+      "file": "scores/play-boccherini-minuet.musicxml",
+      "title": "博凯里尼《小步舞曲》（装饰音片段）"
+    },
+    "W13A": {
+      "file": "scores/rh-appoggiatura-drill.musicxml",
+      "title": "轨道 A 热身：短倚音轻掠落主音"
+    },
+    "W13B": {
+      "file": "scores/rh-mordent-drill.musicxml",
+      "title": "轨道 B 热身：上波音三音回弹"
+    },
+    "S14": {
+      "file": "scores/cloud-resonance.musicxml",
+      "title": "云端回响（踏板 / 手连奏短练）"
+    },
+    "P14": {
+      "file": "scores/play-chopin-nocturne-op9-2.musicxml",
+      "title": "肖邦《夜曲 Op.9 No.2》（T03 毕业版）"
+    },
+    "W14": {
+      "file": "scores/both-pedal-sync-chord.musicxml",
+      "title": "踏板热身：单和弦音后切分抬踩"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：三和弦原位、一转与二转（就近连接）",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-T03-L10-D1",
+        "EX-T03-L10-D2",
+        "EX-T03-10",
+        "EX-T03-L10-PW",
+        "EX-T03-P10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：分解和弦与跨八度短琶音（手臂画弧放松法）",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-T03-L11-D1",
+        "EX-T03-L11-D2",
+        "EX-T03-L11-S1",
+        "EX-T03-11",
+        "EX-T03-P11",
+        "CHK-T03-11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：常用七和弦与小手省五音指法",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-T03-L12-D1",
+        "EX-T03-L12-D2",
+        "EX-T03-12",
+        "EX-T03-L12-PW",
+        "EX-T03-P12"
+      ]
+    },
+    {
+      "lessonId": "L13",
+      "title": "第 13 课：古典装饰音入门（短倚音与波音）",
+      "file": "L13.md",
+      "requiredSteps": [
+        "EX-T03-L13-D1",
+        "EX-T03-L13-D2",
+        "EX-T03-13",
+        "EX-T03-L13-PW",
+        "EX-T03-P13"
+      ]
+    },
+    {
+      "lessonId": "L14",
+      "title": "第 14 课：延音踏板入门（有/无踏板双支线）与 T03 毕业",
+      "file": "L14.md",
+      "requiredSteps": [
+        "EX-T03-L14-D2",
+        "EX-T03-L14-D3",
+        "EX-T03-14",
+        "EX-T03-L14-PW",
+        "EX-T03-P14",
+        "CHK-T03-14"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-T03-10": {
+      "score": "S10",
+      "title": "示范：左手《就近换和弦》原位/二转/一转",
+      "speed": 0.9
+    },
+    "DEMO-T03-P10": {
+      "score": "P10",
+      "title": "示范：巴赫《BWV 846》柱式和声骨架",
+      "speed": 0.9
+    },
+    "DEMO-T03-11": {
+      "score": "S11",
+      "title": "示范：《流水琶音》手腕画弧短琶音",
+      "speed": 0.9
+    },
+    "DEMO-T03-P11": {
+      "score": "P11",
+      "title": "示范：巴赫《BWV 846》原味分解琶音",
+      "speed": 0.9
+    },
+    "DEMO-T03-12": {
+      "score": "S12",
+      "title": "示范：《柔和爵士色》省五音七和弦循环",
+      "speed": 0.9
+    },
+    "DEMO-T03-P12": {
+      "score": "P12",
+      "title": "示范：萨蒂《吉诺佩蒂第 1 号》大七氛围",
+      "speed": 0.9
+    },
+    "DEMO-T03-13": {
+      "score": "S13",
+      "title": "示范：《琴键上的珍珠》短倚音与波音",
+      "speed": 0.9
+    },
+    "DEMO-T03-P13": {
+      "score": "P13",
+      "title": "示范：博凯里尼《小步舞曲》装饰音片段",
+      "speed": 0.9
+    },
+    "DEMO-T03-14": {
+      "score": "S14",
+      "title": "示范：《云端回响》音后换踏板 / 手连奏",
+      "speed": 0.9
+    },
+    "DEMO-T03-P14": {
+      "score": "P14",
+      "title": "示范：肖邦《夜曲 Op.9 No.2》抒情毕业版",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-T03-L10-W1": {
+      "score": "W10A",
+      "title": "转位热身 1：左手 C 原位 ↔ 一转 ↔ 二转",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L10-W2": {
+      "score": "W10B",
+      "title": "转位热身 2：C ↔ F/C 小指不动保留共同音",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L10-D1": {
+      "score": "S10",
+      "title": "左手稳拍：《就近换和弦》节奏平滑转换",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L10-D2": {
+      "score": "P10",
+      "title": "右手独立：巴赫《BWV 846》右手柱式转位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-10": {
+      "score": "S10",
+      "title": "等我弹：左手《就近换和弦》转位齐按",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L10-PW": {
+      "score": "P10",
+      "title": "双手慢合：巴赫《BWV 846》柱式等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-P10": {
+      "score": "P10",
+      "title": "跟拍长音：巴赫《BWV 846》柱式转位骨架",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-L11-W1": {
+      "score": "W11A",
+      "title": "琶音热身 1：右手 C 和弦 1-2-3-5 手腕画弧",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L11-W2": {
+      "score": "W11B",
+      "title": "琶音热身 2：左手 C3–G3–C4 跨八度圆弧",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L11-D1": {
+      "score": "S11",
+      "title": "右手独立：《流水琶音》四和弦短琶音稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L11-D2": {
+      "score": "P11",
+      "title": "双手接力慢速：巴赫《BWV 846》分解等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L11-S1": {
+      "score": "S11",
+      "title": "双手慢速对齐：《流水琶音》等我弹画弧",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-11": {
+      "score": "S11",
+      "title": "跟拍琶音：双手《流水琶音》手臂画弧",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-T03-11"
+    },
+    "REM-T03-11": {
+      "score": "S11",
+      "title": "慢速补练（0.75×）：《流水琶音》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-T03-P11": {
+      "score": "P11",
+      "title": "琶音演奏：巴赫《BWV 846》原味分解织体",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L11-C1": {
+      "score": "P11",
+      "title": "晶莹流水挑战（1.0×）：巴赫《BWV 846》原速分解",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L12-W1": {
+      "score": "W12A",
+      "title": "七和弦热身 1：左手 Cmaj7 / Am7 省五音",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L12-W2": {
+      "score": "W12B",
+      "title": "七和弦热身 2：左手 Dm7 / G7 省五音",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L12-D1": {
+      "score": "S12",
+      "title": "左手独立：《柔和爵士色》四和弦稳拍切换",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L12-D2": {
+      "score": "P12",
+      "title": "左手独立：萨蒂《吉诺佩蒂》三拍钟摆长音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-12": {
+      "score": "S12",
+      "title": "等我弹：双手《柔和爵士色》省五音七和弦",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L12-PW": {
+      "score": "P12",
+      "title": "双手慢合：萨蒂《吉诺佩蒂第 1 号》等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-P12": {
+      "score": "P12",
+      "title": "跟拍长音：萨蒂《吉诺佩蒂第 1 号》大七氛围",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-L13-W1": {
+      "score": "W13A",
+      "title": "轨道 A 热身：短倚音显式十六分轻掠落主音",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L13-W2": {
+      "score": "W13B",
+      "title": "轨道 B 热身：上波音显式十六分三音回弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L13-D1": {
+      "score": "S13",
+      "title": "慢速展开定位：《琴键上的珍珠》等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-L13-D2": {
+      "score": "P13",
+      "title": "左手独立：博凯里尼《小步舞曲》三拍舞曲伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-13": {
+      "score": "S13",
+      "title": "跟拍装饰：右手《琴键上的珍珠》短倚音与波音",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L13-PW": {
+      "score": "P13",
+      "title": "双手慢合：博凯里尼《小步舞曲》等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-T03-P13": {
+      "score": "P13",
+      "title": "古典演奏：博凯里尼《小步舞曲》装饰音片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-T03-L14-W1": {
+      "score": "W14",
+      "title": "踏板热身：单和弦手落 → 脚后抬踩（或手连奏）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.72,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-L14-D1": {
+      "score": "S14",
+      "title": "左手独立：《云端回响》四小节长和声连接",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.72,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-L14-D2": {
+      "score": "P14",
+      "title": "左手独立：肖邦《夜曲 Op.9 No.2》三拍低音伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-T03-L14-D3": {
+      "score": "P14",
+      "title": "右手独立：肖邦《夜曲 Op.9 No.2》抒情旋律与动态",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "minHoldRatio": 0.72,
+        "maxShortHold": 1,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-T03-14": {
+      "score": "S14",
+      "title": "跟拍长音：《云端回响》换踏板或手连奏保持",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-T03-L14-PW": {
+      "score": "P14",
+      "title": "双手慢合：肖邦《夜曲 Op.9 No.2》等我弹对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-T03-P14": {
+      "score": "P14",
+      "title": "T03 终极毕业：肖邦《夜曲 Op.9 No.2》8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-T03-P14"
+    },
+    "REM-T03-P14": {
+      "score": "P14",
+      "title": "慢速补练（0.75×）：肖邦《夜曲 Op.9 No.2》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-T03-L14-C1": {
+      "score": "P14",
+      "title": "夜曲毕业精演挑战（1.0×）：肖邦《Op.9 No.2》原速",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.75,
+        "maxShortHold": 1,
+        "minDynamicContrast": 14
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-T03-11": {
+      "title": "短琶音手臂画弧放松自查",
+      "prompt": "弹奏跨八度短琶音时，手腕是否随音高起伏平滑画弧送出重心，指尖灵巧且虎口没有僵硬拉扯？"
+    },
+    "CHK-T03-14": {
+      "title": "T03 踏板 / 手连奏双支线毕业自查",
+      "prompt": "有踏板时换和弦处是否听起来干净不混浊？若暂未配踏板，双手手连奏是否饱满连贯不断音？"
+    }
+  }
+}

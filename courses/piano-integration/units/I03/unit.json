@@ -1,0 +1,903 @@
+{
+  "unitId": "I03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 复杂对位、多声部与整曲准备",
+  "title": "结合 · 高级：复杂对位、双声部与演出准备",
+  "goals": [
+    "在纯五线谱视图下按五阶切片法攻克附点切分对位、双声部卡农模仿与宽幅分解高潮营造",
+    "建立 A/B/C 安全起奏锚点与“弹错不停顿顺拍恢复”舞台心态，完整呈现舒曼《梦幻曲》"
+  ],
+  "prerequisites": [
+    "I02",
+    "piano-rhythm:B03",
+    "piano-technique:T03"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM03"
+  ],
+  "scores": {
+    "S09": {
+      "file": "scores/dual-track-march.musicxml",
+      "title": "双轨行进（附点切分 vs 稳拍低音）"
+    },
+    "P09": {
+      "file": "scores/play-carmen-habanera.musicxml",
+      "title": "比才《卡门·哈巴涅拉》节奏对位"
+    },
+    "S10": {
+      "file": "scores/two-voice-canon.musicxml",
+      "title": "双声部小卡农（差一小节模仿）"
+    },
+    "P10": {
+      "file": "scores/play-bach-two-voice-excerpt.musicxml",
+      "title": "巴赫风格二声部模仿片段"
+    },
+    "S11": {
+      "file": "scores/between-sea-sky.musicxml",
+      "title": "山海之间（宽幅分解与高潮拱形）"
+    },
+    "P11": {
+      "file": "scores/play-liebestraum-theme.musicxml",
+      "title": "李斯特《爱之梦第 3 号》主题片段"
+    },
+    "S12": {
+      "file": "scores/anchor-recovery-drill.musicxml",
+      "title": "安全锚点演练（A / B / C 段落起奏）"
+    },
+    "P12": {
+      "file": "scores/play-traumerei-excerpt.musicxml",
+      "title": "舒曼《童年情景·梦幻曲》完整毕业版"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：复杂节奏下的双手独立（附点切分＋稳拍）",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-I03-L09-D1",
+        "EX-I03-L09-S1",
+        "EX-I03-09",
+        "EX-I03-L09-PW",
+        "EX-I03-P09"
+      ]
+    },
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：复调与内声部平衡（双旋律对话入门）",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-I03-L10-D1",
+        "EX-I03-L10-D2",
+        "EX-I03-10",
+        "EX-I03-L10-PW",
+        "EX-I03-P10",
+        "CHK-I03-10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：宽幅琶音伴奏与音乐高潮营造",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-I03-L11-D1",
+        "EX-I03-L11-S1",
+        "EX-I03-11",
+        "EX-I03-L11-PW",
+        "EX-I03-P11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：整曲演出准备：结构记忆、安全锚点与失误恢复",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-I03-L12-D1",
+        "EX-I03-L12-D2",
+        "EX-I03-12",
+        "EX-I03-L12-PW",
+        "EX-I03-P12",
+        "CHK-I03-12"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-I03-09": {
+      "score": "S09",
+      "title": "示范：《双轨行进》附点切分对位",
+      "speed": 0.9
+    },
+    "DEMO-I03-P09": {
+      "score": "P09",
+      "title": "示范：比才《卡门·哈巴涅拉》片段",
+      "speed": 0.9
+    },
+    "DEMO-I03-10": {
+      "score": "S10",
+      "title": "示范：《双声部小卡农》模仿对话",
+      "speed": 0.9
+    },
+    "DEMO-I03-P10": {
+      "score": "P10",
+      "title": "示范：巴赫风格二声部模仿片段",
+      "speed": 0.9
+    },
+    "DEMO-I03-11": {
+      "score": "S11",
+      "title": "示范：《山海之间》宽幅琶音与高潮",
+      "speed": 0.9
+    },
+    "DEMO-I03-P11": {
+      "score": "P11",
+      "title": "示范：李斯特《爱之梦第 3 号》主题",
+      "speed": 0.9
+    },
+    "DEMO-I03-12": {
+      "score": "S12",
+      "title": "示范：《安全锚点演练》三段起奏",
+      "speed": 0.9
+    },
+    "DEMO-I03-P12": {
+      "score": "P12",
+      "title": "示范：舒曼《梦幻曲》8 小节毕业演奏",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-I03-L09-W1": {
+      "score": "S09",
+      "title": "热身：纯谱左手四分正拍铁轨锚柱",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L09-D1": {
+      "score": "S09",
+      "title": "分手：纯谱右手附点与切分旋律线",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L09-D2": {
+      "score": "P09",
+      "title": "左手独立：比才《哈巴涅拉》摇摆附点低音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L09-S1": {
+      "score": "S09",
+      "title": "慢速对齐：《双轨行进》左右交错拍缝定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-09": {
+      "score": "S09",
+      "title": "纯谱对位：《双轨行进》左手稳锚＋右手切分",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-I03-09"
+    },
+    "REM-I03-09": {
+      "score": "S09",
+      "title": "慢速补练（0.75×）：《双轨行进》复杂节奏对位",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L09-PW": {
+      "score": "P09",
+      "title": "慢速合手：《卡门·哈巴涅拉》半音与附点对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-P09": {
+      "score": "P09",
+      "title": "纯谱演奏：比才《卡门·哈巴涅拉》经典律动",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L10-W1": {
+      "score": "S10",
+      "title": "热身：纯谱左手把卡农模仿句当主旋律来唱",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L10-D1": {
+      "score": "S10",
+      "title": "分手：纯谱右手独立唱出卡农领奏声部",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L10-D2": {
+      "score": "P10",
+      "title": "巴赫左手独立：清晰走顺低音模仿跑动",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-10": {
+      "score": "S10",
+      "title": "纯谱等我弹：《双声部小卡农》双旋律交织",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-L10-S2": {
+      "score": "S10",
+      "title": "跟拍巩固：《双声部小卡农》稳拍双声部对话",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L10-PW": {
+      "score": "P10",
+      "title": "慢速对位：巴赫风格二声部双手交接找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-P10": {
+      "score": "P10",
+      "title": "纯谱复调演奏：巴赫风格二声部创意片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L11-W1": {
+      "score": "S11",
+      "title": "热身：纯谱左手 1–5–8 宽幅分解画弧",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L11-D1": {
+      "score": "S11",
+      "title": "分手：纯谱右手长音歌唱与 p→f→p 拱形",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I03-L11-D2": {
+      "score": "P11",
+      "title": "左手预热：李斯特《爱之梦》三拍琶音走顺",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-L11-S1": {
+      "score": "S11",
+      "title": "慢速对齐：《山海之间》双手三拍纵横定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-11": {
+      "score": "S11",
+      "title": "纯谱高潮：《山海之间》长音歌唱与动态拱形",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 15
+      },
+      "remediationRef": "REM-I03-11"
+    },
+    "REM-I03-11": {
+      "score": "S11",
+      "title": "慢速补练（0.75×）：《山海之间》宽幅琶音高潮",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I03-L11-PW": {
+      "score": "P11",
+      "title": "慢速合手：李斯特《爱之梦》强弱呼吸对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-P11": {
+      "score": "P11",
+      "title": "纯谱演奏：李斯特《爱之梦第 3 号》浪漫呼吸",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I03-L12-W1": {
+      "score": "S12",
+      "title": "热身：纯谱左手熟悉 C / Am / C 三锚点低音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I03-L12-D1": {
+      "score": "P12",
+      "title": "分手：舒曼《梦幻曲》左手饱满和声托底",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-I03-L12-D2": {
+      "score": "P12",
+      "title": "分手：舒曼《梦幻曲》右手诗意长线歌唱",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I03-L12-S1": {
+      "score": "S12",
+      "title": "锚点定位：《安全锚点演练》三段起手找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I03-12": {
+      "score": "S12",
+      "title": "纯谱锚点：《安全锚点演练》三段流畅串联",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-I03-L12-PW": {
+      "score": "P12",
+      "title": "整曲慢合：舒曼《梦幻曲》8 小节双手贯通",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-I03-P12": {
+      "score": "P12",
+      "title": "I03 终极毕业演奏：舒曼《梦幻曲》8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-I03-P12"
+    },
+    "REM-I03-P12": {
+      "score": "P12",
+      "title": "慢速补练（0.75×）：舒曼《梦幻曲》8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I03-L12-C1": {
+      "score": "P12",
+      "title": "延伸挑战：舒曼《梦幻曲》1.0× 舞台级不停顿演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.78,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 14
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-I03-10": {
+      "title": "双声部主角轮换听觉自查",
+      "prompt": "轮到左手接应模仿卡农主题时，是否主动把左手声音提亮成为主角、让两行旋律同样清晰？"
+    },
+    "CHK-I03-12": {
+      "title": "整曲不停顿演出与录音复盘自查",
+      "prompt": "整曲是否不停顿一气呵成弹完，并能客观挑出最满意的乐句与最想打磨的 1 个小节？"
+    }
+  }
+}

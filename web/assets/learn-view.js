@@ -946,6 +946,26 @@ export function mountLearn(root, hash = location.hash) {
     const parsed = parseLessonMarkdown(markdown);
     const baseDir = currentLesson.file.split('/').slice(0, -1).join('/');
 
+    // Compact in-lesson stage navigation bar for quick jumping across interleaved sections
+    const stageHeadings = parsed.headings.filter(h => h.level === 2);
+    if (stageHeadings.length >= 2) {
+      const stageNav = el(article, 'nav', '', 'learn-stage-nav');
+      stageNav.setAttribute('aria-label', '本课阶段导航');
+      el(stageNav, 'span', '本课阶段', 'learn-stage-nav-label');
+      const stageList = el(stageNav, 'div', '', 'learn-stage-nav-list');
+      const prefersReduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      for (const h of stageHeadings) {
+        const chip = el(stageList, 'button', h.text, 'learn-stage-chip');
+        chip.type = 'button';
+        chip.onclick = () => {
+          const target = article.querySelector(`#${CSS.escape(h.id)}`);
+          if (target) {
+            target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        };
+      }
+    }
+
     function resolveImage(src) {
       if (!src || /^https?:|^data:|^javascript:/i.test(src)) return null;
       const joined = (baseDir ? baseDir + '/' : '') + src.replace(/^\.\//, '');
@@ -1000,6 +1020,7 @@ export function mountLearn(root, hash = location.hash) {
             : stepState?.latest ? '已练习' : '未开始';
           el(head, 'span', stateText, 'learn-badge' + (stepState?.completed ? ' learn-badge-done' : stepState?.latest?.outcome === 'retry' ? ' learn-badge-warn' : ''));
           if (currentLesson.requiredSteps.includes(ex.id)) el(head, 'span', '必要步骤', 'learn-badge learn-badge-required');
+          else el(head, 'span', '推荐可选', 'learn-badge learn-badge-optional');
 
           el(infoCol, 'p', `${ex.mode === 'wait' ? '等我弹' : '节奏跟弹'} · ${handLabel} · 默认速度 ${ex.speed}×${ex.mode === 'rhythm' ? ' · ' + (ex.difficulty === 'standard' ? '标准' : '宽松') : ''}`, 'learn-meta');
           el(infoCol, 'p', `达标要求：${formatPassRules(ex)}`, 'learn-muted');

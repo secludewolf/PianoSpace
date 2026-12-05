@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="键盘上全音半音与升降号以及 E-F 天然白键半音示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="340" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">键盘距离一眼懂：紧邻两键是「半音」，中间隔 1 颗键是「全音」</text>
+  <text x="28" y="54" class="ps-subtitle">升号 ♯ = 往右挪 1 个半音；降号 ♭ = 往左挪 1 个半音；注意 E–F 与 B–C 之间没有黑键</text>
+  <rect x="148" y="98" width="58" height="146" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="177" y="230" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+  <rect x="206" y="98" width="58" height="146" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="235" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">D</text>
+  <rect x="264" y="98" width="58" height="146" rx="4" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+  <text x="293" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">E</text>
+  <text x="293" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">天然</text>
+  <rect x="322" y="98" width="58" height="146" rx="4" fill="#dc2626" stroke="#b91c1c" stroke-width="2"/>
+  <text x="351" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">F</text>
+  <text x="351" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">半音</text>
+  <rect x="380" y="98" width="58" height="146" rx="4" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text x="409" y="230" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">G</text>
+  <rect x="438" y="98" width="58" height="146" rx="4" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text x="467" y="230" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+  <rect x="496" y="98" width="58" height="146" rx="4" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="525" y="230" font-size="13.5" font-weight="700" fill="#b91c1c" text-anchor="middle">B</text>
+  <rect x="554" y="98" width="58" height="146" rx="4" fill="#fee2e2" stroke="#f87171" stroke-width="1.5"/>
+  <text x="583" y="230" font-size="13.5" font-weight="700" fill="#b91c1c" text-anchor="middle">C</text>
+  <rect x="188.02" y="98" width="35.96" height="90.52" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="206" y="181.52" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">C♯</text>
+  <rect x="246.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="362.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="420.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="478.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <path d="M177 95 Q191.5 71 206 95" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-rh)"/>
+  <text x="191.5" y="77" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">半音(C→C♯)</text>
+  <path d="M293 95 Q322 71 351 95" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <text x="322" y="77" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">白键半音</text>
+  <path d="M409 95 Q438 71 467 95" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-lh)"/>
+  <text x="438" y="77" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">全音(隔G♯)</text>
+  <path d="M525 248 Q554 272 583 248" fill="none" stroke="#b91c1c" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+  <text x="554" y="278" font-size="11.5" font-weight="700" fill="#b91c1c" text-anchor="middle">白键半音</text>
+  <rect x="28" y="292" width="12" height="12" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1"/>
+  <text x="46" y="302" font-size="12" font-weight="600" fill="#334155">黑白半音</text>
+  <rect x="112" y="292" width="12" height="12" rx="3" fill="#dc2626" stroke="#b91c1c" stroke-width="1"/>
+  <text x="130" y="302" font-size="12" font-weight="600" fill="#334155">E–F / B–C 天然白键半音</text>
+  <rect x="340" y="292" width="12" height="12" rx="3" fill="#10b981" stroke="#047857" stroke-width="1"/>
+  <text x="358" y="302" font-size="12" font-weight="600" fill="#334155">隔 1 键全音</text>
+  <text x="28" y="324" class="ps-footer" text-anchor="start">同音异名小秘密：C 往右半音是 C♯，D 往左半音是 D♭，它们按的是同一颗黑键！</text>
+</svg>

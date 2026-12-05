@@ -1,6 +1,6 @@
 # 当前状态、验证基线与后续工作
 
-核对日期为 2026-11-29。应用版本为 v0.5.0，交付教学平台 W1–W5、5 项 MIDI 跟弹能力（含长音保持、强弱力度、休止静音）、子章节手动/自查联动完成及全站统一 UI。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
+核对日期为 2026-12-04。应用版本 `package.json` 仍为 v0.5.0（上次正式发布标签 `v0.5.0` 指向 `29bb6b9`），`main`（`4a3b28d`）已在其上继续交付 UI v2 统一、`piano-starter` v1.0.1、v2 技能树全套大纲规格（7 包 20 单元 87 课）以及教学平台 P0 缺陷修复与 P1 跨包技能树配套；当前工作区已完成 **全部 7 门 v2 技能树课程包向 `v2.0.0` 五阶讲练穿插体系的 100% 升级交付**（Batch V2-0 平台配套与大纲 ＋ Batch V2-1 `piano-integration` 83 练／`piano-play-melody` 94 练 ＋ Batch V2-2 `piano-rhythm` 89 练／`piano-technique` 100 练 ＋ Batch V2-3 `piano-play-chords` 94 练 ＋ Batch V2-4 `piano-foundations` 45 练／`piano-reading` 82 练，连同 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
 
 ## 已交付与已知边界
 
@@ -10,38 +10,42 @@
 | 瀑布流 | v0.2.0 起交付。v0.3.2 补指法和下一组预览，v0.4.1 修复复杂谱面裁切并固定画幅缩小 |
 | MIDI 输入与跟弹 | v0.3.0 起交付，v0.3.1 将开关收进设置。输入模拟、虚拟通路、历史用户实琴证据分列 |
 | 曲库管理 | v0.4.0 交付搜索筛选、别名、标签、隐藏删除、拖放多选、原谱导出及 schema 1 迁移 |
-| 教学平台（W1–W5 及进阶判定） | v0.5.0 已正式发布：SQLite schema 3 迁移（含 `learning_lesson_marks`）、`/api/learn/*` 服务端存储、安全 Markdown 阅读与内联实时谱例试听、课内跟弹桥接与偏好隔离、讲解侧栏、幂等重试、子章节手动/自查联动完成、`practice.duration` / `practice.dynamics` / `practice.rest` 全部 5 项 MIDI 能力支持（外部音视频 `media.audio` / `media.video` 暂缓并保留能力降级）、完整 `test-suite` 与独立作者工具包指南 |
-| 官方零基础课程（`piano-starter` v1.0.0） | 已交付并通过校验与真浏览器验收：`courses/piano-starter/` 含阶段 0–4（`U00–U08`，9 单元 22 课）、15 张原创 SVG、23 份原创／公版自编 MusicXML 与 `SOURCES.md`，按需 `npm.cmd run course:pack` 打包导入，不捆绑进默认镜像或曲库 |
-| UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏、主题令牌（`theme-tokens.css`）与暖米白底色；学习路线双栏卡片、胶囊速度切换、内联示范谱自适应高度与 `390px` 窄屏无溢出、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
+| 教学平台（W1–W5 及 v2 跨包技能树配套） | v0.5.0 交付核心平台与 5 项 MIDI 能力；`4a3b28d` 进一步修复课内练习透传 `requiredCapabilities`、解耦自查与整课手动完成、统一 `difficulty` 兼容 `rhythmTolerance`、补齐内嵌示范 `0.9×` 速度及 Windows 目录重命名重试，并在 `formatVersion: 1`／schema 3 零迁移下落地 `track/order/satisfies/level/跨包 prerequisites/nextUnits`、首页 4 路线切换器、卡片单元胶囊、多 ZIP 批量导入与跨包导航（外部音视频 `media.audio` / `media.video` 仍暂缓并保留能力降级） |
+| 官方零基础启蒙包（`piano-starter` v1.0.1） | 已交付并通过校验与浏览器验收：`courses/piano-starter/` 定位为 Lv.0 综合启蒙体验包（`U00–U08`，9 单元 22 课，15 SVG + 23 MusicXML + `SOURCES.md`），v1.0.1 已补齐 `track: "starter"`、`order: 0`、`satisfies`（覆盖 6 个 Lv.1 单元推荐前置）、`level: "Lv.0"`、`U08` Lv.2 `nextUnits` 与标准 `difficulty` 字段，按需打包导入 |
+| v2 技能树课程体系（7 包 20 单元 87 课） | [总粗大纲](design/curriculum-master-syllabus.md)与全部 7 份子大纲规格已 100% 细化并升级至 `v2.0.0` 五阶讲练穿插蓝图，已补齐[生产准备指南](design/v2-course-production-guide.md)、[课程设计标准](design/v2-course-design-standard.md)、[滚动开发总计划](design/v2-course-development-plan.md)及 **Batch 0 零依赖制课工具链**；**全部 7 门 v2 课程包均已升级交付至 `v2.0.0`**（Batch V2-1：`piano-integration` 12 课 30 谱 83 练 ＋ `piano-play-melody` 14 课 41 谱 94 练；Batch V2-2：`piano-rhythm` 13 课 56 谱 89 练 ＋ `piano-technique` 14 课 66 谱 100 练；Batch V2-3：`piano-play-chords` 13 课 53 谱 94 练；Batch V2-4：**`piano-foundations`** 范式 G 声音先行 8 课 34 谱 45 练 ＋ **`piano-reading`** 范式 D 全 `sheet` 视奏先弹后核对 13 课 67 谱 82 练），合计 **347 份 MusicXML、587 项正文练习（385 必做 ＋ 202 推荐可选）＋ 62 项隐藏 `0.75×` 补练 `REM`**，全部 100% 保留 `v1.0.0` 既有 ID 兼容历史进度，全 8 包（含 `piano-starter` v1.0.1）联合批量导入与 4 路线联检通过 |
+| UI | 曲库首页、学习中心与课程详情共用通栏浅白顶栏、主题令牌（`theme-tokens.css`）与暖米白底色；学习中心含路线切换条、推荐下一步引导、单元胶囊、内联示范谱自适应高度与 `390px` 窄屏无溢出、全局键盘范围继承（`pianospace.keyboard.range.v1`）；曲库树形列表、下拉菜单、站内弹窗与管理标签 |
 | 数据与部署 | Node.js 24＋SQLite，原谱文件保存；同 LAN 共享。Compose 使用 latest，可锁版本 |
 | 离线 | 代表页面、谱例和采样缓存已验，不等于可离线修改共享曲库 |
 | 许可 | 原站应用与部分素材授权待核实，具体来源与已确认许可证见[资源声明](resource-use.md) |
 
-## 本轮状态梳理（2026-11-29）
+## 本轮状态梳理（2026-11-30）
 
-- 应用版本 `package.json` 仍为 `0.5.0`（上次正式镜像发布标签 `v0.5.0` 指向 `29bb6b9`）。本轮在 `main` 上完成了 UI v2 视觉统一（含 `.learn-demo-score` 渲染塌陷与 `390px` 窄屏溢出修复）以及首门正式零基础入门课程 `courses/piano-starter/` `v1.0.0`（`U00–U08` 共 9 单元 22 课）制作、打包与真浏览器验收。
-- 本轮实际执行并通过：`npm.cmd run frontend:build`、`npm.cmd run assets:check`（48 项）、`npm.cmd run course:validate -- courses/piano-starter`（9 单元 22 课，0 项未支持能力）、`npm.cmd run course:pack`（`79,408` 字节）、全 22 课 Playwright Edge 渲染与示范试听验收、`npm.cmd run learn:verify`（W1/W2/W3/W5 全通过）、`npm.cmd run docs:check`（73 份 Markdown）与 `npm.cmd test`（101 项通过）。
-- 下一步建议：用 61 键实体电钢琴抽验 `piano-starter` 关键课（`L02`/`L09`/`L11`/`L16`/`L22`）以按手感微调 `passRules`；为 Windows 下 `server/courses.mjs` 升级导入 `renameSync` 偶发 `EPERM` 补短退避重试；按需规划进阶课程 `piano-intermediate`（阶段 5–7）或新版镜像／Release 发布。未跟踪的本地 `work/` 保持不入库。
+- 继 2026-11-29 完成 UI v2（`58dafa0`）与 `piano-starter` v1.0.0（`eb90786`）后，本轮在 `main` 上连续落地两项里程碑：
+  1. `8160eeb`：完成 v2 多路线技能树课程体系总粗大纲与全部 7 份完整版子大纲细化（7 门独立课程包、20 个粗章节、87 节微课，累计需复用 16 次 SVG／21 份 MusicXML、新增 47 张 SVG／137 份 MusicXML）。
+  2. `4a3b28d`：完成教学平台 P0 缺陷修复（透传 `requiredCapabilities` 激活真力度/时值/休止检查、自查与整课完成解耦、`difficulty` 兼容、内嵌试听速度与窄屏折行、Windows `renameSync` 短退避重试）与 P1 跨包技能树配套（新增 `web/assets/learn-routes.js`、`test/learn-routes.test.mjs`、`tools/verify-learn-v2.mjs`），同步将 `courses/piano-starter/` 升至 `v1.0.1` 并更新[作者指南](design/course-authoring-guide.md)。
+- 本轮实际执行并通过：`npm.cmd run frontend:build`、`npm.cmd run assets:check`（48 项）、`npm.cmd run docs:check`（81 份 Markdown）、`npm.cmd run course:validate -- courses/piano-starter`（`v1.0.1`，9 单元 22 课，0 未支持能力）、`npm.cmd test`（106 项全通过）、`npm.cmd run learn:verify`（CLI + W2/W3/W5/V2 浏览器全链路通过，含模拟 MIDI 实测 `practice.dynamics` `4/4` 达标落盘、多包批量导入、路线切换、启蒙包覆盖直通 `F02` 与 `390px` 零溢出）与 `git diff --check`。
+- 下一步建议：用 61 键实体电钢琴抽验 `piano-starter` v1.0.1 关键课（尤其刚激活真实判定透传的 `U03/U04/U08`）按手感微调 `passRules`；按[总粗大纲](design/curriculum-master-syllabus.md)排期开工制作首批 v2 技能树课程包（如 `piano-foundations`＋`piano-reading` 或 `piano-play-chords`）；发版前补跑 `midi:verify` / `practice:verify` / 曲库回归再发布新版本镜像。未跟踪的本地 `work/` 保持不入库。
 
-## 已有功能验证基线（本轮未复跑）
+## 已有功能验证基线
 
 环境为 Windows、Node.js 24.18.0、Git 2.54.0.windows.1、Docker CLI 29.5.3。浏览器回归使用本机 Chrome 158.0.8127.88 和 Edge 158.0.4370.45。运行结果适用于此次环境，不保证其他驱动和浏览器版本。
 
-| 检查 | 2026-11-29 实际结果 |
+| 检查 | 最新实跑时间与结果 |
 |---|---|
-| doctor | Node／Git／Docker CLI 通过 |
-| frontend:build 与 assets:check | 通过，48 项来源资源与本地适配产物校验通过 |
-| npm.cmd test | 101 项通过（含曲库、课程包校验、SQLite v3 迁移与 `lesson-marks` / 自查联动、MIDI 输入、`practice.duration` / `practice.dynamics` / `practice.rest` 状态机与跨谱表缩放换算） |
-| learn:verify | W1 CLI 校验打包、W2 阅读试听自查、W3 课内跟弹桥接与幂等重试、W5 全链路（SVG、双示范互斥、能力降级、手动标记、预览隔离、升级卸载）全部通过 |
-| npm.cmd audit | 0 vulnerabilities（`fast-xml-parser` 已升至 5.12.1） |
-| verify-library-ui.mjs | 2026-11-28 基线通过（Chrome 桌面／390px、拖放、标签、导出、旧链接、离线） |
-| verify-library-upgrade.mjs | 2026-11-28 基线通过（v0.3.2 旧库迁移、二次启动、内置删除记录、旧备份回退） |
-| verify-library-cache.mjs | 2026-11-28 基线通过（旧缓存隔离、新曲库接管及清理） |
-| midi:verify | 2026-11-28 基线通过（Chrome、Edge 模拟及真实 API 探测，system=not-run，physicalHardware=not-tested） |
-| practice:verify | 2026-11-28 基线通过（双浏览器八组页面检查，system=not-run，hardware=not-tested） |
-| docs:check／差异检查 | 66 份 Markdown 必要入口与本地链接有效 |
+| frontend:build 与 assets:check | **2026-12-04 复验通过**，48 项来源资源、含 `learn-routes.js`、`learn-markdown.js`（粗体/斜体内嵌代码修复）、`learn-demo.js`（视口懒渲染）、`learn-view.js`（课内阶段导航条与「推荐可选」徽章）与 `learn.css` 窄屏适配的离线预缓存校验通过 |
+| npm.cmd test | **2026-12-04 通过**，115 项全通过（含 `test/course-builder.test.mjs` 8 项与 `test/learn-markdown.test.mjs` 3 项，永久联检全部 **8 门**真实课程包 = 29 单元 109 课跨包 DAG 0 错 0 环、全部 **7 门 `v2.0.0`** 分层必做校验及 `piano-reading` 100% `sheet` 布局红线） |
+| learn:verify | **2026-12-04 通过**，10 项 CLI 校验（含全 8 门真实课程包：7 门 `v2.0.0` ＋ `piano-starter` v1.0.1 ＋ 2 测试夹具）＋ W2、W3、W5 与 V2 浏览器全链路通过 |
+| course:verify | **2026-12-04 通过**，全 8 门课程包 `--all --static-only`（29 单元 109 课、78 SVG、**370 份谱、8,940 音符**）0 错 0 警；**全部 7 门 `v2.0.0` 课程包均完成 `--check-all-exercises` 全量真浏览器验收**（`piano-foundations` 45/45、`piano-reading` 82/82、`piano-integration` 83/83、`piano-play-melody` 94/94、`piano-rhythm` 89/89、`piano-technique` 100/100、`piano-play-chords` 94/94，累计 **587/587 练习启动通过**）、全 649 组生产引擎配置审计、`v1.0.0 → v2.0.0` 升级进度保留及全 8 包一次性多 ZIP 批量导入＋4 路线联检全通过 |
+| docs:check／差异检查 | **2026-12-04 通过**，全部 Markdown 必要入口与本地链接有效，`git diff --check` 干净 |
+| doctor | 2026-11-29 基线通过（Node／Git／Docker CLI，本轮未复跑） |
+| npm.cmd audit | 2026-11-29 基线通过（0 vulnerabilities，`fast-xml-parser` 5.12.1，本轮未改依赖未复跑） |
+| verify-library-ui.mjs | 2026-11-28 基线通过（Chrome 桌面／390px、拖放、标签、导出、旧链接、离线，本轮未复跑） |
+| verify-library-upgrade.mjs | 2026-11-28 基线通过（v0.3.2 旧库迁移、二次启动、内置删除记录、旧备份回退，本轮未复跑） |
+| verify-library-cache.mjs | 2026-11-28 基线通过（旧缓存隔离、新曲库接管及清理，本轮未复跑） |
+| midi:verify | **2026-12-02 通过**（Chrome、Edge 模拟及 14 项单测通过，system=not-run，physicalHardware=not-tested） |
+| practice:verify | **2026-12-02 通过**（Chrome、Edge 双浏览器八组页面、原生离线音频与 `verify-practice-targets` 全通过，system=not-run，hardware=not-tested） |
 
-本次跟弹统一回归报告保存在本机 `.local/practice-suite-2026-11-28T08-10-08-574Z/report.json`。这些目录不进仓库，接手者按[验证指南](testing.md)重建证据。
+本次跟弹统一回归报告保存在本机 `.local/practice-suite-2026-12-02T15-33-48-325Z/report.json`。这些目录不进仓库，接手者按[验证指南](testing.md)重建证据。
 
 本次未使用外接琴、重启 loopMIDI、操作用户曲库或升级已部署容器。历史系统与实琴通过记录见[MIDI 输入验证](design/midi-verification.md)和[跟弹交付审计](design/midi-practice-delivery.md)。
 

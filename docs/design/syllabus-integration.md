@@ -1,6 +1,6 @@
 # `piano-integration` 子大纲细化规格（`I01` 初级 ＋ `I02` 中级 ＋ `I03` 高级 · 完整版）
 
-更新：2026-11-29｜所属总大纲：[技能树课程体系总粗大纲（v2）](curriculum-master-syllabus.md)｜目标课程包：`courses/piano-integration/`（待制谱）
+更新：2026-12-03｜所属总大纲：[技能树课程体系总粗大纲（v2）](curriculum-master-syllabus.md)｜目标课程包：`courses/piano-integration/`（`v1.0.0` 已交付；**已补齐 `v2.0.0` 五阶讲练穿插蓝图，对应重构批次 Batch V2-1**）
 
 ---
 
@@ -271,3 +271,35 @@ courses/piano-integration/
 
 ## 7. 全包制作与验收标准
 - 覆盖 `I01 + I02 + I03` 共 **3 单元 12 课**，打通从零基础四级合手到复调对位、宽幅高潮与整曲演出准备的全链路；通过 `course:validate`、`course:pack` 与 Playwright 全 12 课验收。
+
+---
+
+## 8. `v2.0.0` 五阶讲练穿插重构蓝图（范式 C · 切片分块合手 · 6–8 练/课 · Batch V2-1）
+
+依据 [v2 课程设计标准（v2.0.0）](v2-course-design-standard.md)，本包采用 **范式 C「切片分块合手阶梯」**：彻底打通“**左手独立自动驾驶 → 右手旋律/表情独立 → 2–4 小节核心难点切片慢合 → 融合乐句 `Sxx` → 课末双手作品 `Pxx` → 原速/高阶挑战**”的讲练穿插闭环。全包保留 `v1.0.0` 全部既有 `S01–S12` / `P01–P12` / `EX-I*` / `REM-I*` / `CHK-I*` ID 兼容老进度，优先通过同谱复用 `hand:"L"/"R"` 控量，仅在需要极简切片或挑战时新增 2–4 小节微谱。
+
+### 8.1 课内讲练穿插节奏（单课 15–25 分钟，4–5 个 H2 阶段自动生成顶部阶段导航条）
+1. `## 阶段 1 · 左手自动驾驶热身`（短讲 50 字左手声部规律 → `W1` 可选左手单手微练）
+2. `## 阶段 2 · 右手与局部切片合手`（短讲 60 字纵向对齐锚点＋SVG → `D1` 右手/分手强化 ＋ `D2` 2–4 小节难点双手切片）
+3. `## 阶段 3 · 合手过渡乐句`（短讲 50 字衔接与呼吸 → `DEMO` ＋ 既有 `Sxx` 过渡合手练）
+4. `## 阶段 4 · 课末完整双手演出`（短讲 60 字曲式与强弱提示 → `DEMO` ＋ 曲前慢速/分手 `PW` ＋ 既有 `Pxx` 完整演奏 ＋ `REM` ＋ `CHK`）
+5. `## 阶段 5 · 延伸挑战（推荐可选）`（提速 `1.0×` 或 `standard` 严拍挑战 `C1`）
+
+### 8.2 全 12 课 `v2.0.0` 逐课 6–8 练设计总表（`★` = `requiredSteps` 必做；`○` = 推荐可选）
+
+| 课次 | 练习数 | ① 热身（`○` 可选） | ② 分手 / 切片强化 | ③ 融合乐句（保留 `Sxx`） | ④ 课末完整曲（保留 `Pxx`） | ⑤ 延伸挑战（`○` 可选） |
+|---|---:|---|---|---|---|---|
+| **I01-L01** 交替接力 | 6 | `W1` `S01` 左手接力应答(`L`,wait) | `D1` `★` `S01` 右手接力起句(`R`,wait)<br>`D2` `★` 2小节无缝交棒切片(`both`,rhythm) | `EX-I01-01` `★` `S01` 完整交替(`both`,wait) | `PW` `★` `P01` 慢速对齐(`both`,wait)<br>`EX-I01-P01` `★` 《扬基歌》(`both`,rhythm+`REM`) | — |
+| **I01-L02** 全音符托底 | 6 | `W1` `S02` 左手全音符稳托(`L`,rhythm+dur) | `D1` `★` `S02` 右手流畅旋律(`R`,rhythm)<br>`D2` `★` 4小节齐落不松手切片(`both`,wait) | `EX-I01-03` `★` `S02` 双手托底(`both`,wait) | `PW` `★` `P02` 慢速对齐(`both`,wait)<br>`EX-I01-P02` `★` 《很久以前》(`both`,rhythm+dur+`REM`) | — |
+| **I01-L03** 二分同步落键 | 7 | `W1` `S03` 左手二分换音(`L`,rhythm) | `D1` `★` `S03` 右手旋律(`R`,rhythm)<br>`D2` `★` 1/3拍同步落键4小节切片(`both`,wait) | `EX-I01-05` `★` `S03` 同步合奏(`both`,wait)<br>`S2` `○` `S03` 跟拍巩固(`both`,rhythm) | `PW` `★` `P03` 慢速对齐(`both`,wait)<br>`EX-I01-P03` `★` 《友谊地久天长》(`both`,rhythm+`REM`) | — |
+| **I01-L04** 切片分段合手 | 6 | `W1` `S04` 左手全曲托底(`L`,rhythm+dur) | `D1` `★` `S04` M1–4 切片合手(`both`,wait)<br>`D2` `★` `S04` M5–8 切片合手(`both`,wait) | `S1` `★` `S04` 全曲慢速串联(`both`,wait) | `EX-I01-07` `★` 《暮色微风》完整演出(`both`,rhythm+dur+`REM`) + `CHK-I01-04` | `C1` `S04` `1.0×` 原速轻盈演出(`both`,rhythm+dur) |
+| **I02-L05** 双手强弱对比 | 7 | `W1` `S05` 左手轻重阶梯(`L`,wait+dyn) | `D1` `★` `S05` 右手强弱对比(`R`,wait+dyn) | `EX-I02-05` `★` `S05` 双手wait+dyn<br>`EX-I02-06` `★` `S05` 双手rhythm+dyn+`REM` | `PW` `★` `P05` 《命运》慢速强弱(`both`,wait+dyn)<br>`EX-I02-P05` `★` 《命运》完整(`both`,rhythm+dyn) | `C1` `P05` `minDynamicContrast:20` 高反差挑战 |
+| **I02-L06** 渐强渐弱与休止 | 7 | `W1` `S06` 左手句尾干净休止(`L`,rhythm+rest) | `D1` `★` `S06` 右手拱形呼吸(`R`,rhythm+dyn)<br>`D2` `★` 双手休止同步抬手切片(`both`,rhythm+rest) | `EX-I02-07` `★` `S06` 呼吸对比(`both`,rhythm+dyn+rest) | `PW` `★` `P06` 肖邦慢速对齐(`both`,wait+dyn)<br>`EX-I02-P06` `★` 肖邦《Op.28 No.7》(`both`,rhythm+dyn) + `CHK-I02-06` | `C1` `P06` 轻盈原速 `1.0×` 呼吸演出 |
+| **I02-L07** 70%/30% 分层 | 7 | `W1` `S07` 左手 30% 极轻伴奏(`L`,rhythm) | `D1` `★` `S07` 右手 70% 歌唱旋律(`R`,rhythm)<br>`D2` `★` 4小节两手分层落键切片(`both`,wait) | `EX-I02-08` `★` `S07` 双手分层(`both`,rhythm) | `PW` `★` `P07` 《野玫瑰》纯谱慢合(`both`,wait,sheet)<br>`EX-I02-P07` `★` 《野玫瑰》完整(`both`,rhythm,sheet) + `CHK-I02-07` | `C1` `P07` 原速清澈声部挑战(`sheet`) |
+| **I02-L08** 移位＋八分衔接 | 8 | `W1` `S08` 左手移位锚点(`L`,wait) | `D1` `★` `S08` 右手八分流畅(`R`,rhythm)<br>`D2` `○` `P08` 左手独立扫顺(`L`,rhythm) | `EX-I02-09` `★` `S08` 双手wait<br>`EX-I02-10` `★` `S08` 双手rhythm+`REM` | `PW` `★` `P08` 《匈牙利舞曲5》慢合(`both`,wait)<br>`EX-I02-P08` `★` 完整演出(`both`,rhythm+dyn+`REM`) + `CHK-I02-08` | `C1` `P08` `1.0×` 热情加速挑战 |
+| **I03-L09** 复杂节奏独立 | 7 | `W1` `S09` 左手稳拍锚柱(`L`,rhythm,sheet) | `D1` `★` `S09` 右手附点切分(`R`,rhythm,sheet)<br>`D2` `○` `P09` 左手哈巴涅拉低音(`L`,rhythm,sheet) | `S1` `★` `S09` 双手慢速对齐(`both`,wait,sheet)<br>`EX-I03-09` `★` `S09` 完整(`both`,rhythm+`REM`,sheet) | `PW` `★` `P09` 《卡门》慢合(`both`,wait,sheet)<br>`EX-I03-P09` `★` 《卡门·哈巴涅拉》(`both`,rhythm,sheet) | — |
+| **I03-L10** 复调双声部 | 7 | `W1` `S10` 左手独立模仿声部(`L`,rhythm,sheet) | `D1` `★` `S10` 右手主题声部(`R`,rhythm,sheet)<br>`D2` `★` `P10` 巴赫左手声部独立(`L`,wait,sheet) | `EX-I03-10` `★` `S10` 双声部卡农(`both`,wait,sheet)<br>`S2` `○` `S10` 稳拍对位(`both`,rhythm,sheet) | `PW` `★` `P10` 巴赫慢合(`both`,wait,sheet)<br>`EX-I03-P10` `★` 巴赫二声部(`both`,rhythm,sheet) + `CHK-I03-10` | — |
+| **I03-L11** 宽幅琶音与高潮 | 7 | `W1` `S11` 左手宽幅琶音画弧(`L`,rhythm,sheet) | `D1` `★` `S11` 右手长线歌唱(`R`,rhythm+dur+dyn,sheet)<br>`D2` `○` `P11` 李斯特左手琶音预热(`L`,wait,sheet) | `S1` `★` `S11` 双手慢合(`both`,wait,sheet)<br>`EX-I03-11` `★` `S11` 完整(`both`,rhythm+dur+dyn+`REM`,sheet) | `PW` `★` `P11` 《爱之梦》慢合(`both`,wait,sheet)<br>`EX-I03-P11` `★` 李斯特《爱之梦》(`both`,rhythm+dyn,sheet) | — |
+| **I03-L12** 整曲演出与恢复 | 8 | `W1` `S12` 左手锚点跳接(`L`,rhythm,sheet) | `D1` `★` `P12` 《梦幻曲》左手声部(`L`,rhythm+dur,sheet)<br>`D2` `★` `P12` 《梦幻曲》右手歌唱(`R`,rhythm+dur+dyn,sheet) | `S1` `○` `S12` 锚点定位(`both`,wait,sheet)<br>`EX-I03-12` `★` 锚点恢复演练(`both`,rhythm,sheet) | `PW` `★` `P12` 全曲慢速贯通(`both`,wait,sheet)<br>`EX-I03-P12` `★` 舒曼《梦幻曲》(`both`,rhythm+dur+dyn+`REM`,sheet) + `CHK-I03-12` | `C1` `P12` `1.0×` 演出级不停顿挑战(`sheet`) |
+
+- **实落资产统计（Batch V2-1 已交付）**：全包 12 课合计 **83 个正文练习**（均 6.9 练/课，另含 10 项隐藏 `0.75×` 慢速补练 `REM`；其中必做练习 59 项、推荐可选 24 项），通过同谱复用 `hand:"L"/"R"` ＋ 新增 **7 份** 2–4 小节切片短谱（全包共 **30 份 MusicXML ＋ 5 张 SVG**），100% 保留 `v1.0.0` 全部既有 ID 并已通过 `course:verify --check-all-exercises` 全 83 项练习真浏览器验收。

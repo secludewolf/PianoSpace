@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-label="流行抒情 1-5-8 流水分解伴奏型键盘指法与手腕转动示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="316" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">抒情流水分解（1-5-8）：左手 5 → 2 → 1 手腕微转图解</text>
+  <text x="28" y="54" class="ps-subtitle">以 C 和弦为例：根音 C3（5指）→ 五音 G3（2指）→ 高八度根音 C4（1指），跨八度时靠手腕顺势右旋</text>
+  <path d="M248.62 249 L248.62 258 L673.85 258 L673.85 249" fill="none" stroke="#10b981" stroke-width="2"/>
+  <text x="461.23" y="272" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">1-5-8 跨八度：手腕柔和右转，不要硬扯虎口</text>
+  <rect x="28" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="55.08" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">F2</text>
+  <rect x="82.15" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="109.23" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">G2</text>
+  <rect x="136.31" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="163.38" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">A2</text>
+  <rect x="190.46" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="217.54" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">B2</text>
+  <rect x="244.62" y="98" width="54.15" height="146" rx="4" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <circle cx="271.69" cy="194" r="11.5" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+  <text x="271.69" y="198.5" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="271.69" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="271.69" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">C3</text>
+  <rect x="298.77" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="325.85" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">D3</text>
+  <rect x="352.92" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">E3</text>
+  <rect x="407.08" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="434.15" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">F3</text>
+  <rect x="461.23" y="98" width="54.15" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="488.31" cy="194" r="11.5" fill="#10b981" stroke="#059669" stroke-width="1.4"/>
+  <text x="488.31" y="198.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="488.31" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="488.31" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">G3</text>
+  <rect x="515.38" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="542.46" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">A3</text>
+  <rect x="569.54" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="596.62" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">B3</text>
+  <rect x="623.69" y="98" width="54.15" height="146" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="650.77" cy="194" r="11.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="650.77" y="198.5" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="650.77" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="650.77" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">C4</text>
+  <rect x="677.85" y="98" width="54.15" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="704.92" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">D4</text>
+  <rect x="65.37" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="119.52" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="173.67" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="281.98" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="336.14" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="444.44" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="498.6" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="552.75" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="661.06" y="98" width="33.58" height="90.52" rx="3" fill="#1e293b"/>
+  <path d="M271.69 95 Q380 71 488.31 95" fill="none" stroke="#047857" stroke-width="2.2" marker-end="url(#arrow-lh)"/>
+  <text x="380" y="77" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">5→2 五度</text>
+  <path d="M488.31 95 Q569.54 71 650.77 95" fill="none" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <text x="569.54" y="77" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">2→1 四度</text>
+  <text x="28" y="300" class="ps-footer" text-anchor="start">同理套用：G = G2-D3-G3 ｜ Am = A2-E3-A3 ｜ F = F2-C3-F3，均用 5-2-1 均匀八分音符如溪水般流动</text>
+</svg>

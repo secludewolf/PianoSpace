@@ -1,0 +1,701 @@
+{
+  "unitId": "PM01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 经典名曲入门成果站",
+  "title": "演奏 · 旋律 1：入门经典曲目独奏会",
+  "goals": [
+    "按「分段切片 → 慢速串联 → 完整演出」阶梯，纯五线谱拿下《玛丽有只小羊羔》与 12 小节《小星星》",
+    "按「左手托底 → 右手旋律 → 难句切片 → 双手合演」稳健奏响《欢乐颂》与《自新大陆》Largo，完成 Lv.1 结业音乐会"
+  ],
+  "prerequisites": [
+    "piano-integration:I01",
+    "piano-reading:R01"
+  ],
+  "nextUnits": [
+    "piano-foundations:F02",
+    "piano-play-chords:PC01",
+    "PM02"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/mary-lamb.musicxml",
+      "title": "玛丽有只小羊羔（右手经典 8 小节）"
+    },
+    "W01": {
+      "file": "scores/mary-lamb-m1-4.musicxml",
+      "title": "玛丽有只小羊羔 · 前半句切片（M1–4）"
+    },
+    "D01": {
+      "file": "scores/mary-lamb-m5-8.musicxml",
+      "title": "玛丽有只小羊羔 · 后半句收束切片（M5–8）"
+    },
+    "S02": {
+      "file": "scores/twinkle-steady.musicxml",
+      "title": "小星星（12 小节完整版）"
+    },
+    "W02": {
+      "file": "scores/twinkle-a4-stretch.musicxml",
+      "title": "小星星 · G4→A4 小指扩指热身切片"
+    },
+    "D02A": {
+      "file": "scores/twinkle-m1-4.musicxml",
+      "title": "小星星 · A 段切片（M1–4）"
+    },
+    "D02B": {
+      "file": "scores/twinkle-m5-8.musicxml",
+      "title": "小星星 · B 段模进切片（M5–8）"
+    },
+    "S03": {
+      "file": "scores/ode-to-joy-both.musicxml",
+      "title": "欢乐颂（贝多芬 · 双手入门版）"
+    },
+    "D03": {
+      "file": "scores/ode-to-joy-bass-shift.musicxml",
+      "title": "欢乐颂 · 低音切换切片（M3–4 / M7–8）"
+    },
+    "S04": {
+      "file": "scores/new-world-largo.musicxml",
+      "title": "自新大陆 Largo 主题（德沃夏克 · 双手）"
+    },
+    "D04": {
+      "file": "scores/new-world-m5-8.musicxml",
+      "title": "自新大陆 Largo · M5–8 活跃切换切片"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：经典单手旋律：《玛丽有只小羊羔》",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-PM01-L01-D1",
+        "EX-PM01-01",
+        "EX-PM01-02",
+        "CHK-PM01-01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：稳拍名曲：《小星星》（首次局部扩指 A4）",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-PM01-L02-D1",
+        "EX-PM01-L02-D2",
+        "EX-PM01-03",
+        "EX-PM01-04"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：双手名曲里程碑：《欢乐颂》双手入门版",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-PM01-L03-D1",
+        "EX-PM01-L03-D2",
+        "EX-PM01-05",
+        "EX-PM01-06"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：Lv.1 结业音乐会：《自新大陆》Largo 主题",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-PM01-L04-D1",
+        "EX-PM01-L04-D2",
+        "EX-PM01-L04-PW",
+        "EX-PM01-07",
+        "CHK-PM01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PM01-01": {
+      "score": "S01",
+      "title": "示范：《玛丽有只小羊羔》8 小节全曲",
+      "speed": 0.9
+    },
+    "DEMO-PM01-02": {
+      "score": "S02",
+      "title": "示范：《小星星》12 小节完整版",
+      "speed": 0.9
+    },
+    "DEMO-PM01-03": {
+      "score": "S03",
+      "title": "示范：贝多芬《欢乐颂》双手入门版",
+      "speed": 0.9
+    },
+    "DEMO-PM01-04": {
+      "score": "S04",
+      "title": "示范：德沃夏克《自新大陆》Largo 主题",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-PM01-L01-W1": {
+      "score": "W01",
+      "title": "热身切片：前半句 M1–4 同音回弹与三度小跳",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-L01-D1": {
+      "score": "D01",
+      "title": "分段找位：后半句 M5–8 收束与全音符落地",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-L01-D2": {
+      "score": "W01",
+      "title": "稳拍强化：前半句 M1–4 轻巧回弹跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-01": {
+      "score": "S01",
+      "title": "纯谱找位：《玛丽有只小羊羔》8 小节串联",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-02": {
+      "score": "S01",
+      "title": "纯谱完整演奏：《玛丽有只小羊羔》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L02-W1": {
+      "score": "W02",
+      "title": "难句热身：M1–2 局部扩指 G4→A4 往返定位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-L02-D1": {
+      "score": "D02A",
+      "title": "分段强化：A 段 M1–4 扩指与回落稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L02-D2": {
+      "score": "D02B",
+      "title": "分段强化：B 段 M5–8 双音下行模进稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-03": {
+      "score": "S02",
+      "title": "纯谱找位：《小星星》12 小节 ABA 串联",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.9,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-04": {
+      "score": "S02",
+      "title": "纯谱稳拍演奏：《小星星》12 小节完整版",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "minAccurate": 8,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L02-C1": {
+      "score": "S02",
+      "title": "原速挑战（1.0×）：《小星星》晶莹颗粒演出",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "minAccurate": 10,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L03-W1": {
+      "score": "S03",
+      "title": "左手独立：《欢乐颂》低音托底与二分切换",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L03-D1": {
+      "score": "S03",
+      "title": "右手独立：《欢乐颂》级进主旋律稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L03-D2": {
+      "score": "D03",
+      "title": "难句合手切片：M3–4 / M7–8 低音切换对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-05": {
+      "score": "S03",
+      "title": "双手等我弹：贝多芬《欢乐颂》全曲串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-06": {
+      "score": "S03",
+      "title": "双手完整演奏：贝多芬《欢乐颂》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-PM01-06"
+    },
+    "REM-PM01-06": {
+      "score": "S03",
+      "title": "慢速补练（0.75×）：贝多芬《欢乐颂》双手版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L03-C1": {
+      "score": "S03",
+      "title": "原速挑战（1.0×）：《欢乐颂》庄严合奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM01-L04-W1": {
+      "score": "S04",
+      "title": "左手独立：《自新大陆》全音符长弓托底",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM01-L04-D1": {
+      "score": "S04",
+      "title": "右手独立：《自新大陆》慢板长音歌唱",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM01-L04-D2": {
+      "score": "D04",
+      "title": "难句合手切片：M5–8 低音切换与圆满收束",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-L04-PW": {
+      "score": "S04",
+      "title": "双手等我弹：《自新大陆》8 小节全曲合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM01-07": {
+      "score": "S04",
+      "title": "Lv.1 结业演奏：德沃夏克《自新大陆》Largo",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      },
+      "remediationRef": "REM-PM01-07"
+    },
+    "REM-PM01-07": {
+      "score": "S04",
+      "title": "慢速补练（0.75×）：《自新大陆》Largo 双手版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM01-L04-C1": {
+      "score": "S04",
+      "title": "极连歌唱挑战（0.95×）：长音保持 82% 精演",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.82
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PM01-01": {
+      "title": "重复音轻巧回弹自查",
+      "prompt": "连续弹奏同音重复 E-E-E 与 D-D-D 时，是否依靠指尖轻巧回弹而非小臂上下砸键？"
+    },
+    "CHK-PM01-04": {
+      "title": "Lv.1 结业歌唱性与方向自查",
+      "prompt": "全曲长音是否饱满连贯、右手比左手温暖明亮，且明确了下一站进军独奏线或和弦线？"
+    }
+  }
+}

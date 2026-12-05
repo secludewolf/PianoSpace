@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="STARS 15 秒四步视奏预读法与眼先于手流程图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">陌生新谱不慌张：开弹前 15 秒「四步扫谱预读术（STARS）」</text>
+  <text x="28" y="54" class="ps-subtitle">专业伴奏视奏从不拿到谱就盲弹，先用 15 秒把陷阱全部扫清，演奏全程坚持「眼先于手」</text>
+  <rect x="28" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="28" y="68" width="158" height="8" rx="4" fill="#2563eb"/>
+  <circle cx="50" cy="98" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="50" y="102.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="68" y="103" font-size="13.5" font-weight="700" fill="#0f172a">扫调号拍号</text>
+  <text x="42" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="42" dy="0">确认有几个 ♯/♭</tspan><tspan x="42" dy="17">是 4/4 还是 3/4</tspan><tspan x="42" dy="17">锁定黑键清单</tspan></text>
+  <line x1="189" y1="132" x2="206" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="210" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="210" y="68" width="158" height="8" rx="4" fill="#f59e0b"/>
+  <circle cx="232" cy="98" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="232" y="102.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">2</text>
+  <text x="250" y="103" font-size="13.5" font-weight="700" fill="#0f172a">定起止手位</text>
+  <text x="224" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="224" dy="0">看清双手第 1 音</tspan><tspan x="224" dy="17">提前把手指摆到</tspan><tspan x="224" dy="17">黑键与根音上方</tspan></text>
+  <line x1="371" y1="132" x2="388" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="392" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.6"/>
+  <rect x="392" y="68" width="158" height="8" rx="4" fill="#dc2626"/>
+  <circle cx="414" cy="98" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="414" y="102.5" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">3</text>
+  <text x="432" y="103" font-size="13.5" font-weight="700" fill="#0f172a">扫极值难点</text>
+  <text x="406" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="406" dy="0">快速找出最高音</tspan><tspan x="406" dy="17">临时升降与跳房子</tspan><tspan x="406" dy="17">心里亮盏警示灯</tspan></text>
+  <line x1="553" y1="132" x2="570" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="574" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="574" y="68" width="158" height="8" rx="4" fill="#10b981"/>
+  <circle cx="596" cy="98" r="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="596" y="102.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">4</text>
+  <text x="614" y="103" font-size="13.5" font-weight="700" fill="#0f172a">起速不停顿</text>
+  <text x="588" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="588" dy="0">慢速默数一小节</tspan><tspan x="588" dy="17">眼睛领先半小节</tspan><tspan x="588" dy="17">偶有小错继续走</tspan></text>
+  <path d="M653 202 L653 222 L107 222 L107 204" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-blue)"/>
+  <rect x="216" y="211" width="328" height="22" rx="11" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="380" y="226" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">核心心法：宁可漏掉一颗装饰音，也绝不踩刹车破坏节拍</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">养成这 15 秒习惯后，任何陌生 Lv.1–Lv.3 谱例你都能沉着拿起来直接视奏。</text>
+</svg>

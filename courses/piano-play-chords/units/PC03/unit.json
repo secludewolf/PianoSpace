@@ -1,0 +1,959 @@
+{
+  "unitId": "PC03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 编配与即兴",
+  "title": "演奏 · 和弦 3：七和弦色彩、移调与简易即兴",
+  "goals": [
+    "掌握 Cmaj7 / Am7 / Dm7 / G7 省五音三指弹法与 Lead Sheet 三步自主配伴奏公式，脱离逐音喂谱",
+    "运用级数思维在 C / G / F 调间自由移调，并借助 C 大调五声音阶安全音池创作专属 4 小节即兴旋律"
+  ],
+  "prerequisites": [
+    "PC02",
+    "piano-integration:I02",
+    "piano-rhythm:B03"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM02"
+  ],
+  "scores": {
+    "S10": {
+      "file": "scores/cafe-sevenths.musicxml",
+      "title": "咖啡馆七和弦（省五音三指法）"
+    },
+    "P10": {
+      "file": "scores/play-tipsy-dusk.musicxml",
+      "title": "微醺黄昏（轻爵士流行抒情）"
+    },
+    "W10A": {
+      "file": "scores/w10a-lh-cmaj7-am7.musicxml",
+      "title": "热身：省五音 Cmaj7 ↔ Am7 切换"
+    },
+    "W10B": {
+      "file": "scores/w10b-lh-dm7-g7.musicxml",
+      "title": "热身：Dm7 → G7 → Cmaj7 爵士终止"
+    },
+    "S11": {
+      "file": "scores/three-step-arrange.musicxml",
+      "title": "三步配伴奏模板（含和弦符号）"
+    },
+    "P11": {
+      "file": "scores/play-danny-boy-chords.musicxml",
+      "title": "丹尼男孩（伦敦德里小调 · 流行和声编配）"
+    },
+    "W11A": {
+      "file": "scores/w11a-lh-leadsheet-roots.musicxml",
+      "title": "热身：看和弦符号快抓根音与七和弦"
+    },
+    "C11": {
+      "file": "scores/c11-danny-boy-block-var.musicxml",
+      "title": "变奏挑战：《丹尼男孩》温和二分柱式版"
+    },
+    "S12": {
+      "file": "scores/degree-transpose-drill.musicxml",
+      "title": "级数移调演练（C → F → G）"
+    },
+    "P12": {
+      "file": "scores/play-same-sky-transpose.musicxml",
+      "title": "同一片天空（C → G 升调高潮）"
+    },
+    "W12A": {
+      "file": "scores/w12a-lh-g-major-1564.musicxml",
+      "title": "热身：G 大调 I–V–vi–IV 左手抓握"
+    },
+    "W12B": {
+      "file": "scores/w12b-lh-f-major-1564.musicxml",
+      "title": "热身：F 大调 I–V–vi–IV 左手抓握"
+    },
+    "C12": {
+      "file": "scores/c12-same-sky-f-major.musicxml",
+      "title": "移调拓展：《同一片天空》柔和 F 调（1♭）版"
+    },
+    "S13": {
+      "file": "scores/pentatonic-qa-demo.musicxml",
+      "title": "五声音阶即兴示范（一问一答）"
+    },
+    "P13": {
+      "file": "scores/play-your-own-melody.musicxml",
+      "title": "属于你的旋律（和弦线终极毕业曲）"
+    },
+    "W13A": {
+      "file": "scores/w13a-rh-pentatonic-pool.musicxml",
+      "title": "热身：右手 C 大调五声音阶安全音池"
+    },
+    "W13B": {
+      "file": "scores/w13b-rh-pentatonic-qa.musicxml",
+      "title": "热身：右手五声音阶 2+2 问答句"
+    },
+    "C13": {
+      "file": "scores/c13-your-own-melody-alt-improv.musicxml",
+      "title": "即兴变奏：《属于你的旋律》尾 4 小节第二版"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：七和弦浪漫色彩：Cmaj7 / Am7 / Dm7 / G7 咖啡馆爵士流行",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-PC03-10",
+        "EX-PC03-L10-S2",
+        "EX-PC03-L10-D1",
+        "EX-PC03-L10-PW",
+        "EX-PC03-P10",
+        "CHK-PC03-10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：看和弦符号自主配伴奏：Lead Sheet 三步编配公式",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-PC03-L11-D1",
+        "EX-PC03-11",
+        "EX-PC03-L11-D2",
+        "EX-PC03-L11-PW",
+        "EX-PC03-P11",
+        "CHK-PC03-11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：级数移调实战：用 1–5–6–4 思维从 C 调移至 G / F 调",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-PC03-L12-D1",
+        "EX-PC03-12",
+        "EX-PC03-L12-D2",
+        "EX-PC03-L12-PW",
+        "EX-PC03-P12"
+      ]
+    },
+    {
+      "lessonId": "L13",
+      "title": "第 13 课：五声音阶即兴问答与终极毕业曲：《属于你的旋律》",
+      "file": "L13.md",
+      "requiredSteps": [
+        "EX-PC03-L13-D1",
+        "EX-PC03-13",
+        "EX-PC03-L13-D2",
+        "EX-PC03-L13-PW",
+        "EX-PC03-P13",
+        "CHK-PC03-13"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PC03-10": {
+      "score": "S10",
+      "title": "示范：左手 Cmaj7–Am7–Dm7–G7 咖啡馆七和弦",
+      "speed": 0.9
+    },
+    "DEMO-PC03-P10": {
+      "score": "P10",
+      "title": "示范：原创轻爵士流行《微醺黄昏》",
+      "speed": 0.9
+    },
+    "DEMO-PC03-11": {
+      "score": "S11",
+      "title": "示范：《三步配伴奏模板》织体叠加",
+      "speed": 0.9
+    },
+    "DEMO-PC03-P11": {
+      "score": "P11",
+      "title": "示范：《丹尼男孩（伦敦德里小调）》七和弦编配",
+      "speed": 0.9
+    },
+    "DEMO-PC03-12": {
+      "score": "S12",
+      "title": "示范：《级数移调演练》C → F → G 三调串联",
+      "speed": 0.9
+    },
+    "DEMO-PC03-P12": {
+      "score": "P12",
+      "title": "示范：原创升调高潮曲《同一片天空》",
+      "speed": 0.9
+    },
+    "DEMO-PC03-13": {
+      "score": "S13",
+      "title": "示范：《五声音阶即兴示范》C–D–E–G–A 问答",
+      "speed": 0.9
+    },
+    "DEMO-PC03-P13": {
+      "score": "P13",
+      "title": "示范：终极毕业曲《属于你的旋律》",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-PC03-L10-W1": {
+      "score": "W10A",
+      "title": "七和弦热身：左手省五音 Cmaj7 ↔ Am7 切换",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-L10-W2": {
+      "score": "W10B",
+      "title": "爵士热身：左手 Dm7 → G7 → Cmaj7 柔和终止",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-10": {
+      "score": "S10",
+      "title": "等我弹：左手 Cmaj7 / Am7 / Dm7 / G7 省五音三指齐按",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-L10-S2": {
+      "score": "S10",
+      "title": "跟拍长音：左手咖啡馆七和弦慵懒满拍循环",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC03-L10-D1": {
+      "score": "P10",
+      "title": "右手独立：《微醺黄昏》附点旋律与强弱呼吸",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC03-L10-PW": {
+      "score": "P10",
+      "title": "双手初合：《微醺黄昏》等我弹对齐七和弦与附点",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-P10": {
+      "score": "P10",
+      "title": "跟拍色彩：双手轻爵士流行《微醺黄昏》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC03-L11-W1": {
+      "score": "W11A",
+      "title": "读符热身：看和弦符号单手快抓根音与七和弦",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-L11-D1": {
+      "score": "S11",
+      "title": "左手编配：《三步配伴奏模板》柱式→转位→过门",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-11": {
+      "score": "S11",
+      "title": "等我弹：双手演练《三步配伴奏模板》",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-L11-D2": {
+      "score": "P11",
+      "title": "左手独立：《丹尼男孩》8 小节七和弦＋流水编配",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L11-PW": {
+      "score": "P11",
+      "title": "双手初合：《丹尼男孩》等我弹对齐弱起与过门",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-P11": {
+      "score": "P11",
+      "title": "跟拍编配：双手七和弦抒情版《丹尼男孩》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PC03-P11"
+    },
+    "REM-PC03-P11": {
+      "score": "P11",
+      "title": "慢速补练（0.75×）：《丹尼男孩》七和弦编配",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC03-L11-C1": {
+      "score": "C11",
+      "title": "换织体挑战：《丹尼男孩》高潮改配温和二分柱式",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L12-W1": {
+      "score": "W12A",
+      "title": "G 调热身：左手 G–D(F♯)–Em–C 级数抓握",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-L12-W2": {
+      "score": "W12B",
+      "title": "F 调热身：左手 F–C–Dm–B♭ 级数抓握",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-L12-D1": {
+      "score": "S12",
+      "title": "左手移调：《级数移调演练》C → F → G 三调循环",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-12": {
+      "score": "S12",
+      "title": "等我弹：双手体验 C → F → G 同动机三调移调",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-L12-D2": {
+      "score": "P12",
+      "title": "左手独立：《同一片天空》C → G 升调脉冲切换",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L12-PW": {
+      "score": "P12",
+      "title": "双手初合：《同一片天空》等我弹对准第 5 小节升调",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-P12": {
+      "score": "P12",
+      "title": "跟拍升调：双手演绎《同一片天空》（C → G 调）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PC03-P12"
+    },
+    "REM-PC03-P12": {
+      "score": "P12",
+      "title": "慢速补练（0.75×）：《同一片天空》C → G 移调",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC03-L12-C1": {
+      "score": "C12",
+      "title": "移调拓展挑战：《同一片天空》柔和 F 大调（1♭）版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L13-W1": {
+      "score": "W13A",
+      "title": "音池热身：右手 C 大调五声音阶 C–D–E–G–A 摸熟",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC03-L13-W2": {
+      "score": "W13B",
+      "title": "问答热身：右手五声音阶 2+2 提问与落 C 回答",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L13-D1": {
+      "score": "S13",
+      "title": "左手伴奏底：《五声音阶即兴示范》稳拍四和弦循环",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-13": {
+      "score": "S13",
+      "title": "跟拍问答：五声音阶安全音池即兴示范",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC03-L13-D2": {
+      "score": "P13",
+      "title": "左手独立：《属于你的旋律》12 小节全套织体伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PC03-L13-PW": {
+      "score": "P13",
+      "title": "双手初合：《属于你的旋律》12 小节等我弹贯通",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC03-P13": {
+      "score": "P13",
+      "title": "和弦线终极毕业：《属于你的旋律》12 小节完整演奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PC03-P13"
+    },
+    "REM-PC03-P13": {
+      "score": "P13",
+      "title": "慢速补练（0.75×）：《属于你的旋律》12 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC03-L13-C1": {
+      "score": "C13",
+      "title": "即兴变奏挑战：尾 4 小节第二版五声音阶旋律",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PC03-10": {
+      "title": "七和弦咖啡馆色彩听辨自查",
+      "prompt": "对比普通三和弦，是否清楚听出 Cmaj7 的梦幻浪漫以及 Am7/Dm7 带来的都市轻爵士微醺质感？"
+    },
+    "CHK-PC03-11": {
+      "title": "和弦符号自主编配思路自查",
+      "prompt": "看着《丹尼男孩》上方的 Cmaj7、Fmaj7、Am7、G7 符号，是否能说出每小节左手织体与转位的设计原因？"
+    },
+    "CHK-PC03-13": {
+      "title": "流行和弦线终极毕业与即兴自查",
+      "prompt": "是否已弹完标准版《属于你的旋律》，并尝试用 C-D-E-G-A 为最后 4 小节即兴弹过至少一遍专属旋律？"
+    }
+  }
+}

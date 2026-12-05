@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="Lead Sheet 单行旋律和弦谱三步自主配伴奏流程图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">拿到任意和弦谱（Lead Sheet）：三步自主配伴奏公式</text>
+  <text x="28" y="54" class="ps-subtitle">不再依赖逐音写死的双手谱，只要有「单行主旋律 ＋ 上方和弦符号」，按三步即可立刻弹出完整双手版</text>
+  <rect x="28" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="28" y="68" width="218.67" height="8" rx="4" fill="#2563eb"/>
+  <circle cx="50" cy="98" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="50" y="102.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="68" y="103" font-size="13.5" font-weight="700" fill="#0f172a">看拍号选织体</text>
+  <text x="42" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="42" dy="0">4/4 抒情 → 柱式 / 1-5-8</tspan><tspan x="42" dy="17">4/4 轻快 → 四分 / 切分</tspan><tspan x="42" dy="17">3/4 优雅 → 根音＋双音</tspan></text>
+  <line x1="249.67" y1="132" x2="266.67" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="270.67" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="270.67" y="68" width="218.67" height="8" rx="4" fill="#f59e0b"/>
+  <circle cx="292.67" cy="98" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="292.67" y="102.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">2</text>
+  <text x="310.67" y="103" font-size="13.5" font-weight="700" fill="#0f172a">按符号定落点</text>
+  <text x="284.67" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="284.67" dy="0">读上方和弦字母</tspan><tspan x="284.67" dy="17">优先保留共同音就近转位</tspan><tspan x="284.67" dy="17">左手稳控在 F2–C4 区</tspan></text>
+  <line x1="492.33" y1="132" x2="509.33" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="513.33" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="513.33" y="68" width="218.67" height="8" rx="4" fill="#10b981"/>
+  <circle cx="535.33" cy="98" r="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="535.33" y="102.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+  <text x="553.33" y="103" font-size="13.5" font-weight="700" fill="#0f172a">长音空隙加填充</text>
+  <text x="527.33" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="527.33" dy="0">右手唱长音或停顿时</tspan><tspan x="527.33" dy="17">左手补 1–2 拍分解过门</tspan><tspan x="527.33" dy="17">主旋律 70% 伴奏 30%</tspan></text>
+  <path d="M622.67 202 L622.67 222 L137.33 222 L137.33 204" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-blue)"/>
+  <rect x="295.5" y="211" width="169" height="22" rx="11" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="380" y="226" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">套用任意歌单 · 三步上手</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">进阶秘诀：主歌可先只做第 1–2 步保持克制，进入副歌再开启第 3 步过门与 1-5-8 流水织体</text>
+</svg>

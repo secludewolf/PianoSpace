@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="左右手 1 到 5 指法编号对称示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .hand { font: 700 15px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .num { font: 700 15px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .lbl { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .tip { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">左右手通用指法编号：大拇指都是 1 指，向外依次为 2、3、4、5 指</text>
+
+  <!-- Left Hand panel -->
+  <rect x="28" y="50" width="340" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="198" y="76" class="hand">左手（LH）</text>
+  <!-- Palm -->
+  <rect x="118" y="148" width="144" height="58" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <!-- 5 fingers LH: 5(pinky left) -> 4 -> 3 -> 2 -> 1(thumb right) -->
+  <rect x="106" y="114" width="22" height="46" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <rect x="136" y="96" width="24" height="62" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <rect x="170" y="88" width="24" height="68" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <rect x="204" y="98" width="24" height="60" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+  <rect x="256" y="138" width="42" height="24" rx="12" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <!-- Number badges LH -->
+  <circle cx="117" cy="126" r="12" fill="#0284c7"/><text x="117" y="126" class="num">5</text>
+  <circle cx="148" cy="110" r="12" fill="#0284c7"/><text x="148" y="110" class="num">4</text>
+  <circle cx="182" cy="102" r="12" fill="#0284c7"/><text x="182" y="102" class="num">3</text>
+  <circle cx="216" cy="112" r="12" fill="#0284c7"/><text x="216" y="112" class="num">2</text>
+  <circle cx="282" cy="150" r="12" fill="#f59e0b"/><text x="282" y="150" class="num">1</text>
+  <text x="117" y="218" class="lbl">小指</text>
+  <text x="182" y="218" class="lbl">中指</text>
+  <text x="282" y="182" class="lbl" style="fill:#b45309;font-weight:700;">大拇指</text>
+
+  <!-- Symmetry divider -->
+  <line x1="380" y1="62" x2="380" y2="216" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Right Hand panel -->
+  <rect x="392" y="50" width="340" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="562" y="76" class="hand">右手（RH）</text>
+  <!-- Palm -->
+  <rect x="498" y="148" width="144" height="58" rx="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <!-- 5 fingers RH: 1(thumb left) -> 2 -> 3 -> 4 -> 5(pinky right) -->
+  <rect x="462" y="138" width="42" height="24" rx="12" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="532" y="98" width="24" height="60" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="566" y="88" width="24" height="68" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="600" y="96" width="24" height="62" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="632" y="114" width="22" height="46" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <!-- Number badges RH -->
+  <circle cx="478" cy="150" r="12" fill="#f59e0b"/><text x="478" y="150" class="num">1</text>
+  <circle cx="544" cy="112" r="12" fill="#2563eb"/><text x="544" y="112" class="num">2</text>
+  <circle cx="578" cy="102" r="12" fill="#2563eb"/><text x="578" y="102" class="num">3</text>
+  <circle cx="612" cy="110" r="12" fill="#2563eb"/><text x="612" y="110" class="num">4</text>
+  <circle cx="643" cy="126" r="12" fill="#2563eb"/><text x="643" y="126" class="num">5</text>
+  <text x="478" y="182" class="lbl" style="fill:#b45309;font-weight:700;">大拇指</text>
+  <text x="578" y="218" class="lbl">中指</text>
+  <text x="643" y="218" class="lbl">小指</text>
+
+  <text x="380" y="248" class="tip">记住镜像规律：双手的 1 指都在内侧（大拇指），5 指都在最外侧（小指）。</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="760" height="282" role="img" aria-label="6/8 复拍子六小拍合成两大拍船歌摇摆律动图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="282" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">6/8 复拍子律动：6 小拍合成「两大拍」温柔船歌摇摆</text>
+  <text x="28" y="54" class="ps-subtitle">以八分音符为 1 小拍、每小节 6 小拍，按「1-2-3（强弱弱）＋ 4-5-6（次强弱弱）」合为 2 个附点四分大拍</text>
+  <rect x="28" y="68" width="704" height="172" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="36" y="74" width="88" height="28" rx="7" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="80" y="92" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">6/8 拍</text>
+  <rect x="132" y="70" width="100" height="168" fill="#fffbeb"/>
+  <line x1="132" y1="72" x2="132" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="182" y="86" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+  <text x="182" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">强</text>
+  <line x1="232" y1="72" x2="232" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="282" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">2</text>
+  <text x="282" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <line x1="332" y1="72" x2="332" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="382" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">3</text>
+  <text x="382" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <rect x="432" y="70" width="100" height="168" fill="#f0f9ff"/>
+  <line x1="432" y1="72" x2="432" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="482" y="86" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">4</text>
+  <text x="482" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">次强</text>
+  <line x1="532" y1="72" x2="532" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="582" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">5</text>
+  <text x="582" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <line x1="632" y1="72" x2="632" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="682" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">6</text>
+  <text x="682" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <line x1="36" y1="106" x2="728" y2="106" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="145" font-size="13" font-weight="700" fill="#1d4ed8">两大拍体感</text>
+  <rect x="135" y="119" width="294" height="44" rx="8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="282" y="139" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">第 1 大拍（附点四分 ♩.）</text>
+  <text x="282" y="154" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">强 — 弱 — 弱</text>
+  <rect x="435" y="119" width="294" height="44" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.6"/>
+  <text x="582" y="139" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">第 2 大拍（附点四分 ♩.）</text>
+  <text x="582" y="154" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">次强 — 弱 — 弱</text>
+  <text x="40" y="211" font-size="13" font-weight="700" fill="#b45309">船歌常见音型</text>
+  <rect x="135" y="185" width="194" height="44" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="232" y="205" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">四分（2 小拍）</text>
+  <text x="232" y="220" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">长</text>
+  <rect x="335" y="185" width="94" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="382" y="205" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">八分</text>
+  <text x="382" y="220" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">短</text>
+  <rect x="435" y="185" width="294" height="44" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="582" y="205" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">附点四分（占满 3 小拍）</text>
+  <text x="582" y="220" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">温柔延展</text>
+  <text x="28" y="266" class="ps-footer" text-anchor="start">不要把 6/8 拍机械数成平直的六下！重心放在第 1 与第 4 小拍，就像小船一左一右温柔荡漾</text>
+</svg>

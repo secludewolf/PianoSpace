@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="D 大调 B 小调 2 升号与降 B 大调 G 小调 2 降号调号速查表">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="300" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">多调号进阶速查：2 升（F♯ C♯）与 2 降（B♭ E♭）及关系小调判定法</text>
+  <text x="28" y="54" class="ps-subtitle">每多一个升降号都不必死背：记住固定新增顺序，再看全曲最后一个低音定主调</text>
+  <rect x="28" y="68" width="704" height="190" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M38 68 L722 68 Q732 68 732 78 L732 106 L28 106 L28 78 Q28 68 38 68 Z" fill="#dbeafe"/>
+  <text x="92" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">谱头调号</text>
+  <text x="239.2" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">固定变音黑键</text>
+  <line x1="156" y1="68" x2="156" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="421.6" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">大调 / 关系小调</text>
+  <line x1="322.4" y1="68" x2="322.4" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="626.4" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">一眼定调秘诀</text>
+  <line x1="520.8" y1="68" x2="520.8" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="28" y1="106" x2="732" y2="106" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="70" y="113" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="92" y="129.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">2♯</text>
+  <text x="239.2" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">F♯ ＋ C♯</text>
+  <text x="421.6" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">D 大调 / B 小调</text>
+  <text x="626.4" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">最后升号 C♯ 上半音即 D</text>
+  <rect x="29" y="144" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="144" x2="732" y2="144" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="70" y="151" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="92" y="167.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">2♭</text>
+  <text x="239.2" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">B♭ ＋ E♭</text>
+  <text x="421.6" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">B♭ 大调 / G 小调</text>
+  <text x="626.4" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">倒数第二个降号即 B♭</text>
+  <line x1="28" y1="182" x2="732" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="70" y="189" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="92" y="205.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">1♯</text>
+  <text x="239.2" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">F♯</text>
+  <text x="421.6" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G 大调 / E 小调</text>
+  <text x="626.4" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">末音落 G=大调，落 E=小调</text>
+  <rect x="29" y="220" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="220" x2="732" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="70" y="227" width="44" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="92" y="243.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">1♭</text>
+  <text x="239.2" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">B♭</text>
+  <text x="421.6" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">F 大调 / D 小调</text>
+  <text x="626.4" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">末音落 F=大调，落 D=小调</text>
+  <text x="28" y="284" class="ps-footer" text-anchor="start">速记顺序：升号按 F→C 叠加，降号按 B→E 叠加；看最后一小节低音根音即可区分大调还是关系小调。</text>
+</svg>

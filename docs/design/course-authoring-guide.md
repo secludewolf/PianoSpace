@@ -9,11 +9,17 @@
 1. **复制最小模板**：将仓库内 [test/fixtures/courses/test-basic/](../../test/fixtures/courses/test-basic/course.json) 复制到你的工作目录（例如 `my-course/`）。
 2. **修改课程与单元配置**：编辑 `course.json`（修改 `courseId`、`contentVersion`、`title`、`isTestCourse: false`）与 `units/<unitId>/unit.json`。
 3. **编写正文与乐谱**：用任意文本编辑器编写 `.md` 短课正文，用制谱软件导出标准 `.musicxml` 或 `.mxl` 放入 `units/<unitId>/scores/`。
-4. **校验课程目录**：
+4. **静态校验与真浏览器全课验收**：
 
 ```powershell
+# 快速结构与协议校验
 npm.cmd run course:validate -- my-course
+
+# 全课质检：跨包依赖 DAG 联检 + 61 键音域/调号/裸倚音核查 + SOURCES.md 核对 + Headless Chrome 逐课渲染/试听/练习/390px 验收
+npm.cmd run course:verify -- my-course
 ```
+
+   （若仅做离线静态与跨包联检而不启动浏览器，可追加 `--static-only`；若要逐一启动全部练习进入播放器，可追加 `--check-all-exercises`。）
 
 5. **打包为可分发 ZIP**：
 
@@ -80,13 +86,13 @@ my-course/
   - `sounds`（可选 `{ otherHand, demo, metronome }`）；
   - `requiredCapabilities`（可选能力数组）、`passRules`（可选达标条件对象）、`remediationRef`（可选同单元补练 `exerciseId`）、`fallbackSelfCheckRef`（可选能力缺失时的替代 `checkId`）。
 - `selfChecks`：自查字典 `{ "<checkId>": { "title": "标题", "prompt": "自查引导问题" } }`。
-- `lessons`：短课数组 `[{ "lessonId", "title", "file", "requiredSteps": ["EX-01", "CHK-01"] }]`。`requiredSteps` 中的每项必须在正文 `pianospace` 块中出现。
+- `lessons`：短课数组 `[{ "lessonId", "title", "file", "requiredSteps": ["EX-01", "CHK-01"] }]`。`requiredSteps` 中的每项必须在正文 `pianospace` 块中出现；未列入 `requiredSteps` 的正文练习卡片会自动展示「推荐可选」徽章，适合放置热身微练与延伸挑战。
 
 ---
 
 ## 4. Markdown 写作与交互块
 
-支持标准标题（`#`–`####`）、段落、加粗/斜体/行内代码、列表、引用、表格及指向 `media/` 的相对路径图片。原始 HTML 标签会被当作纯文本转义，不会执行脚本。
+支持标准标题（`#`–`####`）、段落、加粗/斜体/行内代码（支持粗体/斜体内嵌行内代码）、列表、引用、表格及指向 `media/` 的相对路径图片。原始 HTML 标签会被当作纯文本转义，不会执行脚本。当短课包含 ≥ 2 个 `## ` 二级标题时，课页顶部会自动生成「本课阶段导航条」便于长课快速跳转；内嵌 `demo` 乐谱采用视口懒渲染（距视口 `240px` 内或点击试听时自动加载），支撑 5–10 练长课秒开。
 
 在正文需要嵌入示范、练习或自查的位置使用 `pianospace` 围栏块（同一短课内每个 `exercise` / `self-check` 的 `ref` 只能出现一次，用作返回定位锚点）：
 
@@ -130,7 +136,10 @@ ref: CHK-POSTURE-01
 
 ## 6. 谱例规范与常见校验错误码
 
-- **谱例建议**：首版采用**整谱练习**（需要分段练习时请拆为独立短谱）；导出标准 `score-partwise` MusicXML 或 MXL，确保每份谱至少包含 1 个带音高的音符，并明确标记左右手声部/谱表。
+- **谱例建议**：首版采用**整谱练习**（需要分段练习时请拆为独立短谱）；导出标准 `score-partwise` MusicXML 或 MXL，确保每份谱至少包含 1 个带音高的音符，并明确标记左右手声部/谱表。批量编写官方 v2 课程包时，可直接复用仓库内置的零依赖制课工具库：
+  - `tools/course/lib/musicxml-builder.mjs`：按逐小节 DSL 生成合法 MusicXML 3.1，自动补齐调号 `<alter>`、校验拍数和与 `C2–C7` 音域、生成左手大谱表、换算 `6/8` 拍 `<sound tempo>` 并拦截跟弹谱裸 `<grace/>`。
+  - `tools/course/lib/svg-kit.mjs`：提供 5 类统一 760px 画幅与琴间色板的离线 SVG 教学图模板（键盘、五线谱、节奏网格、力学/踏板时间轴、流程/曲式/速查表）。
+  - `tools/course/verify-course.mjs`（`npm.cmd run course:verify`）：自动化执行跨包 `prerequisites / nextUnits / satisfies` 拓扑联检与 Playwright 逐课真浏览器验收。
 - **常见报错定位**：CLI 与网页导入均返回结构化 `{ code, file, pointer, message }`：
   - `MISSING_COURSE_JSON` / `MISSING_UNIT_JSON`：根目录缺少 `course.json` 或 `units/<unitId>/unit.json`。
   - `INVALID_PATH` / `DISALLOWED_EXTENSION` / `DUPLICATE_PATH`：路径含 `..`、存在非法扩展名或大小写重名文件。

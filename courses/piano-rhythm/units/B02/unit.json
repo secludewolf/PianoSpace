@@ -1,0 +1,879 @@
+{
+  "unitId": "B02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 休止与细分",
+  "title": "节奏 · 基础：休止、延音与八分细分",
+  "goals": [
+    "先在单音上练就果断抬手静音与跨小节延音线不重弹，再无缝过渡到经典乐曲实测",
+    "掌握成对八分音符（1 & 2 &）均匀细分与弱起小节轻巧切入，完成 B02 节奏基础收官"
+  ],
+  "prerequisites": [
+    "B01",
+    "piano-reading:R01"
+  ],
+  "nextUnits": [
+    "piano-integration:I02",
+    "B03",
+    "piano-play-chords:PC02"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/breath-and-rest.musicxml",
+      "title": "呼吸与停顿（四分与二分休止）"
+    },
+    "P05": {
+      "file": "scores/play-clock-symphony-rest.musicxml",
+      "title": "时钟交响曲（嘀嗒休止 4 小节）"
+    },
+    "W05A": {
+      "file": "scores/tap-44-quarter-rest.musicxml",
+      "title": "单音热身：四分音符＋四分休止"
+    },
+    "W05B": {
+      "file": "scores/tap-44-half-rest.musicxml",
+      "title": "单音热身：二分长音＋二分休止"
+    },
+    "D05": {
+      "file": "scores/five-finger-rest-lift.musicxml",
+      "title": "五指强化：旋律呼吸抬手静音"
+    },
+    "S06": {
+      "file": "scores/lake-ripples.musicxml",
+      "title": "湖面波纹（延音线与反复）"
+    },
+    "P06": {
+      "file": "scores/play-swanee-river-tie.musicxml",
+      "title": "故乡的亲人（跨小节延音线片段）"
+    },
+    "W06": {
+      "file": "scores/tap-44-tie-hold.musicxml",
+      "title": "单音热身：跨线延音不重弹"
+    },
+    "D06A": {
+      "file": "scores/five-finger-tie-melody.musicxml",
+      "title": "五指强化：跨线长音旋律"
+    },
+    "D06B": {
+      "file": "scores/five-finger-repeat-loop.musicxml",
+      "title": "反复记号无缝接回微练"
+    },
+    "S07": {
+      "file": "scores/brisk-steps.musicxml",
+      "title": "轻快小步（双手成对八分音符）"
+    },
+    "P07": {
+      "file": "scores/play-oh-susanna-eighth.musicxml",
+      "title": "哦，苏珊娜（成对八分主句）"
+    },
+    "W07A": {
+      "file": "scores/tap-44-eighth-steady.musicxml",
+      "title": "单音热身：纯 C4 均匀 1 & 2 &"
+    },
+    "W07B": {
+      "file": "scores/tap-44-q-to-e-switch.musicxml",
+      "title": "变速防抢拍：四分切八分"
+    },
+    "S08": {
+      "file": "scores/light-pickup.musicxml",
+      "title": "轻盈起步（4/4 第 4 拍弱起）"
+    },
+    "P08": {
+      "file": "scores/play-clementine-pickup.musicxml",
+      "title": "亲爱的克莱门汀（3/4 弱起 8 小节双手）"
+    },
+    "W08": {
+      "file": "scores/tap-44-pickup-c4.musicxml",
+      "title": "单音弱起：4/4 第 4 拍进门"
+    },
+    "D08": {
+      "file": "scores/five-finger-34-pickup.musicxml",
+      "title": "五指弱起：3/4 第 3 拍进门"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：四分与二分休止符：果断抬手静音",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-B02-L05-D1",
+        "EX-B02-05",
+        "EX-B02-L05-PW",
+        "EX-B02-P05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：跨小节延音线与反复记号",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-B02-L06-D1",
+        "EX-B02-L06-D2",
+        "EX-B02-06",
+        "EX-B02-P06",
+        "CHK-B02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：成对八分音符细分拍（1 & 2 &）",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-B02-L07-D1",
+        "EX-B02-07",
+        "EX-B02-08",
+        "EX-B02-P07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：弱起小节（不完全小节）与 B02 综合收官",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-B02-L08-D1",
+        "EX-B02-L08-D2",
+        "EX-B02-09",
+        "EX-B02-L08-PW",
+        "EX-B02-P08",
+        "CHK-B02-08"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-B02-05": {
+      "score": "S05",
+      "title": "示范：《呼吸与停顿》休止静音",
+      "speed": 0.9
+    },
+    "DEMO-B02-P05": {
+      "score": "P05",
+      "title": "示范：海顿《时钟交响曲》嘀嗒休止",
+      "speed": 0.9
+    },
+    "DEMO-B02-06": {
+      "score": "S06",
+      "title": "示范：《湖面波纹》跨小节延音线与反复",
+      "speed": 0.9
+    },
+    "DEMO-B02-P06": {
+      "score": "P06",
+      "title": "示范：《故乡的亲人》延音线抒情片段",
+      "speed": 0.9
+    },
+    "DEMO-B02-07": {
+      "score": "S07",
+      "title": "示范：《轻快小步》双手成对八分音符",
+      "speed": 0.9
+    },
+    "DEMO-B02-P07": {
+      "score": "P07",
+      "title": "示范：《哦，苏珊娜》成对八分主句",
+      "speed": 0.9
+    },
+    "DEMO-B02-08": {
+      "score": "S08",
+      "title": "示范：《轻盈起步》第 4 拍弱起进入",
+      "speed": 0.9
+    },
+    "DEMO-B02-P08": {
+      "score": "P08",
+      "title": "示范：《亲爱的克莱门汀》3/4 弱起双手版",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-B02-L05-W1": {
+      "score": "W05A",
+      "title": "单音四分休止：1 拍弹 ＋ 1 拍果断抬手",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B02-L05-W2": {
+      "score": "W05B",
+      "title": "单音二分休止：2 拍长音 ＋ 2 拍干净静音",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.72,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B02-L05-D1": {
+      "score": "D05",
+      "title": "五指呼吸抬手：旋律休止静音强化",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B02-05": {
+      "score": "S05",
+      "title": "休止静音：《呼吸与停顿》及时松键不拖音",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxRestViolations": 0
+      },
+      "remediationRef": "REM-B02-05"
+    },
+    "REM-B02-05": {
+      "score": "S05",
+      "title": "慢速补练（0.75×）：《呼吸与停顿》休止静音",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxRestViolations": 0
+      }
+    },
+    "EX-B02-L05-PW": {
+      "score": "P05",
+      "title": "曲前找音：海顿《时钟交响曲》慢速认位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B02-P05": {
+      "score": "P05",
+      "title": "静音演奏：海顿《时钟交响曲》嘀嗒休止",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B02-L05-C1": {
+      "score": "P05",
+      "title": "零脏音挑战（1.0×）：海顿《时钟》零休止违规",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxRestViolations": 0
+      }
+    },
+    "EX-B02-L06-W1": {
+      "score": "W06",
+      "title": "单音延音热身：纯 C4 跨小节线稳按不重弹",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.72
+      }
+    },
+    "EX-B02-L06-D1": {
+      "score": "D06A",
+      "title": "五指延音强化：跨小节长音旋律连绵不断",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.72
+      }
+    },
+    "EX-B02-L06-D2": {
+      "score": "D06B",
+      "title": "反复衔接微练：遇双点反复不停顿接回开头",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-06": {
+      "score": "S06",
+      "title": "综合跟拍：《湖面波纹》延音线不重弹＋休止静音",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B02-P06": {
+      "score": "P06",
+      "title": "长音演奏：《故乡的亲人》跨小节延音线按满",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B02-L06-C1": {
+      "score": "P06",
+      "title": "极连延音挑战（80%）：《故乡的亲人》饱满保持",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.8
+      }
+    },
+    "EX-B02-L07-W1": {
+      "score": "W07A",
+      "title": "单音八分热身：纯 C4 均匀「1 & 2 &」敲击",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L07-W2": {
+      "score": "W07B",
+      "title": "变速防抢拍：纯 C4 四分切八分稳锚主拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L07-D1": {
+      "score": "S07",
+      "title": "左手独立：《轻快小步》全音符低音托底",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-07": {
+      "score": "S07",
+      "title": "等我弹：右手熟悉《轻快小步》八分跑动",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B02-08": {
+      "score": "S07",
+      "title": "双手跟拍：《轻快小步》稳速一拍两音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-B02-08"
+    },
+    "REM-B02-08": {
+      "score": "S07",
+      "title": "慢速补练（0.75×）：《轻快小步》双手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-P07": {
+      "score": "P07",
+      "title": "八分演奏：《哦，苏珊娜》欢快成对八分主句",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L07-C1": {
+      "score": "P07",
+      "title": "欢快原速挑战（1.0×）：《哦，苏珊娜》灵动成对八分",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1
+      }
+    },
+    "EX-B02-L08-W1": {
+      "score": "W08",
+      "title": "单音弱起热身：4/4 第 4 拍轻起准时进门",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L08-D1": {
+      "score": "D08",
+      "title": "五指弱起微练：3/4 第 3 拍轻巧推门",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L08-D2": {
+      "score": "P08",
+      "title": "左手独立：《亲爱的克莱门汀》三拍低音锚点",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-09": {
+      "score": "S08",
+      "title": "弱起跟拍：《轻盈起步》听预备拍准时第 4 拍切入",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L08-PW": {
+      "score": "P08",
+      "title": "双手慢合：《亲爱的克莱门汀》等我弹找准重拍",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B02-P08": {
+      "score": "P08",
+      "title": "B02 收官演奏：《亲爱的克莱门汀》3/4 弱起双手版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-B02-P08"
+    },
+    "REM-B02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：《亲爱的克莱门汀》双手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B02-L08-C1": {
+      "score": "P08",
+      "title": "流畅原速挑战（1.0×）：《亲爱的克莱门汀》双手摇曳",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-B02-06": {
+      "title": "延音线不重弹与反复衔接自查",
+      "prompt": "跨小节延音线处是否稳按不重弹？第一遍结尾遇到反复记号跳回开头时，节拍是否丝滑不断档？"
+    },
+    "CHK-B02-08": {
+      "title": "B02 弱起轻巧起奏与重音落点自查",
+      "prompt": "弹奏《亲爱的克莱门汀》开头弱起拍时，是否做到轻巧起奏、把真正重音稳稳落在第 1 完整小节第 1 拍？"
+    }
+  }
+}

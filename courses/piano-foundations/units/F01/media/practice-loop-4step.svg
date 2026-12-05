@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="高效练琴四步微循环流程图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">每天 10 分钟就有进步：可复用终身的「科学练琴 4 步微循环」</text>
+  <text x="28" y="54" class="ps-subtitle">告别“一上来开原速从头冲到尾、错一个音就重来”的低效硬练习惯</text>
+  <rect x="28" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="28" y="68" width="158" height="8" rx="4" fill="#2563eb"/>
+  <circle cx="50" cy="98" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="50" y="102.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="68" y="103" font-size="13.5" font-weight="700" fill="#0f172a">听示范</text>
+  <text x="42" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="42" dy="0">先用耳朵听 1 遍</tspan><tspan x="42" dy="17">建立旋律轮廓</tspan><tspan x="42" dy="17">与稳健拍感预期</tspan></text>
+  <line x1="189" y1="132" x2="206" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="210" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="210" y="68" width="158" height="8" rx="4" fill="#f59e0b"/>
+  <circle cx="232" cy="98" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="232" y="102.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">2</text>
+  <text x="250" y="103" font-size="13.5" font-weight="700" fill="#0f172a">等我弹</text>
+  <text x="224" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="224" dy="0">关掉时间压力</tspan><tspan x="224" dy="17">零错音找准键位</tspan><tspan x="224" dy="17">与 1–5 指分工</tspan></text>
+  <line x1="371" y1="132" x2="388" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="392" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="392" y="68" width="158" height="8" rx="4" fill="#f59e0b"/>
+  <circle cx="414" cy="98" r="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="414" y="102.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">3</text>
+  <text x="432" y="103" font-size="13.5" font-weight="700" fill="#0f172a">0.75× 慢跟拍</text>
+  <text x="406" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="406" dy="0">宁慢勿断站稳拍子</tspan><tspan x="406" dy="17">遇到卡顿处</tspan><tspan x="406" dy="17">只练局部 2 小节</tspan></text>
+  <line x1="553" y1="132" x2="570" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="574" y="68" width="158" height="128" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="574" y="68" width="158" height="8" rx="4" fill="#10b981"/>
+  <circle cx="596" cy="98" r="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="596" y="102.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">4</text>
+  <text x="614" y="103" font-size="13.5" font-weight="700" fill="#0f172a">原速＋复盘</text>
+  <text x="588" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="588" dy="0">完整弹一遍</tspan><tspan x="588" dy="17">花 10 秒检查</tspan><tspan x="588" dy="17">肩腕是否放松</tspan></text>
+  <path d="M653 202 L653 222 L107 222 L107 204" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-blue)"/>
+  <rect x="275" y="211" width="210" height="22" rx="11" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="380" y="226" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">哪里卡壳就退回 0.75× 分段循环</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">原则：慢速零卡顿弹顺 3 遍，比原速磕磕绊绊弹 20 遍进步快得多。</text>
+</svg>

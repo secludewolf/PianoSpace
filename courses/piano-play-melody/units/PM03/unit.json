@@ -1,0 +1,1227 @@
+{
+  "unitId": "PM03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 跨时期 16 小节独奏音乐会",
+  "title": "演奏 · 旋律 3：完整风格独奏作品会",
+  "goals": [
+    "全部 5 课坚持纯五线谱，按分段切片、分手打磨与全曲合演阶梯拿下巴赫、布格缪勒、克莱门蒂与柴可夫斯基 16 小节名作",
+    "综合驾驭 G 大调、流动分解琶音、切分附点与 ABA 动态拱形，圆满献演 16 小节毕业独奏曲《月光下的信笺》"
+  ],
+  "prerequisites": [
+    "piano-integration:I03",
+    "piano-reading:R03",
+    "piano-technique:T03"
+  ],
+  "nextUnits": [
+    "piano-play-chords:PC01"
+  ],
+  "scores": {
+    "S10": {
+      "file": "scores/bach-minuet-dm.musicxml",
+      "title": "D 小调小步舞曲 BWV Anh.132（巴赫 · 16 小节 A+B）"
+    },
+    "W10": {
+      "file": "scores/bach-dm-a-m1-8.musicxml",
+      "title": "巴赫 D 小调小步舞曲 · A 段切片（M1–8）"
+    },
+    "D10": {
+      "file": "scores/bach-dm-b-m9-16.musicxml",
+      "title": "巴赫 D 小调小步舞曲 · B 段切片（M9–16）"
+    },
+    "S11": {
+      "file": "scores/burgmuller-arabesque.musicxml",
+      "title": "阿拉伯风格曲 Op.100 No.2（布格缪勒 · 16 小节）"
+    },
+    "W11": {
+      "file": "scores/arabesque-m1-6.musicxml",
+      "title": "阿拉伯风格曲 · M1–6 十六分奔跑切片"
+    },
+    "D11": {
+      "file": "scores/arabesque-b-m7-10.musicxml",
+      "title": "阿拉伯风格曲 · B 段 M7–10 f 戏剧切片"
+    },
+    "S12": {
+      "file": "scores/clementi-op36-1-expo.musicxml",
+      "title": "小奏鸣曲 Op.36 No.1 呈示部（克莱门蒂 · 16 小节）"
+    },
+    "W12": {
+      "file": "scores/clementi-m1-4.musicxml",
+      "title": "克莱门蒂 Op.36 No.1 · M1–4 主部切片"
+    },
+    "D12": {
+      "file": "scores/clementi-m9-12.musicxml",
+      "title": "克莱门蒂 Op.36 No.1 · M9–12 G 调副部切片"
+    },
+    "C12": {
+      "file": "scores/clementi-m13-16.musicxml",
+      "title": "克莱门蒂 Op.36 No.1 · M13–16 结束部切片"
+    },
+    "S13": {
+      "file": "scores/tchaikovsky-sweet-dreams.musicxml",
+      "title": "甜梦（柴可夫斯基 · 16 小节歌唱小品）"
+    },
+    "W13": {
+      "file": "scores/sweet-dreams-a-m1-8.musicxml",
+      "title": "柴可夫斯基《甜梦》 · A 段歌唱切片（M1–8）"
+    },
+    "D13": {
+      "file": "scores/sweet-dreams-b-m9-12.musicxml",
+      "title": "柴可夫斯基《甜梦》 · B 段 M9–12 高潮切片"
+    },
+    "S14": {
+      "file": "scores/moonlight-letter-solo.musicxml",
+      "title": "月光下的信笺（现代抒情 ABA 毕业独奏 · 16 小节）"
+    },
+    "W14": {
+      "file": "scores/moonlight-a-m1-4.musicxml",
+      "title": "月光下的信笺 · A 段静谧切片（M1–4）"
+    },
+    "D14": {
+      "file": "scores/moonlight-b-m5-12.musicxml",
+      "title": "月光下的信笺 · B 段高潮切片（M5–12）"
+    },
+    "C14": {
+      "file": "scores/moonlight-a2-m13-16.musicxml",
+      "title": "月光下的信笺 · A' 段收尾切片（M13–16）"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：巴洛克复调小品：巴赫《D 小调小步舞曲》",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-PM03-L10-D1",
+        "EX-PM03-L10-D2",
+        "EX-PM03-10",
+        "EX-PM03-11",
+        "CHK-PM03-10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：浪漫技巧小品：布格缪勒《阿拉伯风格曲》",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-PM03-L11-D1",
+        "EX-PM03-L11-D2",
+        "EX-PM03-L11-D3",
+        "EX-PM03-12",
+        "EX-PM03-13",
+        "CHK-PM03-11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：古典奏鸣曲启蒙：克莱门蒂 Op.36 No.1 呈示部",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-PM03-L12-D1",
+        "EX-PM03-L12-D2",
+        "EX-PM03-L12-D3",
+        "EX-PM03-14",
+        "EX-PM03-15",
+        "CHK-PM03-12"
+      ]
+    },
+    {
+      "lessonId": "L13",
+      "title": "第 13 课：浪漫派歌唱小品：柴可夫斯基《甜梦》",
+      "file": "L13.md",
+      "requiredSteps": [
+        "EX-PM03-L13-D1",
+        "EX-PM03-L13-D2",
+        "EX-PM03-L13-PW",
+        "EX-PM03-16",
+        "CHK-PM03-13"
+      ]
+    },
+    {
+      "lessonId": "L14",
+      "title": "第 14 课：独奏线终极毕业曲：《月光下的信笺》（ABA）",
+      "file": "L14.md",
+      "requiredSteps": [
+        "EX-PM03-L14-D1",
+        "EX-PM03-L14-D2",
+        "EX-PM03-L14-D3",
+        "EX-PM03-17",
+        "EX-PM03-18",
+        "CHK-PM03-14"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PM03-10": {
+      "score": "S10",
+      "title": "示范：巴赫《D 小调小步舞曲》16 小节复调",
+      "speed": 0.9
+    },
+    "DEMO-PM03-11": {
+      "score": "S11",
+      "title": "示范：布格缪勒《阿拉伯风格曲》16 小节",
+      "speed": 0.9
+    },
+    "DEMO-PM03-12": {
+      "score": "S12",
+      "title": "示范：克莱门蒂 Op.36 No.1 第一乐章呈示部",
+      "speed": 0.9
+    },
+    "DEMO-PM03-13": {
+      "score": "S13",
+      "title": "示范：柴可夫斯基《甜梦》16 小节抒情歌唱",
+      "speed": 0.9
+    },
+    "DEMO-PM03-14": {
+      "score": "S14",
+      "title": "示范：《月光下的信笺》ABA 完整独奏毕业曲",
+      "speed": 0.95
+    }
+  },
+  "exercises": {
+    "EX-PM03-L10-W1": {
+      "score": "W10",
+      "title": "A 段复调切片：M1–8 B♭ 调号与 C♯ 临时导音",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-L10-D1": {
+      "score": "S10",
+      "title": "左手独立：巴赫 D 小调低音复调线条",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L10-D2": {
+      "score": "S10",
+      "title": "右手独立：巴赫 D 小调 B♭/C♯/E♭ 与十六分修饰",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L10-D3": {
+      "score": "D10",
+      "title": "B 段转调切片：M9–16 F 大调明朗对比与十六分展开",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-10": {
+      "score": "S10",
+      "title": "纯谱等我弹：巴赫《D 小调小步舞曲》16 小节合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM03-11": {
+      "score": "S10",
+      "title": "纯谱完整演奏：巴赫《D 小调小步舞曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-PM03-11"
+    },
+    "REM-PM03-11": {
+      "score": "S10",
+      "title": "慢速补练（0.75×）：巴赫《D 小调小步舞曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L10-C1": {
+      "score": "S10",
+      "title": "清晰复调原速挑战（1.0×）：巴赫《D 小调小步舞曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L11-W1": {
+      "score": "W11",
+      "title": "跑动热身切片：M1–6 右手十六分上下行奔跑",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-L11-D1": {
+      "score": "S11",
+      "title": "左手独立：《阿拉伯风格曲》弹性柱式断奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L11-D2": {
+      "score": "S11",
+      "title": "右手独立：《阿拉伯风格曲》十六分跑动与强弱",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM03-L11-D3": {
+      "score": "D11",
+      "title": "B 段戏剧切片：M7–10 f 推进与 G♯4 黑键合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-12": {
+      "score": "S11",
+      "title": "纯谱等我弹：布格缪勒《阿拉伯风格曲》16 小节串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM03-13": {
+      "score": "S11",
+      "title": "纯谱完整演奏：《阿拉伯风格曲》断奏与强弱",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PM03-13"
+    },
+    "REM-PM03-13": {
+      "score": "S11",
+      "title": "慢速补练（0.75×）：布格缪勒《阿拉伯风格曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM03-L11-C1": {
+      "score": "S11",
+      "title": "疾风快板挑战（1.0×）：《阿拉伯风格曲》原速",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 14
+      }
+    },
+    "EX-PM03-L11-C2": {
+      "score": "S11",
+      "title": "颗粒精度挑战（standard）：《阿拉伯风格曲》严拍精演",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "standard",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM03-L12-W1": {
+      "score": "W12",
+      "title": "主部亮丽切片：M1–4 C 大调分解主题找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-L12-D1": {
+      "score": "S12",
+      "title": "左手独立：克莱门蒂呈示部柱式与流水分解伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L12-D2": {
+      "score": "S12",
+      "title": "右手独立：克莱门蒂呈示部主副部动态对话",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM03-L12-D3": {
+      "score": "D12",
+      "title": "属调副部切片：M9–12 G 调温柔流水合手",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-14": {
+      "score": "S12",
+      "title": "纯谱等我弹：克莱门蒂 Op.36 No.1 呈示部串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM03-15": {
+      "score": "S12",
+      "title": "纯谱完整演奏：克莱门蒂《C 大调小奏鸣曲》呈示部",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      },
+      "remediationRef": "REM-PM03-15"
+    },
+    "REM-PM03-15": {
+      "score": "S12",
+      "title": "慢速补练（0.75×）：克莱门蒂 Op.36 No.1 呈示部",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 8
+      }
+    },
+    "EX-PM03-L12-C1": {
+      "score": "S12",
+      "title": "古典爽朗原速挑战（1.0×）：克莱门蒂呈示部",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM03-L12-C2": {
+      "score": "C12",
+      "title": "结束部强化切片（1.0×）：M13–16 F♯5 辉煌收尾",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PM03-L13-W1": {
+      "score": "W13",
+      "title": "A 段歌唱切片：M1–8 抒情呼吸与长音找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-L13-D1": {
+      "score": "S13",
+      "title": "左手独立：柴可夫斯基《甜梦》30% 柔和低音托底",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM03-L13-D2": {
+      "score": "S13",
+      "title": "右手独立：柴可夫斯基《甜梦》高音长线歌唱与动态",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM03-L13-D3": {
+      "score": "D13",
+      "title": "B 段高潮切片：M9–12 f 饱满推进与长音保持",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM03-L13-PW": {
+      "score": "S13",
+      "title": "纯谱等我弹：柴可夫斯基《甜梦》16 小节合手串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM03-16": {
+      "score": "S13",
+      "title": "纯谱完整演奏：柴可夫斯基《甜梦》长句歌唱",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PM03-16"
+    },
+    "REM-PM03-16": {
+      "score": "S13",
+      "title": "慢速补练（0.75×）：柴可夫斯基《甜梦》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-PM03-L13-C1": {
+      "score": "S13",
+      "title": "音乐会抒情原速挑战（1.0×）：柴可夫斯基《甜梦》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.78,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 14
+      }
+    },
+    "EX-PM03-L14-W1": {
+      "score": "W14",
+      "title": "A 段静谧切片：M1–4 G 大调月光倾诉与长音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-PM03-L14-D1": {
+      "score": "S14",
+      "title": "左手独立：《月光下的信笺》流动分解琶音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-PM03-L14-D2": {
+      "score": "S14",
+      "title": "右手独立：《月光下的信笺》附点切分旋律与动态",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM03-L14-D3": {
+      "score": "D14",
+      "title": "B 段高潮切片：M5–12 流动琶音与切分合手",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PM03-17": {
+      "score": "S14",
+      "title": "纯谱等我弹：《月光下的信笺》ABA 毕业曲串联",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-PM03-18": {
+      "score": "S14",
+      "title": "终极毕业演奏：《月光下的信笺》16 小节完整独奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 15
+      },
+      "remediationRef": "REM-PM03-18"
+    },
+    "REM-PM03-18": {
+      "score": "S14",
+      "title": "慢速补练（0.75×）：《月光下的信笺》16 小节独奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxShortHold": 2,
+        "minHoldRatio": 0.75,
+        "maxDynamicErrors": 3,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PM03-L14-C1": {
+      "score": "S14",
+      "title": "独奏会无瑕原速挑战（1.0×）：《月光下的信笺》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.8,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 16
+      }
+    },
+    "EX-PM03-L14-C2": {
+      "score": "C14",
+      "title": "A' 段收尾精磨切片：M13–16 月光沉静落幕",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.82
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PM03-10": {
+      "title": "巴洛克双声部清晰颗粒感自查",
+      "prompt": "弹奏巴赫二声部时是否避免糊成一团、左手独立旋律线和右手同样清晰有条理？"
+    },
+    "CHK-PM03-11": {
+      "title": "阿拉伯风格曲弹性断奏与跑动自查",
+      "prompt": "断奏和弦是否短促有弹性、右手十六分音阶跑动是否颗颗均匀并且毫不赶拍抢速？"
+    },
+    "CHK-PM03-12": {
+      "title": "小奏鸣曲古典曲式与属调色彩自查",
+      "prompt": "你能清晰指出主部与第 9 小节属调副部在哪里切换，并弹出干净通透的句读感吗？"
+    },
+    "CHK-PM03-13": {
+      "title": "浪漫派歌唱长线条与层次平衡自查",
+      "prompt": "全曲长音是否饱满不断气、高潮温柔推进而非硬砸，左手柔和退居 30% 清晰托底？"
+    },
+    "CHK-PM03-14": {
+      "title": "独奏线终极毕业音乐会完整复盘自查",
+      "prompt": "全曲 ABA 情绪层次是否分明且遇瑕疵不停顿收尾，有踏板时换和弦声音是否清澈纯净？"
+    }
+  }
+}

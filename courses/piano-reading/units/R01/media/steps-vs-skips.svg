@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="级进（线间交替）与三度跳进（线到线或间到间）对比示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .sub { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .lbl { font: 700 13px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">看相对位置读谱更快：分辨「级进（台阶）」与「三度跳进（小跳）」</text>
+
+  <!-- Left panel: Steps -->
+  <rect x="24" y="52" width="346" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="197" y="78" class="sub" fill="#2563eb">级进（Steps）：线 → 间 → 线</text>
+  <!-- Staff lines -->
+  <line x1="48" y1="104" x2="346" y2="104" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="48" y1="122" x2="346" y2="122" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="48" y1="140" x2="346" y2="140" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="48" y1="158" x2="346" y2="158" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="48" y1="176" x2="346" y2="176" stroke="#94a3b8" stroke-width="1.4"/>
+  <!-- Ledger line for C4 -->
+  <line x1="80" y1="194" x2="116" y2="194" stroke="#64748b" stroke-width="1.8"/>
+  <!-- Notes C4(194), D4(185), E4(176), F4(167), G4(158) -->
+  <ellipse cx="98" cy="194" rx="9" ry="6.5" fill="#2563eb"/>
+  <ellipse cx="148" cy="185" rx="9" ry="6.5" fill="#0ea5e9"/>
+  <ellipse cx="198" cy="176" rx="9" ry="6.5" fill="#2563eb"/>
+  <ellipse cx="248" cy="167" rx="9" ry="6.5" fill="#0ea5e9"/>
+  <ellipse cx="298" cy="158" rx="9" ry="6.5" fill="#2563eb"/>
+  <!-- Labels -->
+  <text x="98" y="216" class="lbl">C4(线)</text>
+  <text x="148" y="216" class="lbl">D4(间)</text>
+  <text x="198" y="216" class="lbl">E4(线)</text>
+  <text x="248" y="216" class="lbl">F4(间)</text>
+  <text x="298" y="216" class="lbl">G4(线)</text>
+  <text x="197" y="236" class="note">线与间紧挨着交替 → 手指按相邻白键（1→2→3→4→5）</text>
+
+  <!-- Right panel: Skips -->
+  <rect x="390" y="52" width="346" height="196" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="563" y="78" class="sub" fill="#d97706">三度跳进（Skips）：线 → 线 或 间 → 间</text>
+  <!-- Staff lines -->
+  <line x1="414" y1="104" x2="712" y2="104" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="414" y1="122" x2="712" y2="122" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="414" y1="140" x2="712" y2="140" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="414" y1="158" x2="712" y2="158" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="414" y1="176" x2="712" y2="176" stroke="#94a3b8" stroke-width="1.4"/>
+  <!-- Ledger line for C4 -->
+  <line x1="454" y1="194" x2="490" y2="194" stroke="#64748b" stroke-width="1.8"/>
+  <!-- Line-to-line: C4(194) -> E4(176) -> G4(158) -->
+  <ellipse cx="472" cy="194" rx="9" ry="6.5" fill="#f59e0b"/>
+  <ellipse cx="532" cy="176" rx="9" ry="6.5" fill="#f59e0b"/>
+  <ellipse cx="592" cy="158" rx="9" ry="6.5" fill="#f59e0b"/>
+  <!-- Arcs -->
+  <path d="M476 184 Q502 162 526 170" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <path d="M536 166 Q562 144 586 152" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <!-- Space-to-space: D4(185) -> F4(167) -->
+  <ellipse cx="646" cy="185" rx="9" ry="6.5" fill="#10b981"/>
+  <ellipse cx="692" cy="167" rx="9" ry="6.5" fill="#10b981"/>
+  <path d="M650 175 Q669 156 686 162" fill="none" stroke="#10b981" stroke-width="1.8" stroke-dasharray="3 2"/>
+  <!-- Labels -->
+  <text x="472" y="216" class="lbl">C4</text>
+  <text x="532" y="216" class="lbl">E4</text>
+  <text x="592" y="216" class="lbl">G4</text>
+  <text x="669" y="216" class="lbl" style="fill:#047857;">D4→F4</text>
+  <text x="563" y="236" class="note">跳过中间一个音 → 琴键跨过一颗白键（1→3→5 或 2→4）</text>
+</svg>

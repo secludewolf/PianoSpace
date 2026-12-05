@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 316" width="760" height="316" role="img" aria-label="手位平稳移位 C 手位到 G 手位和 F 手位的手臂平移与眼睛预瞄图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="316" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">手位平稳移位：眼先瞄准目标键 → 手臂水平轻移 → 放松落键</text>
+  <text x="28" y="54" class="ps-subtitle">以右手从 C 手位（C4）平移至 G 手位（G4）为例：不要低头乱找，先用视线锁定 1 指新落点</text>
+  <path d="M94 249 L94 258 L318 258 L318 249" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <text x="206" y="272" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">旧 C 手区</text>
+  <path d="M326 249 L326 258 L608 258 L608 249" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="467" y="272" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">目标 G 手位（G4–D5）</text>
+  <rect x="90" y="98" width="58" height="146" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="119" cy="194" r="11.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="119" y="198.5" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="119" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">C4</text>
+  <text x="119" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">C位起点</text>
+  <rect x="148" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="177" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">D4</text>
+  <rect x="206" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="235" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">E4</text>
+  <rect x="264" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="293" cy="194" r="11.5" fill="#10b981" stroke="#059669" stroke-width="1.4"/>
+  <text x="293" y="198.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="293" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">F4</text>
+  <text x="293" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">F位落点</text>
+  <rect x="322" y="98" width="58" height="146" rx="4" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <circle cx="351" cy="194" r="11.5" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <text x="351" y="198.5" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+  <text x="351" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">G4</text>
+  <text x="351" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">G位落点</text>
+  <rect x="380" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="409" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">A4</text>
+  <rect x="438" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="467" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">B4</text>
+  <rect x="496" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="525" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">C5</text>
+  <rect x="554" y="98" width="58" height="146" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <circle cx="583" cy="204" r="11.5" fill="#f59e0b" stroke="#d97706" stroke-width="1.4"/>
+  <text x="583" y="208.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="583" y="230" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="middle">D5</text>
+  <rect x="612" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="641" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">E5</text>
+  <rect x="130.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="188.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="304.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="362.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="420.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="536.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="594.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <path d="M119 95 Q235 71 351 95" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#arrow-rh)"/>
+  <text x="235" y="77" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">手臂整体平移 · 眼先瞄 G4</text>
+  <text x="28" y="300" class="ps-footer" text-anchor="start">三步口诀：提前半拍眼看目标 → 整只手保持架子水平滑移 → 1 指轻落新主音，绝不断拍</text>
+</svg>

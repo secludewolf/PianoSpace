@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="一拍二等分八分音符与一拍三等分三连音等宽时间轴对比图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">三连音（Triplet）：同一拍内的「二等分 vs 三等分」精准对比</text>
+  <text x="28" y="54" class="ps-subtitle">同样是 1 拍总时长：成对八分切成 2 等份（0.5 + 0.5），三连音均匀切成 3 等份（1/3 + 1/3 + 1/3）</text>
+  <rect x="28" y="66" width="704" height="174" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="140" y1="96" x2="140" y2="230" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="284" y="90" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">第 1 拍（整 1 拍时长）</text>
+  <line x1="428" y1="96" x2="428" y2="230" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text x="572" y="90" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">第 2 拍（整 1 拍时长）</text>
+  <text x="40" y="132" font-size="12.5" font-weight="700" fill="#1d4ed8">成对八分 (2分)</text>
+  <rect x="142" y="104" width="140" height="48" rx="7" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="212" y="132" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <rect x="286" y="104" width="140" height="48" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="356" y="132" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">&amp;</text>
+  <rect x="430" y="104" width="140" height="48" rx="7" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="500" y="132" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <rect x="574" y="104" width="140" height="48" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="644" y="132" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">&amp;</text>
+  <text x="40" y="190" font-size="12.5" font-weight="700" fill="#b45309">三连音 (3分)</text>
+  <rect x="142" y="162" width="92" height="48" rx="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+  <text x="188" y="190" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">菠 (1)</text>
+  <rect x="238" y="162" width="92" height="48" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="284" y="190" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">萝 (2)</text>
+  <rect x="334" y="162" width="92" height="48" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="380" y="190" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">蜜 (3)</text>
+  <rect x="430" y="162" width="92" height="48" rx="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+  <text x="476" y="190" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">菠 (1)</text>
+  <rect x="526" y="162" width="92" height="48" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="572" y="190" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">萝 (2)</text>
+  <rect x="622" y="162" width="92" height="48" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="668" y="190" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">蜜 (3)</text>
+  <line x1="428" y1="100" x2="428" y2="230" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3"/>
+  <rect x="372" y="214" width="112" height="20" rx="10" fill="#fee2e2" stroke="#f87171" stroke-width="1.2"/>
+  <text x="428" y="228" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">两轨同落第 2 拍</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">均匀口诀：心里默念三字词「菠–萝–蜜」或「1–2–3」，左手稳守正拍，切忌弹成「两快一慢」</text>
+</svg>

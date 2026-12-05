@@ -1,0 +1,743 @@
+{
+  "unitId": "R01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 参考音入门",
+  "title": "识谱 · 入门：参考音与大谱表直读",
+  "goals": [
+    "用参考音（高音 C4/G4、低音 F3/C3）与级进/三度跳进形状直读五线谱，彻底摆脱数线口诀",
+    "在 100% 纯五线谱（sheet）与「先弹后听核对」纪律下建立大谱表跨行扫描与陌生盲测能力"
+  ],
+  "prerequisites": [
+    "piano-foundations:F01"
+  ],
+  "nextUnits": [
+    "piano-integration:I01",
+    "piano-rhythm:B01",
+    "piano-foundations:F02"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/treble-landmarks.musicxml",
+      "title": "参考音定位（C4 / E4 / G4）"
+    },
+    "P01": {
+      "file": "scores/play-bugle-call.musicxml",
+      "title": "号角晨曲（三音参考音片段）"
+    },
+    "W01A": {
+      "file": "scores/w01a-treble-cg-flash.musicxml",
+      "title": "闪卡：C4 / G4 两地标"
+    },
+    "W01B": {
+      "file": "scores/w01b-treble-ceg-flash.musicxml",
+      "title": "闪卡：加入 E4 三音快认"
+    },
+    "D01": {
+      "file": "scores/d01-treble-ceg-rhythm.musicxml",
+      "title": "过渡：三音稳拍直读"
+    },
+    "C01": {
+      "file": "scores/c01-blind-ceg.musicxml",
+      "title": "盲测：陌生三音视奏"
+    },
+    "S02": {
+      "file": "scores/steps-skips.musicxml",
+      "title": "台阶与小跳（级进与三度跳进）"
+    },
+    "P02": {
+      "file": "scores/play-ode-rh-excerpt.musicxml",
+      "title": "欢乐颂（右手主句 4 小节）"
+    },
+    "W02A": {
+      "file": "scores/w02a-pure-steps-flash.musicxml",
+      "title": "闪卡：纯级进（线间交替）"
+    },
+    "W02B": {
+      "file": "scores/w02b-pure-skips-flash.musicxml",
+      "title": "闪卡：纯三度跳进"
+    },
+    "D02": {
+      "file": "scores/d02-steps-skips-mix.musicxml",
+      "title": "过渡：级进与三度混认"
+    },
+    "C02": {
+      "file": "scores/c02-blind-steps-skips.musicxml",
+      "title": "盲测：陌生级进跳进视奏"
+    },
+    "S03": {
+      "file": "scores/bass-walk.musicxml",
+      "title": "低音漫步（左手 C3–G3）"
+    },
+    "P03": {
+      "file": "scores/play-aura-lee-lh.musicxml",
+      "title": "温柔的爱（左手低音片段）"
+    },
+    "W03A": {
+      "file": "scores/w03a-bass-fc-flash.musicxml",
+      "title": "闪卡：低音 F3 / C3 两地标"
+    },
+    "W03B": {
+      "file": "scores/w03b-bass-steps-flash.musicxml",
+      "title": "闪卡：低音 C3–G3 级进"
+    },
+    "D03": {
+      "file": "scores/d03-bass-skips-sight.musicxml",
+      "title": "过渡：低音三度跳进直读"
+    },
+    "C03": {
+      "file": "scores/c03-blind-bass.musicxml",
+      "title": "盲测：低音陌生视奏"
+    },
+    "S04": {
+      "file": "scores/grand-staff-sight.musicxml",
+      "title": "大谱表对称锚点"
+    },
+    "P04": {
+      "file": "scores/play-volga-excerpt.musicxml",
+      "title": "伏尔加船夫曲（大谱表交替片段）"
+    },
+    "W04A": {
+      "file": "scores/w04a-grand-c4-symmetry.musicxml",
+      "title": "闪卡：大谱表中央 C 对称定位"
+    },
+    "C04": {
+      "file": "scores/c04-blind-grand-alternate.musicxml",
+      "title": "盲测：大谱表跨行交替视奏"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：高音谱号与参考音 C4 / E4 / G4",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-R01-L01-D1",
+        "EX-R01-01",
+        "EX-R01-P01",
+        "CHK-R01-01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：线间交替（级进）与三度跳进（C4–G4）",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-R01-L02-D1",
+        "EX-R01-02",
+        "EX-R01-P02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：低音谱号与参考音 F3 / C3（左手 C3–G3）",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-R01-L03-D1",
+        "EX-R01-04",
+        "EX-R01-P03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：大谱表结构与跨行参考音定位",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-R01-L04-D1",
+        "EX-R01-L04-D2",
+        "EX-R01-06",
+        "EX-R01-P04",
+        "CHK-R01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-R01-01": {
+      "score": "S01",
+      "title": "示范核对：高音参考音定位",
+      "speed": 0.85
+    },
+    "DEMO-R01-P01": {
+      "score": "P01",
+      "title": "示范核对：《号角晨曲》三音片段",
+      "speed": 0.85
+    },
+    "DEMO-R01-02": {
+      "score": "S02",
+      "title": "示范核对：台阶与小跳",
+      "speed": 0.85
+    },
+    "DEMO-R01-P02": {
+      "score": "P02",
+      "title": "示范核对：《欢乐颂》右手主句",
+      "speed": 0.9
+    },
+    "DEMO-R01-03": {
+      "score": "S03",
+      "title": "示范核对：低音漫步（左手）",
+      "speed": 0.85
+    },
+    "DEMO-R01-P03": {
+      "score": "P03",
+      "title": "示范核对：《温柔的爱》左手旋律",
+      "speed": 0.85
+    },
+    "DEMO-R01-04": {
+      "score": "S04",
+      "title": "示范核对：大谱表对称锚点",
+      "speed": 0.85
+    },
+    "DEMO-R01-P04": {
+      "score": "P04",
+      "title": "示范核对：《伏尔加船夫曲》交替片段",
+      "speed": 0.85
+    }
+  },
+  "exercises": {
+    "EX-R01-L01-W1": {
+      "score": "W01A",
+      "title": "闪卡热身：下加一线 C4 与第 2 线 G4 秒认",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L01-W2": {
+      "score": "W01B",
+      "title": "闪卡热身：加入第 1 线 E4 三音快认",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L01-D1": {
+      "score": "D01",
+      "title": "过渡直读：C4 / E4 / G4 稳拍视奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-01": {
+      "score": "S01",
+      "title": "纯五线谱等我弹：一眼定位 C4 / E4 / G4",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-P01": {
+      "score": "P01",
+      "title": "视奏实战：《号角晨曲》纯谱面跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L01-C1": {
+      "score": "C01",
+      "title": "盲测彩蛋：陌生三音无示范直接视奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L02-W1": {
+      "score": "W02A",
+      "title": "闪卡热身：纯线间交替级进（C4–G4）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L02-W2": {
+      "score": "W02B",
+      "title": "闪卡热身：纯线→线 / 间→间三度跳进",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L02-D1": {
+      "score": "D02",
+      "title": "过渡认形：级进与三度跳进混合直读",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R01-02": {
+      "score": "S02",
+      "title": "纯五线谱等我弹：级进与三度跳进（C4–G4）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R01-P02": {
+      "score": "P02",
+      "title": "视奏实战：《欢乐颂》右手主句纯谱面跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L02-C1": {
+      "score": "C02",
+      "title": "盲测彩蛋：陌生级进跳进直接视奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L03-W1": {
+      "score": "W03A",
+      "title": "闪卡热身：低音第 4 线 F3 与第 2 间 C3",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L03-W2": {
+      "score": "W03B",
+      "title": "闪卡热身：低音谱号 C3–G3 线间级进",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L03-D1": {
+      "score": "D03",
+      "title": "过渡认形：低音谱号三度跳进直读",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R01-04": {
+      "score": "S03",
+      "title": "纯五线谱等我弹：低音谱号左手 C3–G3",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R01-P03": {
+      "score": "P03",
+      "title": "视奏实战：《温柔的爱》左手低音旋律",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L03-C1": {
+      "score": "C03",
+      "title": "盲测彩蛋：低音谱表左手陌生直读",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L04-W1": {
+      "score": "W04A",
+      "title": "闪卡热身：大谱表中央 C 对称锚点扫视",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L04-D1": {
+      "score": "S04",
+      "title": "分行预扫：《大谱表对称锚点》右手高音行",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-L04-D2": {
+      "score": "S04",
+      "title": "分行预扫：《大谱表对称锚点》左手低音行",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R01-06": {
+      "score": "S04",
+      "title": "纯五线谱等我弹：大谱表上下行交替锚点",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R01-P04": {
+      "score": "P04",
+      "title": "视奏实战：《伏尔加船夫曲》大谱表扫行跟拍",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-R01-P04"
+    },
+    "REM-R01-P04": {
+      "score": "P04",
+      "title": "慢速补练（0.75×）：《伏尔加船夫曲》大谱表交替",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R01-L04-C1": {
+      "score": "C04",
+      "title": "盲测彩蛋：大谱表跨行交替陌生直读",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-R01-01": {
+      "title": "参考音视觉直觉自查",
+      "prompt": "看到下加一线、第 1 线、第 2 线时，是否能一眼认出 C4 / E4 / G4，而没有逐条默背口诀数线？"
+    },
+    "CHK-R01-04": {
+      "title": "大谱表提前扫行自查",
+      "prompt": "上一小节快结束时，眼睛是否提前半拍看向另一行谱表的首音，全程基本做到不低头盯手？"
+    }
+  }
+}

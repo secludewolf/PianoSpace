@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" width="760" height="284" role="img" aria-label="古典装饰音短倚音与上波音记号及实际十六分音符展开时值示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="284" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">古典装饰音入门：短倚音与上波音的实际演奏拆解</text>
+  <text x="28" y="54" class="ps-subtitle">左半：短倚音轻掠主音（实际用 16 分＋附点 8 分顺滑落地）；右半：上波音 ∿ 快速三音回弹（主–上–主）</text>
+  <rect x="28" y="64" width="704" height="182" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="100" x2="706" y2="100" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="120" x2="706" y2="120" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="140" x2="706" y2="140" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="160" x2="706" y2="160" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="180" x2="706" y2="180" stroke="#64748b" stroke-width="1.5"/>
+  <text x="78" y="177" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="94" fill="#1e293b">𝄞</text>
+  <text x="146" y="135" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <text x="146" y="175" font-size="26" font-weight="700" fill="#0f172a" text-anchor="middle">4</text>
+  <line x1="431" y1="100" x2="431" y2="180" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="435" y1="100" x2="435" y2="180" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="260.04" y="88" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">短倚音</text>
+  <line x1="250.54" y1="120" x2="250.54" y2="174" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="260.04" cy="120" rx="10.5" ry="7.6" fill="#f59e0b"/>
+  <text x="260.04" y="210" fill="#b45309" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="260.04" dy="0">轻掠 D5</tspan><tspan x="260.04" dy="15">(16分)</tspan></text>
+  <line x1="338.02" y1="130" x2="338.02" y2="184" stroke="#2563eb" stroke-width="2.1"/>
+  <ellipse cx="347.52" cy="130" rx="10.5" ry="7.6" fill="#2563eb"/>
+  <circle cx="364.02" cy="130" r="2.8" fill="#2563eb"/>
+  <text x="347.52" y="210" fill="#1d4ed8" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="347.52" dy="0">主音 C5</tspan><tspan x="347.52" dy="15">(附点8分)</tspan></text>
+  <line x1="498.4" y1="110" x2="498.4" y2="164" stroke="#dc2626" stroke-width="2.1"/>
+  <ellipse cx="507.9" cy="110" rx="10.5" ry="7.6" fill="#dc2626"/>
+  <text x="507.9" y="90" font-size="14" font-weight="700" font-style="italic" fill="#dc2626" text-anchor="middle">∿</text>
+  <text x="507.9" y="210" fill="#b91c1c" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="507.9" dy="0">波音记号</tspan><tspan x="507.9" dy="15">(上波音)</tspan></text>
+  <text x="605.1" y="88" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">展开弹法</text>
+  <line x1="595.6" y1="110" x2="595.6" y2="164" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="605.1" cy="110" rx="10.5" ry="7.6" fill="#10b981"/>
+  <text x="605.1" y="210" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="605.1" dy="0">E-F-E</tspan><tspan x="605.1" dy="15">(16+16+8)</tspan></text>
+  <text x="380" y="268" class="ps-footer" text-anchor="middle">跟弹贴士：本课练谱已把装饰音展开为精确十六分音符，指尖轻掠主音、切记绝不拖慢大拍！</text>
+</svg>

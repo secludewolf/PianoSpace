@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" width="760" height="414" role="img" aria-label="C 大调六顺阶三和弦与属七和弦 G7 情感色彩及常用连接速查表">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="414" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">C 大调顺阶和弦家族：补齐 Dm / Em 与回家引力 G7</text>
+  <text x="28" y="54" class="ps-subtitle">掌握这 6 个顺阶三和弦 ＋ 属七和弦 G7，即可覆盖 90% 以上的流行与经典卡农和声</text>
+  <rect x="28" y="68" width="704" height="304" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M38 68 L722 68 Q732 68 732 78 L732 106 L28 106 L28 78 Q28 68 38 68 Z" fill="#dbeafe"/>
+  <text x="83.58" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">和弦</text>
+  <text x="182.39" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">级数</text>
+  <line x1="139.16" y1="68" x2="139.16" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="318.25" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">左手推荐音位</text>
+  <line x1="225.61" y1="68" x2="225.61" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="497.33" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">色彩情绪</text>
+  <line x1="410.88" y1="68" x2="410.88" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="657.89" y="92" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">最常接去</text>
+  <line x1="583.79" y1="68" x2="583.79" y2="372" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="28" y1="106" x2="732" y2="106" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="113" width="44" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="83.58" y="129.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">C</text>
+  <text x="182.39" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">I</text>
+  <text x="318.25" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">C3 – E3 – G3</text>
+  <text x="497.33" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">明亮稳定 · 起点与家</text>
+  <text x="657.89" y="129.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G/B · Am · F</text>
+  <rect x="29" y="144" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="144" x2="732" y2="144" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="151" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="83.58" y="167.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Dm</text>
+  <text x="182.39" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">ii</text>
+  <text x="318.25" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">D3 – F3 – A3</text>
+  <text x="497.33" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">温柔感伤 · 过渡桥梁</text>
+  <text x="657.89" y="167.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G7（黄金搭档）</text>
+  <line x1="28" y1="182" x2="732" y2="182" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="189" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="83.58" y="205.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Em</text>
+  <text x="182.39" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">iii</text>
+  <text x="318.25" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">E3 – G3 – B3</text>
+  <text x="497.33" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">清澈怀旧 · 延展过渡</text>
+  <text x="657.89" y="205.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">Am · F</text>
+  <rect x="29" y="220" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="220" x2="732" y2="220" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="227" width="44" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="83.58" y="243.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">F</text>
+  <text x="182.39" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">IV</text>
+  <text x="318.25" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">F2 – A2 – C3</text>
+  <text x="497.33" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">开阔温暖 · 推升情绪</text>
+  <text x="657.89" y="243.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">C · Dm · G7</text>
+  <line x1="28" y1="258" x2="732" y2="258" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="46.08" y="265" width="75" height="24" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="83.58" y="281.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">G / G/B</text>
+  <text x="182.39" y="281.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">V</text>
+  <text x="318.25" y="281.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">B2 – D3 – G3</text>
+  <text x="497.33" y="281.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">明亮前行 · 悬念推进</text>
+  <text x="657.89" y="281.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">Am · C</text>
+  <rect x="29" y="296" width="702" height="38" fill="#f8fafc"/>
+  <line x1="28" y1="296" x2="732" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="303" width="44" height="24" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="83.58" y="319.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Am</text>
+  <text x="182.39" y="319.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">vi</text>
+  <text x="318.25" y="319.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">A2 – C3 – E3</text>
+  <text x="497.33" y="319.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">深情抒情 · 故事感强</text>
+  <text x="657.89" y="319.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">Em · F · Dm</text>
+  <line x1="28" y1="334" x2="732" y2="334" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="61.58" y="341" width="44" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+  <text x="83.58" y="357.5" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">G7</text>
+  <text x="182.39" y="357.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">V7</text>
+  <text x="318.25" y="357.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">G2 – B2 – F3（省5音）</text>
+  <text x="497.33" y="357.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">强烈回家引力 · 终止</text>
+  <text x="657.89" y="357.5" font-size="12.5" font-weight="500" fill="#334155" text-anchor="middle">C（圆满解决）</text>
+  <text x="28" y="398" class="ps-footer" text-anchor="start">小手提示：属七和弦 G7 完整四音为 G-B-D-F，弹伴奏时省略五音 D 弹「G2-B2-F3」更轻巧且色彩不减</text>
+</svg>

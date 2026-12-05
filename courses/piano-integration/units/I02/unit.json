@@ -1,0 +1,924 @@
+{
+  "unitId": "I02",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 伴奏分工、移位与表情",
+  "title": "结合 · 中级：强弱对比、声部分层与移位衔接",
+  "goals": [
+    "按五阶切片讲练法双手同步控制 f/p 强弱反差、渐强渐弱拱形与句尾双手同步休止呼吸",
+    "建立右手旋律 70% vs 左手伴奏 30% 立体声部层次，并在左手稳拍中完成右手移位与八分流动"
+  ],
+  "prerequisites": [
+    "I01",
+    "piano-rhythm:B02",
+    "piano-technique:T02"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM02",
+    "I03",
+    "piano-play-chords:PC03"
+  ],
+  "scores": {
+    "S05": {
+      "file": "scores/valley-echo.musicxml",
+      "title": "山谷回声（f 与 p 双手强弱对比）"
+    },
+    "P05": {
+      "file": "scores/play-beethoven-5th-dyn.musicxml",
+      "title": "贝多芬《第五交响曲“命运”》强弱片段"
+    },
+    "D06": {
+      "file": "scores/d06-rest-breath-slice.musicxml",
+      "title": "句尾齐抬呼吸切片（双手同步休止）"
+    },
+    "S06": {
+      "file": "scores/rising-breeze.musicxml",
+      "title": "微风渐起（渐强渐弱与双手句尾休止）"
+    },
+    "P06": {
+      "file": "scores/play-chopin-prelude-7.musicxml",
+      "title": "肖邦《前奏曲 Op.28 No.7》呼吸片段"
+    },
+    "D07": {
+      "file": "scores/d07-voicing-slice.musicxml",
+      "title": "两手差速落键切片（70% vs 30%）"
+    },
+    "S07": {
+      "file": "scores/boat-accompaniment.musicxml",
+      "title": "轻舟伴歌（70%/30% 声部分层）"
+    },
+    "P07": {
+      "file": "scores/play-wild-rose-balance.musicxml",
+      "title": "舒伯特《野玫瑰》双手分层"
+    },
+    "S08": {
+      "file": "scores/shifting-duet.musicxml",
+      "title": "跨步二重奏（移位与八分衔接）"
+    },
+    "P08": {
+      "file": "scores/play-hungarian-dance-5.musicxml",
+      "title": "勃拉姆斯《匈牙利舞曲第 5 号》入门版"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L05",
+      "title": "第 5 课：双手强弱层次对比（f 呼喊与 p 回声）",
+      "file": "L05.md",
+      "requiredSteps": [
+        "EX-I02-L05-D1",
+        "EX-I02-05",
+        "EX-I02-06",
+        "EX-I02-L05-PW",
+        "EX-I02-P05"
+      ]
+    },
+    {
+      "lessonId": "L06",
+      "title": "第 6 课：渐强渐弱（< / >）与句尾休止呼吸",
+      "file": "L06.md",
+      "requiredSteps": [
+        "EX-I02-L06-D1",
+        "EX-I02-L06-D2",
+        "EX-I02-07",
+        "EX-I02-L06-PW",
+        "EX-I02-P06",
+        "CHK-I02-06"
+      ]
+    },
+    {
+      "lessonId": "L07",
+      "title": "第 7 课：左手伴奏＋右手旋律音量分层（70% vs 30%）",
+      "file": "L07.md",
+      "requiredSteps": [
+        "EX-I02-L07-D1",
+        "EX-I02-L07-D2",
+        "EX-I02-08",
+        "EX-I02-L07-PW",
+        "EX-I02-P07",
+        "CHK-I02-07"
+      ]
+    },
+    {
+      "lessonId": "L08",
+      "title": "第 8 课：含移位与八分音符的双手流畅衔接",
+      "file": "L08.md",
+      "requiredSteps": [
+        "EX-I02-L08-D1",
+        "EX-I02-09",
+        "EX-I02-10",
+        "EX-I02-L08-PW",
+        "EX-I02-P08",
+        "CHK-I02-08"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-I02-05": {
+      "score": "S05",
+      "title": "示范：《山谷回声》f 呼喊与 p 回声",
+      "speed": 0.9
+    },
+    "DEMO-I02-P05": {
+      "score": "P05",
+      "title": "示范：贝多芬《第五交响曲》强弱片段",
+      "speed": 0.9
+    },
+    "DEMO-I02-06": {
+      "score": "S06",
+      "title": "示范：《微风渐起》渐强渐弱与句尾呼吸",
+      "speed": 0.9
+    },
+    "DEMO-I02-P06": {
+      "score": "P06",
+      "title": "示范：肖邦《前奏曲 Op.28 No.7》片段",
+      "speed": 0.9
+    },
+    "DEMO-I02-07": {
+      "score": "S07",
+      "title": "示范：《轻舟伴歌》70%/30% 立体分层",
+      "speed": 0.9
+    },
+    "DEMO-I02-P07": {
+      "score": "P07",
+      "title": "示范：舒伯特《野玫瑰》双手分层",
+      "speed": 0.9
+    },
+    "DEMO-I02-08": {
+      "score": "S08",
+      "title": "示范：《跨步二重奏》C→G 移位流畅衔接",
+      "speed": 0.9
+    },
+    "DEMO-I02-P08": {
+      "score": "P08",
+      "title": "示范：勃拉姆斯《匈牙利舞曲第 5 号》8 小节",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-I02-L05-W1": {
+      "score": "S05",
+      "title": "热身：纯谱左手单手 f / p 轻重阶梯",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-L05-D1": {
+      "score": "S05",
+      "title": "分手：纯谱右手单手拉开 f 呼喊与 p 回声",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-05": {
+      "score": "S05",
+      "title": "纯谱等我弹：《山谷回声》f / p 触键力度",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-06": {
+      "score": "S05",
+      "title": "纯谱跟拍：《山谷回声》强弱反差实测",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 15
+      },
+      "remediationRef": "REM-I02-06"
+    },
+    "REM-I02-06": {
+      "score": "S05",
+      "title": "慢速补练（0.75×）：《山谷回声》强弱控制",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-L05-PW": {
+      "score": "P05",
+      "title": "慢速强弱：贝多芬《第五交响曲》f→p 定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-P05": {
+      "score": "P05",
+      "title": "纯谱演奏：贝多芬《第五交响曲》强弱动机",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-L05-C1": {
+      "score": "P05",
+      "title": "延伸挑战：《第五交响曲》1.0× 高反差演奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 20
+      }
+    },
+    "EX-I02-L06-W1": {
+      "score": "S06",
+      "title": "热身：纯谱左手句尾第 3 拍干净休止",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxRestViolations": 0
+      }
+    },
+    "EX-I02-L06-D1": {
+      "score": "S06",
+      "title": "分手：纯谱右手拱形强弱呼吸线条",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-L06-D2": {
+      "score": "D06",
+      "title": "切片呼吸：4 小节双手同步齐抬静音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxRestViolations": 0
+      }
+    },
+    "EX-I02-07": {
+      "score": "S06",
+      "title": "纯谱表情：《微风渐起》渐强渐弱与句尾休止",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxRestViolations": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-L06-PW": {
+      "score": "P06",
+      "title": "慢速呼吸：肖邦《前奏曲》强弱拱形定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-P06": {
+      "score": "P06",
+      "title": "纯谱演奏：肖邦《前奏曲 Op.28 No.7》呼吸片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-L06-C1": {
+      "score": "P06",
+      "title": "延伸挑战：肖邦《前奏曲》1.0× 柔和原速演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-I02-L07-W1": {
+      "score": "S07",
+      "title": "热身：左手单手贴键 30% 轻抚伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L07-D1": {
+      "score": "S07",
+      "title": "分手：右手单手 70% 明亮歌唱旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L07-D2": {
+      "score": "D07",
+      "title": "切片分层：4 小节两手差速落键体会立体感",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I02-08": {
+      "score": "S07",
+      "title": "声部分层短练：《轻舟伴歌》右手歌唱＋左手轻托",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L07-PW": {
+      "score": "P07",
+      "title": "纯谱慢合：舒伯特《野玫瑰》双手分层定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I02-P07": {
+      "score": "P07",
+      "title": "纯谱分层演奏：舒伯特《野玫瑰》片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L07-C1": {
+      "score": "P07",
+      "title": "延伸挑战：《野玫瑰》1.0× 清澈原速演出",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L08-W1": {
+      "score": "S08",
+      "title": "热身：左手单手站稳《跨步二重奏》低音锚点",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I02-L08-D1": {
+      "score": "S08",
+      "title": "分手：右手 C→G 移位与八分音符流畅跑动",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L08-D2": {
+      "score": "P08",
+      "title": "左手独立：勃拉姆斯《匈牙利舞曲》低音扫顺",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-09": {
+      "score": "S08",
+      "title": "等我弹热身：《跨步二重奏》C→G 移位找位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-I02-10": {
+      "score": "S08",
+      "title": "流畅跟拍：《跨步二重奏》移位不断拍",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-I02-10"
+    },
+    "REM-I02-10": {
+      "score": "S08",
+      "title": "慢速补练（0.75×）：《跨步二重奏》移位衔接",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-I02-L08-PW": {
+      "score": "P08",
+      "title": "慢速合手：《匈牙利舞曲第 5 号》移位与 G♯4 定位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-I02-P08": {
+      "score": "P08",
+      "title": "I02 毕业演奏：勃拉姆斯《匈牙利舞曲第 5 号》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-I02-P08"
+    },
+    "REM-I02-P08": {
+      "score": "P08",
+      "title": "慢速补练（0.75×）：勃拉姆斯《匈牙利舞曲第 5 号》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 10
+      }
+    },
+    "EX-I02-L08-C1": {
+      "score": "P08",
+      "title": "延伸挑战：《匈牙利舞曲第 5 号》1.0× 热情加速",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 15
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-I02-06": {
+      "title": "乐句呼吸与句尾轻落自查",
+      "prompt": "每个乐句结尾是否像叹气一样自然柔和轻落，没有生硬砸响最后一个音符并齐齐静默呼吸？"
+    },
+    "CHK-I02-07": {
+      "title": "70%/30% 双手声部分层自查",
+      "prompt": "闭眼倾听自己的弹奏时，右手歌唱主旋律是否清晰浮在上方，完全没有被左手低音盖住？"
+    },
+    "CHK-I02-08": {
+      "title": "右手移位左手稳拍自查",
+      "prompt": "右手从 C 位平移到 G 位的瞬间，左手低音拍点是否依然稳如钟摆、全身肩腕保持放松？"
+    }
+  }
+}

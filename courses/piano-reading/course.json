@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "courseId": "piano-reading",
+  "contentVersion": "2.0.0",
+  "title": "识谱专项：参考音直读、调号与多调性视奏",
+  "summary": "琴间 v2 技能树纯五线谱脱拐专项包（v2.0.0 五阶视奏讲练穿插版：R01 入门 ＋ R02 基础 ＋ R03 进阶，共 3 单元 13 节微课、82 项纯谱面递增练习）。全包坚守 100% 纯五线谱视图（layout: \"sheet\"）与「先看谱实弹、再听示范核对」反背谱原则，内置锚点闪卡、双调号真穿插与每课全新陌生盲测彩蛋。",
+  "isTestCourse": false,
+  "track": "reading",
+  "order": 20,
+  "units": [
+    "R01",
+    "R02",
+    "R03"
+  ]
+}

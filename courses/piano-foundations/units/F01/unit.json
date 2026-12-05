@@ -1,0 +1,671 @@
+{
+  "unitId": "F01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 共同入门",
+  "title": "通识 · 入门：认识 61 键琴与科学练琴",
+  "goals": [
+    "完成电钢琴开机准备与自然无痛坐姿手型，借助黑键分组 1 秒认全 7 个白键",
+    "掌握左右手 1–5 指镜像编号、触键速度控制强弱（p / f）及可复用终身的四步练琴循环"
+  ],
+  "prerequisites": [],
+  "nextUnits": [
+    "piano-reading:R01",
+    "piano-rhythm:B01",
+    "piano-technique:T01"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/c4-knock.musicxml",
+      "title": "中央 C 敲门声"
+    },
+    "P01": {
+      "file": "scores/play-jingle-c4.musicxml",
+      "title": "铃儿响叮当（中央 C 节奏版）"
+    },
+    "W01A": {
+      "file": "scores/w01a-find-c3-c4-c5.musicxml",
+      "title": "探索：找准 C3 / C4 / C5"
+    },
+    "D01": {
+      "file": "scores/d01-c4-steady-pulse.musicxml",
+      "title": "巩固：中央 C 慢速稳拍"
+    },
+    "S02": {
+      "file": "scores/white-key-treasure.musicxml",
+      "title": "白键寻宝图"
+    },
+    "P02": {
+      "file": "scores/play-london-bridge.musicxml",
+      "title": "伦敦桥（London Bridge）"
+    },
+    "W02A": {
+      "file": "scores/w02a-two-black-cde.musicxml",
+      "title": "探索：2 黑键组 C/D/E"
+    },
+    "W02B": {
+      "file": "scores/w02b-three-black-fgab.musicxml",
+      "title": "探索：3 黑键组 F/G/A/B"
+    },
+    "D02": {
+      "file": "scores/d02-cross-group-white-keys.musicxml",
+      "title": "巩固：跨组秒认白键"
+    },
+    "S03": {
+      "file": "scores/soft-loud-qa.musicxml",
+      "title": "轻重问答"
+    },
+    "P03": {
+      "file": "scores/play-frere-jacques-dyn.musicxml",
+      "title": "两只老虎（强弱回声片段）"
+    },
+    "W03A": {
+      "file": "scores/w03a-rh-fingers-1to5.musicxml",
+      "title": "探索：右手 1–5 指找键"
+    },
+    "W03B": {
+      "file": "scores/w03b-lh-fingers-5to1.musicxml",
+      "title": "探索：左手 5–1 指镜像找键"
+    },
+    "D03": {
+      "file": "scores/d03-touch-velocity-pf.musicxml",
+      "title": "巩固：单音轻重速度对比（p / f）"
+    },
+    "S04": {
+      "file": "scores/morning-stroll.musicxml",
+      "title": "晨光漫步"
+    },
+    "W04A": {
+      "file": "scores/w04a-morning-stroll-a.musicxml",
+      "title": "切片：《晨光漫步》前半段（M1–M4）"
+    },
+    "D04": {
+      "file": "scores/d04-morning-stroll-b.musicxml",
+      "title": "切片：《晨光漫步》后半段（M5–M8）"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：认识 61 键琴、正确坐姿与找到中央 C",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-F01-L01-D1",
+        "EX-F01-01",
+        "EX-F01-L01-PW",
+        "EX-F01-P01",
+        "CHK-F01-01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：看黑键分组秒认 7 个白键（C–B）",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-F01-L02-D1",
+        "EX-F01-02",
+        "EX-F01-P02",
+        "CHK-F01-02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：左右手 1–5 指编号与触键力度控制",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-F01-L03-D1",
+        "EX-F01-03",
+        "EX-F01-P03",
+        "CHK-F01-03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：科学练琴四步法与启程小曲《晨光漫步》",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-F01-L04-D1",
+        "EX-F01-04",
+        "EX-F01-05",
+        "CHK-F01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-F01-01": {
+      "score": "S01",
+      "title": "示范：中央 C 敲门声",
+      "speed": 0.8
+    },
+    "DEMO-F01-P01": {
+      "score": "P01",
+      "title": "示范：《铃儿响叮当》中央 C 节奏片段",
+      "speed": 0.9
+    },
+    "DEMO-F01-02": {
+      "score": "S02",
+      "title": "示范：白键寻宝图",
+      "speed": 0.8
+    },
+    "DEMO-F01-P02": {
+      "score": "P02",
+      "title": "示范：《伦敦桥》完整右手旋律",
+      "speed": 0.85
+    },
+    "DEMO-F01-03": {
+      "score": "S03",
+      "title": "示范：轻重问答（p → f）",
+      "speed": 0.85
+    },
+    "DEMO-F01-P03": {
+      "score": "P03",
+      "title": "示范：《两只老虎》山谷强弱回声",
+      "speed": 0.85
+    },
+    "DEMO-F01-04": {
+      "score": "S04",
+      "title": "示范：《晨光漫步》8 小节完整版",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-F01-L01-W1": {
+      "score": "W01A",
+      "title": "探索热身：从低到高找全 C3 / C4 / C5",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L01-D1": {
+      "score": "D01",
+      "title": "稳拍巩固：中央 C（C4）慢速匀速敲击",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F01-01": {
+      "score": "S01",
+      "title": "等我弹：1 秒找准中央 C（C4）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L01-PW": {
+      "score": "P01",
+      "title": "慢速找拍：《铃儿响叮当》C4 等我弹预热",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-P01": {
+      "score": "P01",
+      "title": "末尾演奏：用中央 C 弹出《铃儿响叮当》经典节奏",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F01-L02-W1": {
+      "score": "W02A",
+      "title": "探索热身：2 黑键组定位 C / D / E",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L02-W2": {
+      "score": "W02B",
+      "title": "探索热身：3 黑键组定位 F / G / A / B",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L02-D1": {
+      "score": "D02",
+      "title": "规律巩固：跨黑键组直接定位 7 白键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F01-02": {
+      "score": "S02",
+      "title": "等我弹：看黑键跨组定位 C4–C5 白键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F01-P02": {
+      "score": "P02",
+      "title": "末尾演奏：右手完整弹奏《伦敦桥》",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F01-L03-W1": {
+      "score": "W03A",
+      "title": "指法热身：右手 1–5 指编号找键（C4–G4）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L03-W2": {
+      "score": "W03B",
+      "title": "镜像热身：左手 5–1 指编号找键（C3–G3）",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L03-D1": {
+      "score": "D03",
+      "title": "力度巩固：单音下键速度拉出 p / f 对比",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-F01-03": {
+      "score": "S03",
+      "title": "等我弹＋力度：轻重问答（p / f 对比）",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1,
+        "maxDynamicErrors": 1,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-F01-P03": {
+      "score": "P03",
+      "title": "末尾演奏：《两只老虎》山谷强弱回声",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-F01-L03-C1": {
+      "score": "P03",
+      "title": "回声跟拍挑战：《两只老虎》稳拍强弱演出",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxDynamicErrors": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-F01-L04-W1": {
+      "score": "W04A",
+      "title": "分段热身：《晨光漫步》前半段（M1–M4）找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-L04-D1": {
+      "score": "D04",
+      "title": "分段巩固：《晨光漫步》后半段（M5–M8）找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-F01-04": {
+      "score": "S04",
+      "title": "第一步（等我弹）：零错音熟悉《晨光漫步》键位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-F01-05": {
+      "score": "S04",
+      "title": "第二步（稳拍演奏）：跟节拍器完整弹奏《晨光漫步》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-F01-05"
+    },
+    "REM-F01-05": {
+      "score": "S04",
+      "title": "慢速补练（0.75×）：稳拍弹奏《晨光漫步》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-F01-L04-C1": {
+      "score": "S04",
+      "title": "轻快毕业挑战（1.0×）：原速流畅《晨光漫步》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-F01-01": {
+      "title": "开机音色与坐姿放松自查",
+      "prompt": "是否已切换到标准原声钢琴音色，身体对准中央 C，双肩下沉、前臂与琴键平齐且手腕没有紧绷感？"
+    },
+    "CHK-F01-02": {
+      "title": "脱离数键视觉定位自查",
+      "prompt": "看到 D、F、B 时，能否直接借 2 黑键或 3 黑键的位置一眼找到，而不需要从 C 开始一颗颗向右数？"
+    },
+    "CHK-F01-03": {
+      "title": "触键发力与折指自查",
+      "prompt": "弹奏强音 f 时是否靠加快下键速度而非耸肩砸琴，且轻弹强弹时指尖第一关节都保持自然站立？"
+    },
+    "CHK-F01-04": {
+      "title": "四步练琴循环与结业复盘",
+      "prompt": "本课是否体验了「听示范 → 等我弹 → 慢速/原速跟拍」的节奏，弹完 8 小节后手腕和肩膀依然轻松？"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="双手声部音量分层对比图：错误均响五五开与正确右手旋律七成明亮左手伴奏三成轻托">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="275" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">双手声部分层：右手旋律 70%（前景歌唱）vs 左手伴奏 30%（轻柔背景）</text>
+  <text x="28" y="54" class="ps-subtitle">钢琴音乐之所以立体动听，秘密在于让主旋律浮在上方，伴奏像柔软地毯在底下安静托举</text>
+  <rect x="28" y="66" width="704" height="171" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="122.3" x2="702" y2="122.3" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="64" y="126.3" font-size="11" font-weight="600" fill="#64748b" text-anchor="end">70%</text>
+  <line x1="72" y1="162.7" x2="702" y2="162.7" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="64" y="166.7" font-size="11" font-weight="600" fill="#64748b" text-anchor="end">30%</text>
+  <line x1="72" y1="193" x2="702" y2="193" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="107.75" y="137.45" width="86" height="55.55" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="150.75" y="130.45" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">约 55%</text>
+  <text x="150.75" y="211" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">× 误区：右手</text>
+  <text x="150.75" y="227" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">与左手互相打架</text>
+  <rect x="265.25" y="137.45" width="86" height="55.55" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.6"/>
+  <text x="308.25" y="130.45" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">约 55%</text>
+  <text x="308.25" y="211" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">× 误区：左手</text>
+  <text x="308.25" y="227" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">低音过响盖旋律</text>
+  <rect x="422.75" y="118.26" width="86" height="74.74" rx="7" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="465.75" y="111.26" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">70% 主角</text>
+  <text x="465.75" y="211" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">✓ 右手旋律层</text>
+  <text x="465.75" y="227" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">重心深沉清晰歌唱</text>
+  <rect x="580.25" y="162.7" width="86" height="30.3" rx="7" fill="#10b981" stroke="#047857" stroke-width="1.6"/>
+  <text x="623.25" y="155.7" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">30% 背景</text>
+  <text x="623.25" y="211" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">✓ 左手伴奏层</text>
+  <text x="623.25" y="227" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">贴键轻抚柔和托底</text>
+  <text x="28" y="259" class="ps-footer" text-anchor="start">实用练法：弹奏前先刻意把左手“几乎无声地贴键轻抚”，同时右手自然送入臂重，耳朵立刻听出立体层次</text>
+</svg>

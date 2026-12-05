@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 282" width="760" height="282" role="img" aria-label="阿尔贝蒂低音 1-5-3-5 与流行摇滚切分柱式拍点网格对照图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="282" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">轻快双面织体：阿尔贝蒂低音 vs 流行切分柱式</text>
+  <text x="28" y="54" class="ps-subtitle">以 4/4 拍八分音符网格展示：上行均匀流动轻巧，下行靠「第 2 拍后半拍」切分瞬间点燃现代律动</text>
+  <rect x="28" y="68" width="704" height="172" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="36" y="74" width="88" height="28" rx="7" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="80" y="92" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">4/4 拍</text>
+  <rect x="132" y="70" width="75" height="168" fill="#fffbeb"/>
+  <line x1="132" y1="72" x2="132" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="169.5" y="86" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">1</text>
+  <text x="169.5" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">强</text>
+  <line x1="207" y1="72" x2="207" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="244.5" y="92" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">&amp;</text>
+  <line x1="282" y1="72" x2="282" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="319.5" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">2</text>
+  <text x="319.5" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <rect x="357" y="70" width="75" height="168" fill="#f0f9ff"/>
+  <line x1="357" y1="72" x2="357" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="394.5" y="86" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">&amp;</text>
+  <text x="394.5" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">切分</text>
+  <rect x="432" y="70" width="75" height="168" fill="#f0f9ff"/>
+  <line x1="432" y1="72" x2="432" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="469.5" y="86" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">3</text>
+  <text x="469.5" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">次强</text>
+  <line x1="507" y1="72" x2="507" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="544.5" y="92" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">&amp;</text>
+  <line x1="582" y1="72" x2="582" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="619.5" y="86" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">4</text>
+  <text x="619.5" y="100" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">弱</text>
+  <line x1="657" y1="72" x2="657" y2="232" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="694.5" y="92" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">&amp;</text>
+  <line x1="36" y1="106" x2="728" y2="106" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="145" font-size="13" font-weight="700" fill="#047857">阿尔贝蒂低音</text>
+  <rect x="135" y="119" width="69" height="44" rx="8" fill="#10b981" stroke="#047857" stroke-width="1.6"/>
+  <text x="169.5" y="139" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="169.5" y="154" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">C3</text>
+  <rect x="210" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="244.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="244.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">G3</text>
+  <rect x="285" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="319.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+  <text x="319.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">E3</text>
+  <rect x="360" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="394.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="394.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">G3</text>
+  <rect x="435" y="119" width="69" height="44" rx="8" fill="#10b981" stroke="#047857" stroke-width="1.6"/>
+  <text x="469.5" y="139" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="469.5" y="154" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">C3</text>
+  <rect x="510" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="544.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="544.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">G3</text>
+  <rect x="585" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="619.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+  <text x="619.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">E3</text>
+  <rect x="660" y="119" width="69" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+  <text x="694.5" y="139" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">5</text>
+  <text x="694.5" y="154" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">G3</text>
+  <text x="40" y="211" font-size="13" font-weight="700" fill="#b45309">流行切分柱式</text>
+  <rect x="135" y="185" width="219" height="44" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="244.5" y="205" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">柱式 1.5 拍（附点四分）</text>
+  <text x="244.5" y="220" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">咚 ——</text>
+  <rect x="360" y="185" width="69" height="44" rx="8" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="394.5" y="205" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">切!</text>
+  <text x="394.5" y="220" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">2&amp;</text>
+  <rect x="435" y="185" width="144" height="44" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/>
+  <text x="507" y="205" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">柱式 1 拍</text>
+  <text x="507" y="220" font-size="10.5" font-weight="600" fill="#ffffff" text-anchor="middle">咚</text>
+  <rect x="585" y="185" width="144" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="657" y="205" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">柱式 1 拍</text>
+  <text x="657" y="220" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">咚</text>
+  <text x="28" y="266" class="ps-footer" text-anchor="start">实战搭配：轻快歌曲主歌常用阿尔贝蒂低音（轻盈前行），副歌切入切分柱式（动感推进）</text>
+</svg>

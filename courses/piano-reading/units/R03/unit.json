@@ -1,0 +1,863 @@
+{
+  "unitId": "R03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 多调性视奏",
+  "title": "识谱 · 进阶：多调性视奏与和弦谱对照",
+  "goals": [
+    "通过双调号真穿插掌握 D 大调（2♯）、B♭ 大调（2♭）与 Lead Sheet 和弦符号，打通独奏谱与流行谱",
+    "养成开弹前 15 秒 STARS 预读与「眼先于手」习惯，独立完成陌生多调双手视奏毕业大考"
+  ],
+  "prerequisites": [
+    "R02",
+    "piano-rhythm:B02"
+  ],
+  "nextUnits": [
+    "piano-play-melody:PM03"
+  ],
+  "scores": {
+    "S10": {
+      "file": "scores/two-accidental-cruise.musicxml",
+      "title": "双升双降巡航（D → B♭）"
+    },
+    "P10": {
+      "file": "scores/play-jesu-joy-d.musicxml",
+      "title": "耶稣，世人仰望的喜悦（D 调 3/4）"
+    },
+    "W10A": {
+      "file": "scores/w10a-d-major-only-wait.musicxml",
+      "title": "双轨 A：纯 D 调 F♯/C♯ 微练"
+    },
+    "D10A": {
+      "file": "scores/d10a-d-major-both-wait.musicxml",
+      "title": "双轨 A：D 调双行扫谱"
+    },
+    "D10B": {
+      "file": "scores/d10b-bb-major-only-wait.musicxml",
+      "title": "双轨 B：纯 B♭ 调 B♭/E♭ 微练"
+    },
+    "C10": {
+      "file": "scores/c10-blind-bb-major-both.musicxml",
+      "title": "盲测：B♭ 大调双手陌生视奏"
+    },
+    "S11": {
+      "file": "scores/lead-sheet-drill.musicxml",
+      "title": "和弦符号解码（C/Am7/F/G7）"
+    },
+    "P11": {
+      "file": "scores/play-shenandoah-lead.musicxml",
+      "title": "谢南多厄（和弦标注版）"
+    },
+    "W11A": {
+      "file": "scores/w11a-leadsheet-roots-lh.musicxml",
+      "title": "闪卡：看符号速认低音根音"
+    },
+    "C11": {
+      "file": "scores/c11-blind-leadsheet.musicxml",
+      "title": "盲测：陌生 Lead Sheet 双手视奏"
+    },
+    "S12": {
+      "file": "scores/sight-15sec-challenge.musicxml",
+      "title": "15 秒预读挑战（G 大调）"
+    },
+    "P12": {
+      "file": "scores/play-eine-kleine-sight.musicxml",
+      "title": "G 大调弦乐小夜曲 K.525"
+    },
+    "W12A": {
+      "file": "scores/w12a-c-major-15sec-mini.musicxml",
+      "title": "热身：C 调 15 秒扫谱小盲测"
+    },
+    "C12": {
+      "file": "scores/c12-blind-g-major-stars.musicxml",
+      "title": "盲测：G 调 STARS 实战视奏"
+    },
+    "S13": {
+      "file": "scores/three-key-sight.musicxml",
+      "title": "三调串联初见（C → G → F）"
+    },
+    "P13": {
+      "file": "scores/play-loch-lomond-sight.musicxml",
+      "title": "洛蒙德湖（F 大调 8 小节毕业曲）"
+    },
+    "W13A": {
+      "file": "scores/w13a-f-major-nonstop.musicxml",
+      "title": "热身：F 调不回头稳拍视奏"
+    },
+    "C13": {
+      "file": "scores/c13-blind-graduation-3keys.musicxml",
+      "title": "终极盲测：三调综合毕业视奏（8 小节）"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：多调号进阶：D 大调（2♯）与 B♭ 大调（2♭）",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-R03-L10-D1",
+        "EX-R03-L10-D2",
+        "EX-R03-10",
+        "EX-R03-L10-PW",
+        "EX-R03-P10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：读懂和弦谱符号与五线谱对照（Lead Sheet）",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-R03-L11-D1",
+        "EX-R03-L11-D2",
+        "EX-R03-11",
+        "EX-R03-P11",
+        "CHK-R03-11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：四步视奏预读法（STARS 15 秒扫谱术）",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-R03-L12-D1",
+        "EX-R03-L12-D2",
+        "EX-R03-12",
+        "EX-R03-P12"
+      ]
+    },
+    {
+      "lessonId": "L13",
+      "title": "第 13 课：不中断视奏实战与 R03 识谱毕业",
+      "file": "L13.md",
+      "requiredSteps": [
+        "EX-R03-L13-D1",
+        "EX-R03-L13-D2",
+        "EX-R03-13",
+        "EX-R03-L13-PW",
+        "EX-R03-P13",
+        "CHK-R03-13"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-R03-10": {
+      "score": "S10",
+      "title": "示范核对：双升双降巡航（D → B♭）",
+      "speed": 0.9
+    },
+    "DEMO-R03-P10": {
+      "score": "P10",
+      "title": "示范核对：巴赫《耶稣，世人仰望的喜悦》D 调",
+      "speed": 0.9
+    },
+    "DEMO-R03-11": {
+      "score": "S11",
+      "title": "示范核对：和弦符号解码（C/Am7/F/G7）",
+      "speed": 0.9
+    },
+    "DEMO-R03-P11": {
+      "score": "P11",
+      "title": "示范核对：《谢南多厄》和弦标注版",
+      "speed": 0.9
+    },
+    "DEMO-R03-12": {
+      "score": "S12",
+      "title": "示范核对：15 秒预读挑战（G 大调）",
+      "speed": 0.9
+    },
+    "DEMO-R03-P12": {
+      "score": "P12",
+      "title": "示范核对：莫扎特《G 大调弦乐小夜曲 K.525》",
+      "speed": 0.9
+    },
+    "DEMO-R03-13": {
+      "score": "S13",
+      "title": "示范核对：三调串联初见（C → G → F）",
+      "speed": 0.9
+    },
+    "DEMO-R03-P13": {
+      "score": "P13",
+      "title": "示范核对：《洛蒙德湖》F 大调 8 小节",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-R03-L10-W1": {
+      "score": "W10A",
+      "title": "双轨 A 热身：纯 D 大调（2♯: F♯/C♯）右手找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R03-L10-D1": {
+      "score": "D10A",
+      "title": "双轨 A 扫谱：D 大调（2♯）双行视奏",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-L10-D2": {
+      "score": "D10B",
+      "title": "双轨 B 微练：纯 B♭ 大调（2♭: B♭/E♭）右手找键",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R03-L10-D3": {
+      "score": "P10",
+      "title": "左手预扫（可选）：巴赫 D 大调 3/4 低音柱",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-10": {
+      "score": "S10",
+      "title": "纯五线谱等我弹：D 大调（2♯）→ B♭ 大调（2♭）",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-L10-PW": {
+      "score": "P10",
+      "title": "慢速预扫：巴赫 D 大调圣咏等我弹定位 C♯4",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-P10": {
+      "score": "P10",
+      "title": "视奏实战：巴赫 D 大调（2♯）3/4 圣咏主句",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-R03-P10"
+    },
+    "REM-R03-P10": {
+      "score": "P10",
+      "title": "慢速补练（0.75×）：巴赫 D 大调圣咏主句",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L10-C1": {
+      "score": "C10",
+      "title": "盲测彩蛋：B♭ 大调（2♭）双手陌生视奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L11-W1": {
+      "score": "W11A",
+      "title": "闪卡热身：单看和弦符号速认左手根音",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-R03-L11-D1": {
+      "score": "S11",
+      "title": "右手直读：《和弦符号解码》主旋律跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L11-D2": {
+      "score": "P11",
+      "title": "左手骨架：《谢南多厄》和弦低音长音保持",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-R03-11": {
+      "score": "S11",
+      "title": "纯五线谱等我弹：对照 C / Am7 / F / G7 和弦符号",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-P11": {
+      "score": "P11",
+      "title": "视奏实战＋长音保持：《谢南多厄》和弦标注版",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-R03-L11-C1": {
+      "score": "C11",
+      "title": "盲测彩蛋：陌生 Lead Sheet 双手直读",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L12-W1": {
+      "score": "W12A",
+      "title": "预读热身：C 大调 15 秒扫谱小盲测",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L12-D1": {
+      "score": "S12",
+      "title": "慢速校对：《15 秒预读挑战》等我弹扫清陷阱",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-L12-D2": {
+      "score": "P12",
+      "title": "左手预扫：莫扎特《K.525》低音与四分休止",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-12": {
+      "score": "S12",
+      "title": "视奏实战：15 秒预读后直接不中断弹完 G 调 8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-R03-P12": {
+      "score": "P12",
+      "title": "视奏实战：莫扎特《G 大调弦乐小夜曲 K.525》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-R03-P12"
+    },
+    "REM-R03-P12": {
+      "score": "P12",
+      "title": "慢速补练（0.75×）：莫扎特《K.525》主题",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L12-C1": {
+      "score": "C12",
+      "title": "盲测彩蛋：G 大调 STARS 15 秒陌生视奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L13-W1": {
+      "score": "W13A",
+      "title": "稳拍热身：F 大调（1♭）不回头直读",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-R03-L13-D1": {
+      "score": "S13",
+      "title": "慢速预读：《三调串联初见》扫清换调点",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-L13-D2": {
+      "score": "P13",
+      "title": "左手预扫：《洛蒙德湖》F 调长音低音线",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-R03-13": {
+      "score": "S13",
+      "title": "视奏实战：三调串联初见（C → G → F 不中断）",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-R03-L13-PW": {
+      "score": "P13",
+      "title": "慢速贯通：《洛蒙德湖》8 小节双手等我弹",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-R03-P13": {
+      "score": "P13",
+      "title": "识谱毕业验收：《洛蒙德湖》F 大调 8 小节完整视奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2
+      },
+      "remediationRef": "REM-R03-P13"
+    },
+    "REM-R03-P13": {
+      "score": "P13",
+      "title": "慢速补练（0.75×）：《洛蒙德湖》F 大调 8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2
+      }
+    },
+    "EX-R03-L13-C1": {
+      "score": "C13",
+      "title": "终极盲测彩蛋：全新 8 小节 C → G → F 三调毕业视奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "sheet",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-R03-11": {
+      "title": "和弦符号即时联想自查",
+      "prompt": "看到谱面上方的 C、Am7、F、G7 符号时，是否已能自然联想到左手根音与构成音，而不再逐音死认？"
+    },
+    "CHK-R03-13": {
+      "title": "识谱毕业与 15 秒预读习惯自查",
+      "prompt": "面对《洛蒙德湖》等陌生曲谱时，是否做到先做 15 秒四步预读、演奏全程基本不低头盯手并顺拍到底？"
+    }
+  }
+}

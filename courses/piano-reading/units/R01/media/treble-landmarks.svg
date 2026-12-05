@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="高音谱表参考音 C4、E4、G4 定位示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .lbl { font: 700 14px "Segoe UI", "Microsoft YaHei", sans-serif; text-anchor: middle; }
+      .desc { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .line-num { font: 600 11px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #64748b; }
+      .clef { font: 400 94px "Segoe UI Symbol", "Apple Symbols", Georgia, serif; fill: #1e293b; }
+    </style>
+  </defs>
+  <rect width="760" height="270" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">高音谱号（G 谱号）的两个黄金参考音：下加一线 C4 与第二线 G4</text>
+
+  <!-- Staff card -->
+  <rect x="28" y="52" width="704" height="176" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+
+  <!-- 5 Staff lines (y: 88, 108, 128, 148, 168; spacing 20px) -->
+  <line x1="76" y1="88" x2="692" y2="88" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="76" y1="108" x2="692" y2="108" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="76" y1="128" x2="692" y2="128" stroke="#64748b" stroke-width="1.6"/>
+  <!-- Line 2 highlighted (G4 line) -->
+  <line x1="76" y1="148" x2="692" y2="148" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="76" y1="168" x2="692" y2="168" stroke="#64748b" stroke-width="1.6"/>
+
+  <!-- Line numbers on right -->
+  <text x="700" y="92" class="line-num">第5线</text>
+  <text x="700" y="112" class="line-num">第4线</text>
+  <text x="700" y="132" class="line-num">第3线</text>
+  <text x="700" y="152" class="line-num" style="fill:#2563eb;font-weight:700;">第2线(G)</text>
+  <text x="700" y="172" class="line-num">第1线</text>
+
+  <!-- Stylized G-clef marker on line 2 -->
+  <text x="86" y="166" class="clef">𝄞</text>
+  <circle cx="117" cy="148" r="6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+  <!-- Note 1: C4 on ledger line (y=188) -->
+  <line x1="214" y1="188" x2="262" y2="188" stroke="#f59e0b" stroke-width="2.6"/>
+  <ellipse cx="238" cy="188" rx="11" ry="8" fill="#f59e0b"/>
+  <line x1="248" y1="188" x2="248" y2="132" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="238" y="213" class="lbl" fill="#b45309">C4（中央 C）</text>
+  <text x="238" y="75" class="desc" style="fill:#b45309;font-weight:700;">参考音 1：下加一线</text>
+
+  <!-- Note 2: E4 on line 1 (y=168) -->
+  <ellipse cx="412" cy="168" rx="11" ry="8" fill="#10b981"/>
+  <line x1="422" y1="168" x2="422" y2="112" stroke="#10b981" stroke-width="2.2"/>
+  <text x="412" y="213" class="lbl" fill="#047857">E4（第 1 线）</text>
+  <text x="412" y="75" class="desc" style="fill:#047857;">夹在 C4 与 G4 正中</text>
+
+  <!-- Note 3: G4 on line 2 (y=148) -->
+  <ellipse cx="586" cy="148" rx="11" ry="8" fill="#2563eb"/>
+  <line x1="596" y1="148" x2="596" y2="92" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="586" y="213" class="lbl" fill="#1d4ed8">G4（第 2 线）</text>
+  <text x="586" y="75" class="desc" style="fill:#1d4ed8;font-weight:700;">参考音 2：谱号圈住的线</text>
+
+  <text x="380" y="250" class="desc">记法：高音谱号中心的螺旋正好圈在第 2 线上，所以第 2 线永远是 G4；五线下方自带短横线的是 C4。</text>
+</svg>

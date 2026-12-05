@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1,
+  "courseId": "piano-foundations",
+  "contentVersion": "2.0.0",
+  "title": "通识基础：键盘认知、科学练琴与实用乐理",
+  "summary": "琴间 v2 技能树共同入口与实用乐理底座（v2.0.0 声音先行讲练穿插版：F01 入门 ＋ F02 基础，共 2 单元 8 节微课、45 项递增练习）。F01 采用极简动作双轨穿插，F02 采用「先弹听对比 → 揭晓规律 → 经典小曲印证」声音先行法，分层必做与推荐可选，帮助零基础成人轻松打牢键盘直觉与乐理地图。",
+  "isTestCourse": false,
+  "track": "foundations",
+  "order": 10,
+  "units": [
+    "F01",
+    "F02"
+  ]
+}

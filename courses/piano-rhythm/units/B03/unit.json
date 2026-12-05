@@ -1,0 +1,1177 @@
+{
+  "unitId": "B03",
+  "level": "Lv.3",
+  "stage": "Lv.3 · 进阶复合节奏",
+  "title": "节奏 · 进阶：附点、切分与复拍子",
+  "goals": [
+    "先在纯单音与五指旋律里剥离敲准附点四分、流行切分、三连音与 6/8 摇摆，再合进左手稳拍锚点",
+    "在德沃夏克《幽默曲》中自如串联附点、切分、长音与休止呼吸，达成整个节奏板块毕业"
+  ],
+  "prerequisites": [
+    "B02"
+  ],
+  "nextUnits": [
+    "piano-integration:I03",
+    "piano-play-chords:PC03"
+  ],
+  "scores": {
+    "S09": {
+      "file": "scores/dotted-quarter-breath.musicxml",
+      "title": "一拍半的呼吸（附点四分）"
+    },
+    "P09": {
+      "file": "scores/play-nutcracker-march.musicxml",
+      "title": "胡桃夹子 · 进行曲（附点主题）"
+    },
+    "W09A": {
+      "file": "scores/tap-44-dotted-q.musicxml",
+      "title": "单音附点：纯 C4「1 – 2 &」"
+    },
+    "W09B": {
+      "file": "scores/five-finger-dotted-sway.musicxml",
+      "title": "五指附点摇摆与长音"
+    },
+    "S10": {
+      "file": "scores/offbeat-groove.musicxml",
+      "title": "反拍律动（流行切分）"
+    },
+    "P10": {
+      "file": "scores/play-entertainer-sync.musicxml",
+      "title": "演艺人（拉格泰姆切分片段）"
+    },
+    "W10A": {
+      "file": "scores/tap-44-sync-c4.musicxml",
+      "title": "单音切分：纯 C4 反拍跨正拍"
+    },
+    "W10B": {
+      "file": "scores/five-finger-sync-groove.musicxml",
+      "title": "五指切分律动微练"
+    },
+    "S11": {
+      "file": "scores/triplet-waltz-step.musicxml",
+      "title": "三步轻舞（三连音 6 小节）"
+    },
+    "P11": {
+      "file": "scores/play-moonlight-triplets.musicxml",
+      "title": "月光奏鸣曲（A 小调三连音片段）"
+    },
+    "W11A": {
+      "file": "scores/tap-44-triplet-c4.musicxml",
+      "title": "单音三连音：纯 C4 均匀三等分"
+    },
+    "W11B": {
+      "file": "scores/five-finger-triplet-run.musicxml",
+      "title": "五指三连音上下行"
+    },
+    "S12": {
+      "file": "scores/venice-cradle-68.musicxml",
+      "title": "威尼斯摇篮（6/8 复拍子）"
+    },
+    "P12": {
+      "file": "scores/play-barcarolle-68.musicxml",
+      "title": "霍夫曼的故事 · 船歌（6/8 主题）"
+    },
+    "W12A": {
+      "file": "scores/tap-68-c4-sway.musicxml",
+      "title": "单音 6/8：纯 C4 两大拍摇曳"
+    },
+    "W12B": {
+      "file": "scores/five-finger-68-lullaby.musicxml",
+      "title": "五指 6/8 摇篮句"
+    },
+    "S13": {
+      "file": "scores/rhythm-bridge-mix.musicxml",
+      "title": "节奏变奏桥（附点/切分/三连音串联）"
+    },
+    "P13": {
+      "file": "scores/play-humoresque-rhythm.musicxml",
+      "title": "幽默曲（B03 节奏毕业曲 8 小节）"
+    },
+    "W13": {
+      "file": "scores/tap-44-dotted-rest-mix.musicxml",
+      "title": "毕业热身：附点＋休止呼吸混合"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L09",
+      "title": "第 9 课：附点四分音符（1 – 2 & 摇摆推进）",
+      "file": "L09.md",
+      "requiredSteps": [
+        "EX-B03-L09-D1",
+        "EX-B03-L09-D2",
+        "EX-B03-09",
+        "EX-B03-L09-PW",
+        "EX-B03-P09"
+      ]
+    },
+    {
+      "lessonId": "L10",
+      "title": "第 10 课：流行音乐灵魂：常见切分节奏",
+      "file": "L10.md",
+      "requiredSteps": [
+        "EX-B03-L10-D1",
+        "EX-B03-L10-D2",
+        "EX-B03-10",
+        "EX-B03-11",
+        "EX-B03-P10"
+      ]
+    },
+    {
+      "lessonId": "L11",
+      "title": "第 11 课：三连音均匀分配（一拍三音 1-trip-let）",
+      "file": "L11.md",
+      "requiredSteps": [
+        "EX-B03-L11-D1",
+        "EX-B03-L11-S1",
+        "EX-B03-12",
+        "EX-B03-P11",
+        "CHK-B03-11"
+      ]
+    },
+    {
+      "lessonId": "L12",
+      "title": "第 12 课：6/8 复拍子律动（船歌摇曳感）",
+      "file": "L12.md",
+      "requiredSteps": [
+        "EX-B03-L12-D1",
+        "EX-B03-L12-D2",
+        "EX-B03-13",
+        "EX-B03-L12-PW",
+        "EX-B03-P12"
+      ]
+    },
+    {
+      "lessonId": "L13",
+      "title": "第 13 课：进阶节奏综合验收：《幽默曲》与 B03 毕业",
+      "file": "L13.md",
+      "requiredSteps": [
+        "EX-B03-L13-D1",
+        "EX-B03-L13-D2",
+        "EX-B03-14",
+        "EX-B03-L13-PW",
+        "EX-B03-P13",
+        "CHK-B03-13"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-B03-09": {
+      "score": "S09",
+      "title": "示范：《一拍半的呼吸》附点四分",
+      "speed": 0.9
+    },
+    "DEMO-B03-P09": {
+      "score": "P09",
+      "title": "示范：柴可夫斯基《胡桃夹子·进行曲》主题",
+      "speed": 0.9
+    },
+    "DEMO-B03-10": {
+      "score": "S10",
+      "title": "示范：《反拍律动》双手切分锚拍",
+      "speed": 0.9
+    },
+    "DEMO-B03-P10": {
+      "score": "P10",
+      "title": "示范：乔普林《演艺人》拉格泰姆切分",
+      "speed": 0.9
+    },
+    "DEMO-B03-11": {
+      "score": "S11",
+      "title": "示范：《三步轻舞》均匀三连音",
+      "speed": 0.9
+    },
+    "DEMO-B03-P11": {
+      "score": "P11",
+      "title": "示范：贝多芬《月光奏鸣曲》A 小调三连音",
+      "speed": 0.9
+    },
+    "DEMO-B03-12": {
+      "score": "S12",
+      "title": "示范：《威尼斯摇篮》6/8 复拍子",
+      "speed": 0.9
+    },
+    "DEMO-B03-P12": {
+      "score": "P12",
+      "title": "示范：奥芬巴赫《船歌》6/8 主题",
+      "speed": 0.9
+    },
+    "DEMO-B03-13": {
+      "score": "S13",
+      "title": "示范：《节奏变奏桥》三种复杂节奏串联",
+      "speed": 0.9
+    },
+    "DEMO-B03-P13": {
+      "score": "P13",
+      "title": "示范：德沃夏克《幽默曲》B03 毕业版",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-B03-L09-W1": {
+      "score": "W09A",
+      "title": "单音附点热身：纯 C4 敲准「1 – 2 &」",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L09-W2": {
+      "score": "W09B",
+      "title": "五指附点热身：按满 1.5 拍摇摆推进",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.7
+      }
+    },
+    "EX-B03-L09-D1": {
+      "score": "S09",
+      "title": "左手独立：《一拍半的呼吸》稳拍锚柱",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L09-D2": {
+      "score": "S09",
+      "title": "右手独立：《一拍半的呼吸》附点长音旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.7
+      }
+    },
+    "EX-B03-09": {
+      "score": "S09",
+      "title": "附点跟拍：双手《一拍半的呼吸》按满附点四分",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      },
+      "remediationRef": "REM-B03-09"
+    },
+    "REM-B03-09": {
+      "score": "S09",
+      "title": "慢速补练（0.75×）：《一拍半的呼吸》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-B03-L09-PW": {
+      "score": "P09",
+      "title": "双手慢合：《胡桃夹子 · 进行曲》等我弹对位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B03-P09": {
+      "score": "P09",
+      "title": "附点演奏：《胡桃夹子 · 进行曲》经典主题",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-B03-L10-W1": {
+      "score": "W10A",
+      "title": "单音切分热身：纯 C4 反拍起音跨过第 2 拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L10-W2": {
+      "score": "W10B",
+      "title": "五指切分热身：C4–G4 轻盈弹簧律动",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L10-D1": {
+      "score": "S10",
+      "title": "左手独立：《反拍律动》稳踩 1–2–3–4 正拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L10-D2": {
+      "score": "P10",
+      "title": "左手独立：乔普林《演艺人》拉格泰姆正拍伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-10": {
+      "score": "S10",
+      "title": "等我弹：双手慢速对准《反拍律动》切分落点",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B03-11": {
+      "score": "S10",
+      "title": "切分跟拍：双手《反拍律动》稳锚正拍",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-B03-11"
+    },
+    "REM-B03-11": {
+      "score": "S10",
+      "title": "慢速补练（0.75×）：《反拍律动》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-P10": {
+      "score": "P10",
+      "title": "切分演奏：乔普林《演艺人》拉格泰姆片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      },
+      "remediationRef": "REM-B03-P10"
+    },
+    "REM-B03-P10": {
+      "score": "P10",
+      "title": "慢速补练（0.75×）：《演艺人》切分片段",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-B03-L10-C1": {
+      "score": "P10",
+      "title": "严拍切分挑战（standard）：乔普林《演艺人》精准摇摆",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "standard",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L11-W1": {
+      "score": "W11A",
+      "title": "单音三连音热身：纯 C4「菠–萝–蜜」均匀三等分",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L11-W2": {
+      "score": "W11B",
+      "title": "五指三连音热身：上下行颗粒均匀不挤拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L11-D1": {
+      "score": "S11",
+      "title": "左手独立：《三步轻舞》长音稳托主拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L11-S1": {
+      "score": "S11",
+      "title": "双手慢速对齐：《三步轻舞》等我弹认位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B03-12": {
+      "score": "S11",
+      "title": "三连音跟拍：双手《三步轻舞》均匀三等分",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-B03-12"
+    },
+    "REM-B03-12": {
+      "score": "S11",
+      "title": "慢速补练（0.75×）：《三步轻舞》三连音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-P11": {
+      "score": "P11",
+      "title": "三连音演奏：《月光奏鸣曲》A 小调 4 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-B03-L11-C1": {
+      "score": "P11",
+      "title": "均匀度严拍挑战（standard）：《月光》流水三连音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "standard",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L12-W1": {
+      "score": "W12A",
+      "title": "单音 6/8 热身：纯 C4 两大拍温柔摇曳",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L12-W2": {
+      "score": "W12B",
+      "title": "五指 6/8 热身：♪ ♪ ♪ ♩. 摇篮句荡漾",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L12-D1": {
+      "score": "S12",
+      "title": "左手独立：《威尼斯摇篮》6/8 船桨低音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L12-D2": {
+      "score": "P12",
+      "title": "左手独立：奥芬巴赫《船歌》6/8 伴奏摇摆",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-13": {
+      "score": "S12",
+      "title": "6/8 跟拍：双手《威尼斯摇篮》大拍摇曳与长音",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-B03-L12-PW": {
+      "score": "P12",
+      "title": "双手慢合：奥芬巴赫《船歌》等我弹对位",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B03-P12": {
+      "score": "P12",
+      "title": "6/8 演奏：奥芬巴赫《船歌》经典复拍主题",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L13-W1": {
+      "score": "W13",
+      "title": "毕业热身：附点四分＋四分休止清爽呼吸",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B03-L13-D1": {
+      "score": "S13",
+      "title": "左手独立：《节奏变奏桥》稳锚四分主拍",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L13-D2": {
+      "score": "P13",
+      "title": "左手独立：德沃夏克《幽默曲》俏皮低音伴奏",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-B03-L13-S1": {
+      "score": "S13",
+      "title": "双手慢速对齐：《节奏变奏桥》等我弹过渡",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B03-14": {
+      "score": "S13",
+      "title": "节奏串联：双手《节奏变奏桥》无卡顿切换三种节奏",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3
+      }
+    },
+    "EX-B03-L13-PW": {
+      "score": "P13",
+      "title": "双手慢合：德沃夏克《幽默曲》等我弹对齐",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 3
+      }
+    },
+    "EX-B03-P13": {
+      "score": "P13",
+      "title": "节奏板块终极毕业：德沃夏克《幽默曲》8 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "maxRestViolations": 1
+      },
+      "remediationRef": "REM-B03-P13"
+    },
+    "REM-B03-P13": {
+      "score": "P13",
+      "title": "慢速补练（0.75×）：德沃夏克《幽默曲》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "maxRestViolations": 1
+      }
+    },
+    "EX-B03-L13-C1": {
+      "score": "P13",
+      "title": "严拍毕业挑战（standard）：德沃夏克《幽默曲》精演",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.95,
+      "difficulty": "standard",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.rest"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2,
+        "minHoldRatio": 0.72,
+        "maxShortHold": 2,
+        "maxRestViolations": 1
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-B03-11": {
+      "title": "三连音颗粒均匀度自查",
+      "prompt": "弹奏《月光奏鸣曲》连续三连音时，每拍三颗音是否像流水般均匀等距，没有挤成两快一慢？"
+    },
+    "CHK-B03-13": {
+      "title": "节奏板块终极毕业大拍稳定性自查",
+      "prompt": "在《幽默曲》里连续切换附点、切分、长音与休止呼吸时，内心大拍是否依然稳如钟摆不抢不散？"
+    }
+  }
+}

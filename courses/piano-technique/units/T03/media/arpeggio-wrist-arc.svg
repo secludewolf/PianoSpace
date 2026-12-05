@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275" role="img" aria-label="短琶音上行与下行手腕画圆弧手臂重心转移轨迹示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="275" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">跨八度短琶音（1–3–5–8）：手腕画一道柔和圆弧带动流动</text>
+  <text x="28" y="54" class="ps-subtitle">不要把四根手指僵硬劈叉撑满一个八度！由手腕平滑画弧依次把重心送到每根指尖，弹完前音顺势松开</text>
+  <rect x="28" y="66" width="344" height="171" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="44" y="90" font-size="13.5" font-weight="700" fill="#b45309">上行短琶音（1 → 3 → 5 → 8）</text>
+  <line x1="54" y1="201" x2="346" y2="201" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M68.6 180.54 Q156.2 148.92 201.46 137.76 Q246.72 126.6 289.06 142.88 T331.4 159.15" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="68.6" cy="180.54" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.4"/>
+  <text x="68.6" y="170.54" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">1 根音</text>
+  <circle cx="156.2" cy="148.92" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.4"/>
+  <text x="156.2" y="138.92" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">2 三音</text>
+  <circle cx="246.72" cy="126.6" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.4"/>
+  <text x="246.72" y="116.6" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">3 五音</text>
+  <circle cx="331.4" cy="159.15" r="5" fill="#ffffff" stroke="#b45309" stroke-width="2.4"/>
+  <text x="331.4" y="149.15" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="middle">5 八度</text>
+  <text x="200" y="225" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">前臂柔和右送，5 指落高八度后手腕松弛下沉</text>
+  <rect x="388" y="66" width="344" height="171" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="404" y="90" font-size="13.5" font-weight="700" fill="#047857">下行短琶音（8 → 5 → 3 → 1）</text>
+  <line x1="414" y1="201" x2="706" y2="201" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M428.6 128.46 Q516.2 143.34 561.46 154.5 Q606.72 165.66 649.06 174.03 T691.4 182.4" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="428.6" cy="128.46" r="5" fill="#ffffff" stroke="#047857" stroke-width="2.4"/>
+  <text x="428.6" y="118.46" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">5 高音</text>
+  <circle cx="516.2" cy="143.34" r="5" fill="#ffffff" stroke="#047857" stroke-width="2.4"/>
+  <text x="516.2" y="133.34" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">3 回带</text>
+  <circle cx="606.72" cy="165.66" r="5" fill="#ffffff" stroke="#047857" stroke-width="2.4"/>
+  <text x="606.72" y="155.66" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">2 顺落</text>
+  <circle cx="691.4" cy="182.4" r="5" fill="#ffffff" stroke="#047857" stroke-width="2.4"/>
+  <text x="691.4" y="172.4" font-size="11.5" font-weight="700" fill="#047857" text-anchor="middle">1 稳收</text>
+  <text x="560" y="225" font-size="11.5" font-weight="600" fill="#475569" text-anchor="middle">重心平滑向左回带，指尖贴键如溪水般轻盈收束</text>
+  <text x="28" y="259" class="ps-footer" text-anchor="start">动作要诀：想象手腕像在空气里画出一道温和的彩虹拱形，重心永远跟着正在发声的那一根指尖移动</text>
+</svg>

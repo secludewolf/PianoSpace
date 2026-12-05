@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="760" height="278" role="img" aria-label="整曲演出安全锚点标注与失误不停顿恢复三步决策流程图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="278" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">整曲演出准备：用 A / B / C 安全锚点练出“弹错不断流”的舞台心态</text>
+  <text x="28" y="54" class="ps-subtitle">真正专业与业余的差别不是永远零失误，而是碰错键的瞬间绝不喊停重来，稳拍顺滑接回下一拍</text>
+  <rect x="28" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+  <rect x="28" y="68" width="218.67" height="8" rx="4" fill="#2563eb"/>
+  <circle cx="50" cy="98" r="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="50" y="102.5" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+  <text x="68" y="103" font-size="13.5" font-weight="700" fill="#0f172a">标出 A/B/C 锚点</text>
+  <text x="42" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="42" dy="0">按乐句切出 3 个起点</tspan><tspan x="42" dy="17">记住每个起点的首和弦</tspan><tspan x="42" dy="17">随时能从任意点起奏</tspan></text>
+  <line x1="249.67" y1="132" x2="266.67" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="270.67" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#f87171" stroke-width="1.6"/>
+  <rect x="270.67" y="68" width="218.67" height="8" rx="4" fill="#dc2626"/>
+  <circle cx="292.67" cy="98" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="292.67" y="102.5" font-size="12.5" font-weight="700" fill="#b91c1c" text-anchor="middle">2</text>
+  <text x="310.67" y="103" font-size="13.5" font-weight="700" fill="#0f172a">失误绝不喊停重来</text>
+  <text x="284.67" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="284.67" dy="0">擦键漏音保持微笑</tspan><tspan x="284.67" dy="17">左手拍点稳住不刹车</tspan><tspan x="284.67" dy="17">绝不倒回去重弹半拍</tspan></text>
+  <line x1="492.33" y1="132" x2="509.33" y2="132" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="513.33" y="68" width="218.67" height="128" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+  <rect x="513.33" y="68" width="218.67" height="8" rx="4" fill="#10b981"/>
+  <circle cx="535.33" cy="98" r="12" fill="#d1fae5" stroke="#10b981" stroke-width="1.6"/>
+  <text x="535.33" y="102.5" font-size="12.5" font-weight="700" fill="#047857" text-anchor="middle">3</text>
+  <text x="553.33" y="103" font-size="13.5" font-weight="700" fill="#0f172a">直落下一安全锚点</text>
+  <text x="527.33" y="130" fill="#475569" text-anchor="start" font-size="12" font-weight="400"><tspan x="527.33" dy="0">眼睛立刻前看下一拍</tspan><tspan x="527.33" dy="17">双手顺节拍齐落接续</tspan><tspan x="527.33" dy="17">听众几乎察觉不到失误</tspan></text>
+  <path d="M622.67 202 L622.67 222 L137.33 222 L137.33 204" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-blue)"/>
+  <rect x="306" y="211" width="148" height="22" rx="11" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="380" y="226" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">抽段随机起奏演练</text>
+  <text x="28" y="262" class="ps-footer" text-anchor="start">演出演练：打开播放器 A–B 循环随机从 B 段或 C 段直接起奏，确保哪怕闭眼忘谱也能瞬间定位接续</text>
+</svg>

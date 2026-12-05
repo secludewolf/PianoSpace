@@ -1,5 +1,46 @@
 # 阶段记录
 
+## 2026-12-04：Batch V2-4 收官重构（`piano-foundations` ＋ `piano-reading` v2.0.0）与全 8 包联合终验交付
+
+完成 `v2.0.0` 五阶讲练穿插深度重构的最终批次 **Batch V2-4**，自此全部 **7 门 v2 技能树课程包 100% 升级至 `v2.0.0`**（连同 Lv.0 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）：
+
+1. **`piano-foundations` v2.0.0**（范式 G · 声音先行体验式＋双轨穿插 · 2 单元 8 课）：重写 `tools/course/generators/build-piano-foundations.mjs`，保留 11 张教学 SVG 与 15 份既有曲谱并新增 **19 份** 4 小节声音对比／键位探索／曲式切片谱（合计 **34 份 MusicXML、529 音符**），构建 **45 项正文练习**（31 必做 ＋ 14 推荐可选）与 **4 项隐藏 `0.75×` 补练 `REM`**；`F01-L01 W1` 采用大谱表交替呈现 `C3/C4/C5` 避免 4 条下加线，`F02-L08` 精准按 `A/A'(M1–2+M7–8)` 与 `B(M3–6)` 切片拆曲，100% 保留 `v1.0.0` 既有 ID。
+2. **`piano-reading` v2.0.0**（范式 D · 纯五线谱 `sheet` ＋ 先弹后听核对 ＋ 双调号真穿插 ＋ 陌生盲测彩蛋 · 3 单元 13 课）：重写 `tools/course/generators/build-piano-reading.mjs`，保留 12 张教学 SVG 与 26 份既有曲谱并新增 **41 份**锚点闪卡／单调微练／陌生盲测彩蛋谱（合计 **67 份 MusicXML、1,090 音符**），构建 **82 项正文练习**（49 必做 ＋ 33 推荐可选）与 **6 项隐藏 `0.75×` 补练 `REM`**；严格坚守 **88/88（100%）`layout: "sheet"`**、**26/26 示范全部位于同谱练习之后（先弹后核对）**、**12 份陌生盲测谱零前置示范**、左手单手大谱表及 `R02-L08`（1♯ G ＋ 1♭ F）与 `R03-L10`（2♯ D ＋ 2♭ B♭）双调号真穿插，100% 保留 `v1.0.0` 既有 ID。
+3. **全量与全 8 包联合终验通过**：`course:verify --check-all-exercises` 在 Chrome 中全量启动验证 **`piano-foundations` 45/45** 与 **`piano-reading` 82/82**（全 7 门 `v2.0.0` 课程累计 **587/587 练习全量真浏览器通关**）；生产引擎深度审计覆盖两包全部 **137 组练习配置**（0 错）；**全 8 包一次性多 ZIP 批量导入**（`piano-starter` v1.0.1 ＋ 7 门 `v2.0.0`）与首页 **4 路线切换**（全能主线／流行和弦线／古典独奏线／全部自由模式）在桌面与 `390px` 窄屏均 0 错 0 溢出；实测 `v1.0.0 → v2.0.0` 进度保留（「内容已更新，可重新练习」）、`.learn-stage-nav`、`.learn-badge-optional` 与懒加载示范全通过；同步扩展 `test/course-builder.test.mjs` 永久断言全 7 包 `v2.0.0` 分层必做及 `piano-reading` 全 `sheet` 红线，复跑 `npm.cmd test`（115 项）、`npm.cmd run learn:verify`（10 项 CLI ＋ W2/W3/W5/V2）、`course:verify -- --all --static-only`（全 8 包 370 谱 8,940 音符 0 错 0 警）、`assets:check`（48 项）、`docs:check` 与 `git diff --check` 全通过。
+
+## 2026-12-04：Batch V2-3 流行和弦整线 `piano-play-chords` v2.0.0 讲练穿插重构交付
+
+继 Batch V2-2 后继续将流行和弦伴奏与即兴主线 **`piano-play-chords`（`PC01–PC03`，3 单元 13 课）** 升至 **`v2.0.0`**（范式 F · 和弦织体矩阵递增 · 6–8 练/课 · 分层必做 · 100% 保留 `v1.0.0` 既有 ID）：
+
+1. **核心资产与教学重构**：重写 `tools/course/generators/build-piano-play-chords.mjs`，保留全部 10 张原创教学 SVG 与 26 份 `S01–S13 / P01–P13` 曲谱，新增 **27 份**和弦热身／高潮切片／变奏／移调／即兴拓展谱（合计 **53 份 MusicXML、2,034 音符**），构建 **94 项正文练习**（64 必做 ＋ 30 推荐可选）与 **14 项隐藏 `0.75×` 补练 `REM`**；完整涵盖左手抓握微切换 → 左手自动驾驶 → 右手主旋律独立与双手初合 → 完整流行编配 → 阶段 5 拓展变奏（含《斯卡布罗集市》M5–8 高潮精磨切片、《丹尼男孩》换二分柱式变奏、《同一片天空》F 大调 `1♭` 移调拓展、《属于你的旋律》第二版五声音阶即兴变奏）。
+2. **全量验证通过**：`course:verify --check-all-exercises` 在 Chrome 中全量启动验证全部 **94/94 项正文练习**（13 课、10 SVG、26 示范、15 移动端路由 0 错）；生产引擎深度审计覆盖全部 **108 组练习配置**（94+14，音域／拍数／左手大谱表／零裸 `<grace/>`／力度双档样本量／时值／无声部交叉 0 错）；实测 `v1.0.0 → v2.0.0` 升级进度保留（「内容已更新，可重新练习」）、`.learn-stage-nav`、`.learn-badge-optional`、懒加载示范与 `390px` 零溢出全通过；同步更新 `test/course-builder.test.mjs` 与子大纲，复跑 `npm.cmd test`（115 项）、`npm.cmd run learn:verify`、`course:verify -- --all --static-only`（全 8 包 310 谱 8,180 音符 0 错 0 警）、`assets:check`（48 项）、`docs:check`（84 份 Markdown）与 `git diff --check` 全通过。下一步按计划进入终极收官批次 **Batch V2-4**（`piano-foundations` ＋ `piano-reading` ＋ 全 8 包联合终验）。
+
+## 2026-12-04：Batch V2-2 基本功双柱课程 `v2.0.0` 讲练穿插重构交付
+
+继 Batch V2-1 后继续推进第二批核心基本功课程包升至 **`v2.0.0`**（五阶真讲练穿插 ＋ 单课 6–8 练 ＋ 分层必做 ＋ 100% 保留 `v1.0.0` 既有 ID）：
+
+1. **`piano-rhythm` v2.0.0**（范式 B · 单音剥离节奏递进 · 3 单元 13 课）：重写 `tools/course/generators/build-piano-rhythm.mjs`，生成 11 SVG ＋ **56 份 MusicXML**（完整保留全部 26 份 `S01–S13 / P01–P13` ＋ 新增 30 份 4 小节纯 `C4` 单音／五指节奏微练谱）、**89 项正文练习**（57 必做 ＋ 32 推荐可选）与 **10 项隐藏 `0.75×` 补练 `REM`**；完整覆盖 4/4、3/4、二分/全音符、休止静音、跨小节延音线、八分细分、弱起小节、附点四分、切分、三连音（`divisions=6`）与 6/8 复拍子（`♩.=56 → sound tempo=84`）。
+2. **`piano-technique` v2.0.0**（范式 A · 原子机能三阶渐进＋双轨穿插 · 3 单元 14 课）：重写 `tools/course/generators/build-piano-technique.mjs`，生成 14 SVG ＋ **66 份 MusicXML**（完整保留全部 28 份 `S01–S14 / P01–P14` ＋ 新增 38 份 4 小节原子动作微练谱）、**100 项正文练习**（67 必做 ＋ 33 推荐可选）与 **7 项隐藏 `0.75×` 补练 `REM`**；在 `T01-L04`（连奏/断奏）、`T02-L05`（扩指/缩指）、`T02-L07`（穿指/跨指）、`T03-L13`（短倚音/波音）落地螺旋双轨穿插；全线坚守左手单手大谱表（`lhOnly: true`）、零裸 `<grace/>` 显式十六分展开与 `T03-L14` 有/无踏板双支线（`practice.duration` + `CHK-T03-14`）。
+3. **全量验证通过**：`course:verify --check-all-exercises` 在 Chrome 中全量启动验证全部 **189 项正文练习**（`piano-rhythm` 13 课 26 示范 **89/89** ＋ `piano-technique` 14 课 28 示范 **100/100**，0 错）；生产引擎深度审计覆盖全部 **206 项练习配置**（含 17 项 `REM`，音域／拍数／左手大谱表／零裸倚音／力度双档样本量／时值／休止／无声部交叉 0 错）；实测 `v1.0.0 → v2.0.0` 升级进度保留（「内容已更新，可重新练习」）、`.learn-stage-nav`、`.learn-badge-optional`、懒加载示范与 `390px` 零溢出全通过；同步更新 `test/course-builder.test.mjs` 与两份子大纲，全量门禁 `npm.cmd test`（115 项）、`npm.cmd run learn:verify`、`course:verify -- --all --static-only`（全 8 包 283 谱 7,626 音符 0 错 0 警）、`assets:check`（48 项）、`docs:check` 与 `git diff --check` 全通过。后续按计划推进 **Batch V2-3**（`piano-play-chords`）重构。
+
+## 2026-12-04：Batch V2-0 平台配套与 Batch V2-1 首批两门课程 `v2.0.0` 讲练穿插重构交付
+
+在完成全 8 门课程包 `v1.0.0` 交付与全面代码／乐谱审查修复后，推进「五阶讲练穿插 ＋ 单课 5–10 练 ＋ 分层必做」课程体系升级：
+
+1. **Batch V2-0 平台配套与规范定稿**：为 `web/assets/learn-demo.js` 落地 `IntersectionObserver`（`240px` 预载）视口懒渲染与点击试听即刻渲染；在 `web/assets/learn-view.js` 与 `learn.css` 新增课内 H2 阶段快速导航条（`.learn-stage-nav`）及非必做练习「推荐可选」徽章（`.learn-badge-optional`），同步重建 `web/sw.js`；将 [课程设计标准](design/v2-course-design-standard.md)、[总粗大纲](design/curriculum-master-syllabus.md)、[滚动开发总计划](design/v2-course-development-plan.md) 及全部 7 份子大纲升级至 `v2.0.0` 蓝图。
+2. **Batch V2-1 首批两门课程包升至 `v2.0.0`**：
+   - **`piano-integration` v2.0.0**（范式 C · 切片分块合手 · 3 单元 12 课）：由 `tools/course/generators/build-piano-integration.mjs` 生成 5 SVG ＋ **30 份 MusicXML**（保留全部 23 份 `S01–S12/P01–P12` ＋ 新增 7 份 2–4 小节切片谱）、**83 项正文练习**（59 必做 ＋ 24 推荐可选）与 10 项隐藏 `0.75×` 补练 `REM`；修复 `course.json` 规范字段为 `summary`，100% 保留 `v1.0.0` 既有 ID。
+   - **`piano-play-melody` v2.0.0**（范式 E · 曲目分段切片独奏 · 3 单元 14 课）：由 `tools/course/generators/build-piano-play-melody.mjs` 生成 **41 份 MusicXML**（保留全部 14 份完整名曲 `S01–S14` ＋ 新增 27 份精确截取曲式切片谱）、**94 项正文练习**（58 必做 ＋ 36 推荐可选）与 11 项隐藏 `0.75×` 补练 `REM`；全线坚守 `PM01-L01~L02` 与 `PM02–PM03` 100% `layout: "sheet"` 红线，100% 保留 `v1.0.0` 既有 ID。
+3. **全量验证通过**：`course:verify --check-all-exercises` 实跑 Chrome 全量启动验证全部 **177 项正文练习**（`piano-integration` 83/83 ＋ `piano-play-melody` 94/94，0 错）；生产引擎深度审计覆盖全部 **198 项练习配置**（含 21 项 `REM`，音域／拍数／力度双档样本量／时值／休止／无声部交叉 0 错）；实测 `v1.0.0 → v2.0.0` 升级进度保留（「内容已更新，可重新练习」）、`.learn-stage-nav`、`.learn-badge-optional`、懒加载示范与 `390px` 零溢出全通过；同步更新 `test/course-builder.test.mjs` 并通过 `npm.cmd test`（115 项）、`npm.cmd run learn:verify`、`course:verify -- --all --static-only`、`assets:check`（48 项）、`docs:check` 与 `git diff --check`。后续按计划推进 **Batch V2-2**（`piano-rhythm` ＋ `piano-technique`）重构。
+
+## 2026-11-30：v2 技能树课程体系大纲收官与教学平台跨包改造完成
+
+完成琴间 v2 多路线技能树课程体系规划（提交 `8160eeb`）：形成总粗大纲 [curriculum-master-syllabus.md](design/curriculum-master-syllabus.md) 与全部 7 份完整版子大纲（`piano-foundations` 8 课、`piano-reading` 13 课、`piano-rhythm` 13 课、`piano-technique` 14 课、`piano-integration` 12 课、`piano-play-melody` 14 课、`piano-play-chords` 13 课，共 20 个粗章节、87 节微课），确立 87/87 课每课末尾独立演奏实践、零曲目撞车、默认 61 键兼容与可选延音踏板支线规则，并将既有 `piano-starter` 保留定位为 Lv.0 综合启蒙体验包。
+
+同步完成教学平台面向 v2 技能树体系的 P0 缺陷修复与 P1 跨包配套改造（提交 `4a3b28d`）：修复 `learn-view.js` 漏传 `requiredCapabilities` 导致课内练习未激活时值/力度/休止判定的问题、解耦 `PUT /api/learn/self-checks` 与整课手动完成、统一 `difficulty` 字段并向后兼容 `rhythmTolerance`、补齐 `learn-demo.js` `0.9×` 动态速度档位与 `390px` 折行、为 `server/courses.mjs` Windows 目录重命名补短退避重试；在保持 `formatVersion: 1` 与零 SQLite 迁移下扩展 `track / order / satisfies / level / 跨包 prerequisites / nextUnits`，新增 `web/assets/learn-routes.js` 实现首页 4 路线切换与推荐下一步、板块排序、卡片单元胶囊、多 ZIP 批量导入、可点击跨包前置（含启蒙包覆盖跳过）及单元末课推荐去向；同步将 `courses/piano-starter/` 升至 `v1.0.1` 并更新 [course-authoring-guide.md](design/course-authoring-guide.md)。
+
+全量验证通过：`frontend:build`、`assets:check`（48 项）、`docs:check`（81 份 Markdown）、`course:validate -- courses/piano-starter`（v1.0.1）、`npm.cmd test`（106 项，含新增 `learn-routes.test.mjs` 与跨包聚合单测）、`npm.cmd run learn:verify`（W2/W3/W5 与新增 `verify-learn-v2.mjs` 全部通过）及 `git diff --check`。本轮尚未发布新版 Docker 镜像，下一步进入 v2 课程包制谱与 61 键实琴抽验。
+
 ## 2026-11-29：首门零基础入门课程 `piano-starter` v1.0.0 交付与 UI v2 回归收尾
 
 完成面向 61 键力度电子琴（兼容 76/88 键）零基础成人的首门官方入门课程 `courses/piano-starter/`（`contentVersion: "1.0.0"`）与课程调研／大纲文档（`docs/proposals/teaching-learning/curriculum-research-and-syllabus-draft.md`、`docs/design/piano-starter-syllabus.md`）。课程覆盖阶段 0–4（`U00–U08`，共 9 个单元 22 节微课），包含 15 张原创教学 SVG 插图、23 份原创／公版自编 MusicXML 练习谱与完整版权登记 `courses/piano-starter/SOURCES.md`，全面串联等我弹、节奏跟弹、长音保持、休止静音、强弱对比、大谱表双手合奏与 `0.75×` 慢速补练。同步完成全站 UI v2 主题令牌升级，并修复 `.learn-demo-score .score-scroller` 高度塌陷与 `.learn-article` 在 `390px` 窄屏下的横向溢出问题。

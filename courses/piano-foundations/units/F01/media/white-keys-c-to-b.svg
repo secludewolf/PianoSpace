@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="用 2 黑键区和 3 黑键区秒认 C 到 B 七个白键与唱名示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="286" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">用黑键分组秒认 7 个白键：2 黑键区（C–D–E）＋ 3 黑键区（F–G–A–B）</text>
+  <text x="28" y="54" class="ps-subtitle">永远不要从 C 往右一颗颗数，直接借黑键形状一眼定位目标白键</text>
+  <path d="M192.02 93 L192.02 83 L277.98 83 L277.98 93" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="235" y="78" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">2 黑键三剑客：C · D · E</text>
+  <path d="M366.02 93 L366.02 83 L509.98 83 L509.98 93" fill="none" stroke="#10b981" stroke-width="2.2"/>
+  <text x="438" y="78" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">3 黑键四兄弟：F · G · A · B</text>
+  <rect x="148" y="98" width="58" height="146" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="177" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">C</text>
+  <text x="177" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">Do</text>
+  <rect x="206" y="98" width="58" height="146" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="235" y="216" font-size="13.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">D</text>
+  <text x="235" y="233" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">Re</text>
+  <rect x="264" y="98" width="58" height="146" rx="4" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="293" y="216" font-size="13.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">E</text>
+  <text x="293" y="233" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">Mi</text>
+  <rect x="322" y="98" width="58" height="146" rx="4" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text x="351" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">F</text>
+  <text x="351" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">Fa</text>
+  <rect x="380" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="409" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">G</text>
+  <text x="409" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Sol</text>
+  <rect x="438" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="467" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">A</text>
+  <text x="467" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">La</text>
+  <rect x="496" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <text x="525" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">B</text>
+  <text x="525" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">Si</text>
+  <rect x="554" y="98" width="58" height="146" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="583" y="216" font-size="13.5" font-weight="700" fill="#b45309" text-anchor="middle">C5</text>
+  <text x="583" y="233" font-size="11" font-weight="600" fill="#b45309" text-anchor="middle">高八度</text>
+  <rect x="188.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="246.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="362.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="420.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="478.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <text x="28" y="270" class="ps-footer" text-anchor="start">速记锚点：2 黑键左=C、夹心=D、右=E；3 黑键最左=F、最右=B，中间两颗就是 G 与 A。</text>
+</svg>

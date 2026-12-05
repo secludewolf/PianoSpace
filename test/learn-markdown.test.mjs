@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLessonMarkdown } from '../web/assets/learn-markdown.js';
+import { parseLessonMarkdown, renderLessonMarkdown } from '../web/assets/learn-markdown.js';
 
 test('parseLessonMarkdown parses headings, lists, tables, blockquotes, and pianospace blocks', () => {
   const md = [
@@ -42,4 +42,38 @@ test('parseLessonMarkdown keeps raw HTML as plain text without HTML node type', 
   const parsed = parseLessonMarkdown('<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>');
   assert.equal(parsed.nodes.every(n => n.kind === 'paragraph'), true);
   assert.equal(parsed.nodes[0].text, '<script>alert(1)</script>');
+});
+
+test('renderLessonMarkdown renders inline code nested inside bold and italic without literal backticks', () => {
+  const mkEl = (tag) => {
+    const node = {
+      tag,
+      children: [],
+      dataset: {},
+      append(...items) { this.children.push(...items); },
+      replaceChildren() { this.children = []; },
+    };
+    return node;
+  };
+  const prevDoc = globalThis.document;
+  globalThis.document = {
+    createElement: (tag) => mkEl(tag),
+    createTextNode: (text) => ({ tag: '#text', text }),
+  };
+  try {
+    const root = mkEl('div');
+    const parsed = parseLessonMarkdown('牢记 **永久调号 `F♯`** 与 *轻柔 `p`*。');
+    renderLessonMarkdown(root, parsed, {});
+    const p = root.children[0];
+    assert.equal(p.tag, 'p');
+    const strong = p.children.find(c => c.tag === 'strong');
+    const em = p.children.find(c => c.tag === 'em');
+    assert.ok(strong && strong.children.some(c => c.tag === 'code' && c.textContent === 'F♯'));
+    assert.ok(em && em.children.some(c => c.tag === 'code' && c.textContent === 'p'));
+    const allText = JSON.stringify(p);
+    assert.equal(allText.includes('`'), false);
+  } finally {
+    if (prevDoc === undefined) delete globalThis.document;
+    else globalThis.document = prevDoc;
+  }
 });

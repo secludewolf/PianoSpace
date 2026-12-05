@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" width="760" height="254" role="img" aria-label="ABA 三段体曲式结构与省力拆曲规划示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="254" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">拿到新曲先找「曲式地图」：看懂 A – B – A&apos;，练曲工作量直接减半</text>
+  <text x="28" y="54" class="ps-subtitle">大多数初、中级钢琴小曲都像写文章一样有“开头—展开—回归”，不必从头到尾硬啃</text>
+  <rect x="28" y="94" width="201.79" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="74.9" y="80" width="108" height="24" rx="12" fill="#2563eb"/>
+  <text x="128.9" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">A 段 · 主题</text>
+  <text x="128.9" y="136" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">先练熟 1 遍</text>
+  <text x="128.9" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="128.9" dy="0">例如 M1–M2</tspan><tspan x="128.9" dy="16">确立明亮主题</tspan><tspan x="128.9" dy="16">掌握全曲基础手型</tspan></text>
+  <line x1="231.79" y1="150" x2="240.79" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="243.79" y="94" width="272.42" height="112" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="326" y="80" width="108" height="24" rx="12" fill="#f59e0b"/>
+  <text x="380" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">B 段 · 对比</text>
+  <text x="380" y="136" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">集中火力攻坚</text>
+  <text x="380" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="380" dy="0">例如 M3–M6</tspan><tspan x="380" dy="16">旋律上扬或换伴奏</tspan><tspan x="380" dy="16">用 0.75× 重点突破</tspan></text>
+  <line x1="518.21" y1="150" x2="527.21" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="530.21" y="94" width="201.79" height="112" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+  <rect x="571.6" y="80" width="119" height="24" rx="12" fill="#10b981"/>
+  <text x="631.1" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">A&apos; 段 · 再现</text>
+  <text x="631.1" y="136" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">直接复用省力！</text>
+  <text x="631.1" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="631.1" dy="0">例如 M7–M8</tspan><tspan x="631.1" dy="16">几乎原样回到 A 段</tspan><tspan x="631.1" dy="16">只微调结尾落在主音</tspan></text>
+  <text x="28" y="238" class="ps-footer" text-anchor="start">30 秒预读拆曲法：① 先圈出相同乐段 → ② 优先在最清醒的前 3 分钟攻克 B 段 → ③ 最后整曲串联。</text>
+</svg>

@@ -1,0 +1,829 @@
+{
+  "unitId": "B01",
+  "level": "Lv.1",
+  "stage": "Lv.1 · 节奏入门",
+  "title": "节奏 · 入门：稳定拍感与基础时值",
+  "goals": [
+    "先在纯单音 C4 上 0 认音压力敲准 4/4 与 3/4 稳拍，再平滑迁移至固定五指旋律与经典入门曲",
+    "分清四分、二分、附点二分与全音符时值，借助实时长音检测养成按满不早放的扎实手感"
+  ],
+  "prerequisites": [
+    "piano-foundations:F01"
+  ],
+  "nextUnits": [
+    "piano-integration:I01",
+    "piano-technique:T01",
+    "B02"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/steady-pulse-44.musicxml",
+      "title": "匀速脚步（4/4 四分稳拍）"
+    },
+    "P01": {
+      "file": "scores/play-aunt-rhody.musicxml",
+      "title": "告诉罗迪阿姨（4 小节稳拍主句）"
+    },
+    "W01A": {
+      "file": "scores/tap-44-c4-quarter.musicxml",
+      "title": "单音稳拍：纯 C4 均匀四分"
+    },
+    "W01B": {
+      "file": "scores/tap-44-strong-weak.musicxml",
+      "title": "双音交替：C4/G4 强弱拍律动"
+    },
+    "D01": {
+      "file": "scores/five-finger-44-steady.musicxml",
+      "title": "五指稳拍：C4–G4 上下行"
+    },
+    "S02": {
+      "file": "scores/bell-echoes.musicxml",
+      "title": "钟声回响（二分与全音符）"
+    },
+    "P02": {
+      "file": "scores/play-westminster-chimes.musicxml",
+      "title": "威斯敏斯特钟声（大本钟长音）"
+    },
+    "W02A": {
+      "file": "scores/tap-44-half-hold.musicxml",
+      "title": "单音二分：纯 C4 按满 2 拍"
+    },
+    "W02B": {
+      "file": "scores/tap-44-whole-hold.musicxml",
+      "title": "单音全音符：纯 C4 按满 4 拍"
+    },
+    "D02": {
+      "file": "scores/five-finger-qh-mix.musicxml",
+      "title": "五指强化：四分＋二分混合切换"
+    },
+    "S03": {
+      "file": "scores/waltz-34.musicxml",
+      "title": "三拍小圆舞曲（3/4 附点二分）"
+    },
+    "P03": {
+      "file": "scores/play-blue-danube-excerpt.musicxml",
+      "title": "蓝色多瑙河（3/4 主题片段）"
+    },
+    "W03A": {
+      "file": "scores/tap-34-c4-waltz.musicxml",
+      "title": "单音三拍：纯 C4 强弱弱律动"
+    },
+    "W03B": {
+      "file": "scores/tap-34-dotted-half.musicxml",
+      "title": "单音附点二分：按满 3 拍不早抬"
+    },
+    "D03": {
+      "file": "scores/five-finger-34-waltz.musicxml",
+      "title": "五指圆舞：3/4 起伏切换"
+    },
+    "S04": {
+      "file": "scores/rhythm-parade.musicxml",
+      "title": "节拍巡游（混合时值 8 小节）"
+    },
+    "P04": {
+      "file": "scores/play-saints-marching.musicxml",
+      "title": "圣徒进行曲（B01 毕业演奏 8 小节）"
+    },
+    "W04": {
+      "file": "scores/tap-44-qhw-mix.musicxml",
+      "title": "单音混排：四分／二分／全音符"
+    },
+    "D04": {
+      "file": "scores/five-finger-qhw-switch.musicxml",
+      "title": "五指混排：长短时值切换强化"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：4/4 拍号与四分音符稳拍",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-B01-L01-D1",
+        "EX-B01-01",
+        "EX-B01-L01-PW",
+        "EX-B01-P01"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：二分音符与全音符：长音按满不早放",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-B01-L02-D1",
+        "EX-B01-02",
+        "EX-B01-L02-PW",
+        "EX-B01-P02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：3/4 拍律动与附点二分音符",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-B01-L03-D1",
+        "EX-B01-03",
+        "EX-B01-P03",
+        "CHK-B01-03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：混合时值稳拍闯关：《节拍巡游》与《圣徒进行曲》",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-B01-L04-D1",
+        "EX-B01-L04-D2",
+        "EX-B01-04",
+        "EX-B01-L04-PW",
+        "EX-B01-P04",
+        "CHK-B01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-B01-01": {
+      "score": "S01",
+      "title": "示范：《匀速脚步》4/4 四分音符稳拍",
+      "speed": 0.9
+    },
+    "DEMO-B01-P01": {
+      "score": "P01",
+      "title": "示范：《告诉罗迪阿姨》稳拍主句",
+      "speed": 0.9
+    },
+    "DEMO-B01-02": {
+      "score": "S02",
+      "title": "示范：《钟声回响》二分与全音符",
+      "speed": 0.9
+    },
+    "DEMO-B01-P02": {
+      "score": "P02",
+      "title": "示范：《威斯敏斯特钟声》悠扬长音",
+      "speed": 0.9
+    },
+    "DEMO-B01-03": {
+      "score": "S03",
+      "title": "示范：《三拍小圆舞曲》3/4 律动",
+      "speed": 0.9
+    },
+    "DEMO-B01-P03": {
+      "score": "P03",
+      "title": "示范：施特劳斯《蓝色多瑙河》入门片段",
+      "speed": 0.9
+    },
+    "DEMO-B01-04": {
+      "score": "S04",
+      "title": "示范：《节拍巡游》混合时值",
+      "speed": 0.9
+    },
+    "DEMO-B01-P04": {
+      "score": "P04",
+      "title": "示范：《圣徒进行曲》8 小节稳拍验收",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-B01-L01-W1": {
+      "score": "W01A",
+      "title": "单音热身：4 小节纯 C4 均匀四分踩点",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-L01-W2": {
+      "score": "W01B",
+      "title": "双音热身：C4/G4 强弱拍律动交替",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-L01-D1": {
+      "score": "D01",
+      "title": "五指旋律化：4 小节 C4–G4 匀速上行稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-01": {
+      "score": "S01",
+      "title": "跟拍稳速：右手《匀速脚步》紧跟节拍器",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "minAccurate": 8,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-L01-PW": {
+      "score": "P01",
+      "title": "曲前找音：《告诉罗迪阿姨》慢速等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B01-P01": {
+      "score": "P01",
+      "title": "跟拍演奏：《告诉罗迪阿姨》4 小节稳拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-L02-W1": {
+      "score": "W02A",
+      "title": "单音二分热身：纯 C4 按满 2 拍不早放",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L02-W2": {
+      "score": "W02B",
+      "title": "单音全音符热身：纯 C4 数满 4 拍到底",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L02-D1": {
+      "score": "D02",
+      "title": "五指强化：四分与二分混合长音保持",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-02": {
+      "score": "S02",
+      "title": "长音保持：《钟声回响》按满二分与全音符",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      },
+      "remediationRef": "REM-B01-02"
+    },
+    "REM-B01-02": {
+      "score": "S02",
+      "title": "慢速补练（0.75×）：《钟声回响》长音保持",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L02-PW": {
+      "score": "P02",
+      "title": "曲前找音：《威斯敏斯特钟声》慢速认位",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B01-P02": {
+      "score": "P02",
+      "title": "长音演奏：《威斯敏斯特钟声》按满每声钟响",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L03-W1": {
+      "score": "W03A",
+      "title": "单音三拍热身：纯 C4 强弱弱稳拍敲击",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-B01-L03-W2": {
+      "score": "W03B",
+      "title": "单音附点热身：附点二分按满整整 3 拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L03-D1": {
+      "score": "D03",
+      "title": "五指圆舞强化：3/4 拍四分切附点二分",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-03": {
+      "score": "S03",
+      "title": "三拍跟拍：《三拍小圆舞曲》附点二分按满",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-P03": {
+      "score": "P03",
+      "title": "三拍演奏：《蓝色多瑙河》主题入门片段",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L03-C1": {
+      "score": "P03",
+      "title": "优雅圆舞挑战（1.0×）：《蓝色多瑙河》原速",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.78
+      }
+    },
+    "EX-B01-L04-W1": {
+      "score": "W04",
+      "title": "单音混排热身：纯 C4 四／二／全音符切换",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L04-D1": {
+      "score": "D04",
+      "title": "五指混排强化：四分冲刺接全音符刹车",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L04-D2": {
+      "score": "S04",
+      "title": "慢速识拍：《节拍巡游》等我弹看清时值",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B01-04": {
+      "score": "S04",
+      "title": "混合时值：《节拍巡游》短不抢拍、长不早放",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 0,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      },
+      "remediationRef": "REM-B01-04"
+    },
+    "REM-B01-04": {
+      "score": "S04",
+      "title": "慢速补练（0.75×）：《节拍巡游》",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L04-PW": {
+      "score": "P04",
+      "title": "曲前找音：《圣徒进行曲》慢速等我弹",
+      "mode": "wait",
+      "hand": "R",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-B01-P04": {
+      "score": "P04",
+      "title": "B01 毕业演奏：《圣徒进行曲》8 小节混合时值",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.75
+      }
+    },
+    "EX-B01-L04-C1": {
+      "score": "P04",
+      "title": "严拍毕业挑战（standard）：《圣徒进行曲》精准踩点",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.95,
+      "difficulty": "standard",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1,
+        "maxShortHold": 1,
+        "minHoldRatio": 0.78
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-B01-03": {
+      "title": "三拍子圆舞曲律动自查",
+      "prompt": "弹奏时内心是否稳定数着「1-2-3」，第 1 拍略带推进感，附点二分音符按满三拍不早抬？"
+    },
+    "CHK-B01-04": {
+      "title": "B01 混合时值稳拍复盘自查",
+      "prompt": "从四分音符切换到二分与全音符时，拍速是否始终如一，没有在长音处心急提前进入下一小节？"
+    }
+  }
+}

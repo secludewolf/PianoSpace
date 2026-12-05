@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" width="760" height="286" role="img" aria-label="左手 C 手位键位与 5 到 1 指法镜像示意图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="286" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">左手 C 手位（C3–G3）：与右手完全镜像的 5 → 1 指法</text>
+  <text x="28" y="54" class="ps-subtitle">小指（5指）稳站 C3，顺次向右落到 1 指（大拇指）G3；重点撑住 4/5 指掌关节不向左塌倒</text>
+  <path d="M210 93 L210 83 L492 83 L492 93" fill="none" stroke="#10b981" stroke-width="2.2"/>
+  <text x="351" y="78" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">左手 C 手位（5 指→C3 · 1 指→G3）</text>
+  <rect x="90" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="119" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">A2</text>
+  <rect x="148" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="177" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">B2</text>
+  <rect x="206" y="98" width="58" height="146" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="235" cy="194" r="11.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.4"/>
+  <text x="235" y="198.5" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">5</text>
+  <text x="235" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">C3</text>
+  <text x="235" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">do</text>
+  <rect x="264" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="293" cy="194" r="11.5" fill="#10b981" stroke="#059669" stroke-width="1.4"/>
+  <text x="293" y="198.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="293" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">D3</text>
+  <text x="293" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">re</text>
+  <rect x="322" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="351" cy="194" r="11.5" fill="#10b981" stroke="#059669" stroke-width="1.4"/>
+  <text x="351" y="198.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="351" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">E3</text>
+  <text x="351" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">mi</text>
+  <rect x="380" y="98" width="58" height="146" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+  <circle cx="409" cy="194" r="11.5" fill="#10b981" stroke="#059669" stroke-width="1.4"/>
+  <text x="409" y="198.5" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="409" y="216" font-size="13.5" font-weight="700" fill="#047857" text-anchor="middle">F3</text>
+  <text x="409" y="233" font-size="11" font-weight="600" fill="#047857" text-anchor="middle">fa</text>
+  <rect x="438" y="98" width="58" height="146" rx="4" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <circle cx="467" cy="194" r="11.5" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+  <text x="467" y="198.5" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">1</text>
+  <text x="467" y="216" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">G3</text>
+  <text x="467" y="233" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">sol</text>
+  <rect x="496" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="525" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">A3</text>
+  <rect x="554" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="583" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">B3</text>
+  <rect x="612" y="98" width="58" height="146" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="641" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">C4</text>
+  <rect x="130.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="246.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="304.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="420.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="478.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <rect x="536.02" y="98" width="35.96" height="90.52" rx="3" fill="#1e293b"/>
+  <text x="28" y="270" class="ps-footer" text-anchor="start">镜像口诀：右手 1 指在低音 C4，左手则是 5 指在低音 C3、1 指在高音 G3</text>
+</svg>

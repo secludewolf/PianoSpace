@@ -1,0 +1,915 @@
+{
+  "unitId": "PC01",
+  "level": "Lv.2",
+  "stage": "Lv.2 · 流行入门",
+  "title": "演奏 · 和弦 1：万能四和弦与柱式伴奏",
+  "goals": [
+    "牢记 C、G、Am、F 四个原位三和弦的键位、和弦符号与左手 5-3-1 换手落点",
+    "通过五阶讲练穿插掌握整小节铺底、二分推进、四分脉冲与 3/4 华尔兹四种入门伴奏律动，稳托右手唱出流行主旋律"
+  ],
+  "prerequisites": [
+    "piano-integration:I01",
+    "piano-foundations:F02",
+    "piano-technique:T02"
+  ],
+  "nextUnits": [
+    "PC02",
+    "piano-rhythm:B02",
+    "piano-technique:T03"
+  ],
+  "scores": {
+    "S01": {
+      "file": "scores/cg-chord-switch.musicxml",
+      "title": "C 与 G 切换（3/4 柱式）"
+    },
+    "P01": {
+      "file": "scores/play-down-in-the-valley.musicxml",
+      "title": "顺流而下（Down in the Valley）"
+    },
+    "W01A": {
+      "file": "scores/w01a-lh-c-triad-land.musicxml",
+      "title": "热身：左手 C 三和弦稳落"
+    },
+    "W01B": {
+      "file": "scores/w01b-lh-cg-slow-switch.musicxml",
+      "title": "热身：左手 C ↔ G 慢速切换"
+    },
+    "S02": {
+      "file": "scores/four-chords-loop.musicxml",
+      "title": "万能四和弦循环（C–G–Am–F）"
+    },
+    "P02": {
+      "file": "scores/play-starlight-diary.musicxml",
+      "title": "星空日记（流行抒情 8 小节）"
+    },
+    "W02A": {
+      "file": "scores/w02a-lh-am-f-switch.musicxml",
+      "title": "热身：新和弦 Am ↔ F 微切换"
+    },
+    "W02B": {
+      "file": "scores/w02b-lh-g-am-f-bridge.musicxml",
+      "title": "热身：G → Am → F → C 过渡桥"
+    },
+    "S03": {
+      "file": "scores/city-pulse.musicxml",
+      "title": "城市心跳（二分→四分脉冲）"
+    },
+    "P03": {
+      "file": "scores/play-sunny-avenue.musicxml",
+      "title": "阳光大道（流行轻摇滚 8 小节）"
+    },
+    "W03A": {
+      "file": "scores/w03a-lh-half-pulse.musicxml",
+      "title": "热身：左手二分柱式稳脉冲"
+    },
+    "W03B": {
+      "file": "scores/w03b-lh-quarter-pulse.musicxml",
+      "title": "热身：左手四分流行推进脉冲"
+    },
+    "S04": {
+      "file": "scores/cafe-waltz-chords.musicxml",
+      "title": "午后咖啡馆（3/4 根音＋双音）"
+    },
+    "P04": {
+      "file": "scores/play-sea-breeze-letter.musicxml",
+      "title": "海风来信（PC01 毕业曲 12 小节）"
+    },
+    "W04A": {
+      "file": "scores/w04a-lh-waltz-cg.musicxml",
+      "title": "热身：左手 3/4 根音＋双音三拍摇摆"
+    }
+  },
+  "lessons": [
+    {
+      "lessonId": "L01",
+      "title": "第 1 课：万能和弦第一步：C 与 G 柱式切换",
+      "file": "L01.md",
+      "requiredSteps": [
+        "EX-PC01-01",
+        "EX-PC01-L01-D1",
+        "EX-PC01-P01",
+        "EX-PC01-P01R"
+      ]
+    },
+    {
+      "lessonId": "L02",
+      "title": "第 2 课：加入 Am 与 F：解锁 C–G–Am–F 万能流行进行",
+      "file": "L02.md",
+      "requiredSteps": [
+        "EX-PC01-02",
+        "EX-PC01-02R",
+        "EX-PC01-L02-D1",
+        "EX-PC01-L02-PW",
+        "EX-PC01-P02",
+        "CHK-PC01-02"
+      ]
+    },
+    {
+      "lessonId": "L03",
+      "title": "第 3 课：流行柱式节奏推进（二分与四分脉冲伴奏）",
+      "file": "L03.md",
+      "requiredSteps": [
+        "EX-PC01-L03-S1",
+        "EX-PC01-03",
+        "EX-PC01-L03-D1",
+        "EX-PC01-L03-PW",
+        "EX-PC01-P03"
+      ]
+    },
+    {
+      "lessonId": "L04",
+      "title": "第 4 课：3/4 拍三拍伴奏雏形与 PC01 毕业曲《海风来信》",
+      "file": "L04.md",
+      "requiredSteps": [
+        "EX-PC01-L04-S1",
+        "EX-PC01-04",
+        "EX-PC01-L04-D1",
+        "EX-PC01-L04-PW",
+        "EX-PC01-P04",
+        "CHK-PC01-04"
+      ]
+    }
+  ],
+  "demos": {
+    "DEMO-PC01-01": {
+      "score": "S01",
+      "title": "示范：左手 C 与 G 柱式切换",
+      "speed": 0.9
+    },
+    "DEMO-PC01-P01": {
+      "score": "P01",
+      "title": "示范：《顺流而下》3/4 民谣伴奏版",
+      "speed": 0.9
+    },
+    "DEMO-PC01-02": {
+      "score": "S02",
+      "title": "示范：左手 C–G–Am–F 万能四和弦循环",
+      "speed": 0.9
+    },
+    "DEMO-PC01-P02": {
+      "score": "P02",
+      "title": "示范：原创流行抒情《星空日记》",
+      "speed": 0.9
+    },
+    "DEMO-PC01-03": {
+      "score": "S03",
+      "title": "示范：《城市心跳》二分与四分柱式脉冲",
+      "speed": 0.9
+    },
+    "DEMO-PC01-P03": {
+      "score": "P03",
+      "title": "示范：原创流行轻摇滚《阳光大道》",
+      "speed": 0.9
+    },
+    "DEMO-PC01-04": {
+      "score": "S04",
+      "title": "示范：《午后咖啡馆》3/4 根音＋双音伴奏",
+      "speed": 0.9
+    },
+    "DEMO-PC01-P04": {
+      "score": "P04",
+      "title": "示范：PC01 毕业流行编配《海风来信》",
+      "speed": 0.9
+    }
+  },
+  "exercises": {
+    "EX-PC01-L01-W1": {
+      "score": "W01A",
+      "title": "单手热身：左手 C 三和弦 5-3-1 齐落（4 小节）",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC01-L01-W2": {
+      "score": "W01B",
+      "title": "切换热身：左手 C ↔ G 慢速跟拍换手（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 1
+      }
+    },
+    "EX-PC01-01": {
+      "score": "S01",
+      "title": "等我弹：左手 C 与 G 原位三和弦齐按切换",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-L01-D1": {
+      "score": "P01",
+      "title": "右手独立：《顺流而下》3/4 拍主旋律跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-P01": {
+      "score": "P01",
+      "title": "等我弹：双手合手熟悉《顺流而下》",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-P01R": {
+      "score": "P01",
+      "title": "跟拍长音：完整演奏《顺流而下》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      },
+      "remediationRef": "REM-PC01-P01"
+    },
+    "REM-PC01-P01": {
+      "score": "P01",
+      "title": "慢速补练（0.75×）：《顺流而下》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC01-L02-W1": {
+      "score": "W02A",
+      "title": "新和弦热身：左手 Am ↔ F 柱式微切换（4 小节）",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC01-L02-W2": {
+      "score": "W02B",
+      "title": "衔接热身：G → Am → F → C 换手过渡桥（4 小节）",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 1
+      }
+    },
+    "EX-PC01-02": {
+      "score": "S02",
+      "title": "等我弹：左手熟悉 C–G–Am–F 四个落点",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-02R": {
+      "score": "S02",
+      "title": "跟拍换手：左手不断拍循环 C–G–Am–F",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-PC01-02"
+    },
+    "REM-PC01-02": {
+      "score": "S02",
+      "title": "慢速补练（0.75×）：万能四和弦循环",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L02-D1": {
+      "score": "P02",
+      "title": "右手独立：《星空日记》流行主旋律跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L02-PW": {
+      "score": "P02",
+      "title": "双手初合：《星空日记》等我弹对齐换和弦",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-P02": {
+      "score": "P02",
+      "title": "跟拍长音：双手弹唱《星空日记》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      },
+      "remediationRef": "REM-PC01-P02"
+    },
+    "REM-PC01-P02": {
+      "score": "P02",
+      "title": "慢速补练（0.75×）：《星空日记》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC01-L03-W1": {
+      "score": "W03A",
+      "title": "柱式热身：左手二分脉冲稳推（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L03-W2": {
+      "score": "W03B",
+      "title": "柱式热身：左手四分流行踩点（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L03-S1": {
+      "score": "S03",
+      "title": "等我弹：左手慢速核对《城市心跳》切档点",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-03": {
+      "score": "S03",
+      "title": "跟拍推进：左手《城市心跳》二分切四分脉冲",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L03-D1": {
+      "score": "P03",
+      "title": "右手独立：《阳光大道》轻摇滚主旋律跟拍",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L03-PW": {
+      "score": "P03",
+      "title": "双手初合：《阳光大道》等我弹对齐二分→四分",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-P03": {
+      "score": "P03",
+      "title": "跟拍演奏：双手流行轻摇滚《阳光大道》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      },
+      "remediationRef": "REM-PC01-P03"
+    },
+    "REM-PC01-P03": {
+      "score": "P03",
+      "title": "慢速补练（0.75×）：《阳光大道》",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L04-W1": {
+      "score": "W04A",
+      "title": "华尔兹热身：左手“低音＋双音”三拍摇摆（4 小节）",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.85,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L04-S1": {
+      "score": "S04",
+      "title": "等我弹：左手定位《午后咖啡馆》四和弦根音与双音",
+      "mode": "wait",
+      "hand": "L",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-04": {
+      "score": "S04",
+      "title": "跟拍三拍：左手《午后咖啡馆》根音＋双音",
+      "mode": "rhythm",
+      "hand": "L",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2
+      }
+    },
+    "EX-PC01-L04-D1": {
+      "score": "P04",
+      "title": "右手独立：《海风来信》12 小节抒情长音旋律",
+      "mode": "rhythm",
+      "hand": "R",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": false,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 1
+      }
+    },
+    "EX-PC01-L04-PW": {
+      "score": "P04",
+      "title": "双手初合：《海风来信》12 小节等我弹过桥",
+      "mode": "wait",
+      "hand": "both",
+      "speed": 0.85,
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": false
+      },
+      "requiredCapabilities": [
+        "practice.wait"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxSkipped": 0,
+        "maxWrongCount": 2
+      }
+    },
+    "EX-PC01-P04": {
+      "score": "P04",
+      "title": "PC01 毕业验收：《海风来信》12 小节强弱长音编配",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.9,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      },
+      "remediationRef": "REM-PC01-P04"
+    },
+    "REM-PC01-P04": {
+      "score": "P04",
+      "title": "慢速补练（0.75×）：《海风来信》12 小节",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 0.75,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 2,
+        "maxExtra": 3,
+        "minHoldRatio": 0.7,
+        "maxShortHold": 2,
+        "minDynamicContrast": 12
+      }
+    },
+    "EX-PC01-L04-C1": {
+      "score": "P04",
+      "title": "原速挑战（1.0×）：《海风来信》浪漫完整编配",
+      "mode": "rhythm",
+      "hand": "both",
+      "speed": 1,
+      "difficulty": "relaxed",
+      "layout": "combined",
+      "sounds": {
+        "otherHand": true,
+        "demo": false,
+        "metronome": true
+      },
+      "requiredCapabilities": [
+        "practice.rhythm",
+        "practice.duration",
+        "practice.dynamics"
+      ],
+      "passRules": {
+        "requireComplete": true,
+        "maxMissed": 1,
+        "maxExtra": 2,
+        "minHoldRatio": 0.75,
+        "maxShortHold": 1,
+        "minDynamicContrast": 14
+      }
+    }
+  },
+  "selfChecks": {
+    "CHK-PC01-02": {
+      "title": "大三与小三和弦色彩听辨自查",
+      "prompt": "循环弹奏 C–G–Am–F 时，是否清楚听出 Am 柔和微忧的小三色彩与 C/G/F 明亮色彩的反差？"
+    },
+    "CHK-PC01-04": {
+      "title": "PC01 结业平衡与预瞄习惯自查",
+      "prompt": "弹奏《海风来信》时，是否做到左手和弦轻柔托底不盖过右手，且换和弦前眼睛提前锁定下一根音？"
+    }
+  }
+}

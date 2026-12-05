@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" width="760" height="372" role="img" aria-label="和弦谱 Lead Sheet 符号 C Am7 F G7 与大谱表双手实音对照解构图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="372" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">Lead Sheet 解码：一行旋律 ＋ 上方和弦符号 ＝ 完整大谱表双手伴奏</text>
+  <text x="28" y="54" class="ps-subtitle">看到上方 C / Am7 / F / G7 符号，立刻在左手对应出根音与和弦骨架，打通独奏与流行谱</text>
+  <rect x="28" y="64" width="704" height="270" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="98" x2="72" y2="282" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M66 98 C54 128 64 182 52 190 C64 198 54 252 66 282" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="72" y1="98" x2="706" y2="98" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="114" x2="706" y2="114" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="130" x2="706" y2="130" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="146" x2="706" y2="146" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="162" x2="706" y2="162" stroke="#64748b" stroke-width="1.5"/>
+  <text x="78" y="159.6" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="76" fill="#1e293b">𝄞</text>
+  <line x1="72" y1="218" x2="706" y2="218" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="234" x2="706" y2="234" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="250" x2="706" y2="250" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="266" x2="706" y2="266" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="282" x2="706" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="268.4" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="58" fill="#1e293b">𝄢</text>
+  <line x1="282" y1="98" x2="282" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="414" y1="98" x2="414" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="546" y1="98" x2="546" y2="282" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="662.44" y1="98" x2="662.44" y2="282" stroke="#0f172a" stroke-width="1.5"/>
+  <line x1="667.44" y1="98" x2="667.44" y2="282" stroke="#0f172a" stroke-width="4"/>
+  <text x="213.36" y="82" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">C</text>
+  <line x1="220.86" y1="162" x2="220.86" y2="118.8" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="213.36" cy="162" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <ellipse cx="213.36" cy="258" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="213.36" cy="242" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="213.36" cy="226" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="213.36" y="312" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700">C-E-G</text>
+  <text x="345.36" y="82" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">Am7</text>
+  <line x1="352.86" y1="146" x2="352.86" y2="102.8" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="345.36" cy="146" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <ellipse cx="345.36" cy="274" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="345.36" cy="242" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="345.36" cy="226" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="345.36" y="312" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700">A-E-G</text>
+  <text x="477.36" y="82" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">F</text>
+  <line x1="484.86" y1="138" x2="484.86" y2="94.8" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="477.36" cy="138" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <ellipse cx="477.36" cy="290" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="477.36" cy="274" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="477.36" cy="258" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="477.36" y="316" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700">F-A-C</text>
+  <text x="609.36" y="82" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">G7</text>
+  <line x1="616.86" y1="154" x2="616.86" y2="110.8" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="609.36" cy="154" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <ellipse cx="609.36" cy="282" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="609.36" cy="266" rx="8.5" ry="6.2" fill="#10b981"/>
+  <ellipse cx="609.36" cy="234" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="609.36" y="312" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700">G-B-F</text>
+  <text x="380" y="356" class="ps-footer" text-anchor="middle">解码核心：字母本身＝大三和弦，带 m＝小三和弦，带 7＝加七音；左手抓稳根音与三/七音就已神似！</text>
+</svg>

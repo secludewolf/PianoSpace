@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" role="img" aria-label="大谱表对称参考音 G2 C3 F3 C4 G4 C5 C6 加线全景锚点图">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="420" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">对称参考音全景（G2–C6）：记住 7 颗坐标，高音上加二线 C6 也能 1 秒认出</text>
+  <text x="28" y="54" class="ps-subtitle">以中央 C4 为对称中心：往下对称 F3→C3→G2，往上对称 G4→C5→C6（上加二线）</text>
+  <rect x="28" y="64" width="704" height="318" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="72" y1="132" x2="72" y2="316" stroke="#0f172a" stroke-width="2.5"/>
+  <path d="M66 132 C54 162 64 216 52 224 C64 232 54 286 66 316" fill="none" stroke="#0f172a" stroke-width="2.2"/>
+  <line x1="72" y1="132" x2="706" y2="132" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="148" x2="706" y2="148" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="164" x2="706" y2="164" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="180" x2="706" y2="180" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="196" x2="706" y2="196" stroke="#64748b" stroke-width="1.5"/>
+  <text x="78" y="193.6" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="76" fill="#1e293b">𝄞</text>
+  <line x1="72" y1="252" x2="706" y2="252" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="268" x2="706" y2="268" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="284" x2="706" y2="284" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="300" x2="706" y2="300" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="72" y1="316" x2="706" y2="316" stroke="#64748b" stroke-width="1.5"/>
+  <text x="80" y="302.4" font-family="'Segoe UI Symbol', 'Apple Symbols', Georgia, serif" font-size="58" fill="#1e293b">𝄢</text>
+  <line x1="195.21" y1="316" x2="195.21" y2="272.8" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="187.71" cy="316" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="187.71" y="346" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="187.71" dy="0">G2</tspan><tspan x="187.71" dy="15">第1线</tspan></text>
+  <line x1="270.64" y1="292" x2="270.64" y2="248.8" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="263.14" cy="292" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="263.14" y="346" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="263.14" dy="0">C3</tspan><tspan x="263.14" dy="15">第2间</tspan></text>
+  <line x1="331.07" y1="268" x2="331.07" y2="311.2" stroke="#10b981" stroke-width="2.1"/>
+  <ellipse cx="338.57" cy="268" rx="8.5" ry="6.2" fill="#10b981"/>
+  <text x="338.57" y="346" fill="#047857" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="338.57" dy="0">F3</tspan><tspan x="338.57" dy="15">第4线</tspan></text>
+  <line x1="397.85" y1="212" x2="430.15" y2="212" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="421.5" y1="212" x2="421.5" y2="168.8" stroke="#2563eb" stroke-width="2.1"/>
+  <ellipse cx="414" cy="212" rx="8.5" ry="6.2" fill="#2563eb"/>
+  <text x="414" y="238" fill="#1d4ed8" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="414" dy="0">C4</tspan><tspan x="414" dy="15">中央C</tspan></text>
+  <line x1="496.93" y1="180" x2="496.93" y2="136.8" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="489.43" cy="180" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <text x="489.43" y="226" fill="#b45309" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="489.43" dy="0">G4</tspan><tspan x="489.43" dy="15">第2线</tspan></text>
+  <line x1="557.36" y1="156" x2="557.36" y2="199.2" stroke="#f59e0b" stroke-width="2.1"/>
+  <ellipse cx="564.86" cy="156" rx="8.5" ry="6.2" fill="#f59e0b"/>
+  <text x="564.86" y="226" fill="#b45309" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="564.86" dy="0">C5</tspan><tspan x="564.86" dy="15">第3间</tspan></text>
+  <line x1="624.14" y1="116" x2="656.44" y2="116" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="624.14" y1="100" x2="656.44" y2="100" stroke="#dc2626" stroke-width="2.2"/>
+  <line x1="632.79" y1="100" x2="632.79" y2="143.2" stroke="#dc2626" stroke-width="2.1"/>
+  <ellipse cx="640.29" cy="100" rx="8.5" ry="6.2" fill="#dc2626"/>
+  <text x="640.29" y="226" fill="#b91c1c" text-anchor="middle" font-size="12.5" font-weight="700"><tspan x="640.29" dy="0">C6</tspan><tspan x="640.29" dy="15">上加二线</tspan></text>
+  <text x="380" y="404" class="ps-footer" text-anchor="middle">对称秘诀：低音下加二线 C2 与高音上加二线 C6 互为镜像；中间的 C3、C4、C5 是最稳的定位桩。</text>
+</svg>

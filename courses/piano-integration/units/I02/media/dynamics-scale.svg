@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="强弱力度层次 p / mf / f 与渐强渐弱记号示意图">
+  <defs>
+    <style>
+      .title { font: 700 16px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0f172a; }
+      .dyn { font: 700 italic 30px Georgia, serif; text-anchor: middle; }
+      .name { font: 700 14px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #1e293b; text-anchor: middle; }
+      .desc { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; text-anchor: middle; }
+      .note { font: 400 12px "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+  <rect width="760" height="250" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">用下键速度雕琢音乐强弱：从轻柔耳语（p）到饱满歌唱（f）</text>
+
+  <!-- 3 dynamic cards -->
+  <rect x="28" y="52" width="176" height="106" rx="10" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.4"/>
+  <text x="116" y="92" class="dyn" fill="#0284c7">p</text>
+  <text x="116" y="120" class="name">弱（Piano）</text>
+  <text x="116" y="140" class="desc">缓慢贴键、轻柔如耳语</text>
+
+  <rect x="292" y="52" width="176" height="106" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="380" y="92" class="dyn" fill="#2563eb">mf</text>
+  <text x="380" y="120" class="name">中强（Mezzo-forte）</text>
+  <text x="380" y="140" class="desc">自然清晰、正常说话音量</text>
+
+  <rect x="556" y="52" width="176" height="106" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="644" y="92" class="dyn" fill="#b45309">f</text>
+  <text x="644" y="120" class="name">强（Forte）</text>
+  <text x="644" y="140" class="desc">果断下键、饱满但不砸琴</text>
+
+  <!-- Hairpin bar below -->
+  <rect x="28" y="172" width="704" height="52" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <!-- Crescendo hairpin -->
+  <path d="M62 198 L286 184 M62 198 L286 212" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="186" y="202" class="desc" style="fill:#1d4ed8;font-weight:700;">渐强（Crescendo）</text>
+
+  <!-- Peak dot -->
+  <circle cx="380" cy="198" r="14" fill="#f59e0b"/>
+  <text x="380" y="203" class="desc" style="fill:#ffffff;font-weight:700;">高潮</text>
+
+  <!-- Diminuendo hairpin -->
+  <path d="M474 184 L698 198 M474 212 L698 198" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+  <text x="574" y="202" class="desc" style="fill:#0f766e;font-weight:700;">渐弱（Diminuendo）</text>
+
+  <text x="28" y="242" class="note">小提示：不必一次跳到极端音量，只要让 f 明显响于 p，乐句就会立刻充满呼吸与画面感。</text>
+</svg>

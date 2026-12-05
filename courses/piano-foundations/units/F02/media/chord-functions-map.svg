@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 254" width="760" height="254" role="img" aria-label="三和弦功能流向图：主 I 下属 IV 属 V 与小调 vi">
+  <defs>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+      .ps-title { font: 700 16px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #0f172a; }
+      .ps-subtitle { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-footer { font: 400 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; fill: #475569; }
+      .ps-label { font: 700 13px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-anchor: middle; }
+      .ps-note { font: 600 12px "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; text-anchor: middle; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/></marker>
+    <marker id="arrow-rh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b45309"/></marker>
+    <marker id="arrow-lh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#dc2626"/></marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="254" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="ps-title">听懂和声故事线：I（回家）→ IV（出发）→ V（期待）→ vi（抒情）</text>
+  <text x="28" y="54" class="ps-subtitle">在白键上「隔一颗叠三音」即得三和弦（如 C–E–G）；四个核心和弦就能撑起无数名曲</text>
+  <rect x="28" y="94" width="163.46" height="112" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <rect x="61.23" y="80" width="97" height="24" rx="12" fill="#2563eb"/>
+  <text x="109.73" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">I 级 · C</text>
+  <text x="109.73" y="136" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">主和弦（家）</text>
+  <text x="109.73" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="109.73" dy="0">C – E – G</tspan><tspan x="109.73" dy="16">稳定、落地、</tspan><tspan x="109.73" dy="16">一切从家出发</tspan></text>
+  <line x1="193.46" y1="150" x2="202.46" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="205.46" y="94" width="163.46" height="112" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+  <rect x="233.19" y="80" width="108" height="24" rx="12" fill="#10b981"/>
+  <text x="287.19" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">IV 级 · F</text>
+  <text x="287.19" y="136" font-size="15" font-weight="700" fill="#047857" text-anchor="middle">下属（舒展）</text>
+  <text x="287.19" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="287.19" dy="0">F – A – C</tspan><tspan x="287.19" dy="16">视野打开、</tspan><tspan x="287.19" dy="16">温暖向外推进</tspan></text>
+  <line x1="370.91" y1="150" x2="379.91" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="382.91" y="94" width="163.46" height="112" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="416.14" y="80" width="97" height="24" rx="12" fill="#f59e0b"/>
+  <text x="464.64" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">V 级 · G</text>
+  <text x="464.64" y="136" font-size="15" font-weight="700" fill="#b45309" text-anchor="middle">属和弦（期待）</text>
+  <text x="464.64" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="464.64" dy="0">G – B – D</tspan><tspan x="464.64" dy="16">悬在半空、</tspan><tspan x="464.64" dy="16">强烈想回 C 级</tspan></text>
+  <line x1="548.37" y1="150" x2="557.37" y2="150" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-muted)"/>
+  <rect x="560.37" y="94" width="171.63" height="112" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <rect x="586.69" y="80" width="119" height="24" rx="12" fill="#64748b"/>
+  <text x="646.19" y="96" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">vi 级 · Am</text>
+  <text x="646.19" y="136" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">小三和弦（抒情）</text>
+  <text x="646.19" y="160" fill="#334155" text-anchor="middle" font-size="12" font-weight="400"><tspan x="646.19" dy="0">A – C – E</tspan><tspan x="646.19" dy="16">柔软带点故事感</tspan><tspan x="646.19" dy="16">流行金曲灵魂</tspan></text>
+  <text x="28" y="238" class="ps-footer" text-anchor="start">黄金解决：听听 V（G）回到 I（C）时的“终于落地”感，这就是流行万能四和弦与古典卡农的共同密码。</text>
+</svg>
