@@ -1,5 +1,12 @@
 # 阶段记录
 
+## 2026-12-05：v0.6.0 正式发布（全 8 门官方课程体系、技能树 4 路线与长课阅读配套）
+
+完成全面代码／大纲／课程三维终审并修复最后 7 处细节（`.learn-article h2, h3` 补齐 `scroll-margin-top: 76px` 防吸顶顶栏遮挡、`piano-technique` `T03-L10` 顺序调整为先 `wait` 后 `rhythm`、`syllabus-integration.md` 5 处表格必做/练习数对齐、`curriculum-master-syllabus.md` / `v2-course-design-standard.md` / `course-authoring-guide.md` / `docs/README.md` 同步及生成器去除 EOF 多余空行），在隔离测试服务（`http://127.0.0.1:4238`）预装全 8 包经用户验收确认后正式发布 **PianoSpace v0.6.0**：
+
+- **全量验证通过**：115 项 Node 单元测试、48 项资源与 SW 缓存校验、85 份 Markdown 检查、`npm.cmd run learn:verify`（10 项 CLI ＋ W2/W3/W5/V2）、全 8 包 78 张 SVG 真浏览器 `getBBox()` 零溢出、370 份 MusicXML 与 690 组练习引擎配置零错、全 8 包 619/619 正文练习 Chrome 全量启动通过。
+- **发布证据**：以 `1bdfec0`（主功能提交 `79221a0` ＋ 发布准备提交 `1bdfec0`）建立不可变标签 `v0.6.0` 并原子推送，触发 [发布任务 47461880133](https://github.com/secludewolf/PianoSpace/actions/runs/47461880133)（46s 全通过）完成 `secludewolf/pianospace:0.6.0` 与 `latest`（摘要均为 `sha256:10005ac39e8b5ee64d551365eb53103a03fda692172bac8a7279a258dda35422`）构建、推送、匿名拉取与容器检查；创建 [GitHub Release v0.6.0](https://github.com/secludewolf/PianoSpace/releases/tag/v0.6.0) 并附带 `compose.release.yaml` 与全部 8 门官方课程 ZIP 包（`piano-starter-1.0.1.zip` ＋ 7 门 `*-2.0.0.zip`）。
+
 ## 2026-12-04：Batch V2-4 收官重构（`piano-foundations` ＋ `piano-reading` v2.0.0）与全 8 包联合终验交付
 
 完成 `v2.0.0` 五阶讲练穿插深度重构的最终批次 **Batch V2-4**，自此全部 **7 门 v2 技能树课程包 100% 升级至 `v2.0.0`**（连同 Lv.0 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）：

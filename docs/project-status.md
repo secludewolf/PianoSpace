@@ -1,6 +1,6 @@
 # 当前状态、验证基线与后续工作
 
-核对日期为 2026-12-05。应用版本 `package.json` 已升至 v0.6.0（准备发布标签 `v0.6.0`，上次正式发布标签 `v0.5.0` 指向 `29bb6b9`），在 `v0.5.0` 基础上交付 UI v2 统一、`piano-starter` v1.0.1、教学平台 P0 缺陷修复与 P1 跨包技能树 4 路线配套、长课阅读配套（视口懒加载示范／阶段导航条／推荐可选徽章）及**全部 7 门 v2 技能树课程包 `v2.0.0` 五阶讲练穿插体系**（连同 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
+核对日期为 2026-12-05。应用版本为 v0.6.0（正式发布标签 `v0.6.0` 指向 `1bdfec0`），在 `v0.5.0` 基础上交付 UI v2 统一、`piano-starter` v1.0.1、教学平台 P0 缺陷修复与 P1 跨包技能树 4 路线配套、长课阅读配套（视口懒加载示范／阶段导航条含吸顶防遮挡／推荐可选徽章）及**全部 7 门 v2 技能树课程包 `v2.0.0` 五阶讲练穿插体系**（连同 `piano-starter` v1.0.1 合计 **8 包 29 单元 109 课、78 SVG、370 份 MusicXML、8,940 音符**）。本文记录当前事实，阶段历史见[阶段记录](stage-summary.md)，功能入口见[接手指南](handoff.md)。
 
 ## 已交付与已知边界
 
@@ -51,9 +51,9 @@
 
 ## 发布证据与当前权限
 
-仓库内保留的最新 v0.5.0 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.5.0)和[发布任务 46226249432](https://github.com/secludewolf/PianoSpace/actions/runs/46226249432)（标签基线 `29bb6b9`）。两个镜像标签 `0.5.0`／`latest` 摘要均为 `sha256:235d1ff06a097bc62b3c0d7f7aae7bfeb7057fbf50a4cde6622e5941f0789d89`，均已通过匿名拉取与容器运行验证（含 `/api/learn/courses` 与教学静态资源检查）。
+仓库内保留的最新 v0.6.0 发布记录指向[GitHub Release](https://github.com/secludewolf/PianoSpace/releases/tag/v0.6.0)和[发布任务 47461880133](https://github.com/secludewolf/PianoSpace/actions/runs/47461880133)（标签基线 `1bdfec0`）。两个镜像标签 `0.6.0`／`latest` 摘要均为 `sha256:10005ac39e8b5ee64d551365eb53103a03fda692172bac8a7279a258dda35422`，均已通过匿名拉取与容器运行验证（含 `/api/learn/courses`、`learn-routes.js`、`learn-stage-nav`、`learn-badge-optional`、`IntersectionObserver` 与 `scroll-margin-top` 检查）；Release 同步附带 `compose.release.yaml` 与全部 8 门官方课程 ZIP 包（`piano-starter-1.0.1.zip` ＋ 7 门 `*-2.0.0.zip`）。
 
-（此前 v0.4.2 发布记录见 [GitHub Release v0.4.2](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.2)，镜像摘要为 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`；v0.4.1 发布记录见 [GitHub Release v0.4.1](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)。）
+（此前 v0.5.0 发布记录见 [GitHub Release v0.5.0](https://github.com/secludewolf/PianoSpace/releases/tag/v0.5.0) 与[发布任务 46226249432](https://github.com/secludewolf/PianoSpace/actions/runs/46226249432)，镜像摘要为 `sha256:235d1ff06a097bc62b3c0d7f7aae7bfeb7057fbf50a4cde6622e5941f0789d89`；v0.4.2 发布记录见 [GitHub Release v0.4.2](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.2)，镜像摘要为 `sha256:dd5f3929e6d5c3bf93976511627d9190daae9aaebc83fb27542da4e9bc0785d2`；v0.4.1 发布记录见 [GitHub Release v0.4.1](https://github.com/secludewolf/PianoSpace/releases/tag/v0.4.1)。）
 
 ## 后续工作入口
 
