@@ -10,7 +10,7 @@ import { arpeggioOffset } from '../web/assets/waterfall-model.js';
 
 // Exercise the actual generated transport, with only the audio hardware and
 // clock replaced. No browser/application global is exposed in production.
-function transportHarness() {
+function transportHarness(extraContext = {}) {
   const source = readFileSync(new URL('../web/assets/page-Do55fU4S.js', import.meta.url), 'utf8');
   const start = source.indexOf('var ye=.15,T=25');
   const end = source.indexOf(',Ce={R:', start);
@@ -28,6 +28,7 @@ function transportHarness() {
       return index < 0 ? events.length : index;
     },
     window: { setInterval: () => 1, clearInterval: () => {} }, clearInterval: () => {},
+    ...extraContext,
   };
   const Transport = runInNewContext(`${source.slice(start, end)};Se`, context);
   const timeline = { total: 8, events: [{ midi: 60, hand: 'R', start: 0, end: .5, velocity: .8 }],
@@ -240,4 +241,44 @@ test('ending while audio start is pending cannot schedule sounds or restart tran
   const c=createPracticeController({transport:player,timeline:player.tl,MidiInput,requestAccess:async()=>access,inputAudio:bank(),accompaniment:bank(),audioNow:()=>0,performanceNow:()=>0});
   await c.input.connect();await c.input.select('p');const pending=c.startRhythm();c.end();await pending;
   assert.equal(player.state,'stopped');assert.equal(c.phase,'ended');assert.equal(sounds.length,0);await c.dispose();
+});
+
+test('background demo playback widens lookahead to survive throttled hidden-tab timers without affecting MIDI practice', async () => {
+  const doc = { hidden: false };
+  const { player, sounds, clock } = transportHarness({ document: doc });
+  player.opts.countIn = false;
+  player.tl.total = 8;
+  player.tl.events = [
+    { midi: 60, hand: 'R', start: 0, end: .5, velocity: .8 },
+    { midi: 62, hand: 'R', start: 1, end: 1.5, velocity: .8 }, // 0.5s
+    { midi: 64, hand: 'R', start: 2, end: 2.5, velocity: .8 }, // 1.0s
+    { midi: 65, hand: 'R', start: 3, end: 3.5, velocity: .8 }, // 1.5s
+    { midi: 67, hand: 'R', start: 5, end: 5.5, velocity: .8 }, // 2.5s
+  ];
+  // Foreground: 0.15s lookahead schedules only beat 0 (0.0s..0.15s)
+  await player.play();
+  assert.equal(sounds.length, 1);
+
+  // Switch to hidden tab in demo mode (practiceAudio === null): 2.0s lookahead pre-schedules beats 1, 2, 3 immediately!
+  doc.hidden = true;
+  player.pump();
+  assert.equal(sounds.length, 4);
+  assert.deepEqual(sounds.map(args => args[0]), [60, 62, 64, 65]);
+
+  // Simulated 1-second background timer tick still stays cleanly ahead of beat 5 (2.5s) with zero dropped/bunched notes
+  clock(1.0);
+  player.pump();
+  assert.equal(sounds.length, 5);
+  assert.ok(sounds[4][1] > 2.5, 'beat 5 scheduled cleanly ahead of 1.0s clock');
+
+  // Active MIDI practice keeps tight 0.15s lookahead even when hidden
+  player.pause();
+  sounds.length = 0;
+  clock(0);
+  const practiceScheduled = [];
+  player.practiceAudio = { schedule: (...args) => practiceScheduled.push(args), stopAll() {} };
+  player.seek(0);
+  await player.play();
+  assert.equal(practiceScheduled.length, 1);
+  player.dispose();
 });

@@ -21,6 +21,19 @@ function getPlayerModule() {
   return playerModulePromise;
 }
 
+export const BACKGROUND_DEMO_PLAY_KEY = 'pianospace.backgroundDemoPlay.v1';
+const BG_DEMO_EVENT = 'pianospace:background-demo-play';
+
+export function readBackgroundDemoPlay() {
+  try { return localStorage.getItem(BACKGROUND_DEMO_PLAY_KEY) === '1'; } catch { return false; }
+}
+
+export function writeBackgroundDemoPlay(enabled) {
+  const next = Boolean(enabled);
+  try { localStorage.setItem(BACKGROUND_DEMO_PLAY_KEY, next ? '1' : '0'); } catch {}
+  try { window.dispatchEvent(new CustomEvent(BG_DEMO_EVENT, { detail: next })); } catch {}
+}
+
 export function stopActiveDemo() {
   if (activeController) {
     activeController.stop();
@@ -86,6 +99,20 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     loopBtn.classList.toggle('is-active', looping);
   };
 
+  const bgBtn = document.createElement('button');
+  bgBtn.type = 'button';
+  bgBtn.className = 'btn learn-demo-loop-btn learn-demo-bg-btn';
+  bgBtn.textContent = '失焦续播';
+  bgBtn.title = '网页切换标签或最小化时不打断示范播放';
+  bgBtn.dataset.backgroundDemoPlay = '';
+  const syncBgBtn = () => {
+    const on = readBackgroundDemoPlay();
+    bgBtn.setAttribute('aria-pressed', String(on));
+    bgBtn.classList.toggle('is-active', on);
+  };
+  syncBgBtn();
+  bgBtn.onclick = () => writeBackgroundDemoPlay(!readBackgroundDemoPlay());
+
   const BASE_SPEEDS = [0.5, 0.75, 0.9, 1, 1.25];
   const validDefault = typeof defaultSpeed === 'number' && Number.isFinite(defaultSpeed) && defaultSpeed >= 0.25 && defaultSpeed <= 1.5
     ? Math.round(defaultSpeed * 100) / 100
@@ -138,7 +165,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   progressBar.className = 'learn-demo-progress-bar';
   progressTrack.append(progressBar);
 
-  controls.append(playBtn, stopBtn, loopBtn, speedWrap, clock);
+  controls.append(playBtn, stopBtn, loopBtn, bgBtn, speedWrap, clock);
   container.append(head, scoreBox, controls, progressTrack, status);
 
   let timeline = null;
@@ -150,6 +177,7 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
   let startAudioTime = 0;
   let startScoreSeconds = 0;
   let rafId = 0;
+  let endTimerId = 0;
   let disposed = false;
   let scheduledVoices = [];
 
@@ -213,6 +241,10 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     if (rafId) {
       cancelAnimationFrame(rafId);
       rafId = 0;
+    }
+    if (endTimerId) {
+      clearTimeout(endTimerId);
+      endTimerId = 0;
     }
   }
 
@@ -280,22 +312,40 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
         scheduledVoices.push(voice);
       }
 
+      const finishPlayback = () => {
+        if (!playing || disposed) return;
+        if (looping && !disposed) {
+          void playFrom(0);
+          return;
+        }
+        controller.stop();
+      };
+
+      const scheduleEndCheck = () => {
+        if (!playing || disposed) return;
+        const pos = startScoreSeconds + Math.max(0, (audioNow() - startAudioTime) * currentSpeed);
+        if (pos >= totalSeconds - 0.02) {
+          finishPlayback();
+          return;
+        }
+        const audioRemain = Math.max(0, startAudioTime - audioNow()) + Math.max(0, (totalSeconds - pos) / currentSpeed);
+        const remainMs = Math.max(20, Math.ceil(audioRemain * 1000) + 40);
+        endTimerId = window.setTimeout(scheduleEndCheck, remainMs);
+      };
+
       const tick = () => {
         if (!playing || disposed) return;
         const pos = startScoreSeconds + Math.max(0, (audioNow() - startAudioTime) * currentSpeed);
         updateUi(pos);
         highlightAt(pos);
         if (pos >= totalSeconds) {
-          if (looping && !disposed) {
-            void playFrom(0);
-            return;
-          }
-          controller.stop();
+          finishPlayback();
           return;
         }
         rafId = requestAnimationFrame(tick);
       };
       rafId = requestAnimationFrame(tick);
+      scheduleEndCheck();
     } catch (error) {
       status.textContent = error.message || '试听失败';
       controller.stop();
@@ -343,10 +393,25 @@ export function mountDemoBlock(container, { title, scoreUrl, format, defaultSpee
     triggerLoad();
   }
 
+  const onStorage = event => {
+    if (!event.key || event.key === BACKGROUND_DEMO_PLAY_KEY) syncBgBtn();
+  };
+  const onVisibilityChange = () => {
+    if (document.hidden && playing && !readBackgroundDemoPlay()) {
+      controller.pause();
+    }
+  };
+  window.addEventListener(BG_DEMO_EVENT, syncBgBtn);
+  window.addEventListener('storage', onStorage);
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   return {
     stop: () => controller.stop(),
     dispose() {
       disposed = true;
+      window.removeEventListener(BG_DEMO_EVENT, syncBgBtn);
+      window.removeEventListener('storage', onStorage);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       observer?.disconnect();
       observer = null;
       controller.stop();

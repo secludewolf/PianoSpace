@@ -140,6 +140,12 @@ patchPlayer('let t=e.getBoundingClientRect();return!t.width&&!t.height?null:{x:t
 patchPlayer('L.highlightNotes(d);let f=e;', 'L.highlightNotes(d);practiceView?.update();waterfallView?.update(o);let f=e;');
 patchPlayer('if(E)return Le;be.remove(),q();',
   'if(E)return Le;if(!Ve){waterfallView=mountWaterfall({root:s,toolbar:c,scoreWrap:T,keyboardWrap:Ie,timeline:A,songKey:Ue,transport:N,keyboard:z,getRenderer:()=>L,getShown:()=>j.show,restoreRange:Xe,onLayout:()=>{Q=``;H();L.relayout()},setMetronome:e=>{j.metronome=e;N.opts.metronome=e;M()},courseSession});practiceView=mountPractice({root:s,transport:N,timeline:A,keyboard:z,keyboardWrap:Ie,getRenderer:()=>L,getShown:()=>j.show,setKeyboardAuto:()=>{j.keyboard=`auto`;try{localStorage.setItem(`pianospace.keyboard.range.v1`,`auto`)}catch{}Xe();M()},onRangeChange:()=>{G=N.loop?`on`:`off`;j.loop=N.loop?{...N.loop}:null;M();q()},courseSession,getLayout:()=>waterfallView?.mode});D.push(()=>{practiceView.destroy();waterfallView.destroy()})}be.remove(),q();');
+patchPlayer('let n=e+ye,r=this.tl.events,i=this.tl.ticks;',
+  'let n=e+(typeof document===`object`&&document.hidden&&!this.practiceAudio?2:ye),r=this.tl.events,i=this.tl.ticks;');
+patchPlayer('dt(`节拍器`,()=>j.metronome,e=>j.metronome=N.opts.metronome=e)',
+  'dt(`节拍器`,()=>j.metronome,e=>j.metronome=N.opts.metronome=e),(()=>{let k=`pianospace.backgroundDemoPlay.v1`,r=$(`label`,`row`,V);$(`span`,``,r).textContent=`失焦继续播放示例`;let i=$(`input`,`switch`,r);i.type=`checkbox`,i.dataset.backgroundDemoPlay=``;let rd=()=>{try{return localStorage.getItem(k)===`1`}catch{return!1}};i.checked=rd(),i.addEventListener(`change`,()=>{try{localStorage.setItem(k,i.checked?`1`:`0`)}catch{}})})()');
+patchPlayer('let $t=()=>{if(!document.hidden){Zt=performance.now();return}N.pause(),Qt()};',
+  'let $t=()=>{if(!document.hidden){Zt=performance.now();return}let bg=!1;try{bg=localStorage.getItem(`pianospace.backgroundDemoPlay.v1`)===`1`}catch{}if(bg&&!N.practiceAudio){N.state===`playing`&&N.pump();Qt();return}N.pause(),Qt()};');
 // Named boundaries allow browser verification against the actual parser,
 // transport and renderers without creating a parallel playback engine.
 player += '\nexport{Se as PlayerTransport,Oe as PlayerKeyboard,Ge as JianpuRenderer,yt as StaffRenderer};\n';
